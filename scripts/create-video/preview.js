@@ -17,6 +17,7 @@ import {
   buildClipElements,
   clipSourcePathFor,
   planClipRender,
+  prepareClipEnhance,
   resolveClipSource,
 } from './clip.js';
 import {
@@ -92,6 +93,7 @@ export async function renderStill(request) {
   // ここで包まないと StillAbortedError にならず素の AbortError が漏れる。
   let workDir = null;
   let tmpOut = null;
+  let foregroundDir = null;
 
   try {
     const tools = request.tools || cachedFfmpegTools();
@@ -125,7 +127,7 @@ export async function renderStill(request) {
       total,
     });
     workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'still-'));
-    const plan = await planClipRender({
+    const renderArgs = {
       tools,
       clip,
       index,
@@ -141,7 +143,10 @@ export async function renderStill(request) {
       // 本番と同じく前後のクリップから入り・出を決め、トランジション中の時刻も同じ絵にする。
       transition: planTransitions(context.clips, config)[index],
       log,
-    });
+    };
+    const prepared = await prepareClipEnhance(renderArgs, await planClipRender(renderArgs), { at, signal: request.signal });
+    const { plan } = prepared;
+    foregroundDir = prepared.dir;
     fs.mkdirSync(path.dirname(assPath), { recursive: true });
     fs.writeFileSync(assPath, plan.ass);
 
@@ -206,7 +211,7 @@ export async function renderStill(request) {
         crop: plan.zoom && !plan.zoom.skip ? zoomCropRect({ zoom: plan.zoom, size }) : undefined,
       },
       warnings,
-      key: stillKey({ ass: plan.ass, args, source }),
+      key: stillKey({ ass: plan.ass, args, source: { ...source, enhance: plan.enhance } }),
       ms: Date.now() - started,
     };
   } catch (err) {
@@ -222,6 +227,9 @@ export async function renderStill(request) {
     }
     throw err;
   } finally {
+    if (foregroundDir) {
+      fs.rmSync(foregroundDir, { recursive: true, force: true });
+    }
     if (workDir && process.env.KEEP_WORKDIR) {
       log(`🔧 KEEP_WORKDIR: 中間ファイルを保持 ${workDir}`);
     } else if (workDir) {
@@ -434,6 +442,7 @@ export function stillFfmpegArgs({ sourceMp4, graph, at, out, postFilters = [], p
     '-v', 'error',
     '-y',
     '-i', sourceMp4,
+    ...(graph.inputs || []).flatMap((input) => ['-i', input]),
     ...filterArgs,
     '-an',
     '-ss', Number(at).toFixed(3),

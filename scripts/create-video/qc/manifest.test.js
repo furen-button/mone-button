@@ -265,3 +265,24 @@ describe('render manifest', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 });
+
+it('Real-ESRGAN の実測と、補正適用済みの fallback も manifest / QC に残す', async () => {
+  const dir = makeTempDir();
+  try {
+    const videoOutPath = path.join(dir, 'esr.mp4');
+    fs.writeFileSync(videoOutPath, SAMPLE_VIDEO_BYTES);
+    const enhance = { applied: true, backend: 'realesrgan', model: 'realesr-animevideov3', scale: 4, frames: 422, esrMs: 100000 };
+    const fallback = { applied: true, backend: 'anime4k', fallback: true, reason: 'ESR exit 7', requestedBackend: 'realesrgan', restore: 'Restore_CNN_Soft_M' };
+    const segments = [enhance, fallback].map((value) => ({ kind: 'clip', path: 'clip.mp4', clip: { base: 'test' }, elements: [], atSec: 0, durationSec: 14.07, enhance: value }));
+    const manifest = await buildRenderManifest({ videoOutPath, config: config(), clips: [], renderedSegments: segments, concatMethod: 'copy-single', totalSec: 28.14, size: { width: 1080, height: 1920, fps: 30 } });
+    assert.deepEqual(manifest.segments[0].enhance, { ...enhance, restore: null, upscale: null, from: { w: 0, h: 0 } });
+    assert.equal(manifest.segments[1].enhance.fallback, true);
+    assert.equal(manifest.segments[1].enhance.reason, 'ESR exit 7');
+    const { checkEnhance } = await import('./checks/probe.js');
+    const checks = checkEnhance({ manifest });
+    assert.equal(checks[0].code, 'enhance_fallback');
+    assert.equal(checks[0].level, 'warn');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

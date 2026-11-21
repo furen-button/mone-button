@@ -811,13 +811,22 @@
           "description": "アニメ向け線補正。Anime4K の GLSL シェーダを ffmpeg の libplacebo フィルタで掛け、1080p cache の YouTube 圧縮ボケを整える。scale+pad+fps の後に等倍の復元（restore）を入れ、zoom の切り出し後の拡大を CNN（upscale）に置き換える。libplacebo が Vulkan（MoltenVK）を使えない環境では警告して補正なしで続行する。CLI の --enhance / --no-enhance で ON/OFF。",
           "properties": {
             "enabled": { "type": "boolean", "default": false, "description": "補正を有効にするか。false では従来どおりのフィルタ列になる。" },
-            "backend": { "type": "string", "enum": ["anime4k"], "default": "anime4k", "description": "補正エンジン。現状 anime4k（libplacebo + Anime4K GLSL）のみ。" },
+            "backend": { "type": "string", "enum": ["anime4k", "realesrgan"], "default": "anime4k", "description": "補正エンジン。anime4k（既定）または reframe 前景用 realesrgan。" },
+            "realesrgan": {
+              "type": "object", "additionalProperties": false,
+              "description": "Real-ESRGAN の前景拡大。バイナリ・モデルのパスは環境変数で指定する。",
+              "properties": {
+                "model": { "type": "string", "enum": ["realesr-animevideov3"], "default": "realesr-animevideov3" },
+                "scale": { "type": "integer", "enum": [2, 3, 4], "default": 4 },
+                "tile": { "type": "integer", "minimum": 0, "default": 0, "description": "0 は自動。手動指定は 32 以上。" }
+              }
+            },
             "shadersDir": { "type": ["string", "null"], "default": null, "description": "Anime4K_*.glsl の置き場。null なら cache/createVideo/tools/anime4k/glsl に release zip を自動取得して展開する。" },
             "restore": { "type": ["string", "null"], "default": "Restore_CNN_M", "description": "等倍の線復元シェーダ名（Anime4K_ 接頭辞と .glsl を除く）。Restore_CNN_{S,M,L,VL,UL} / Restore_CNN_Soft_{S,M,L,VL,UL}。null で復元なし。" },
             "upscale": { "type": ["string", "null"], "default": "Upscale_CNN_x2_M", "description": "zoom の切り出し後の拡大に使うシェーダ名。Upscale_CNN_x2_{S,M,L,VL,UL} など。null なら従来の lanczos。" },
             "clampHighlights": { "type": "boolean", "default": true, "description": "Anime4K_Clamp_Highlights を先頭に付け、復元・拡大で元より明るくならないように抑える。" },
             "minSourceHeight": { "type": "integer", "minimum": 1, "default": 720, "description": "この高さ未満のソースには掛けない（public/videos の 144p は対象外）。clip JSON の effects.enhance=true では無視する。" },
-            "required": { "type": "boolean", "default": false, "description": "true なら libplacebo 不可・シェーダ欠落を error にして生成を止める。false では警告して補正なしで続行する。" }
+            "required": { "type": "boolean", "default": false, "description": "true なら補正エンジンの取得・実行失敗を error にして生成を止める。false なら Real-ESRGAN 失敗時は Anime4K、Anime4K 失敗時は補正なしで続行する。" }
           }
         }
       }

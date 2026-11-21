@@ -5,9 +5,10 @@ import { cacheRoot } from './assets.js';
 import { escapeFilterPath } from './ass.js';
 import { resolveProjectPath } from './config.js';
 import { ffmpegLibplaceboStatus, probeVideoStream } from './ffmpeg.js';
+import { validateRealesrgan } from './realesrgan-options.js';
 
 // アニメ向け線補正（effects.enhance）。Anime4K の GLSL シェーダを ffmpeg の libplacebo フィルタで掛ける。
-// ソースを差し替えるのではなくレンダーのフィルタ列に組み込むので、キャッシュ・中間ファイル・追加バイナリは無い。
+// Anime4K はフィルタ列へ直接組み込み、Real-ESRGAN の前景入力は realesrgan.js で準備する。
 export const anime4kRoot = path.join(cacheRoot, 'tools', 'anime4k');
 export const anime4kZipUrl = 'https://github.com/bloc97/Anime4K/releases/download/v4.0.1/Anime4K_v4.0.zip';
 const shaderPrefix = 'Anime4K_';
@@ -34,7 +35,7 @@ export function enhanceRequested(config, clip) {
 
 // 補正の計画。null=対象外 / {applied:false, reason} / {applied:false, fallback:true, reason} / {applied:true, ...}。
 // probe / status はテストから ffprobe と libplacebo 確認を差し替えるための注入口。
-export async function planEnhance({ tools, clip, sourceMp4, config, probe = null, status = null }) {
+export async function planEnhance({ tools, clip, sourceMp4, config, probe = null, status = null, reframe = null, forceAnime4k = false, log = console.log }) {
   const request = enhanceRequested(config, clip);
   if (!request) {
     return null;
@@ -42,11 +43,23 @@ export async function planEnhance({ tools, clip, sourceMp4, config, probe = null
   if (request.skip) {
     return { applied: false, reason: request.skip };
   }
-  const setting = config.effects.enhance;
+  const setting = { ...config.effects.enhance, ...request.override };
+  const backend = config.__meta?.cli?.['enhance-backend'] ?? setting.backend ?? 'anime4k';
+  if (!['anime4k', 'realesrgan'].includes(backend)) {
+    throw new Error(`effects.enhance.backend が不正です: ${backend}`);
+  }
   const source = probe || probeVideoStream(tools.ffprobe, sourceMp4);
   const minHeight = Math.max(1, Math.round(Number(setting.minSourceHeight) || 720));
   if (!request.forced && source.height < minHeight) {
     return { applied: false, reason: `ソース ${source.height}p < ${minHeight}p` };
+  }
+  if (backend === 'realesrgan' && !forceAnime4k) {
+    if (reframe?.applied) {
+      const realesrgan = { ...config.effects.enhance.realesrgan, ...request.override.realesrgan };
+      validateRealesrgan(realesrgan);
+      return { applied: true, backend, ...realesrgan, required: setting.required, from: { w: source.width, h: source.height } };
+    }
+    log('   ✨ Real-ESRGAN は reframe 前景専用のため、このクリップは Anime4K で描きます。');
   }
   // クリップ JSON で null を明示したら「そのシェーダを使わない」なので ?? ではなくキーの有無で見る。
   const restore = shaderName(pick(request.override, setting, 'restore'));
@@ -100,6 +113,9 @@ export function formatEnhanceLog(plan) {
   }
   if (!plan.applied) {
     return `   ✨ 補正: なし (${plan.reason})`;
+  }
+  if (plan.backend === 'realesrgan') {
+    return `   ✨ 補正: Real-ESRGAN ${plan.model} x${plan.scale}`;
   }
   const parts = [];
   if (plan.restore) {

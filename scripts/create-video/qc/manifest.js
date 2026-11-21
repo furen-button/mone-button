@@ -209,12 +209,15 @@ function segmentManifest(segment, size) {
       ? {
         applied: true,
         backend: enhance.backend,
+        ...(enhance.backend === 'realesrgan' ? { model: enhance.model, scale: enhance.scale, frames: enhance.frames, esrMs: enhance.esrMs } : {}),
+        ...(enhance.fallback ? { fallback: true, reason: enhance.reason, requestedBackend: enhance.requestedBackend } : {}),
         restore: enhance.restore || null,
         upscale: enhance.upscale || null,
         from: { w: Number(enhance.from?.w) || 0, h: Number(enhance.from?.h) || 0 },
       }
       : {
         applied: false,
+        ...(enhance.requestedBackend ? { requestedBackend: enhance.requestedBackend } : {}),
         ...(enhance.fallback ? { fallback: true } : {}),
         ...(enhance.reason ? { reason: enhance.reason } : {}),
       };

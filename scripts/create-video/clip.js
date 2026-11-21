@@ -17,6 +17,7 @@ import { formatAvoidLog, planSerifAvoidance } from './avoid.js';
 import { formatEnhanceLog, planEnhance, restoreFilter, upscaleFilter } from './enhance.js';
 import { planCamera, cameraFilters } from './camera-render.js';
 import { planReframe, reframeFilters } from './reframe.js';
+import { renderRealesrgan } from './realesrgan.js';
 import { planSerifRange, serifRangeOverrides } from './serif-range.js';
 import { AUDIO_RESAMPLE, encodeArgs, probeDuration, subtitlesFilter } from './ffmpeg.js';
 import { describeTransition, planClipTransition, transitionAudioGraph, whipFilterChain } from './transition.js';
@@ -58,7 +59,7 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
 
   const assPath = path.join(workDir, `clip-${String(index).padStart(4, '0')}.ass`);
   const outPath = path.join(workDir, `clip-${String(index).padStart(4, '0')}.mp4`);
-  const plan = await planClipRender({
+  const renderArgs = {
     tools,
     clip,
     index,
@@ -70,9 +71,17 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
     assPath,
     titleOverride,
     transition,
-  });
-  fs.writeFileSync(assPath, plan.ass);
-  execClip(tools.ffmpeg, sourceMp4, plan.graph, outPath, config);
+  };
+  const prepared = await prepareClipEnhance(renderArgs, await planClipRender(renderArgs));
+  const { plan } = prepared;
+  try {
+    fs.writeFileSync(assPath, plan.ass);
+    execClip(tools.ffmpeg, sourceMp4, plan.graph, outPath, config);
+  } finally {
+    if (prepared.dir) {
+      fs.rmSync(prepared.dir, { recursive: true, force: true });
+    }
+  }
   return {
     path: outPath,
     kind: 'clip',
@@ -101,6 +110,7 @@ export async function planClipRender({
   assPath,
   titleOverride = null,
   plans = {},
+  foregroundInput = null,
   probe = null,
   transition = null,
   log = console.log,
@@ -141,7 +151,7 @@ export async function planClipRender({
   }
 
   // 補正（Anime4K）は出力解像度に揃えた後のフィルタ列に入るだけで、顔検出やテロップの座標には影響しない。
-  const enhance = await resolveRenderPlan(plans.enhance, () => planEnhance({ tools, clip, sourceMp4, config, probe }));
+  const enhance = await resolveRenderPlan(plans.enhance, () => planEnhance({ tools, clip, sourceMp4, config, probe, reframe, log }));
   const enhanceLog = formatEnhanceLog(enhance);
   if (enhanceLog) {
     log(enhanceLog);
@@ -158,7 +168,7 @@ export async function planClipRender({
   const ass = buildAss(elements, { width: size.width, height: size.height, font: config.font });
 
   const upscale = enhance?.applied && enhance.upscalePreset ? upscaleFilter(enhance, size) : null;
-  const baseFilters = camera?.applied ? [cameraFilters(camera, size, { enhance })] : reframe?.applied ? [reframeFilters(reframe, size, { enhance })] : [
+  const baseFilters = camera?.applied ? [cameraFilters(camera, size, { enhance })] : reframe?.applied ? [reframeFilters(reframe, size, { enhance, foregroundInput })] : [
     `scale=${size.width}:${size.height}:force_original_aspect_ratio=decrease`,
     `pad=${size.width}:${size.height}:(ow-iw)/2:(oh-ih)/2`,
     'setsar=1',
@@ -225,8 +235,43 @@ export async function planClipRender({
     elements,
     ass,
     transition: transitionPlan,
-    graph: { vf, audio, inputs },
+    graph: foregroundInput
+      ? { complex: `${vf}[v]`, audio, inputs: [...inputs, foregroundInput.file] }
+      : { vf, audio, inputs },
   };
+}
+
+// 本番と still が前景の準備・失敗時の Anime4K 再計画を共有する。
+export async function prepareClipEnhance(args, original, { at = null, render = renderRealesrgan, anime = planEnhance, signal } = {}) {
+  if (original.enhance?.backend !== 'realesrgan' || !original.enhance.applied) {
+    return { plan: original };
+  }
+  const plans = Object.fromEntries(['camera', 'reframe', 'zoom', 'avoid', 'enhance'].map((key) => [key, original[key]]));
+  let rendered = null;
+  try {
+    rendered = await render({ ...args, reframe: original.reframe, setting: original.enhance, at, signal });
+    const enhance = { ...original.enhance, frames: rendered.frames, esrMs: rendered.esrMs };
+    const plan = await planClipRender({
+      ...args, plans: { ...plans, enhance },
+      foregroundInput: { ...rendered, index: original.transition?.se ? 2 : 1 },
+    });
+    return { plan, dir: rendered.dir };
+  } catch (err) {
+    if (rendered?.dir) {
+      fs.rmSync(rendered.dir, { recursive: true, force: true });
+    }
+    if (signal?.aborted) {
+      throw err;
+    }
+    if (original.enhance.required) {
+      throw new Error(`補正が必須（effects.enhance.required）ですが Real-ESRGAN を実行できません: ${err.message}`);
+    }
+    const reason = `Real-ESRGAN: ${err.message}`;
+    (args.log || console.warn)(`⚠️ ${reason}。Anime4K へフォールバックします。`);
+    const fallback = await anime({ ...args, forceAnime4k: true });
+    const enhance = { ...fallback, fallback: true, reason, requestedBackend: 'realesrgan' };
+    return { plan: await planClipRender({ ...args, plans: { ...plans, enhance } }) };
+  }
 }
 
 function positiveNumber(value) {
@@ -272,6 +317,7 @@ export function clipFfmpegArgs(sourceMp4, graph, outPath, config) {
   return [
     '-y',
     '-i', sourceMp4,
+    ...(graph.inputs || []).flatMap((input) => ['-i', input]),
     ...filterArgs,
     // yt-dlp の区間切り出しで作った 96kHz 音声のソースには、数十 ms の pts の穴
     // （タイムスタンプだけ飛んでサンプルが無い）が混ざる。async 無しで通すと穴が

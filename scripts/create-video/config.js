@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { validateRealesrgan } from './realesrgan-options.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const moduleDir = path.dirname(__filename);
@@ -337,6 +338,7 @@ export const DEFAULTS = {
     enhance: {
       enabled: false,
       backend: 'anime4k',
+      realesrgan: { model: 'realesr-animevideov3', scale: 4, tile: 0 },
       shadersDir: null,
       restore: 'Restore_CNN_M',
       upscale: 'Upscale_CNN_x2_M',
@@ -558,6 +560,10 @@ function cliConfig(opts) {
   const enhance = optBool(opts, 'enhance');
   if (enhance !== undefined) {
     out.effects = { ...(out.effects || {}), enhance: { enabled: enhance } };
+  }
+
+  if (opts['enhance-backend'] !== undefined) {
+    out.effects = { ...(out.effects || {}), enhance: { ...(out.effects?.enhance || {}), backend: opts['enhance-backend'] } };
   }
 
   const qc = optBool(opts, 'qc');
@@ -795,8 +801,13 @@ function validateEnhance(config, errors) {
   if (!enhance) {
     return;
   }
-  if (enhance.backend !== 'anime4k') {
+  if (!['anime4k', 'realesrgan'].includes(enhance.backend)) {
     errors.push(`effects.enhance.backend が不正です: ${enhance.backend}`);
+  }
+  try {
+    validateRealesrgan(enhance.realesrgan);
+  } catch (err) {
+    errors.push(err.message);
   }
   for (const key of ['restore', 'upscale']) {
     const value = enhance[key];
