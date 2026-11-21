@@ -17,7 +17,7 @@ const BOOL_FLAGS = {
   opening: 'opening',
   ending: 'ending',
 };
-const KNOWN_OPTIONS = new Set(['limit', 'qc', 'contact', 'source', 'titleText', 'resolution', 'out', ...Object.keys(BOOL_FLAGS)]);
+const KNOWN_OPTIONS = new Set(['enhanceBackend', 'limit', 'qc', 'contact', 'source', 'titleText', 'resolution', 'out', ...Object.keys(BOOL_FLAGS)]);
 const SOURCES = new Set(['existing', 'cache']);
 
 export function presetConfigArg(name) {
@@ -46,6 +46,13 @@ export function buildArgv(name, options = {}) {
       throw new Error('limit must be an integer between 1 and 999');
     }
     argv.push('--limit', String(limit));
+  }
+
+  if (options.enhanceBackend !== undefined) {
+    if (!['anime4k', 'realesrgan'].includes(options.enhanceBackend)) {
+      throw new Error('enhanceBackend must be anime4k or realesrgan');
+    }
+    argv.push('--enhance-backend', options.enhanceBackend);
   }
 
   // --contact は index.js で --qc 配下でしか効かないので、contact が付いたら qc も強制する。

@@ -212,6 +212,7 @@ export type BuildOptions = {
   cards?: boolean
   bgm?: boolean
   zoom?: boolean
+  enhanceBackend?: 'anime4k' | 'realesrgan'
   enhance?: boolean
   avoidFace?: boolean
   title?: boolean
