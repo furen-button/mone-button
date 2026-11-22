@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { buildPlan, loadPlan, tagLength } from './plan.js';
-import { main, expandVideos, parseOptions } from './index.js';
+import { main, expandVideos, formatJst, parseOptions, publishSchedule } from './index.js';
 
 const sha256 = 'a'.repeat(64);
 const valid = { videoPath: 'sample.mp4', sha256, meta: { upload: { title: 'タイトル' }, tags: ['梢桃音'] }, description: '概要欄' };
@@ -198,4 +198,49 @@ test('CLI は順番に処理し、動画送信の失敗後に次の動画を送�
     { loadEnvironment: () => ({ YOUTUBE_CHANNEL_ID: 'UCtest' }), clientForEnv: () => client }), /動画送信/u);
   assert.deepEqual(calls, ['channel', f.videoPath]);
   assert.equal(fs.existsSync(second.replace('.mp4', '.upload.json')), false);
+});
+
+test('公開予約は private のまま publishAt を付け、10 分以内・過去・不正な日時を拒む', () => {
+  const now = Date.parse('2026-11-22T01:00:00Z');
+  const plan = buildPlan({ ...valid, options: { publishAt: '2026-11-22T09:00:00Z', now } });
+  assert.deepEqual(plan.errors, []);
+  assert.equal(plan.requestBody.status.privacyStatus, 'private');
+  assert.equal(plan.requestBody.status.publishAt, '2026-11-22T09:00:00Z');
+  assert.equal(buildPlan(valid).requestBody.status.publishAt, undefined);
+  for (const publishAt of ['2026-11-22T01:05:00Z', '2026-11-21T09:00:00Z', 'not-a-date']) {
+    assert.ok(buildPlan({ ...valid, options: { publishAt, now } }).errors.some((error) => error.includes('公開予約')));
+  }
+});
+
+test('--publish-start はタイムゾーン付きだけ受け、--video の順に間隔ずつ割り当てる', () => {
+  const options = parseOptions(['--video', 'a.mp4', '--publish-start', '2026-11-22T18:00+09:00']);
+  assert.equal(options.publishIntervalHours, 24);
+  assert.deepEqual(publishSchedule(3, options.publishStart, 24), ['2026-11-22T09:00:00Z', '2026-11-23T09:00:00Z', '2026-11-24T09:00:00Z']);
+  assert.deepEqual(publishSchedule(2, '2026-11-22T12:00+09:00', 7), ['2026-11-22T03:00:00Z', '2026-11-22T10:00:00Z']);
+  assert.equal(formatJst('2026-11-22T09:00:00Z'), '2026-11-22 18:00 JST');
+  assert.equal(parseOptions(['--video', 'a.mp4']).publishStart, undefined);
+  for (const bad of [
+    ['--publish-start', '2026-11-22T18:00'],
+    ['--publish-start', '2026-11-22'],
+    ['--publish-start', '2026-13-40T18:00+09:00'],
+    ['--publish-start', '2026-11-22T18:00+09:00', '--publish-interval-hours', '0'],
+    ['--publish-start', '2026-11-22T18:00+09:00', '--publish-interval-hours', 'x'],
+    ['--publish-interval-hours', '24'],
+    ['--publish-start', '2026-11-22T18:00+09:00', '--source-playlist'],
+  ]) {
+    assert.throws(() => parseOptions(['--video', 'a.mp4', ...bad]), /publish/u);
+  }
+});
+
+test('CLI dry-run は公開予約の日時を動画ごとに表示し、予約用の確認項目を出す', async (t) => {
+  const f = fixture(t);
+  const logs = [];
+  t.mock.method(console, 'log', (...args) => logs.push(args.join(' ')));
+  t.mock.method(console, 'warn', () => {});
+  const forbidden = () => { throw new Error('env/API を呼んではいけません'); };
+  await main(['--video', f.videoPath, '--dry-run', '--publish-start', '2099-01-01T18:00+09:00'], f.root,
+    { loadEnvironment: forbidden, clientForEnv: forbidden });
+  assert.ok(logs.some((line) => line.includes('公開予約 2099-01-01 18:00 JST')));
+  assert.ok(logs.some((line) => line.includes('"publishAt": "2099-01-01T09:00:00Z"')));
+  assert.ok(logs.some((line) => line.includes('自動で公開')));
 });

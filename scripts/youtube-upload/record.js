@@ -48,7 +48,7 @@ export function recordErrors(record, sha256, { retryVideo = false } = {}) {
 export function createRecord(plan, channelId) {
   return {
     version: 1, video: path.basename(plan.videoPath), sha256: plan.sha256, channelId,
-    videoId: null, url: null, privacyStatus: 'private', uploadedAt: null,
+    videoId: null, url: null, privacyStatus: 'private', publishAt: plan.requestBody.status?.publishAt ?? null, uploadedAt: null,
     title: plan.requestBody.snippet.title, qcErrorAllowed: plan.qcErrorAllowed === true,
     steps: { video: 'pending', thumbnail: 'pending', comment: 'pending' }, commentIds: [],
   };

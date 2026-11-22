@@ -15,6 +15,14 @@ export const STUDIO_CHECKLIST = `Studio で手作業すること:
 3. 終了画面の要素
 4. 公開に切り替える`;
 
+export const STUDIO_CHECKLIST_SCHEDULED = `Studio で手作業すること（公開予約の時刻になると自動で公開されるので、それまでに）:
+1. 公開前の最終確認: 二次創作ガイドライン、コラボ相手の条件、出典と非公式表記
+2. コメントのピン留め
+3. 終了画面の要素`;
+
+// 公開予約の開始日時は日付のずれを防ぐため、タイムゾーン（Z または +09:00 など）付きだけを受ける。
+const ZONED_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/u;
+
 export function parseOptions(args) {
   const { values } = parseArgs({ args, options: {
     login: { type: 'boolean' }, video: { type: 'string', multiple: true },
@@ -23,7 +31,23 @@ export function parseOptions(args) {
     'allow-qc-error': { type: 'boolean' },
     'source-playlist': { type: 'boolean' },
     'playlist-privacy': { type: 'string' }, 'playlist-title': { type: 'string' },
+    'publish-start': { type: 'string' }, 'publish-interval-hours': { type: 'string' },
   } });
+  const publishStart = values['publish-start'];
+  if (publishStart !== undefined && (!ZONED_DATETIME.test(publishStart) || Number.isNaN(Date.parse(publishStart)))) {
+    throw new Error('--publish-start はタイムゾーン付きの日時（例 2026-11-22T18:00+09:00）で指定してください。');
+  }
+  const intervalText = values['publish-interval-hours'];
+  const publishIntervalHours = intervalText === undefined ? 24 : Number(intervalText);
+  if (!(publishIntervalHours > 0)) {
+    throw new Error('--publish-interval-hours は正の数で指定してください。');
+  }
+  if (intervalText !== undefined && publishStart === undefined) {
+    throw new Error('--publish-interval-hours は --publish-start と一緒に指定してください。');
+  }
+  if (publishStart !== undefined && values['source-playlist']) {
+    throw new Error('--publish-start は --source-playlist と一緒に指定できません。');
+  }
   if (values.login && Object.keys(values).some((key) => key !== 'login')) {
     throw new Error('--login は単独で指定してください。');
   }
@@ -40,7 +64,19 @@ export function parseOptions(args) {
     sourcePlaylist: values['source-playlist'], playlistPrivacy: values['playlist-privacy'] ?? 'unlisted',
     playlistTitle: values['playlist-title'],
     noThumbnail: values['no-thumbnail'], noComment: values['no-comment'], retryVideo: values['retry-video'],
-    allowQcError: values['allow-qc-error'] };
+    allowQcError: values['allow-qc-error'], publishStart, publishIntervalHours };
+}
+
+// --video の順に、開始日時から間隔ずつずらした公開予約の日時（UTC の RFC 3339）を割り当てる。
+// 途中で止まって同じ一覧で再実行しても、各動画の日時は変わらない。
+export function publishSchedule(count, start, intervalHours) {
+  const base = Date.parse(start);
+  return Array.from({ length: count }, (_, i) => new Date(base + i * intervalHours * 3600 * 1000).toISOString().replace('.000Z', 'Z'));
+}
+
+// 表示用。日本時間で読めるようにする。
+export function formatJst(iso) {
+  return new Date(Date.parse(iso) + 9 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' JST';
 }
 
 export function expandVideos(patterns, root) {
@@ -67,14 +103,17 @@ export async function main(args = process.argv.slice(2), root = path.resolve(pat
     await runSourcePlaylists(videos, { root, options, loadEnvironment, clientForEnv });
     return;
   }
+  const schedule = options.publishStart ? publishSchedule(videos.length, options.publishStart, options.publishIntervalHours) : null;
+  const planOptions = (i) => ({ projectRoot: root, ...options, publishAt: schedule?.[i] });
+  const checklist = schedule ? STUDIO_CHECKLIST_SCHEDULED : STUDIO_CHECKLIST;
   // 全候補を通信前に検査する。後ろの候補に error があっても先に送らない。
   const plans = [];
   let invalid = false;
-  for (const videoPath of videos) {
+  for (const [i, videoPath] of videos.entries()) {
     try {
-      const plan = await loadPlan(videoPath, { projectRoot: root, ...options });
-      plans.push(plan);
-      console.log(`動画: ${path.relative(root, videoPath)}`);
+      const plan = await loadPlan(videoPath, planOptions(i));
+      plans.push({ plan, index: i });
+      console.log(`動画: ${path.relative(root, videoPath)}${schedule ? `（公開予約 ${formatJst(schedule[i])}）` : ''}`);
       for (const warning of plan.warnings) {
         console.warn(`警告: ${warning}`);
       }
@@ -95,18 +134,19 @@ export async function main(args = process.argv.slice(2), root = path.resolve(pat
   }
   if (options.dryRun) {
     console.log('dry-run: 送信していません。');
-    console.log(STUDIO_CHECKLIST);
+    console.log(checklist);
     return;
   }
   const env = loadEnvironment(root);
   const client = clientForEnv(env);
-  for (const plan of plans) {
+  for (const { plan, index } of plans) {
     // 先行動画の処理中に変更された入力や記録をそのまま使わない。
-    const current = await loadPlan(plan.videoPath, { projectRoot: root, ...options });
+    const current = await loadPlan(plan.videoPath, planOptions(index));
     const result = await uploadPlan(current, { client, channelId: env.YOUTUBE_CHANNEL_ID, ...options });
-    console.log(`非公開でアップロードしました: ${result.url}`);
+    const scheduled = result.publishAt ? `（公開予約 ${formatJst(result.publishAt)}）` : '';
+    console.log(`非公開でアップロードしました${scheduled}: ${result.url}`);
   }
-  console.log(STUDIO_CHECKLIST);
+  console.log(checklist);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

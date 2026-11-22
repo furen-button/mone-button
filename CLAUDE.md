@@ -281,14 +281,17 @@ npm run createVideo -- --videoId xxx --qc   # 生成前 L0 + 生成後 L1
 
 ## YouTube アップロード
 
-createVideo の mp4 と付随ファイルを非公開で上げ、サムネイルとコメントまで投稿する。公開への切り替えは Studio で手作業。
+createVideo の mp4 と付随ファイルを非公開で上げ、サムネイルとコメントまで投稿する。公開への切り替えは Studio で手作業か、`--publish-start` で公開予約する。
 
 ```
 npm run upload -- --login                    # 初回の OAuth 認可（macOS のブラウザで開く）
 npm run upload -- --video 'output/shorts/*.mp4' --dry-run
 npm run upload -- --video output/0_reviewed/example.mp4
 npm run upload -- --video output/0_reviewed/example.mp4 --retry-video
+npm run upload -- --video a.mp4 --video b.mp4 --publish-start 2026-11-22T18:00+09:00 [--publish-interval-hours 24]
 ```
+
+- `--publish-start`（タイムゾーン付きの日時だけ受ける）で公開予約する。`--video` の順に開始日時から `--publish-interval-hours`（既定 24）ずつずらした日時を `status.publishAt` に付けて送る。非公開のまま予約され、その時刻に YouTube が公開する。10 分より先でない日時は事前検査で error。upload.json に `publishAt` が残り、同じ一覧で再実行すれば各動画の日時は変わらない（glob は名前順なので、順番を決めたいときは `--video` を並べる）。`--source-playlist` とは併用できない。権利の最終確認などは予約の時刻までに Studio で済ませる。
 
 - 実装は `scripts/youtube-upload/`。認証情報は `.env.local` の `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` / `YOUTUBE_CHANNEL_ID`。優先順位はプロセス環境変数 > `.env.local` > `.env`。`VITE_` を付けない。Google Cloud でデスクトップアプリ用 OAuth クライアントを作り、同意画面を本番にして使う。
 - `--login` は 127.0.0.1 の空きポートで OAuth（PKCE、offline、consent）を受け、認可されたチャンネルを表示する。設定済み ID と違えば token を保存しない。token 行と、未設定時のチャンネル行だけを書き換える。認証情報は端末に出さない。
