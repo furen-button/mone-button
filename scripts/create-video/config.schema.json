@@ -817,7 +817,7 @@
               "description": "Real-ESRGAN の前景拡大。バイナリ・モデルのパスは環境変数で指定する。",
               "properties": {
                 "model": { "type": "string", "enum": ["realesr-animevideov3"], "default": "realesr-animevideov3" },
-                "scale": { "type": "integer", "enum": [2, 3, 4], "default": 4 },
+                "scale": { "type": "string", "enum": ["auto", "2", "3", "4"], "default": "auto", "description": "モデルの倍率。auto は前景に必要な拡大率（前景の出力サイズ ÷ 切り出しサイズ）を満たす最小の倍率（2 倍以下なら x2、3 倍以下なら x3、それ以上は x4）。数値の 2 / 3 / 4 も受ける。" },
                 "tile": { "type": "integer", "minimum": 0, "default": 0, "description": "0 は自動。手動指定は 32 以上。" }
               }
             },

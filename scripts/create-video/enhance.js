@@ -5,7 +5,7 @@ import { cacheRoot } from './assets.js';
 import { escapeFilterPath } from './ass.js';
 import { resolveProjectPath } from './config.js';
 import { ffmpegLibplaceboStatus, probeVideoStream } from './ffmpeg.js';
-import { validateRealesrgan } from './realesrgan-options.js';
+import { foregroundRatio, resolveRealesrganScale, validateRealesrgan } from './realesrgan-options.js';
 
 // アニメ向け線補正（effects.enhance）。Anime4K の GLSL シェーダを ffmpeg の libplacebo フィルタで掛ける。
 // Anime4K はフィルタ列へ直接組み込み、Real-ESRGAN の前景入力は realesrgan.js で準備する。
@@ -57,7 +57,16 @@ export async function planEnhance({ tools, clip, sourceMp4, config, probe = null
     if (reframe?.applied) {
       const realesrgan = { ...config.effects.enhance.realesrgan, ...request.override.realesrgan };
       validateRealesrgan(realesrgan);
-      return { applied: true, backend, ...realesrgan, required: setting.required, from: { w: source.width, h: source.height } };
+      return {
+        applied: true,
+        backend,
+        ...realesrgan,
+        scale: resolveRealesrganScale(realesrgan.scale, reframe),
+        scaleSetting: realesrgan.scale,
+        ratio: foregroundRatio(reframe),
+        required: setting.required,
+        from: { w: source.width, h: source.height },
+      };
     }
     log('   ✨ Real-ESRGAN は reframe 前景専用のため、このクリップは Anime4K で描きます。');
   }
@@ -115,7 +124,8 @@ export function formatEnhanceLog(plan) {
     return `   ✨ 補正: なし (${plan.reason})`;
   }
   if (plan.backend === 'realesrgan') {
-    return `   ✨ 補正: Real-ESRGAN ${plan.model} x${plan.scale}`;
+    const ratio = Number.isFinite(plan.ratio) ? `（前景 ${plan.ratio.toFixed(2)} 倍${plan.scaleSetting === 'auto' ? '・auto' : ''}）` : '';
+    return `   ✨ 補正: Real-ESRGAN ${plan.model} x${plan.scale}${ratio}`;
   }
   const parts = [];
   if (plan.restore) {

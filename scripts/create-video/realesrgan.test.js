@@ -10,6 +10,7 @@ import { clipFfmpegArgs, planClipRender, prepareClipEnhance } from './clip.js';
 import { reframeFilters } from './reframe.js';
 import { stillFfmpegArgs, stillKey } from './preview.js';
 import { chunkFrameCount, ensureRealesrgan, renderRealesrgan, runProcess } from './realesrgan.js';
+import { foregroundRatio, resolveRealesrganScale } from './realesrgan-options.js';
 
 const size = { width: 1080, height: 1920, fps: 30 };
 const reframe = { applied: true, crop: { x: 20, y: 30, w: 384, h: 684 }, foreground: { x: 0, y: 0, w: 1080, h: 1920 }, focus: { source: 'manual' }, from: { width: 1920, height: 1080 } };
@@ -127,6 +128,37 @@ describe('Real-ESRGAN 取得・チャンク', () => {
       return { stderr: 'n: 0 pts: 0 pts_time:0' };
     } }), /Command failed/u);
     assert.deepEqual(fs.readdirSync(workDir), ['tool']);
+  });
+});
+
+describe('Real-ESRGAN の倍率', () => {
+  const at = (w, h, fg = { x: 0, y: 0, w: 1080, h: 1920 }) => ({ ...reframe, crop: { x: 0, y: 0, w, h }, foreground: fg });
+
+  it('auto は前景に必要な拡大率を満たす最小の倍率を選び、4 倍を超えたら x4 のまま', () => {
+    assert.equal(resolveRealesrganScale('auto', at(1000, 1778)), 2); // 1.08 倍
+    assert.equal(resolveRealesrganScale('auto', at(540, 960)), 2); // ちょうど 2 倍
+    assert.equal(resolveRealesrganScale('auto', at(538, 956)), 3); // 2 倍をわずかに超える
+    assert.equal(resolveRealesrganScale('auto', at(384, 684)), 3); // 2.81 倍
+    assert.equal(resolveRealesrganScale('auto', at(338, 600)), 4); // 3.2 倍
+    assert.equal(resolveRealesrganScale('auto', at(200, 356)), 4); // 5.4 倍（残りは lanczos）
+    // 縦が足りず blur で埋めるときは前景の矩形で測る。
+    assert.equal(resolveRealesrganScale('auto', at(540, 900, { x: 0, y: 40, w: 1080, h: 1800 })), 2);
+  });
+
+  it('固定の倍率は数値でも数字の文字列でもそのまま使い、矩形が無ければ x4', () => {
+    assert.equal(resolveRealesrganScale(3, at(1000, 1778)), 3);
+    assert.equal(resolveRealesrganScale('2', at(338, 600)), 2);
+    assert.equal(resolveRealesrganScale('auto', null), 4);
+    assert.equal(foregroundRatio(at(384, 684)), 1080 / 384);
+  });
+
+  it('描画計画には選んだ倍率・設定値・拡大率が入り、ログにも出る', async () => {
+    const plan = await planEnhance({ ...args, reframe });
+    assert.equal(plan.scale, 3);
+    assert.equal(plan.scaleSetting, 'auto');
+    assert.equal(plan.ratio.toFixed(2), '2.81');
+    const fixed = deepMerge(config, { effects: { enhance: { realesrgan: { scale: 4 } } } });
+    assert.equal((await planEnhance({ ...args, reframe, config: fixed })).scale, 4);
   });
 });
 

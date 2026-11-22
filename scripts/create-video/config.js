@@ -338,7 +338,7 @@ export const DEFAULTS = {
     enhance: {
       enabled: false,
       backend: 'anime4k',
-      realesrgan: { model: 'realesr-animevideov3', scale: 4, tile: 0 },
+      realesrgan: { model: 'realesr-animevideov3', scale: 'auto', tile: 0 },
       shadersDir: null,
       restore: 'Restore_CNN_M',
       upscale: 'Upscale_CNN_x2_M',
