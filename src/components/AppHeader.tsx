@@ -39,6 +39,7 @@ export function AppHeader({ locale, onChangeLocale, totalPlays }: AppHeaderProps
         </div>
       </div>
       <h1>{t('app.title', {}, locale)}</h1>
+      <a className="app-battle-link" href={`${import.meta.env.BASE_URL}battle.html`}>{t('battle.title', {}, locale)}</a>
       <p className="app-copy">{t('app.copy', {}, locale)}</p>
       {totalPlaysParts ? (
         <p className="app-total-plays">

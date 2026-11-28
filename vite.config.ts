@@ -13,4 +13,7 @@ export default defineConfig({
     createVideoEditorPlugin(),
   ],
   base: '/mone-button/',
+  build: {
+    rolldownOptions: { input: ['index.html', 'battle.html'] },
+  },
 })

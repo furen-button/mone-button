@@ -126,6 +126,35 @@
   outline-offset: 1px;
 }
 
+.app-battle-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 12px 0 16px;
+  padding: 10px 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+
+.app-battle-link:hover {
+  border-color: var(--accent);
+  background: rgba(222, 205, 252, 0.2);
+}
+
+.app-battle-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .app-kicker {
   margin: 0;
   color: rgba(255, 248, 242, 0.74);
