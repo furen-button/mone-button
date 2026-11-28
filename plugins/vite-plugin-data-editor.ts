@@ -14,7 +14,7 @@ import {
   parseExtendPayload,
   parseTrimPayload,
 } from '../scripts/dev-server/lib/trim.js'
-import { normalizeReview } from '../scripts/dev-server/lib/clip-review.js'
+import { autoEditValidationError, normalizeAutoEdit, normalizeReview } from '../scripts/dev-server/lib/clip-review.js'
 import { loudnessGain, measureLoudness, volumeFilter } from '../scripts/dev-server/lib/loudness.js'
 import type { LoudnessGain, LoudnessMeasurement } from '../scripts/dev-server/lib/loudness.js'
 import { applyCameraPatch } from '../scripts/create-video/camera.js'
@@ -53,6 +53,7 @@ type SavePayload = {
   memo?: unknown
   categories?: unknown
   review?: unknown
+  autoEdit?: unknown
   // 切り出しツールのキーフレーム。{ aspect, keyframes } で effects.camera[aspect] だけを書き換える（null で消す）。
   camera?: unknown
 }
@@ -255,6 +256,18 @@ async function handleSave(req: IncomingMessage, res: ServerResponse): Promise<vo
     }
 
     let current = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Record<string, unknown>
+
+    // 未指定なら印を維持する。承認は null で消し、不正な印なら何も書かず返す。
+    if (payload.autoEdit === null) {
+      delete current.autoEdit
+    } else if (payload.autoEdit !== undefined) {
+      const autoEdit = normalizeAutoEdit(payload.autoEdit)
+      if (!autoEdit) {
+        sendJson(res, 400, { error: autoEditValidationError(payload.autoEdit) })
+        return
+      }
+      current.autoEdit = autoEdit
+    }
 
     if (payload.camera !== undefined) {
       const patched = applyCameraPatch(current, payload.camera as { aspect: string; keyframes: unknown })

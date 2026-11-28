@@ -343,3 +343,23 @@ describe('createExtendPlan', () => {
     assert.equal(current.effects.camera['9:16'], frames);
   });
 });
+
+
+describe('範囲の操作と autoEdit', () => {
+  it('trim（無変更を含む）と extend は印をそのまま維持し、excerpt の新規クリップだけから落とす', () => {
+    const autoEdit = {
+      by: 'claude', at: '2026-11-28T00:00:00Z', changes: ['trim'],
+      before: { trimming: { startTime: 90, endTime: 120, duration: 30 } },
+      note: '確認待ち',
+    };
+    const current = clip({ autoEdit });
+    const before = structuredClone(current);
+    const payload = { fileBaseName: '2024-01-01-abc_123-000100-000104', keepStart: 1, keepEnd: 3 };
+    assert.deepEqual(createTrimPlan(payload, current, 4).updated.autoEdit, autoEdit);
+    assert.deepEqual(createTrimPlan({ ...payload, keepStart: 0, keepEnd: 4 }, current, 4).updated.autoEdit, autoEdit);
+    assert.deepEqual(createExtendPlan({ fileBaseName: payload.fileBaseName, extendStart: 20, extendEnd: 0 }, current).updated.autoEdit, autoEdit);
+    const { created } = createExcerptPlan(payload, current, 4);
+    assert.equal(Object.hasOwn(created, 'autoEdit'), false);
+    assert.deepEqual(current, before);
+  });
+});

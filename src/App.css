@@ -1705,6 +1705,12 @@
   color: #8f2d1d;
 }
 
+.review-chip.is-auto {
+  background: #d9f2f7;
+  border-color: #9fd4df;
+  color: #14586a;
+}
+
 .review-chip.is-trim {
   background: #ffe9cf;
   border-color: #f2c998;
@@ -1814,6 +1820,12 @@
   color: #8f2d1d;
 }
 
+.dev-review-chip.is-active.is-auto {
+  background: #d9f2f7;
+  border-color: #d9f2f7;
+  color: #14586a;
+}
+
 .dev-review-chip.is-active.is-trim {
   background: #ffe9cf;
   border-color: #ffe9cf;
@@ -1906,6 +1918,21 @@
 
 .clip-edit-review-message {
   flex: 1 1 240px;
+}
+
+.clip-edit-auto-evidence {
+  width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.clip-edit-auto-evidence p {
+  margin: 4px 0;
+}
+
+.clip-edit-auto-evidence summary {
+  cursor: pointer;
 }
 
 .clip-edit-review-ack {

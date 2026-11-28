@@ -64,8 +64,9 @@ export function useClipCollection({ selectedCategories, sortType, playCounts, vi
         .map((clip) => {
           const override = clipOverrides[clip.fileBaseName]
           const videoPath = withVideoCacheBust(clip.videoPath, videoVersions[clip.fileBaseName])
+          // 保存で削除された autoEdit が、元の clip から復活しないよう明示的に上書きする。
           return override
-            ? { ...clip, ...withDisplaySerif(override), videoPath }
+            ? { ...clip, ...withDisplaySerif(override), autoEdit: override.autoEdit, videoPath }
             : { ...clip, videoPath }
         }),
     [clipOverrides, deletedClips, videoVersions],

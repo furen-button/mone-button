@@ -13,15 +13,17 @@ export const IMPORT_WINDOW_SECONDS = 30;
 const IMPORT_WINDOW_TOLERANCE_SECONDS = 0.05;
 
 // 表示順。video は再生できないので先頭。
-export const ISSUE_KINDS = Object.freeze(['video', 'trim', 'ruby', 'serif']);
+export const ISSUE_KINDS = Object.freeze(['video', 'auto', 'trim', 'ruby', 'serif']);
 export const ISSUE_LABELS = Object.freeze({
   video: '未DL',
+  auto: 'AI 修正',
   trim: '未カット',
   ruby: 'ルビ',
   serif: '区切り',
 });
 export const ISSUE_ICONS = Object.freeze({
   video: '📥',
+  auto: '🤖',
   trim: '✂️',
   ruby: '🔤',
   serif: '␣',
@@ -140,6 +142,76 @@ export function normalizeReview(review, data) {
   return Object.keys(next).length > 0 ? next : undefined;
 }
 
+const AUTO_EDIT_CHANGE_LABELS = Object.freeze({ trim: '範囲', serif: 'serif', ruby: 'ruby', categories: 'カテゴリ' });
+
+// 保存 API と正規化で同じ検証を使う。不正な項目を黙って落とさず、保存前に理由を返す。
+export function autoEditValidationError(value) {
+  if (!isPlainObject(value)) {
+    return 'autoEdit は object が必要です';
+  }
+  if (typeof value.by !== 'string' || value.by.length < 1 || value.by.length > 40) {
+    return 'autoEdit.by は 1〜40 字の文字列が必要です';
+  }
+  if (typeof value.at !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T.*)?$/u.test(value.at) || !Number.isFinite(Date.parse(value.at))) {
+    return 'autoEdit.at は Date で解釈できる ISO 8601 の文字列が必要です';
+  }
+  if (!Array.isArray(value.changes) || value.changes.length === 0 ||
+      !value.changes.every((change) => typeof change === 'string' && Object.hasOwn(AUTO_EDIT_CHANGE_LABELS, change))) {
+    return 'autoEdit.changes は trim / serif / ruby / categories の配列（1 項目以上）が必要です';
+  }
+  for (const [key, limit] of [['transcript', 2000], ['note', 1000]]) {
+    if (Object.hasOwn(value, key) && (typeof value[key] !== 'string' || value[key].length > limit)) {
+      return `autoEdit.${key} は ${limit} 字以内の文字列が必要です`;
+    }
+  }
+  if (Object.hasOwn(value, 'before')) {
+    if (!isPlainObject(value.before)) {
+      return 'autoEdit.before は object が必要です';
+    }
+    const before = value.before;
+    for (const key of ['serif', 'ruby']) {
+      if (Object.hasOwn(before, key) && typeof before[key] !== 'string') {
+        return `autoEdit.before.${key} は文字列が必要です`;
+      }
+    }
+    if (Object.hasOwn(before, 'categories') &&
+        (!Array.isArray(before.categories) || !before.categories.every((category) => typeof category === 'string'))) {
+      return 'autoEdit.before.categories は文字列の配列が必要です';
+    }
+    if (Object.hasOwn(before, 'trimming') && (!isPlainObject(before.trimming) ||
+        !['startTime', 'endTime', 'duration'].every((key) => Number.isFinite(before.trimming[key])))) {
+      return 'autoEdit.before.trimming の startTime / endTime / duration は有限の数値が必要です';
+    }
+  }
+  return undefined;
+}
+
+// 未知のキーは各階層で除去し、変更項目は元の順序で重複を除く。入力は変更しない。
+export function normalizeAutoEdit(value) {
+  if (autoEditValidationError(value)) {
+    return undefined;
+  }
+  const next = { by: value.by, at: value.at, changes: [...new Set(value.changes)] };
+  for (const key of ['transcript', 'note']) {
+    if (Object.hasOwn(value, key)) {
+      next[key] = value[key];
+    }
+  }
+  if (Object.hasOwn(value, 'before')) {
+    next.before = {};
+    for (const key of ['serif', 'ruby', 'categories']) {
+      if (Object.hasOwn(value.before, key)) {
+        next.before[key] = key === 'categories' ? [...value.before[key]] : value.before[key];
+      }
+    }
+    if (Object.hasOwn(value.before, 'trimming')) {
+      const { startTime, endTime, duration } = value.before.trimming;
+      next.before.trimming = { startTime, endTime, duration };
+    }
+  }
+  return next;
+}
+
 // 1 クリップの要対応と、「このままで良い」で消した種類。serif は JSON の生の値（改行・強調記法入り）を渡す。
 // hasVideo が undefined（まだ確認できていない）のときは動画の有無を判定しない。
 export function reviewClip(data, { hasVideo } = {}) {
@@ -151,6 +223,18 @@ export function reviewClip(data, { hasVideo } = {}) {
     issues.push({
       kind: 'video',
       message: 'public/videos に mp4 がありません。npm run download で取得してください。',
+    });
+  }
+
+  if (isPlainObject(data) && isPlainObject(data.autoEdit)) {
+    // 古い・不完全な印も確認対象にする。changes が不正でも表示を壊さない。
+    const changes = Array.isArray(data.autoEdit.changes)
+      ? [...new Set(data.autoEdit.changes)].filter((change) => typeof change === 'string' && Object.hasOwn(AUTO_EDIT_CHANGE_LABELS, change))
+        .map((change) => AUTO_EDIT_CHANGE_LABELS[change])
+      : [];
+    issues.push({
+      kind: 'auto',
+      message: `AI が自動で直しました${changes.length > 0 ? `（変更: ${changes.join('・')}）` : ''}。動画と serif を確かめて「確認した」を押してください。`,
     });
   }
 
@@ -198,7 +282,7 @@ export function reviewClip(data, { hasVideo } = {}) {
 
 // 一覧の件数。total は要対応が 1 つ以上あるクリップ数、counts は種類ごとの件数。
 export function summarizeReviews(reviews) {
-  const counts = { video: 0, trim: 0, ruby: 0, serif: 0 };
+  const counts = { video: 0, auto: 0, trim: 0, ruby: 0, serif: 0 };
   let total = 0;
   for (const result of reviews) {
     if (result.issues.length > 0) {
@@ -212,5 +296,6 @@ export function summarizeReviews(reviews) {
 }
 
 function isPlainObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
+  return value !== null && typeof value === 'object' &&
+    (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
 }
