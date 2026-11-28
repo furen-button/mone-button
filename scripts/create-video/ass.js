@@ -1024,6 +1024,7 @@ export function makeTextElement({ name, text, style, width, height, duration, in
         baseFs,
         budget,
         box: style.box?.enabled ? style.box : {},
+        keepManualLines: name === 'serif',
       }));
     }
   }
@@ -1072,28 +1073,40 @@ export function makeTextElement({ name, text, style, width, height, duration, in
   return element;
 }
 
-function fitTextToBoxHeight({ text, width, marginL, marginR, minFs, baseFs, budget, box }) {
+function fitTextToBoxHeight({ text, width, marginL, marginR, minFs, baseFs, budget, box, keepManualLines = false }) {
   const pad = Number(box.pad || 0);
   const border = Number(box.borderWidth || 0);
-  let lo = minFs;
-  let hi = baseFs;
-  let bestFs = minFs;
-  let bestWrapped = wrapText(text, maxUnitsFor(width, marginL, marginR, minFs));
+  const wrapAt = (fs) => wrapText(text, maxUnitsFor(width, marginL, marginR, fs));
+  const fits = (fs, wrapped) => boxHeightFor(countLines(wrapped), fs, pad, border) <= budget;
 
+  // 手動改行は「ここで折る」だけでなく「ほかでは折らない」の指定として扱う。大きさを優先すると、
+  // 2 行で小さく出すより行の中の空白で折った 3 行のほうが大きく出せて選ばれてしまうため。
+  // 最小サイズでも行の中で折れるときだけ、下の大きさ優先の探索に任せる。
+  if (keepManualLines && /\r?\n/u.test(text)) {
+    const manualLines = countLines(wrapText(text, 0));
+    const kept = largestFs(minFs, baseFs, wrapAt, (fs, wrapped) => countLines(wrapped) === manualLines && fits(fs, wrapped));
+    if (kept) {
+      return kept;
+    }
+  }
+
+  return largestFs(minFs, baseFs, wrapAt, fits) ?? { fs: minFs, wrapped: wrapAt(minFs) };
+}
+
+// ok は fs が小さいほど満たしやすい（単調）前提で、ok を満たす最大の整数 fs を二分探索する。
+function largestFs(lo, hi, wrapAt, ok) {
+  let best = null;
   while (lo <= hi) {
     const fs = Math.floor((lo + hi) / 2);
-    const wrapped = wrapText(text, maxUnitsFor(width, marginL, marginR, fs));
-    const boxHeight = boxHeightFor(countLines(wrapped), fs, pad, border);
-    if (boxHeight <= budget) {
-      bestFs = fs;
-      bestWrapped = wrapped;
+    const wrapped = wrapAt(fs);
+    if (ok(fs, wrapped)) {
+      best = { fs, wrapped };
       lo = fs + 1;
     } else {
       hi = fs - 1;
     }
   }
-
-  return { fs: bestFs, wrapped: bestWrapped };
+  return best;
 }
 
 function clampFade(fade, duration) {
