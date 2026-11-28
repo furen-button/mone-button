@@ -1,0 +1,37 @@
+{
+  "videoId": "4DjoQ3JW6g0",
+  "serif": "ﾄﾞ-ｼﾖ-",
+  "ruby": "どしよ",
+  "categories": [
+    "SE"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=4DjoQ3JW6g0&t=6351s",
+  "memo": "yt-comment-archiver: ライブチャット「また然るべき機関がw」「然るべき機関（保健所）」 @1:45:59",
+  "liveChat": {
+    "message": "また然るべき機関がw",
+    "at": 6359,
+    "streamStartedAt": "2025-09-02T12:00:45+09:00"
+  },
+  "trimming": {
+    "startTime": 6351.025430123765,
+    "endTime": 6352.249522967676,
+    "duration": 1.2240928439110823,
+    "original": {
+      "startTime": 6339,
+      "endTime": 6369,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "4DjoQ3JW6g0",
+      "title": "【昼雑】月見バーガー始まってるじゃん！！食べないと！！(使命感)🌕🍔【にじさんじ/梢桃音】",
+      "duration": 7158,
+      "thumbnail": "https://i.ytimg.com/vi/4DjoQ3JW6g0/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250902",
+      "viewCount": 13562,
+      "url": "https://www.youtube.com/watch?v=4DjoQ3JW6g0"
+    }
+  }
+}

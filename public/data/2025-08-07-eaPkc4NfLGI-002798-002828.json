@@ -1,0 +1,37 @@
+{
+  "videoId": "eaPkc4NfLGI",
+  "serif": "まずいってこれ 来るって然るべき機関",
+  "ruby": "まずいってこれくるってしかるべききかん",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=eaPkc4NfLGI&t=2796s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関に連れて行く:smiling_face_with_sunglasses:」「然るべき機関はたぶん住職だろ」「しかるべき機関(教育機関)」「来るのはしかるべき機関じゃなくて小学校かなあ」 @0:46:58",
+  "liveChat": {
+    "message": "しかるべき機関に連れて行く:smiling_face_with_sunglasses:",
+    "at": 2818,
+    "streamStartedAt": "2025-08-07T12:00:57+09:00"
+  },
+  "trimming": {
+    "startTime": 2796.38,
+    "endTime": 2804.4276532584686,
+    "duration": 8.047653258468337,
+    "original": {
+      "startTime": 2798,
+      "endTime": 2828,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "eaPkc4NfLGI",
+      "title": "【たこ焼き】朝起きたら無性にたこ焼きが食べたかったから食べる🐙【にじさんじ/梢桃音】",
+      "duration": 4714,
+      "thumbnail": "https://i.ytimg.com/vi/eaPkc4NfLGI/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250807",
+      "viewCount": 12096,
+      "url": "https://www.youtube.com/watch?v=eaPkc4NfLGI"
+    }
+  }
+}

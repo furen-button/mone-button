@@ -1,0 +1,37 @@
+{
+  "videoId": "pLn3xR_98HU",
+  "serif": "誰かが呼んでる音がする もうナーさんのところの サーカスで 毎日火の輪くぐりするしかない",
+  "ruby": "だれかがよんでるおとがする",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=pLn3xR_98HU&t=10454s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき組織来たな・・・」「然るべき機関に捕まっちゃう」 @2:54:29",
+  "liveChat": {
+    "message": "然るべき組織来たな・・・",
+    "at": 10469,
+    "streamStartedAt": "2025-03-09T23:00:10+09:00"
+  },
+  "trimming": {
+    "startTime": 10454.611431793077,
+    "endTime": 10463.58,
+    "duration": 8.968568206921944,
+    "original": {
+      "startTime": 10449,
+      "endTime": 10479,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "pLn3xR_98HU",
+      "title": "【Euro Truck Simulator 2】深夜のチルドライブ🚙🌃ようこそ！私の世界へ！【にじさんじ/梢桃音】",
+      "duration": 10661,
+      "thumbnail": "https://i.ytimg.com/vi/pLn3xR_98HU/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250309",
+      "viewCount": 20658,
+      "url": "https://www.youtube.com/watch?v=pLn3xR_98HU"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "EmThnI-1qgs",
+  "serif": "よくわからない扉に通されて よくわからない検査されて あなたはなんとかという能力を 持っていますって",
+  "ruby": "よくわからないとびらにとおされてよくわからないけんさされてあなたはなんとかというのうりょくをもっていますって",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=EmThnI-1qgs&t=5397s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関に連れてかれる」「然るべき機関が…」「然るべき機関が来ちゃう！」 @1:29:55",
+  "liveChat": {
+    "message": "然るべき機関に連れてかれる",
+    "at": 5395,
+    "streamStartedAt": "2026-10-08T12:01:33+09:00"
+  },
+  "trimming": {
+    "startTime": 5397.637791329161,
+    "endTime": 5411.64,
+    "duration": 14.002208670839469,
+    "original": {
+      "startTime": 5375,
+      "endTime": 5405,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "EmThnI-1qgs",
+      "title": "【ラーメンあぶら集め】あぶらつつき名人の昼🍜【にじさんじ/梢桃音】",
+      "duration": 8435,
+      "thumbnail": "https://i.ytimg.com/vi/EmThnI-1qgs/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261008",
+      "viewCount": 26873,
+      "url": "https://www.youtube.com/watch?v=EmThnI-1qgs"
+    }
+  }
+}

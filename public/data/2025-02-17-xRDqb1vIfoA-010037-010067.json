@@ -1,0 +1,37 @@
+{
+  "videoId": "xRDqb1vIfoA",
+  "serif": "然るべき機関？ もねちが優秀すぎて？",
+  "ruby": "しかるべききかんもねちがゆうしゅうすぎて",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=xRDqb1vIfoA&t=10065s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関かも」「然るべき機関？」「しかるべき機関だよ」「然るべき機関！？」「然るべき機関きたか」「然るべき機関きちゃった？」 @2:47:37",
+  "liveChat": {
+    "message": "しかるべき機関かも",
+    "at": 10057,
+    "streamStartedAt": "2025-02-17T18:00:16+09:00"
+  },
+  "trimming": {
+    "startTime": 10065.185515463918,
+    "endTime": 10073.5,
+    "duration": 8.314484536082473,
+    "original": {
+      "startTime": 10037,
+      "endTime": 10067,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "xRDqb1vIfoA",
+      "title": "【ポケモンSV】DLC後編#3 ゼロの秘宝『藍の円盤』カキツバタ戦リベンジだ！！！🔥【にじさんじ/梢桃音】",
+      "duration": 12565,
+      "thumbnail": "https://i.ytimg.com/vi/xRDqb1vIfoA/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250217",
+      "viewCount": 12929,
+      "url": "https://www.youtube.com/watch?v=xRDqb1vIfoA"
+    }
+  }
+}

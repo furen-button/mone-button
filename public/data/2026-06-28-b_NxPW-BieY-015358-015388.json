@@ -1,0 +1,37 @@
+{
+  "videoId": "b_NxPW-BieY",
+  "serif": "撃つか処すか 然るべき機関に差し出す 以外の択はないよ",
+  "ruby": "うつかしょすかしかるべききかんにさしだすいがいないよ",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=b_NxPW-BieY&t=15358s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関w」「しかるべき機関来てくれるかなぁ」「しかるべき機関で実験動物にされちゃう～」 @4:16:18",
+  "liveChat": {
+    "message": "然るべき機関w",
+    "at": 15378,
+    "streamStartedAt": "2026-06-28T10:00:47+09:00"
+  },
+  "trimming": {
+    "startTime": 15358.693172404272,
+    "endTime": 15372.5,
+    "duration": 13.806827595729013,
+    "original": {
+      "startTime": 15358,
+      "endTime": 15388,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "b_NxPW-BieY",
+      "title": "【耐久】スーパーマリオブラザーズ 15万人orノーセーブクリア耐久🔥【にじさんじ/梢桃音】",
+      "duration": 41906,
+      "thumbnail": "https://i.ytimg.com/vi/b_NxPW-BieY/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260628",
+      "viewCount": 98900,
+      "url": "https://www.youtube.com/watch?v=b_NxPW-BieY"
+    }
+  }
+}

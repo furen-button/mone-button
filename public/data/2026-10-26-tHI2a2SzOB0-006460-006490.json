@@ -1,0 +1,37 @@
+{
+  "videoId": "tHI2a2SzOB0",
+  "serif": "やめてよみんな恥ずかしい 聞かないでよ へんたい！ プライバシー！",
+  "ruby": "やめてよみんなはずかしいきかないでよへんたいぷらいばしー",
+  "categories": [
+    "へんたい"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=tHI2a2SzOB0&t=6454s",
+  "memo": "yt-comment-archiver: ライブチャット「畳ってヘンタイなんだ！」「変態だけど？なにか？」「自分から言って変態は…」「オレ変態だったｗｗ」「聞いていただけなのに変態扱いされて涙」 @1:48:00",
+  "liveChat": {
+    "message": "畳ってヘンタイなんだ！",
+    "at": 6480,
+    "streamStartedAt": "2026-10-26T12:00:59+09:00"
+  },
+  "trimming": {
+    "startTime": 6454.938098306333,
+    "endTime": 6463.617414189065,
+    "duration": 8.67931588273196,
+    "original": {
+      "startTime": 6460,
+      "endTime": 6490,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "tHI2a2SzOB0",
+      "title": "【たこ焼き#10】たこ焼き食べて幸せになろう【にじさんじ/梢桃音】",
+      "duration": 7722,
+      "thumbnail": "https://i.ytimg.com/vi/tHI2a2SzOB0/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261026",
+      "viewCount": 18849,
+      "url": "https://www.youtube.com/watch?v=tHI2a2SzOB0"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "vwurV8muODE",
+  "serif": "もねゴンが 闇落ちしたらどうしよう 然るべき機関に 電話しないと",
+  "ruby": "もねごんがやみおちしたらどうしようしかるべききかんにでんわしないと",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=vwurV8muODE&t=7949s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関、保健所？」「然るべき機関の電話番号知ってるのかｗ」 @2:12:51",
+  "liveChat": {
+    "message": "しかるべき機関、保健所？",
+    "at": 7971,
+    "streamStartedAt": "2025-08-13T23:01:53+09:00"
+  },
+  "trimming": {
+    "startTime": 7949.267564432989,
+    "endTime": 7961.38,
+    "duration": 12.112435567010309,
+    "original": {
+      "startTime": 7951,
+      "endTime": 7981,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "vwurV8muODE",
+      "title": "【ラーメンあぶら集め】深夜のらーめん罪深味🍜まったりお話しよ💭【にじさんじ/梢桃音】",
+      "duration": 10710,
+      "thumbnail": "https://i.ytimg.com/vi/vwurV8muODE/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250813",
+      "viewCount": 11834,
+      "url": "https://www.youtube.com/watch?v=vwurV8muODE"
+    }
+  }
+}

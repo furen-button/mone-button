@@ -1,0 +1,37 @@
+{
+  "videoId": "nJ1R4JWeWAk",
+  "serif": "へんたいが\nよってきちゃうよ",
+  "ruby": "へんたいがよってきちゃうよ",
+  "categories": [
+    "へんたい"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=nJ1R4JWeWAk&t=10600s",
+  "memo": "yt-comment-archiver: ライブチャット「お変態さん！？」「お変態さん…」「やってる方が変態ですね」「変態側もビックリするわ」「変態的な提案したらスケールのデカさで負けた」 @2:56:42",
+  "liveChat": {
+    "message": "お変態さん！？",
+    "at": 10602,
+    "streamStartedAt": "2026-10-24T12:36:55+09:00"
+  },
+  "trimming": {
+    "startTime": 10600.813527145752,
+    "endTime": 10603.163773246693,
+    "duration": 2.350246100941182,
+    "original": {
+      "startTime": 10582,
+      "endTime": 10612,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "nJ1R4JWeWAk",
+      "title": "【ダンガンロンパ希望の学園と絶望の高校生】#3 完全初見🏫第二章開始【にじさんじ/梢桃音】",
+      "duration": 16708,
+      "thumbnail": "https://i.ytimg.com/vi/nJ1R4JWeWAk/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261024",
+      "viewCount": 30781,
+      "url": "https://www.youtube.com/watch?v=nJ1R4JWeWAk"
+    }
+  }
+}

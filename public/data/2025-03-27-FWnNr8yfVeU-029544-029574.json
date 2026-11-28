@@ -1,0 +1,37 @@
+{
+  "videoId": "FWnNr8yfVeU",
+  "serif": "「言えないんだごめんね」 いいよ やっぱり明かしちゃいけない秘密 ってあるもん",
+  "ruby": "いえないんだごめんねいいよやっぱりあかしちゃいけないひみつってあるもん",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=FWnNr8yfVeU&t=29562s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関がね」「そう、然るべき機関にな」「然るべき期間...」 @8:12:44",
+  "liveChat": {
+    "message": "然るべき機関がね",
+    "at": 29564,
+    "streamStartedAt": "2025-03-27T12:00:35+09:00"
+  },
+  "trimming": {
+    "startTime": 29562.719623527246,
+    "endTime": 29567.7,
+    "duration": 4.980376472754049,
+    "original": {
+      "startTime": 29544,
+      "endTime": 29574,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "FWnNr8yfVeU",
+      "title": "【クリア耐久 】マリオ3 ワールド8 クリアしたらお誕生日配信の告知するって！！🎂【にじさんじ/梢桃音】",
+      "duration": 30608,
+      "thumbnail": "https://i.ytimg.com/vi/FWnNr8yfVeU/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250327",
+      "viewCount": 40466,
+      "url": "https://www.youtube.com/watch?v=FWnNr8yfVeU"
+    }
+  }
+}

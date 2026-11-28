@@ -1,0 +1,37 @@
+{
+  "videoId": "MF3wihCzD2M",
+  "serif": "公安警察とかに 追われてるのかもしれない",
+  "ruby": "こうあんけいさつとかにおわれてるのかもしれない",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=MF3wihCzD2M&t=9221s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関に追われてるのか」「然るべき機関に睨まれてるからなあ」 @2:34:05",
+  "liveChat": {
+    "message": "しかるべき機関に追われてるのか",
+    "at": 9245,
+    "streamStartedAt": "2025-04-11T18:00:23+09:00"
+  },
+  "trimming": {
+    "startTime": 9221.95,
+    "endTime": 9235.4,
+    "duration": 13.450000000000001,
+    "original": {
+      "startTime": 9225,
+      "endTime": 9255,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "MF3wihCzD2M",
+      "title": "【押してダメなら押してみろ】ボタンがたくさんの密室に閉じ込められたみたい！ぽちっとな～！▶️【にじさんじ/梢桃音】",
+      "duration": 10046,
+      "thumbnail": "https://i.ytimg.com/vi/MF3wihCzD2M/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250411",
+      "viewCount": 9573,
+      "url": "https://www.youtube.com/watch?v=MF3wihCzD2M"
+    }
+  }
+}

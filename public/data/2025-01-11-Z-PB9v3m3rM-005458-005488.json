@@ -1,0 +1,37 @@
+{
+  "videoId": "Z-PB9v3m3rM",
+  "serif": "みょんみょん宇宙人がやってきて 恐竜さん全部食べちゃった 本当はダメなんだけど みんな言っちゃ",
+  "ruby": "みょんみょんうちゅうじんがやってきてきょうりゅうさんぜんぶたべちゃった",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=Z-PB9v3m3rM&t=5449s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関の方ーー」「然るべき機関来ちゃいますよ」 @1:31:18",
+  "liveChat": {
+    "message": "しかるべき機関の方ーー",
+    "at": 5478,
+    "streamStartedAt": "2025-01-11T09:03:18+09:00"
+  },
+  "trimming": {
+    "startTime": 5449.05,
+    "endTime": 5466.38,
+    "duration": 17.33,
+    "original": {
+      "startTime": 5458,
+      "endTime": 5488,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "Z-PB9v3m3rM",
+      "title": "【ドラクエ３リメイク#８ 】勇者もねちの朝は早い⚔️🐲ドラゴンクエストⅢそして伝説へ…/DQ３※ネタバレ注意【にじさんじ/梢桃音】",
+      "duration": 17573,
+      "thumbnail": "https://i.ytimg.com/vi/Z-PB9v3m3rM/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250111",
+      "viewCount": 15807,
+      "url": "https://www.youtube.com/watch?v=Z-PB9v3m3rM"
+    }
+  }
+}

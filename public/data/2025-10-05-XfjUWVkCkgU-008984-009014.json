@@ -1,0 +1,37 @@
+{
+  "videoId": "XfjUWVkCkgU",
+  "serif": "もねちが酔っ払うと お金がもらえたりするんですか？",
+  "ruby": "もねちがよっぱらうとおかねがもらえたりするんですか",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=XfjUWVkCkgU&t=8980s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき組織」「最近然るべき機関来た？」「然るべき機関に...」「然るべき機関だ」 @2:30:04",
+  "liveChat": {
+    "message": "しかるべき組織",
+    "at": 9004,
+    "streamStartedAt": "2025-10-05T22:00:19+09:00"
+  },
+  "trimming": {
+    "startTime": 8980.7,
+    "endTime": 8997.25,
+    "duration": 16.55,
+    "original": {
+      "startTime": 8984,
+      "endTime": 9014,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "XfjUWVkCkgU",
+      "title": "【酒雑】お酒が飲みたい！！！！飲みたいんだ！！！！【にじさんじ/梢桃音】",
+      "duration": 10930,
+      "thumbnail": "https://i.ytimg.com/vi/XfjUWVkCkgU/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20251005",
+      "viewCount": 11449,
+      "url": "https://www.youtube.com/watch?v=XfjUWVkCkgU"
+    }
+  }
+}

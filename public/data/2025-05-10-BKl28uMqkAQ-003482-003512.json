@@ -1,0 +1,37 @@
+{
+  "videoId": "BKl28uMqkAQ",
+  "serif": "強すぎる能力が故に 封印されていたのかもしれない 私のエイム力って",
+  "ruby": "つよすぎるのうりょくがゆえにふういんされていたのかもしれないわたしのえいむりょくって",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=BKl28uMqkAQ&t=3477s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関が来てしまう」「然るべき機関に目をつけられちゃうぞ！！」 @0:58:22",
+  "liveChat": {
+    "message": "然るべき機関が来てしまう",
+    "at": 3502,
+    "streamStartedAt": "2025-05-10T20:00:52+09:00"
+  },
+  "trimming": {
+    "startTime": 3477.52,
+    "endTime": 3496.58,
+    "duration": 19.06,
+    "original": {
+      "startTime": 3482,
+      "endTime": 3512,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "BKl28uMqkAQ",
+      "title": "【SFC実機で】#2 がんばれゴエモン ゆき姫救出絵巻🏯👘完全初見で名作に挑戦！ギャンブルは控えめに！【にじさんじ/梢桃音】",
+      "duration": 15526,
+      "thumbnail": "https://i.ytimg.com/vi/BKl28uMqkAQ/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250510",
+      "viewCount": 26760,
+      "url": "https://www.youtube.com/watch?v=BKl28uMqkAQ"
+    }
+  }
+}

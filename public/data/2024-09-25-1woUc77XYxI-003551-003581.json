@@ -1,0 +1,37 @@
+{
+  "videoId": "1woUc77XYxI",
+  "serif": "天才がすぎるでしょ 然るべき機関に 連れて行かれちゃうな",
+  "ruby": "てんさいがすぎるでしょしかるべききかんにつれていかれちゃうな",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=1woUc77XYxI&t=3551s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関の目節穴なんだよね」「しかるべき機関来ちゃうか」 @0:59:31",
+  "liveChat": {
+    "message": "然るべき機関の目節穴なんだよね",
+    "at": 3571,
+    "streamStartedAt": "2024-09-25T22:00:33+09:00"
+  },
+  "trimming": {
+    "startTime": 3551.3831461708396,
+    "endTime": 3558.4316550073636,
+    "duration": 7.0485088365243005,
+    "original": {
+      "startTime": 3551,
+      "endTime": 3581,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "1woUc77XYxI",
+      "title": "【Q REMASTERED 】物理演算とか分からないけど！！！天才な桃音さんに任せてよ！！！【にじさんじ/梢桃音】",
+      "duration": 11379,
+      "thumbnail": "https://i.ytimg.com/vi/1woUc77XYxI/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20240925",
+      "viewCount": 15727,
+      "url": "https://www.youtube.com/watch?v=1woUc77XYxI"
+    }
+  }
+}

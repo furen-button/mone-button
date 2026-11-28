@@ -1,0 +1,37 @@
+{
+  "videoId": "akyRMr_TqNw",
+  "serif": "わらいごえ",
+  "ruby": "わらいごえ",
+  "categories": [
+    "笑い声"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=akyRMr_TqNw&t=5903s",
+  "memo": "yt-comment-archiver: ライブチャット「ここがしかるべき機関だよ」「然るべき機関だったか、ここ」 @1:38:31",
+  "liveChat": {
+    "message": "ここがしかるべき機関だよ",
+    "at": 5911,
+    "streamStartedAt": "2024-11-03T22:59:46+09:00"
+  },
+  "trimming": {
+    "startTime": 5903.939985272459,
+    "endTime": 5908.763484904271,
+    "duration": 4.823499631811485,
+    "original": {
+      "startTime": 5891,
+      "endTime": 5921,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "akyRMr_TqNw",
+      "title": "【縦型雑談】おやすみ前にお話ししよ🌙【にじさんじ/梢桃音】",
+      "duration": 13174,
+      "thumbnail": "https://i.ytimg.com/vi/akyRMr_TqNw/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241103",
+      "viewCount": 18378,
+      "url": "https://www.youtube.com/watch?v=akyRMr_TqNw"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "6xnWMVFpC9I",
+  "serif": "また別の機関の ゲームうまうまプレイ機関 みたいなのが来て",
+  "ruby": "またべつのきかんのげーむうまうまぷれいきかんみたいなのがきて",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=6xnWMVFpC9I&t=7979s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関多いし暇そう」「然るべき機関が来たポスト待ってる」「然るべき機関レポはバズるやも」「この世界然るべき機関いっぱいるね」 @2:13:26",
+  "liveChat": {
+    "message": "然るべき機関多いし暇そう",
+    "at": 8006,
+    "streamStartedAt": "2024-09-26T12:00:26+09:00"
+  },
+  "trimming": {
+    "startTime": 7979.655191458027,
+    "endTime": 8006.407538659794,
+    "duration": 26.752347201767307,
+    "original": {
+      "startTime": 7986,
+      "endTime": 8016,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "6xnWMVFpC9I",
+      "title": "【スーパーマリオヨッシーアイランド#11】完全初見🦖今日もゆったりヨッシーやっていこう！！【にじさんじ/梢桃音】",
+      "duration": 8086,
+      "thumbnail": "https://i.ytimg.com/vi/6xnWMVFpC9I/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20240926",
+      "viewCount": 8585,
+      "url": "https://www.youtube.com/watch?v=6xnWMVFpC9I"
+    }
+  }
+}

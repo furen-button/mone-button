@@ -1,0 +1,37 @@
+{
+  "videoId": "3hkKxXM8jt8",
+  "serif": "もねち三日会わざれば 刮目せよ",
+  "ruby": "もねちみっかあわざればかつもくせよ",
+  "categories": [
+    "世界"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=3hkKxXM8jt8&t=4789s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関笑」「然るべき機関も懐かしい」「しかるべき機関言ってるイメージあるわ」 @1:19:52",
+  "liveChat": {
+    "message": "然るべき機関笑",
+    "at": 4792,
+    "streamStartedAt": "2026-06-21T12:02:34+09:00"
+  },
+  "trimming": {
+    "startTime": 4789.643514129234,
+    "endTime": 4793,
+    "duration": 3.356485870765832,
+    "original": {
+      "startTime": 4772,
+      "endTime": 4802,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "3hkKxXM8jt8",
+      "title": "【祝2周年】非公式wiki一緒に見よう👁️👁️【にじさんじ/梢桃音】",
+      "duration": 9372,
+      "thumbnail": "https://i.ytimg.com/vi/3hkKxXM8jt8/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260621",
+      "viewCount": 25537,
+      "url": "https://www.youtube.com/watch?v=3hkKxXM8jt8"
+    }
+  }
+}

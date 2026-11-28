@@ -1,0 +1,36 @@
+{
+  "videoId": "uOyAr7g-jNQ",
+  "serif": "もうみんなへんたいなんだから もねちが今日食べたもの 知りたいだなんて",
+  "ruby": "もうみんなへんたいなんだからもねちがきょうたべたものしりたいだなんて",
+  "categories": [
+    "へんたい"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=uOyAr7g-jNQ&t=6629s",
+  "memo": "yt-comment-archiver: ライブチャット「なんでそこでヘンタイ扱いに……」「変態…？」「変態ですまない」「なんでヘンタイアツカイニ」「夕飯を教えるなんて！変態さんだ」 @1:50:46",
+  "liveChat": {
+    "message": "なんでそこでヘンタイ扱いに……",
+    "at": 6646
+  },
+  "trimming": {
+    "startTime": 6629.068621134021,
+    "endTime": 6638.332474226804,
+    "duration": 9.263853092783505,
+    "original": {
+      "startTime": 6626,
+      "endTime": 6656,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "uOyAr7g-jNQ",
+      "title": "【ダンガンロンパ希望の学園と絶望の高校生】#7 完全初見🏫第四章日常編から！【にじさんじ/梢桃音】",
+      "duration": 14947,
+      "thumbnail": "https://i.ytimg.com/vi/uOyAr7g-jNQ/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261112",
+      "viewCount": 27950,
+      "url": "https://www.youtube.com/watch?v=uOyAr7g-jNQ"
+    }
+  }
+}

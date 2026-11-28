@@ -1,0 +1,37 @@
+{
+  "videoId": "fe5hezuNKA4",
+  "serif": "『どうぞよろしく こちら側の世界へ』 されたら怖いな",
+  "ruby": "どうぞよろしくこちらがわのせかいへされたらこわいな",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=fe5hezuNKA4&t=10612s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関に呼び出されるな」「然るべき機関になにされるのよｗ」 @2:57:10",
+  "liveChat": {
+    "message": "しかるべき機関に呼び出されるな",
+    "at": 10630,
+    "streamStartedAt": "2026-04-28T12:00:54+09:00"
+  },
+  "trimming": {
+    "startTime": 10612.98,
+    "endTime": 10626.7,
+    "duration": 13.719999999999999,
+    "original": {
+      "startTime": 10610,
+      "endTime": 10640,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "fe5hezuNKA4",
+      "title": "【初代メイドインワリオ】ワリオさんはじめまして！【にじさんじ/梢桃音】",
+      "duration": 11759,
+      "thumbnail": "https://i.ytimg.com/vi/fe5hezuNKA4/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260428",
+      "viewCount": 18650,
+      "url": "https://www.youtube.com/watch?v=fe5hezuNKA4"
+    }
+  }
+}
