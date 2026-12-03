@@ -4,6 +4,8 @@
 
 `docs/feature/0014-aisatsu-battle.md` のうち 1 人モードを `/mone-button/battle.html` に実装した。オンライン開催・Firebase は追加していない。メインの AppHeader から移動でき、バトルからメインに戻れる。コミット・ステージングは行っていない。
 
+**本番公開は保留（2026-12-04）**: `battle.html` を `vite build` の入力から外し、メインのヘッダーのリンクも dev サーバ（`import.meta.env.DEV`）だけで出す。dist には `index.html` だけが入る。dev サーバでは従来どおり `/mone-button/battle.html` で遊べる。公開するときは `vite.config.ts` に `build.rolldownOptions.input: ['index.html', 'battle.html']` を戻し、`AppHeader.tsx` の DEV の条件を外す。以下の検証記録のうち dist を `vite preview` で配信したものは、外す前の確認。
+
 ## 実装判断
 
 - `src/battle/game.js` と型定義を純粋な出題・採点モジュールとした。テストは `scripts/battle/game.test.js` に置き、アプリの TypeScript 設定に Node 型を追加しない。

@@ -39,7 +39,10 @@ export function AppHeader({ locale, onChangeLocale, totalPlays }: AppHeaderProps
         </div>
       </div>
       <h1>{t('app.title', {}, locale)}</h1>
-      <a className="app-battle-link" href={`${import.meta.env.BASE_URL}battle.html`}>{t('battle.title', {}, locale)}</a>
+      {/* あいさつバトルは本番公開を保留しているので dev サーバだけで出す */}
+      {import.meta.env.DEV ? (
+        <a className="app-battle-link" href={`${import.meta.env.BASE_URL}battle.html`}>{t('battle.title', {}, locale)}</a>
+      ) : null}
       <p className="app-copy">{t('app.copy', {}, locale)}</p>
       {totalPlaysParts ? (
         <p className="app-total-plays">

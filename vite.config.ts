@@ -13,7 +13,6 @@ export default defineConfig({
     createVideoEditorPlugin(),
   ],
   base: '/mone-button/',
-  build: {
-    rolldownOptions: { input: ['index.html', 'battle.html'] },
-  },
+  // あいさつバトル（battle.html）は本番公開を保留しているので build 入力に入れない。
+  // 公開するときは build.rolldownOptions.input: ['index.html', 'battle.html'] を戻す。
 })
