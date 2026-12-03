@@ -45,6 +45,8 @@ export function createExcerptPlan(payload, current, sourceDuration) {
   assertTrimRange({ keepStart, keepEnd, sourceDuration });
 
   const created = createRangeData(current, keepStart, keepEnd);
+  // 人が意図して切り出した新しいクリップには、元クリップの未レビュー印を引き継がない。
+  delete created.autoEdit;
   if (typeof current.videoId !== 'string' || !CLIP_BASE_PATTERN.test(current.videoId)) {
     throw new TrimValidationError(400, 'videoId が不正です');
   }

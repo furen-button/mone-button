@@ -1,0 +1,37 @@
+{
+  "videoId": "WBAGMWM5v5E",
+  "serif": "エアコンの消す音聞こえた？ \nへんたい",
+  "ruby": "えあこんのけすおときこえたへんたい",
+  "categories": [
+    "へんたい"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=WBAGMWM5v5E&t=4090s",
+  "memo": "yt-comment-archiver: ライブチャット「変態！？」「変態！？」「聞かせないでよ変態」「もねち変なところで変態呼びしてくるのやめてねw」「へんたい反対」「配信に乗せる方がヘンタイでは？」「エアコン変態哲学？」 @1:08:21",
+  "liveChat": {
+    "message": "変態！？",
+    "at": 4101,
+    "streamStartedAt": "2026-11-26T09:00:41+09:00"
+  },
+  "trimming": {
+    "startTime": 4090.248665316642,
+    "endTime": 4102.516246318115,
+    "duration": 12.267581001472752,
+    "original": {
+      "startTime": 4081,
+      "endTime": 4111,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "WBAGMWM5v5E",
+      "title": "【ぽこ あ ポケモン】朝活ぽこポケ☀️きらきらうきしまをきれいにしよう【にじさんじ/梢桃音】",
+      "duration": 7490,
+      "thumbnail": "https://i.ytimg.com/vi/WBAGMWM5v5E/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261126",
+      "viewCount": 21902,
+      "url": "https://www.youtube.com/watch?v=WBAGMWM5v5E"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "1woUc77XYxI",
+  "serif": "「あんなに賢いだなんて」って 言われて私然るべき機関に 連れてかれるんだから",
+  "ruby": "あんなにかしこいだなんてっていわれてわたししかるべききかんにつれてかれるんだから",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=1woUc77XYxI&t=11275s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関大好きかｗ」「にじさんじ然るべき機関所属になるのか」「然るべき機関にお茶出してあげて:_ノーマルもねゴン:」「然るべき機関暇そう」 @3:08:18",
+  "liveChat": {
+    "message": "然るべき機関大好きかｗ",
+    "at": 11298,
+    "streamStartedAt": "2024-09-25T22:00:33+09:00"
+  },
+  "trimming": {
+    "startTime": 11275.021815169366,
+    "endTime": 11285.813190353461,
+    "duration": 10.791375184094253,
+    "original": {
+      "startTime": 11278,
+      "endTime": 11308,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "1woUc77XYxI",
+      "title": "【Q REMASTERED 】物理演算とか分からないけど！！！天才な桃音さんに任せてよ！！！【にじさんじ/梢桃音】",
+      "duration": 11379,
+      "thumbnail": "https://i.ytimg.com/vi/1woUc77XYxI/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20240925",
+      "viewCount": 15727,
+      "url": "https://www.youtube.com/watch?v=1woUc77XYxI"
+    }
+  }
+}

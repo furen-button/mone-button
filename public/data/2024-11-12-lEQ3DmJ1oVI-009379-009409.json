@@ -1,0 +1,37 @@
+{
+  "videoId": "lEQ3DmJ1oVI",
+  "serif": "やばい賢いどうしよう 然るべき機関に連れてかれちゃう",
+  "ruby": "やばいかしこいどうしようしかるべききかんにつれてかれちゃう",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=lEQ3DmJ1oVI&t=9381s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関きたな」「しかるべき機関に連れていかれちゃうw」「然るべき機関がきちゃった」「これが然るべき機関の方々ですか」「然るべき機関の方々身体大きいですねw」 @2:36:39",
+  "liveChat": {
+    "message": "然るべき機関きたな",
+    "at": 9399,
+    "streamStartedAt": "2024-11-12T22:00:28+09:00"
+  },
+  "trimming": {
+    "startTime": 9381.547404270987,
+    "endTime": 9392.610318483063,
+    "duration": 11.062914212076581,
+    "original": {
+      "startTime": 9379,
+      "endTime": 9409,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "lEQ3DmJ1oVI",
+      "title": "【青鬼】完全初見👹ホラーつよつよなのでにっこりクリアでしょ✨【にじさんじ/梢桃音】",
+      "duration": 15784,
+      "thumbnail": "https://i.ytimg.com/vi/lEQ3DmJ1oVI/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241112",
+      "viewCount": 22928,
+      "url": "https://www.youtube.com/watch?v=lEQ3DmJ1oVI"
+    }
+  }
+}

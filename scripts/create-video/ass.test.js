@@ -259,6 +259,45 @@ describe('autoShrink', () => {
       assert.ok(nextHeight > budget);
     }
   });
+
+  // config-kirinuki 系の大きいセリフ。手動改行が無いと、行の中の空白で折った 3 行のほうが大きく出せる。
+  const kirinukiSerif = {
+    enabled: true,
+    align: 'bottom-center',
+    size: 0.195,
+    minSize: 0.06,
+    maxHeight: 0.4,
+    marginH: 0.06,
+    autoShrink: true,
+    box: { enabled: false },
+  };
+  const serifElement = (text, name = 'serif') => makeTextElement({
+    name, text, style: kirinukiSerif, width: 1920, height: 1080, duration: 3,
+  });
+
+  it('セリフの手動改行は、改行した所以外では折らない大きさにする', () => {
+    assert.equal(countLines(serifElement('え カンダタなんか変じゃない？ 見た目').text), 3);
+    const element = serifElement('え カンダタなんか変じゃない？ \n見た目');
+    assert.equal(element.text, 'え カンダタなんか変じゃない？\n見た目');
+    // 1 行に収まる最大の大きさ。1 つ大きいと行の中で折れる。
+    const width = 1920;
+    const marginH = Math.round(width * kirinukiSerif.marginH);
+    assert.equal(countLines(wrapText('え カンダタなんか変じゃない？', maxUnitsFor(width, marginH, marginH, element.size + 1))), 2);
+  });
+
+  it('手動改行の行が最小サイズでも収まらなければ従来どおり折り返す', () => {
+    const text = `${'あ'.repeat(40)}\nい`;
+    const element = serifElement(text);
+    assert.ok(countLines(element.text) > 2);
+    // 手動改行を扱わないタイトルと同じ結果（高さに収まる最大の大きさで折る）。
+    const legacy = serifElement(text, 'title');
+    assert.deepEqual([element.text, element.size], [legacy.text, legacy.size]);
+  });
+
+  it('セリフ以外（タイトル）の手動改行は従来どおり大きさを優先する', () => {
+    const title = serifElement('え カンダタなんか変じゃない？ \n見た目', 'title');
+    assert.equal(countLines(title.text), 3);
+  });
 });
 
 describe('resolveTitleText', () => {

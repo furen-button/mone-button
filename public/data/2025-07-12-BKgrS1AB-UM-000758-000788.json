@@ -1,0 +1,37 @@
+{
+  "videoId": "BKgrS1AB-UM",
+  "serif": "闇の勢力とかに追われて 逃げてる生活してない？",
+  "ruby": "やみのせいりょくとかにおわれてにげてるせいかつしてない",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=BKgrS1AB-UM&t=765s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関・・・？」「然るべき機関？」「然るべき機関かな」「しかるべき機関ある」「然るべき機関！」「然るべき機関に追われて、幼児化してぇ」 @0:12:58",
+  "liveChat": {
+    "message": "しかるべき機関・・・？",
+    "at": 778,
+    "streamStartedAt": "2025-07-12T12:05:17+09:00"
+  },
+  "trimming": {
+    "startTime": 765.1450055228278,
+    "endTime": 772.45,
+    "duration": 7.304994477172312,
+    "original": {
+      "startTime": 758,
+      "endTime": 788,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "BKgrS1AB-UM",
+      "title": "【Detroit: Become Human】#３ 完全初見デトロイト 自由を求めて！【にじさんじ/梢桃音】",
+      "duration": 13712,
+      "thumbnail": "https://i.ytimg.com/vi/BKgrS1AB-UM/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250712",
+      "viewCount": 17880,
+      "url": "https://www.youtube.com/watch?v=BKgrS1AB-UM"
+    }
+  }
+}

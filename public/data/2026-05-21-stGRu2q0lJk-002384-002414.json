@@ -1,0 +1,37 @@
+{
+  "videoId": "stGRu2q0lJk",
+  "serif": "もねち分かっちゃったかも 宇宙が回ってるんじゃない？",
+  "ruby": "もねちわかっちゃったかもうちゅうがまわってるんじゃない",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=stGRu2q0lJk&t=2390s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関！この子を！」「然るべき機関に連れてかれちゃう……」 @0:40:04",
+  "liveChat": {
+    "message": "然るべき機関！この子を！",
+    "at": 2404,
+    "streamStartedAt": "2026-05-21T12:01:18+09:00"
+  },
+  "trimming": {
+    "startTime": 2390.5,
+    "endTime": 2407.1,
+    "duration": 16.6,
+    "original": {
+      "startTime": 2384,
+      "endTime": 2414,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "stGRu2q0lJk",
+      "title": "【司書のお仕事：魔導図書館を片付けろ！】昼のチルタイム過ごそう📚📕【にじさんじ/梢桃音】",
+      "duration": 9277,
+      "thumbnail": "https://i.ytimg.com/vi/stGRu2q0lJk/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260521",
+      "viewCount": 13390,
+      "url": "https://www.youtube.com/watch?v=stGRu2q0lJk"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "eI3Y45Avuto",
+  "serif": "秘密組織もねちが 君のことを助けに行くから",
+  "ruby": "ひみつそしきもねちがきみのことをたすけにいくから",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=eI3Y45Avuto&t=6265s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関に捕まるぞ」「然るべき機関が来るぞ」 @1:44:45",
+  "liveChat": {
+    "message": "然るべき機関に捕まるぞ",
+    "at": 6285,
+    "streamStartedAt": "2025-02-02T23:00:08+09:00"
+  },
+  "trimming": {
+    "startTime": 6265,
+    "endTime": 6276.25,
+    "duration": 11.25,
+    "original": {
+      "startTime": 6265,
+      "endTime": 6295,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "eI3Y45Avuto",
+      "title": "【酒雑】節分だし！世界救ったし！恵方巻食べながらお酒飲もう～！！！🍶【にじさんじ/梢桃音】",
+      "duration": 10576,
+      "thumbnail": "https://i.ytimg.com/vi/eI3Y45Avuto/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250202",
+      "viewCount": 13129,
+      "url": "https://www.youtube.com/watch?v=eI3Y45Avuto"
+    }
+  }
+}

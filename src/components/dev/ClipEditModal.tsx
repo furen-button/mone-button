@@ -3,7 +3,7 @@ import { generateRuby, transcribeClip } from '../../lib/devDataEditor'
 import type { KeyboardEvent } from 'react'
 import { normalizeSerifForDisplay } from '../../voiceData'
 import type { ClipReview, VoiceClip, VoiceData } from '../../voiceData'
-import { reviewClip, toFullwidthPunctuation } from '../../../scripts/dev-server/lib/clip-review.js'
+import { normalizeAutoEdit, reviewClip, toFullwidthPunctuation } from '../../../scripts/dev-server/lib/clip-review.js'
 import type { AcknowledgeableIssueKind } from '../../../scripts/dev-server/lib/clip-review.js'
 import { ClipReviewPanel } from './ClipReviewPanel'
 import { SerifSpacingPreview } from './SerifSpacingPreview'
@@ -52,6 +52,8 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
   const [categories, setCategories] = useState<string[]>(clip.categories)
   // 「このままで良い」の記録。保存するまで JSON には書かない。
   const [review, setReview] = useState<ClipReview>(clip.review ?? {})
+  // AI 修正の承認も保存までは保持するだけ。review ではなく autoEdit の削除として送る。
+  const [autoEditApproved, setAutoEditApproved] = useState(false)
   const [newCategory, setNewCategory] = useState('')
   const [status, setStatus] = useState<SaveStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -211,6 +213,7 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
           memo,
           categories,
           review,
+          ...(autoEditApproved ? { autoEdit: null } : {}),
         }),
       })
 
@@ -308,6 +311,10 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
           result={reviewResult}
           review={review}
           savedReview={clip.review}
+          autoEdit={normalizeAutoEdit(clip.autoEdit)}
+          current={{ serif, ruby, categories, trimming: clip.trimming }}
+          autoEditApproved={autoEditApproved}
+          onAutoEditApprovalChange={setAutoEditApproved}
           disabled={busy}
           onAcknowledge={acknowledge}
           onRevoke={revoke}

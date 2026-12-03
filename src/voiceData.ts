@@ -1,4 +1,4 @@
-import type { ClipReview } from '../scripts/dev-server/lib/clip-review.js'
+import type { ClipAutoEdit, ClipReview } from '../scripts/dev-server/lib/clip-review.js'
 
 export type { ClipReview }
 
@@ -24,6 +24,7 @@ export interface VoiceData {
   effects?: ClipEffects
   // dev の編集モーダルで「このままで良い」と確認した記録（任意）。判定は scripts/dev-server/lib/clip-review.js。
   review?: ClipReview
+  autoEdit?: ClipAutoEdit
   trimming: {
     startTime: number
     endTime: number

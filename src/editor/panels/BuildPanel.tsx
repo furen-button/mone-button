@@ -128,6 +128,14 @@ export function BuildPanel({ presetName, dirty, build }: BuildPanelProps) {
             </select>
           </label>
           <label className="cv-inlineField">
+            <span>--enhance-backend</span>
+            <select className="cv-select" value={options.enhanceBackend ?? ''} onChange={(event) => setOptions((current) => ({ ...current, enhanceBackend: (event.target.value || undefined) as BuildOptions['enhanceBackend'] }))}>
+              <option value="">（プリセットのまま）</option>
+              <option value="anime4k">anime4k</option>
+              <option value="realesrgan">realesrgan</option>
+            </select>
+          </label>
+          <label className="cv-inlineField">
             <span>--out</span>
             <input
               className="cv-input"
@@ -289,6 +297,9 @@ function previewCommand(presetName: string, options: BuildOptions): string {
   }
   if (options.contact) {
     argv.push('--contact')
+  }
+  if (options.enhanceBackend) {
+    argv.push('--enhance-backend', options.enhanceBackend)
   }
   if (options.source) {
     argv.push('--source', options.source)

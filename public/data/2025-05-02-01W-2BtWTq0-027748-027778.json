@@ -1,0 +1,37 @@
+{
+  "videoId": "01W-2BtWTq0",
+  "serif": "然るべき評価で 然るべき機関が来ちゃうかも",
+  "ruby": "しかるべきひょうかでしかるべききかんがきちゃうかも",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=01W-2BtWTq0&t=27745s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関」「然るべき機関も来てます」「然るべき機関（フィンランド）」 @7:42:48",
+  "liveChat": {
+    "message": "然るべき機関",
+    "at": 27768,
+    "streamStartedAt": "2025-05-02T13:00:43+09:00"
+  },
+  "trimming": {
+    "startTime": 27745.58,
+    "endTime": 27761.28,
+    "duration": 15.700000000000001,
+    "original": {
+      "startTime": 27748,
+      "endTime": 27778,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "01W-2BtWTq0",
+      "title": "【枠ちぎれるまで】超魔界村 ¦ 3日間でクリアチャレンジ #1日目  ＧＷの挑戦開始✨ 【にじさんじ/梢桃音】",
+      "duration": 42554,
+      "thumbnail": "https://i.ytimg.com/vi/01W-2BtWTq0/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250502",
+      "viewCount": 99841,
+      "url": "https://www.youtube.com/watch?v=01W-2BtWTq0"
+    }
+  }
+}

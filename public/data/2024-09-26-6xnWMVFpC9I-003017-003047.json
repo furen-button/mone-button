@@ -1,0 +1,37 @@
+{
+  "videoId": "6xnWMVFpC9I",
+  "serif": "然るべき機関って もしかして水曜日定休なのかも",
+  "ruby": "しかるべききかんってもしかしてすいようびていきゅうなのかも",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=6xnWMVFpC9I&t=3020s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関ってなに？」「然るべき機関、この配信見て考え直したのでは？」「然るべき期間って定休日あるんだ」 @0:50:37",
+  "liveChat": {
+    "message": "しかるべき機関ってなに？",
+    "at": 3037,
+    "streamStartedAt": "2024-09-26T12:00:26+09:00"
+  },
+  "trimming": {
+    "startTime": 3020.874953976436,
+    "endTime": 3027.80265095729,
+    "duration": 6.927696980854197,
+    "original": {
+      "startTime": 3017,
+      "endTime": 3047,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "6xnWMVFpC9I",
+      "title": "【スーパーマリオヨッシーアイランド#11】完全初見🦖今日もゆったりヨッシーやっていこう！！【にじさんじ/梢桃音】",
+      "duration": 8086,
+      "thumbnail": "https://i.ytimg.com/vi/6xnWMVFpC9I/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20240926",
+      "viewCount": 8585,
+      "url": "https://www.youtube.com/watch?v=6xnWMVFpC9I"
+    }
+  }
+}

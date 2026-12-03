@@ -1,0 +1,37 @@
+{
+  "videoId": "vY3bPtJxc14",
+  "serif": "梢桃音天才すぎて やばいかもしれない 3年後には新札になってるかも",
+  "ruby": "こずえももおんてんさいすぎてやばいかもしれない3ねんごにはしんさつになってるかも",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=vY3bPtJxc14&t=3893s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関来ちゃうよ」「しかるべき機関に」 @1:04:57",
+  "liveChat": {
+    "message": "然るべき機関来ちゃうよ",
+    "at": 3897,
+    "streamStartedAt": "2024-12-25T16:01:00+09:00"
+  },
+  "trimming": {
+    "startTime": 3893.359996318115,
+    "endTime": 3903.314893225331,
+    "duration": 9.954896907216497,
+    "original": {
+      "startTime": 3877,
+      "endTime": 3907,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "vY3bPtJxc14",
+      "title": "【スーパードンキーコング#10】クリアするまで🍌🦍クリスマスはゴリと終止符を！！！！【にじさんじ/梢桃音】",
+      "duration": 37015,
+      "thumbnail": "https://i.ytimg.com/vi/vY3bPtJxc14/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241225",
+      "viewCount": 60917,
+      "url": "https://www.youtube.com/watch?v=vY3bPtJxc14"
+    }
+  }
+}

@@ -110,33 +110,39 @@ export function planReframeLayout({ source, size, focus, faceHeight = null, sett
   };
 }
 
-// 本番・still（先頭 trim 付きの -vf）・QC が共有する入出力1本のフィルタ列。
+// 本番・still・QC の共有フィルタ列。foregroundInput 指定時は入力ラベル付きの複合グラフを返す。
 // ラベルはこの列の内部だけで閉じる。前景だけ復元・CNN拡大し、ぼかし背景は軽い縮小画像で作る。
-export function reframeFilters(plan, size, { enhance = null } = {}) {
+export function reframeFilters(plan, size, { enhance = null, foregroundInput = null } = {}) {
   const foreground = plan.foreground || { x: 0, y: 0, w: size.width, h: size.height };
   const scaledSize = { width: foreground.w, height: foreground.h };
   const subject = [
-    reframeCropFilter(plan),
-    'setsar=1',
-    ...(size.fps ? [`fps=${size.fps}`] : []),
+    reframeSourceFilters(plan, size),
     ...(enhance?.applied && enhance.restorePreset ? [restoreFilter(enhance)] : []),
     enhance?.applied && enhance.upscalePreset ? upscaleFilter(enhance, scaledSize) : `scale=${foreground.w}:${foreground.h}:flags=lanczos`,
     'setsar=1',
   ].join(',');
+  const external = foregroundInput
+    ? `[${foregroundInput.index}:v]settb=1/${size.fps},setpts=N+${Math.round(foregroundInput.firstPts * size.fps)},setsar=1`
+    : null;
   if (!plan.fill) {
-    return subject;
+    return external ? `[0:v]nullsink;${external}` : subject;
   }
   if (plan.fill === 'black') {
-    return `${subject},pad=${size.width}:${size.height}:${foreground.x}:${foreground.y}:color=black`;
+    return `${external ? `[0:v]nullsink;${external}` : subject},pad=${size.width}:${size.height}:${foreground.x}:${foreground.y}:color=black`;
   }
   const smallWidth = even(size.width / 4);
   const smallHeight = even(size.height / 4);
   return [
-    'split=2[rfbg][rffg]',
+    external ? '[0:v]null[rfbg]' : 'split=2[rfbg][rffg]',
     `[rfbg]${size.fps ? `fps=${size.fps},` : ''}scale=${smallWidth}:${smallHeight}:force_original_aspect_ratio=increase,crop=${smallWidth}:${smallHeight},setsar=1,boxblur=8:1,eq=brightness=-0.06,scale=${size.width}:${size.height}[rfbase]`,
-    `[rffg]${subject}[rfsubject]`,
+    external ? `${external}[rfsubject]` : `[rffg]${subject}[rfsubject]`,
     `[rfbase][rfsubject]overlay=x=${foreground.x}:y=${foreground.y}:shortest=1:format=auto,format=yuv420p,setsar=1`,
   ].join(';');
+}
+
+// 抽出と通常描画で同じ順序を共有し、fps が選ぶフレームを一致させる。
+export function reframeSourceFilters(plan, size) {
+  return [reframeCropFilter(plan), 'setsar=1', ...(size.fps ? [`fps=${size.fps}`] : [])].join(',');
 }
 
 // 旧 manifest と既存の矩形利用側にも使える単純な切り出し。

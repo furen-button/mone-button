@@ -132,6 +132,7 @@ function App() {
           ? {
               ...current,
               ...withDisplaySerif(updated),
+              autoEdit: updated.autoEdit,
               videoPath: withVideoCacheBust(current.videoPath, nextVideoVersion),
             }
           : current,
@@ -141,6 +142,7 @@ function App() {
           ? {
               ...current,
               ...withDisplaySerif(updated),
+              autoEdit: updated.autoEdit,
               videoPath: withVideoCacheBust(current.videoPath, nextVideoVersion),
             }
           : current,

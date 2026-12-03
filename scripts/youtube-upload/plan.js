@@ -57,14 +57,25 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
     }
   }
   errors.push(...recordErrors(record, sha256, options));
+  // 公開予約は非公開のまま status.publishAt を付ける（YouTube は private のときだけ受ける）。
+  // 送信までの時間と YouTube 側の処理を見込み、10 分より先の日時だけを受ける。
+  const publishAt = options.publishAt ?? null;
+  if (publishAt !== null && !(Date.parse(publishAt) > (options.now ?? Date.now()) + PUBLISH_MARGIN_MS)) {
+    errors.push(`公開予約の日時（${publishAt}）は 10 分以上先にしてください。`);
+  }
   return {
     videoPath, sha256, thumbnail, comments, record, errors, warnings, qcErrorAllowed,
     requestBody: {
       snippet: { title, description, tags, categoryId: upload.categoryId ?? '24', defaultLanguage: 'ja', defaultAudioLanguage: 'ja' },
-      status: { privacyStatus: 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: upload.containsSyntheticMedia ?? false },
+      status: {
+        privacyStatus: 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: upload.containsSyntheticMedia ?? false,
+        ...(publishAt !== null ? { publishAt } : {}),
+      },
     },
   };
 }
+
+const PUBLISH_MARGIN_MS = 10 * 60 * 1000;
 
 function thumbnailInfo(file) {
   const handle = fs.openSync(file, 'r');

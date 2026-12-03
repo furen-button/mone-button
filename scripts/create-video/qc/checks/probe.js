@@ -42,7 +42,7 @@ export function checkReframe({ manifest }) {
 }
 
 // 補正（effects.enhance）を設定したのに libplacebo 不可やシェーダ欠落で素通しになったクリップは、意図した画質でないので知らせる。
-function checkEnhance({ manifest }) {
+export function checkEnhance({ manifest }) {
   if (!manifest) {
     return [];
   }
@@ -55,7 +55,7 @@ function checkEnhance({ manifest }) {
     results.push(result(
       'warn',
       'enhance_fallback',
-      `${segment.base} は補正（Anime4K）をスキップして元の画質のまま描画しました。`,
+      `${segment.base} は補正をフォールバックしました（${enhance.applied ? enhance.backend : '補正なし'}）。`,
       enhance.reason || null,
     ));
   }

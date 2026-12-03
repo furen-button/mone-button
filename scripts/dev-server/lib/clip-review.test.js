@@ -9,6 +9,8 @@ import {
   findInvalidRubyChars,
   findLongSerifRuns,
   isUntrimmedImportWindow,
+  normalizeAutoEdit,
+  autoEditValidationError,
   normalizeReview,
   reviewClip,
   splitSerifTokens,
@@ -161,7 +163,7 @@ describe('reviewClip', () => {
   });
 
   it('種類の定義が揃っている', () => {
-    assert.deepEqual([...ISSUE_KINDS], ['video', 'trim', 'ruby', 'serif']);
+    assert.deepEqual([...ISSUE_KINDS], ['video', 'auto', 'trim', 'ruby', 'serif']);
     assert.deepEqual([...ACKNOWLEDGEABLE_KINDS], ['trim', 'ruby', 'serif']);
   });
 });
@@ -173,6 +175,90 @@ describe('summarizeReviews', () => {
       reviewClip(importWindow(), { hasVideo: true }),
       reviewClip(clip(), { hasVideo: true }),
     ]);
-    assert.deepEqual(summary, { total: 2, counts: { video: 1, trim: 2, ruby: 2, serif: 0 } });
+    assert.deepEqual(summary, { total: 2, counts: { video: 1, auto: 0, trim: 2, ruby: 2, serif: 0 } });
+  });
+});
+
+function autoEdit(overrides = {}) {
+  return { by: 'claude', at: '2026-11-28T10:00:00+09:00', changes: ['trim', 'serif', 'ruby'], ...overrides };
+}
+
+describe('normalizeAutoEdit', () => {
+  it('必須項目を検証し、変更項目の重複と全階層の未知キーを落とす（元の値は変えない）', () => {
+    const value = autoEdit({
+      changes: ['trim', 'serif', 'trim', 'categories'],
+      unknown: true,
+      before: {
+        serif: '', ruby: 'まえ', categories: ['テスト'], unknown: true,
+        trimming: { startTime: 100, endTime: 130, duration: 30, original: {} },
+      },
+      transcript: '判断材料', note: 'カテゴリに関するメモ',
+    });
+    const original = structuredClone(value);
+    assert.deepEqual(normalizeAutoEdit(value), {
+      by: value.by, at: value.at, changes: ['trim', 'serif', 'categories'],
+      before: {
+        serif: '', ruby: 'まえ', categories: ['テスト'],
+        trimming: { startTime: 100, endTime: 130, duration: 30 },
+      },
+      transcript: '判断材料', note: 'カテゴリに関するメモ',
+    });
+    assert.deepEqual(value, original);
+    assert.deepEqual(normalizeAutoEdit(autoEdit()), autoEdit());
+  });
+
+  it('長さの上限と空の任意文字列・before を受け入れる', () => {
+    const value = autoEdit({ by: 'a'.repeat(40), transcript: 'あ'.repeat(2000), note: 'い'.repeat(1000), before: {} });
+    assert.deepEqual(normalizeAutoEdit(value), value);
+    assert.deepEqual(normalizeAutoEdit(autoEdit({ transcript: '', note: '' })), autoEdit({ transcript: '', note: '' }));
+  });
+
+  it('不正な必須・任意項目は undefined にし、理由を返す', () => {
+    const invalid = [
+      undefined, null, [], 'claude', new Date(), {},
+      ...['', 'a'.repeat(41), 1, null].map((by) => autoEdit({ by })),
+      ...['invalid', '2026-99-99T00:00:00Z', 'November 28, 2026', 1, null].map((at) => autoEdit({ at })),
+      ...[[], ['unknown'], ['trim', 'unknown'], [['trim']], 'trim', null].map((changes) => autoEdit({ changes })),
+      autoEdit({ transcript: 'あ'.repeat(2001) }), autoEdit({ note: 'あ'.repeat(1001) }),
+      autoEdit({ transcript: 1 }), autoEdit({ note: null }),
+      ...[null, [], { serif: 1 }, { ruby: false }, { categories: 'カテゴリ' }, { categories: [1] },
+        { trimming: null }, { trimming: {} }, { trimming: { startTime: 0, endTime: 1, duration: '1' } },
+        { trimming: { startTime: NaN, endTime: 1, duration: 1 } },
+        { trimming: { startTime: 0, endTime: Infinity, duration: 1 } },
+      ].map((before) => autoEdit({ before })),
+    ];
+    for (const value of invalid) {
+      assert.equal(normalizeAutoEdit(value), undefined, JSON.stringify(value));
+      assert.equal(typeof autoEditValidationError(value), 'string');
+    }
+  });
+});
+
+describe('AI 修正のレビュー', () => {
+  it('auto は video の次で、ほかの判定は独立に行う', () => {
+    const result = reviewClip(importWindow({ autoEdit: autoEdit() }), { hasVideo: false });
+    assert.deepEqual(result.issues.map((issue) => issue.kind), ['video', 'auto', 'trim', 'ruby']);
+    assert.match(result.issues[1].message, /変更: 範囲・serif・ruby/u);
+    assert.match(reviewClip(clip({ autoEdit: autoEdit({ changes: ['categories'] }) })).issues[0].message, /カテゴリ/u);
+  });
+
+  it('plain object の印だけを拾い、review.auto では確認済みにしない', () => {
+    for (const value of [autoEdit(), {}, { changes: [null, 'trim', 'trim', {}] }]) {
+      const result = reviewClip(clip({ autoEdit: value, review: { auto: true } }));
+      assert.deepEqual(result.issues.map((issue) => issue.kind), ['auto']);
+      assert.deepEqual(result.acknowledged, []);
+    }
+    for (const value of [undefined, null, [], 'claude', true, new Date()]) {
+      assert.deepEqual(reviewClip(clip({ autoEdit: value })).issues, []);
+    }
+    assert.deepEqual(reviewClip(clip()).issues, []);
+  });
+
+  it('auto の件数を数え、複数種類があっても total を重複させない', () => {
+    assert.deepEqual(summarizeReviews([
+      reviewClip(importWindow({ autoEdit: autoEdit() }), { hasVideo: false }),
+      reviewClip(clip({ autoEdit: autoEdit() })),
+      reviewClip(clip()),
+    ]), { total: 2, counts: { video: 1, auto: 2, trim: 1, ruby: 1, serif: 0 } });
   });
 });

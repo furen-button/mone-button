@@ -1,0 +1,37 @@
+{
+  "videoId": "2QyGuWDB29g",
+  "serif": "来ないかなって ネバーランドに連れてってくれる 何者かが",
+  "ruby": "こないかなってねばーらんどにつれてってくれるなにものかが",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=2QyGuWDB29g&t=542s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関」「やはり然るべき機関」 @0:09:17",
+  "liveChat": {
+    "message": "しかるべき機関",
+    "at": 557,
+    "streamStartedAt": "2024-11-07T16:00:31+09:00"
+  },
+  "trimming": {
+    "startTime": 542.0509470642719,
+    "endTime": 547.9130988586156,
+    "duration": 5.8621517943437045,
+    "original": {
+      "startTime": 537,
+      "endTime": 567,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "2QyGuWDB29g",
+      "title": "【ぽやラジ#2】衣替えしてないのに冬が来た！薄い服を重ねて生き延びてる今日この頃【にじさんじ/梢桃音】",
+      "duration": 3335,
+      "thumbnail": "https://i.ytimg.com/vi/2QyGuWDB29g/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241107",
+      "viewCount": 7766,
+      "url": "https://www.youtube.com/watch?v=2QyGuWDB29g"
+    }
+  }
+}

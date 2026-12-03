@@ -1,0 +1,37 @@
+{
+  "videoId": "auB9tDKAjB4",
+  "serif": "「とある写真があるんですけど ばらまかれたくなかったら 言うことを聞くように 言ってもらっていいですか」",
+  "ruby": "とあるしゃしんがあるんですけどばらまかれたくなかったらいうことをきくようにいってもらっていいですか",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=auB9tDKAjB4&t=3192s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関来ちゃう」「然るべき機関（警察）」 @0:53:14",
+  "liveChat": {
+    "message": "然るべき機関来ちゃう",
+    "at": 3194,
+    "streamStartedAt": "2025-04-06T22:01:06+09:00"
+  },
+  "trimming": {
+    "startTime": 3192.2686254257183,
+    "endTime": 3204.4000079160533,
+    "duration": 12.131382490335053,
+    "original": {
+      "startTime": 3174,
+      "endTime": 3204,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "auB9tDKAjB4",
+      "title": "【ラーメンあぶら集め】深夜のラーメン🍜罪深味🌃まったりお話しましょ【にじさんじ/梢桃音】",
+      "duration": 11722,
+      "thumbnail": "https://i.ytimg.com/vi/auB9tDKAjB4/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250406",
+      "viewCount": 15534,
+      "url": "https://www.youtube.com/watch?v=auB9tDKAjB4"
+    }
+  }
+}

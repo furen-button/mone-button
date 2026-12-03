@@ -1,0 +1,37 @@
+{
+  "videoId": "omHqIW7M5To",
+  "serif": "あるよ とある組織はよ あるだろうがよ",
+  "ruby": "あるよとあるそしきはよあるだろうがよ",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=omHqIW7M5To&t=7219s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関がね」「然るべき機関がね」「しかるべき組織」 @2:00:30",
+  "liveChat": {
+    "message": "然るべき機関がね",
+    "at": 7230,
+    "streamStartedAt": "2025-04-25T16:01:00+09:00"
+  },
+  "trimming": {
+    "startTime": 7219.77,
+    "endTime": 7226.55,
+    "duration": 6.780000000000001,
+    "original": {
+      "startTime": 7210,
+      "endTime": 7240,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "omHqIW7M5To",
+      "title": "【かまいたちの夜】#２完全初見👻SFC実機でやるよ！ハッピーエンドを見つけ出したい👓【にじさんじ/梢桃音】",
+      "duration": 17353,
+      "thumbnail": "https://i.ytimg.com/vi/omHqIW7M5To/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250425",
+      "viewCount": 25051,
+      "url": "https://www.youtube.com/watch?v=omHqIW7M5To"
+    }
+  }
+}

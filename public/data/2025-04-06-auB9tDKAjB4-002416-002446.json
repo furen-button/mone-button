@@ -1,0 +1,37 @@
+{
+  "videoId": "auB9tDKAjB4",
+  "serif": "「​​もねち今までありがとう」 やだ なんでそんな 消されるみたいな",
+  "ruby": "やだなんでそんなけされるみたいな",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=auB9tDKAjB4&t=2427s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関がきてしまう」「然るべき機関(ガチ)」「もねちが然るべき機関に連れてかれちゃうの？:_じょぼ::_じょぼ:」 @0:40:36",
+  "liveChat": {
+    "message": "然るべき機関がきてしまう",
+    "at": 2436,
+    "streamStartedAt": "2025-04-06T22:01:06+09:00"
+  },
+  "trimming": {
+    "startTime": 2427.3355665500735,
+    "endTime": 2432.72,
+    "duration": 5.384433449926362,
+    "original": {
+      "startTime": 2416,
+      "endTime": 2446,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "auB9tDKAjB4",
+      "title": "【ラーメンあぶら集め】深夜のラーメン🍜罪深味🌃まったりお話しましょ【にじさんじ/梢桃音】",
+      "duration": 11722,
+      "thumbnail": "https://i.ytimg.com/vi/auB9tDKAjB4/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250406",
+      "viewCount": 15534,
+      "url": "https://www.youtube.com/watch?v=auB9tDKAjB4"
+    }
+  }
+}

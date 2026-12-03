@@ -78,7 +78,7 @@ npm run import   # sync → extract → download を一括実行
 - 範囲を広げるときは波形トリムの「前 +20 秒」「後ろ +20 秒」を押す。JSON の範囲を広げて YouTube から取り直し（`POST /__data/extend`。`download.js` の 1 区間モード `--video-id --start --end --out` を子プロセスで走らせ、`cache/clip-extend/` に取ってから差し替える）、旧 mp4 と高画質キャッシュはトリムと同じく trash へ退避する。配信の先頭とメタデータの尺で切り詰め、取り直しに失敗したら何も変えない。`trimming.original` は既存値を維持し、`effects.camera` は広げた分だけずらす（`effects.zoom.at` は補正しない）。広げすぎた分は通常のトリムで詰める。1 回 30 秒〜3 分ほど（YouTube の応答次第）。詳細は docs/tasks/11-03-clip-extend.md。
 - 波形の「この範囲を別クリップに切り出す」は、元の JSON・mp4・高画質キャッシュを残して新しい JSON と mp4 を作る。serif / ruby / categories / memo 等は元 JSON からコピーする（`effects.zoom.at` もクリップ先頭からの秒を補正せずコピーし、既存トリムと同じ扱い）。ファイル名は `<YYYY-MM-DD>-<videoId>-<pad6(floor(startTime))>-<pad6(floor(endTime))>`（日付は元ファイル名優先、なければ uploadDate）で、同名の JSON または mp4 があれば 409 で止める。切り出しても ASS golden が変わるため、意図どおりなら `npm run golden:ass` で更新する。
 - トリムすると `public/data` 全体を見ている ASS golden が変わる。意図したトリム後は `npm run golden:ass` で `scripts/create-video/__fixtures__/ass-golden.json` を更新する。
-- dev サイトでは各カードに要対応バッジ（📥 未DL / ✂️ 未カット / 🔤 ルビ / ␣ 区切り）を出し、並び替えの下の DEV ツールバーで件数の確認と種類ごとの絞り込み（絞り込み中はカテゴリの選択を無視）ができる。判定は `scripts/dev-server/lib/clip-review.js` に 1 か所で持つ。未DL は `public/videos` に mp4 が無い（`GET /__data/status` の一覧。タブに戻ると取り直す）、未カットは `trimming.original` が無く長さが 30 秒（youtube-clip-tool の ±15 秒窓）のまま、ルビは toRuby の字種（ひらがな・長音・数字・英字）以外を含むか空、区切りは半角スペース無しで 15 字超。編集モーダルの要対応パネルの「このままで良い」で JSON に `review`（`trim: true` / `ruby` / `serif` は確認したときの値）を記録でき、値が変わる・波形で切ると確認は自動で外れる。詳細は docs/tasks/10-30-clip-review-status.md。
+- dev サイトでは各カードに要対応バッジ（📥 未DL / ✂️ 未カット / 🔤 ルビ / ␣ 区切り）を出し、並び替えの下の DEV ツールバーで件数の確認と種類ごとの絞り込み（絞り込み中はカテゴリの選択を無視）ができる。判定は `scripts/dev-server/lib/clip-review.js` に 1 か所で持つ。未DL は `public/videos` に mp4 が無い（`GET /__data/status` の一覧。タブに戻ると取り直す）、未カットは `trimming.original` が無く長さが 30 秒（youtube-clip-tool の ±15 秒窓）のまま、ルビは toRuby の字種（ひらがな・長音・数字・英字）以外を含むか空、区切りは半角スペース無しで 15 字超。編集モーダルの要対応パネルの「このままで良い」で JSON に `review`（`trim: true` / `ruby` / `serif` は確認したときの値）を記録でき、値が変わる・波形で切ると確認は自動で外れる。🤖 AI 修正は `autoEdit` がある未レビューのクリップで、DEV ツールバーで件数の確認・絞り込みができる。編集モーダルで変更前後・AI のメモ・文字起こしを確認し、「確認した」→「保存」で `autoEdit` を削除して承認する（保存までは取り消し可能）。未カットのクリップを AI が文字起こしと波形で切って serif を直し、`autoEdit` を付ける手順は `.claude/skills/clip-auto-trim`（道具は同所の `scripts/auto.mjs`。書き換えはすべて dev サーバの API 経由）。詳細は docs/tasks/10-30-clip-review-status.md と docs/tasks/11-28-auto-edit-review.md。
 - データは build 時に glob 取込されるため、取り込み後の表示反映には `npm run dev` または `npm run build` が必要。
 
 詳細は docs/tasks/06-19-clip-import.md を参照。
@@ -116,9 +116,9 @@ npm run createVideo -- --videoId gr9WJDYS_u0
 - `execClip` の音声に `apad` + `-shortest` を足してはいけない。`encodeArgs` の `-r`（CFR）と組み合わさると `-shortest` が効かず、無限長になった音声に映像フレームが追従してセグメントが際限なく伸びる（映像 11 秒に対し音声 79 秒、完成動画 147 秒→876 秒を実測）。
 - `npm run fixCacheAudio [-- --dry-run] [--tolerance <ms>] [--dir <path>]` … `cache/createVideo/**` の高画質クリップで pts の穴がある（1ms 超）・音声長と映像長がずれている（既定 24ms = AAC 1 フレーム超）ものを、映像 copy のまま音声だけ再エンコードして揃える（`assets.js` の `alignAudioToVideo`。連結側と同じ `atrim`/`apad` で映像ストリーム尺ちょうどに揃える。`-shortest` は AAC フレーム粒度で ±23ms 残るので使わない）。再ダウンロード不要。`downloadHighQuality` は取得直後に同じ整列を掛け、yt-dlp の音声選択は `asr<=48000` の m4a を優先する。
 - タイトル文言は `--title` > `telops.title.overrides[videoId]` > `telops.title.text` > `clip.data.title` > メタタイトル（絵文字除去）の順で解決する。手動改行は `telops.title.overrides` の文字列へ直接入れるか、CLI では `--title '上段\n下段'` のように 2 文字の `\n` で渡せる。
-- セリフテロップは `public/data/*.json` の `serif` に生の改行を書ける。動画生成では手動改行を強制改行の起点として扱い、各セグメント内で自動折り返しと禁則処理を行う。Web サイト表示用の `serif` は `src/voiceData.ts` で改行を無かったものとして正規化する（元から空白で区切られていた箇所は空白を残し、語中で折っただけの箇所は詰める）ため、JSON 側の改行は保持される。dev のクリップ編集モーダルは正規化前の値（`VoiceClip.rawSerif`）を編集するので、保存しても改行と強調記法は消えない。
+- セリフテロップは `public/data/*.json` の `serif` に生の改行を書ける。動画生成では手動改行を強制改行の起点として扱い、各セグメント内で自動折り返しと禁則処理を行う（ただし autoShrink は、改行した所以外では折らない大きさを優先する。下記）。空白のあった所で改行するときは「空白＋改行」と書くと、サイトでは空白として残る。Web サイト表示用の `serif` は `src/voiceData.ts` で改行を無かったものとして正規化する（元から空白で区切られていた箇所は空白を残し、語中で折っただけの箇所は詰める）ため、JSON 側の改行は保持される。dev のクリップ編集モーダルは正規化前の値（`VoiceClip.rawSerif`）を編集するので、保存しても改行と強調記法は消えない。
 - `wrapText` は行頭禁則（句読点、終わり括弧、小書き仮名など）と行末禁則（始め括弧）を分割位置の後退で避ける。ぶら下げは使わない。`maxUnits < 4` では禁則と泣き別れ回避を無効化し、行数が増える場合も禁則より行数維持を優先する。折り返し後は各行の行頭・行末の空白を落とす（`\an5` の中央寄せでは行端の空白がその行だけ中心をずらすため）。`serif` の半角空白は折り返し位置の指定として扱い、空白で折った最終行が短いときの泣き別れ回避は、1 文字ずつではなく空白区切りの語ごと前の行から送る（語の途中では割らない。送ると前の行のほうが短くなる場合や、収まらない場合は送らない）。
-- `autoShrink` は実際に折り返した行数から `boxHeightFor(lines, fs, pad, border)` を測り、二分探索で高さ上限に収まる最大の整数フォントサイズを選ぶ。`minSize` が `size` より大きい場合でも拡大しない。ボックスが無いときは `pad`・`border` を 0 として行数×行送りだけで測る。
+- `autoShrink` は実際に折り返した行数から `boxHeightFor(lines, fs, pad, border)` を測り、二分探索で高さ上限に収まる最大の整数フォントサイズを選ぶ。`minSize` が `size` より大きい場合でも拡大しない。ボックスが無いときは `pad`・`border` を 0 として行数×行送りだけで測る。`serif` に手動改行があるときは、先に「改行した所以外では折れない（各行が 1 行に収まる）」最大の大きさを探し、`minSize` でも行の中で折れるときだけ従来どおり大きさ優先で折る（大きさ優先だけだと、2 行で小さく出すより行の中の空白で折った 3 行のほうが大きく出せて選ばれる。へんたいまとめで確認）。タイトルなど他のテロップの手動改行は従来どおり。
 - `telops.*.outlines`（`[{ width, color }, ...]` 内側→外側）で二重縁取りにできる。外側ほど太い `\bord` の同じ本文を外側から同じ Layer に重ね（同 Layer は記述順に描かれる）、影は最外層だけに付ける。未指定なら従来どおり 1 行。
 - `telops.serif.alignOverrides`（`{ "<base>": "center" }`）で、セリフが画面の要素（コラボ相手の立ち絵など）と被るクリップだけ align を変えられる。プリセットに書くので、同じクリップでも Shorts など見た目の違うプリセットには効かない（public/data と ASS golden も変わらない）。描画・矩形（manifest・QC）・still は同じ要素を共有する。
 - `serif` の強調記法: `{語}` は `telops.serif.emphasis.color`（既定 `FFD800`）、`{語|RRGGBB}` はその色で描く。閉じていない括弧・空の括弧は従来どおり文字（全角 ｛｝）。折り返し・autoShrink・QC の矩形は記号を除いた本文で測り、`wrapText` 自体は変えない（`wrap-golden.json` を守るため、記号除去 → 折り返し → 色の再適用の順）。強調は `serif` という名前のテロップ（クリップのセリフ・区切りカードの nextSerif）だけで解く。概要欄・固定コメント・ED の一覧・Web サイト（`src/voiceData.ts`）では記号だけを落とす。
@@ -143,6 +143,7 @@ npm run createVideo -- --videoId gr9WJDYS_u0
 | `--no-cards` | cards有効 | 区切りカードと OP/ED を無効化 |
 | `--bgm` / `--no-bgm` | 無効 | BGM ミックスの有無 |
 | `--zoom` / `--no-zoom` | 無効 | 音声ピークに合わせたパンチイン・ズームの有無 |
+| `--enhance-backend <backend>` | anime4k | 拡大エンジンの上書き。Real-ESRGAN は reframe 前景専用。クリップ JSON の backend より優先 |
 | `--enhance` / `--no-enhance` | 無効 | Anime4K（ffmpeg libplacebo）でアニメの線を補正する。1080p の `--source cache` 向けで、144p の既存 mp4 には掛からない |
 | `--title <text>` / `--no-title` | メタタイトル（絵文字除去） | タイトル文言 / 非表示。2 文字の `\n` は手動改行として扱う |
 | `--date` / `--no-date` | 表示 | 日付の有無 |
@@ -165,12 +166,15 @@ npm run createVideo -- --videoId gr9WJDYS_u0
 
 `endcaps.ending.layout: endscreen` で ED を YouTube の終了画面用の枠にする。背景は最後のクリップの最終フレームをぼかして暗くした静止画（`endscreen.background.type: lastClip`、`-sseof -0.5` で末尾だけ読み、`reverse` で最後の 1 枚を採って `tpad` で複製）。画面ほぼいっぱいの枠を 1 つ描き、上辺左寄りに「おすすめアーカイブはこちら」、下辺右寄りに「登録がまだの方はこちら」を置いて、ラベルの所だけ枠線を途切れさせる。途切れの幅は `elementTextRect` の推定（全角 1 字 = 文字サイズ、QC 向けに広め）ではなく、libass で Hiragino を描いた実測（全角 1 字 ≈ 文字サイズ × 0.66、`frame.glyphRatio`）から求める。音声は無音（カード SE も鳴らさない）。ソースが無ければ `cards.background` に戻し、still は `card_background_fallback` を出す。要素（動画・登録ボタン）は YouTube Studio 側で置く。
 
-`effects.enhance`（既定 無効）は、Anime4K の GLSL シェーダを ffmpeg の `libplacebo` フィルタで掛けるアニメ向け線補正。YouTube 1080p の圧縮でにじんだ線を整える用途で、`--source cache` の 1080p ソースを想定する。scale+pad+fps の後に等倍の復元（`restore`、既定 `Restore_CNN_M`）を入れ、zoom の切り出し後の拡大を lanczos から CNN（`upscale`、既定 `Upscale_CNN_x2_M`）に置き換える（Anime4K 公式の Mode A = Restore → Upscale の順。1080p に復元を 2 回掛けると過剰シャープになるので 1 回だけ）。シェーダ名は `Anime4K_` 接頭辞と `.glsl` を除いた形で、`Restore_CNN_{S,M,L,VL,UL}` / `Restore_CNN_Soft_*`（軽いボケ向き）/ `Upscale_CNN_x2_*` から選ぶ。サイズは 1 段上がるごとに処理時間が約 2 倍。`Anime4K_Clamp_Highlights` を先頭に付けて元より明るくならないよう抑える（`clampHighlights`）。`minSourceHeight`（既定 720）未満のソースには掛けないので `public/videos`（256×144）は自動で対象外。ソースを差し替えるのではなくフィルタ列に入るだけなので、キャッシュ・中間ファイル・追加バイナリは無く、顔検出やテロップ座標も変わらない。`--enhance` / `--no-enhance` でグローバルに切り替え、クリップ JSON の `effects.enhance` で `false` / `true`（`minSourceHeight` を無視）/ `{"restore": "Restore_CNN_Soft_M", "upscale": null}` を個別指定できる。判断は render.json の `enhance` に残り、libplacebo が使えない・シェーダが無いときは警告して補正なしで続行し、QC が `enhance_fallback` を warn で知らせる（`required: true` なら error で停止）。
+`effects.enhance`（既定 無効）は、Anime4K の GLSL シェーダを ffmpeg の `libplacebo` フィルタで掛けるアニメ向け線補正。YouTube 1080p の圧縮でにじんだ線を整える用途で、`--source cache` の 1080p ソースを想定する。scale+pad+fps の後に等倍の復元（`restore`、既定 `Restore_CNN_M`）を入れ、zoom の切り出し後の拡大を lanczos から CNN（`upscale`、既定 `Upscale_CNN_x2_M`）に置き換える（Anime4K 公式の Mode A = Restore → Upscale の順。1080p に復元を 2 回掛けると過剰シャープになるので 1 回だけ）。シェーダ名は `Anime4K_` 接頭辞と `.glsl` を除いた形で、`Restore_CNN_{S,M,L,VL,UL}` / `Restore_CNN_Soft_*`（軽いボケ向き）/ `Upscale_CNN_x2_*` から選ぶ。サイズは 1 段上がるごとに処理時間が約 2 倍。`Anime4K_Clamp_Highlights` を先頭に付けて元より明るくならないよう抑える（`clampHighlights`）。`minSourceHeight`（既定 720）未満のソースには掛けないので `public/videos`（256×144）は自動で対象外。Anime4K はソースを差し替えずフィルタ列に入るので、キャッシュ・中間ファイル・追加バイナリは無く、顔検出やテロップ座標も変わらない。`--enhance` / `--no-enhance` でグローバルに切り替え、クリップ JSON の `effects.enhance` で `false` / `true`（`minSourceHeight` を無視）/ `{"restore": "Restore_CNN_Soft_M", "upscale": null}` を個別指定できる。判断は render.json の `enhance` に残り、libplacebo が使えない・シェーダが無いときは警告して補正なしで続行し、QC が `enhance_fallback` を warn で知らせる（`required: true` なら error で停止）。
+
+`effects.enhance.backend` は `anime4k`（既定）/ `realesrgan`。後者は reframe の前景を `crop → setsar → fps → Real-ESRGAN → lanczos で前景サイズへ縮小` の順で処理し、Anime4K の restore は掛けない。背景・ASS・音声・whip・concat は共有する。`effects.enhance.realesrgan` は `{"model":"realesr-animevideov3","scale":"auto","tile":0}` が既定（scale は auto / 2 / 3 / 4。数字の文字列も受ける。tile は 0=自動または32以上）。`auto` は前景に必要な拡大率（前景の出力サイズ ÷ 切り出しサイズ）を満たす最小の倍率を選ぶ（2 倍以下は x2、3 倍以下は x3、それ以上は x4 で、4 倍を超える分は lanczos）。大きい切り出しまで x4 にすると出力画素が x2 の 4 倍になり、ESR が 1 fps を切っていた（ガハハ 33 本で 2 倍以下 46 クリップに 100 分）。1.08 倍のクリップで ESR 333 → 132 秒、2.81 倍で 106 → 62 秒、x4 との差は PSNR 43 / 42 dB・SSIM 0.99 で目視でも見分けられない（2026-11-22）。ログには `x3（前景 2.81 倍・auto）` のように出る。クリップ JSON の `effects.enhance: {"backend":"realesrgan"}` で個別指定でき、`--enhance-backend` があればそれを優先する。backend の選択だけでは enabled は変更しない。camera・横動画の zoom・reframe 無効時はログを出して Anime4K を使う。ESR の取得・実行に失敗したら設定済みの Anime4K restore/upscale へ戻し、`fallback/reason` と QC の `enhance_fallback` warn を残す。`required:true` は停止する。成功時は render.json に backend/model/scale/frames/esrMs を残す。
 
 注意:
 - npm の仕様上、引数は `--` の後に渡す（`--videoId=...` 形式の `npm_config_*` フォールバックにも対応）。
 - テロップ焼き込みには `subtitles`(libass) 対応の ffmpeg が必要。通常の Homebrew `ffmpeg` は非対応のため `brew install ffmpeg-full` を導入する（keg-only。既存 ffmpeg は壊さない）。スクリプトが `/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg` を自動検出し、`FFMPEG_BIN` 環境変数で上書きも可。
 - 区切りカードの背景/SE/BGM は `assets/create-video/` の素材を参照する。欠落時は該当機能をスキップして続行する。
+- Real-ESRGAN は macOS の初回だけ xinntao/Real-ESRGAN v0.2.5.0 の macOS release zip を取得し、SHA-256 `e0ad05580abfeb25f8d8fb55aaf7bedf552c375b5b4d9bd3c8d59764d2cc333a` を照合して展開・chmodする。既定は `cache/createVideo/tools/realesrgan/`。`REALESRGAN_BIN` と `REALESRGAN_MODELS`（省略時はバイナリ横の models）で上書きする。macOS 以外は自動取得しない。モデルは `realesr-animevideov3-x2/x3/x4` の param/bin を用意する。マシン固有のパスは設定に保存しない。Vulkan/Metal が利用できる実行環境が必要。
 - `--enhance` は `libplacebo` フィルタ入りの ffmpeg（`ffmpeg-full`）と Vulkan ドライバが必要。macOS では `brew install molten-vk`（無いと `VK_ERROR_INCOMPATIBLE_DRIVER` で補正だけスキップされる）。シェーダは初回に bloc97/Anime4K の release zip（GLSL テキスト）を `cache/createVideo/tools/anime4k/glsl/` へ自動取得し、連結したプリセットを同所の `.presets/` に置く。
 - 高画質DLは音量正規化・音声尺合わせの前に映像ストリーム尺をトリム期待尺と比較する（ffprobe がある場合）。250ms を超えて短い、映像・音声の尺が読めない（映像が 0 フレームのまま yt-dlp が成功扱いにすると、ffmpeg-normalize が空の映像を落として音声だけのキャッシュになる）、yt-dlp が異常終了した（googlevideo が一時的に HTTP 403 を返す）ときは、途中ファイルを削除して一度だけ再 DL し、再び失敗したらキャッシュを削除して生成を停止する（どれも 2026-11 のガハハで発生）。yt-dlp の ffmpeg には取り込み（`download.js`）と同じ再接続と 20 秒の読み取りタイムアウト（`FFMPEG_INPUT_ARGS`、定義は `assets.js`）を渡し、1 回 15 分（`DOWNLOAD_TIMEOUT_MS`）で SIGINT で中断して取り直す（無いと googlevideo の無応答で ffmpeg が永久に固まる。ガハハで 6 時間止まった）。既存キャッシュの再利用時はこの DL 検査を行わない。
 - 高画質DLには yt-dlp が必要。`--source cache` の音量正規化には `ffmpeg-normalize` が必要（不在時は警告して生DLを使用）。映像は copy で高画質のまま、音声のみ正規化する。サムネイルは `cache/createVideo/thumbnails/` にキャッシュする。
@@ -186,6 +190,8 @@ PATH=/opt/homebrew/bin:$PATH npm run createVideo -- --config scripts/create-vide
 - `pick`（既定 `largest`）は `right` なら最大顔（面積）の高さの50%以上の候補から中心xが最も右の顔を選ぶ。Shortsプリセットは全クリップで演者が右側にいるため `right`。全体設定の `x/y`（既定null、0〜1）は顔未検出時の予備位置で、両方無ければ中央。Shortsは `x: 0.92 / y: 0.72`。Detroitの右端で顔が切れるクリップをstillで確認して採用した。`python` は既定 `python3`、`cascade` は既定null。cv2入りのPythonをPATHで選び、マシン固有のパスは設定に保存しない。
 - `target`（既定 `{x:0.5,y:0.45}`）は出力上の顔中心の目標位置（xは0〜1、yは0〜0.5）。倍率は **max(zoom下限, targetに顔を置いて枠が元映像内に収まる最小倍率, minFaceHeightに届く倍率)** を1〜`maxZoom`に制限する。`zoom`は既定1、`maxZoom`は既定3（ともに1〜3）、`minFaceHeight`は既定0（顔サイズによる追加ズーム無し）。顔未検出・手動位置では顔サイズ条件を使わない。Shortsは **target=(0.5,0.46)、maxZoom=1.8、minFaceHeight=0.26**。指定10クリップのstillで、前回より少し下・中央より上に顔が来ることを確認した。拡大上限1.8は維持する。
 - 上限で枠が収まらなければ横だけ元映像内にクランプし、縦は顔の目標高さを守る。`fill`（既定 `blur`、`blur | black`）で縦の不足を埋める。blurは元映像全体をcoverで敷き、1/4出力サイズでboxblurして少し暗くし、拡大した背景に前景をoverlayする。blackはpad。前景は枠と元映像の重なりだけをcropし、fps → restore → CNN upscale → ASS → whipの順。`reframeFilters` が本番・still（先頭trim付きの-vf）・QCで共有され、QCと補正無効時の前景拡大はLanczos。背景と前景のfpsも揃える。旧横動画のフィルタ順は変えない。
+- 公開用の前景拡大は `--enhance-backend realesrgan` で選ぶ。下書き・プレビュー向けのプリセット既定は Anime4K のまま。ESR は遅く、M3 Pro の事前実験で約2.4〜4.2fps。PNG は最大48枚の可変チャンクで処理し、前景サイズの可逆 H.264 中間動画にして直ちに削除する。2 GiB の一時ディスク予算から PNG と蓄積動画を見積もり、収まらなければフォールバックする。最終合成後は ESR 一時ディレクトリを消す（KEEP_WORKDIR 時も同じ）。PNG（RGB）から中間動画へ戻すときは `out_color_matrix=bt709:out_range=tv` で変換し、ESR の PNG に無い primaries / transfer は `setparams` でフレームに付ける（省くと BT.601 で変換されて紫・ピンクが明るくなり、タグの無いクリップと Anime4K のクリップの継ぎ目で QC のスキャンがフィルタを作り直して ebur128 が途中から測り直す）。龍のクリップ（14 秒・2.81 倍）で Anime4K 12 秒に対して 129 秒、still は 4.7 秒（2026-11-22 実測）。
+- 縦長のプリセット（`config-shorts*.json` と `config-sake.json`）の補正は `Restore_CNN_Soft_M` + `Upscale_Denoise_CNN_x2_M`（Anime4K 公式の Mode B の復元 + 拡大時のノイズ除去）。横の既定の `Restore_CNN_M` は、2〜3 倍に拡大する縦の前景では YouTube 圧縮のブロックや線まわりのノイズまで強調して輪郭がギザギザになるため。O3kaWzTJW_s のショート（83 秒）で作成時間は 111 → 105 秒と変わらず、同じ crf でファイルが 7% 小さくなった（2026-11-22）。
 - クリップJSONの `effects.reframe: false` で個別OFF、`{"x":0.8,"y":0.7,"zoom":1.2}` で手動焦点と倍率の下限を指定（全体OFFでも有効）。zoomのみなら検出を継承。reframe中は `effects.zoom` と `effects.avoidFace` / `telops.serif.avoidFace` を警告してスキップする。個別OFFのクリップは従来のscale+padへ戻る。
 - `output.split` は既定null。`{"by":"stream","minSec":10}` で、選択・除外・並び替え・limit 後のクリップ列を**連続する**同じ videoId の塊へ分け、合計尺が minSec 未満なら次の塊を足し、短い末尾だけ直前へ寄せる。尺は各 `endTime - startTime` の和で、OP/カード/ED は含まない。離れた位置で再登場する配信は別の塊。全体が短ければ1本になる。`targetSec` を足すと、塊を割らずに各パートの尺が targetSec に近くなる切り方（(尺 - targetSec)² の和が最小）を選び、minSec 未満のパートは作らない（前から詰める方式は余りが末尾の 1 本に溜まり、ガハハの 11 以降を 50 秒で分けると最後が 113 秒になった）。`config-shorts-gahaha-50s.json` はアップロード済みの 01〜10 のクリップを `select.exclude` で除き、残りを targetSec 50 で 25 本（44〜55 秒、末尾だけ 60 秒の塊を含むので 78 秒）にする。
 - `<name>-01.mp4`, `-02.mp4` …（1本だけでも `-01`）とし、render.json / youtube.txt / comment.txt / meta.json / QC も同じ連番名で各パートへ出す。自動名の基準日は選択全体の先頭で固定。`--out` のファイル名にも連番を挿入する。`--part N` は分割後の1始まり番号を選び、他パートを描画しない（split 無効・範囲外はエラー）。ffmpeg の解決は全パートを通じて1回。
@@ -224,6 +230,7 @@ npm run -s still -- --videoId gr9WJDYS_u0 --limit 3 --still opening     # OP（E
 ```
 
 - 本番と同じ `planClipRender → buildAss → subtitles` を通し、1 フレームだけ PNG に焼く。reframe は既定で設定どおり適用し、顔検出・crop・Anime4K 拡大も共有する。`--part N --still '#1'` はそのパートの先頭。part 指定無しの `#N` は選択全体の順番で、番号表示・トランジションは所属パート内の条件に揃える。`--print-ass` は従来どおり検出・動画フィルタを実行しない。
+- Real-ESRGAN の still も本番と同じ fps 列の後で対象の1枚だけを選び、同じ ESR・lanczos・可逆中間動画を通す。backend は設定と still のキャッシュキーに含める。start_time が0.0167秒のソースでは fps の初期 PTS を保持し、外部前景を `settb/setpts` で同じ時刻に置く。時刻・色の検証値は `docs/tasks/11-22-enhance-realesrgan.md` を参照。
 - 区切りカード（`card:<base>` / `card:#N`）と OP / ED（`opening` / `ending`）も同じ考え方で、`planCardRender` と `buildCardVideoGraph` を本番（`card.js`）と共有する。背景・サムネイル・ASS の入力は本番と同一で、音声グラフだけ外す。`endcaps.*.video` に完成動画が指定されていればその動画から抜く。サムネイルはキャッシュ済みのものだけを使い、未取得なら `thumbnail_missing` を出して背景だけで描く。
 - `-ss` は `-i` の後に置く。libass と zoom の PTS を本番フィルタチェーンと揃えるため。`-vf` 経路では `trim=start=<t-0.5 秒を 1/fps に切り下げ>` を本番チェーンの前に置き、それより前のフレームはデコードだけで捨てる（pts は保たれるので PNG は全フレーム処理と md5 一致。zoom punch の `filter_complex` は `setpts=PTS-STARTPTS` があるため前置しない）。
 - 既定では zoom・顔回避は OFF で、テロップ位置は不変。`--zoom` `--avoid-face` で opt-in でき、顔検出が走ると +2〜3 秒ほど掛かる。
@@ -262,7 +269,7 @@ npm run createVideo -- --videoId xxx --qc   # 生成前 L0 + 生成後 L1
 - 区切りカード・OP・ED は静止画背景で無音なため、manifest がある場合はフリーズ・無音・音量差の検査をクリップ区間だけに限定する。
 - `reframe` は枠（はみ出し込みのframe）・重なりのcrop・元寸法・焦点の出所（face/manual/config/center）・顔高さ比faceHeight・pick・target・zoom・zoomReason（min/center/face size/cap）・zoomNeeded・fill（未使用null）・前景の出力矩形・fallbackを各セグメントに残す。顔未検出は `reframe_face_fallback` warn、余白使用は `reframe_fill` info。pHashは共有のreframeFiltersで同じ構図を再現する。serifRangeがある新構図では範囲下端＋2.5%より下（最小25%）〜75%を比較し、上のセリフと下のタイトルを避ける。比較余地が5%未満ならinfoでskipする。旧構図の範囲は維持する。space-linesのテロップにはlineSizes/lineRectsも残す。
 - `camera` は縦横比・キーフレーム・元寸法・backend・fallback を各セグメントに残す。libplacebo が使えず sendcmd + Lanczos で切り出したクリップは `camera_fallback` warn。
-- `effects.enhance` を設定したのに libplacebo 不可やシェーダ欠落で補正なしになったクリップは `enhance_fallback` を warn にする。manifest のセグメントに `enhance`（`applied` / `restore` / `upscale` / `from`、または `fallback` と `reason`）が残る。
+- `effects.enhance` を設定したのに libplacebo 不可やシェーダ欠落で補正なしになったクリップは `enhance_fallback` を warn にする。manifest のセグメントに `enhance`（`applied` / `backend` / `restore` / `upscale` / `from`、ESR は `model/scale/frames/esrMs`、フォールバック時は `fallback/reason`）が残る。
 - テロップの衝突は重なり面積比（既定 0.2）で判定する。文字矩形の幅は `charWidth` 推定で実測より広く出るため、端が触れただけでは error にしない。
 
 注意:
@@ -274,14 +281,17 @@ npm run createVideo -- --videoId xxx --qc   # 生成前 L0 + 生成後 L1
 
 ## YouTube アップロード
 
-createVideo の mp4 と付随ファイルを非公開で上げ、サムネイルとコメントまで投稿する。公開への切り替えは Studio で手作業。
+createVideo の mp4 と付随ファイルを非公開で上げ、サムネイルとコメントまで投稿する。公開への切り替えは Studio で手作業か、`--publish-start` で公開予約する。
 
 ```
 npm run upload -- --login                    # 初回の OAuth 認可（macOS のブラウザで開く）
 npm run upload -- --video 'output/shorts/*.mp4' --dry-run
 npm run upload -- --video output/0_reviewed/example.mp4
 npm run upload -- --video output/0_reviewed/example.mp4 --retry-video
+npm run upload -- --video a.mp4 --video b.mp4 --publish-start 2026-11-22T18:00+09:00 [--publish-interval-hours 24]
 ```
+
+- `--publish-start`（タイムゾーン付きの日時だけ受ける）で公開予約する。`--video` の順に開始日時から `--publish-interval-hours`（既定 24）ずつずらした日時を `status.publishAt` に付けて送る。非公開のまま予約され、その時刻に YouTube が公開する。10 分より先でない日時は事前検査で error。upload.json に `publishAt` が残り、同じ一覧で再実行すれば各動画の日時は変わらない（glob は名前順なので、順番を決めたいときは `--video` を並べる）。`--source-playlist` とは併用できない。権利の最終確認などは予約の時刻までに Studio で済ませる。
 
 - 実装は `scripts/youtube-upload/`。認証情報は `.env.local` の `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` / `YOUTUBE_CHANNEL_ID`。優先順位はプロセス環境変数 > `.env.local` > `.env`。`VITE_` を付けない。Google Cloud でデスクトップアプリ用 OAuth クライアントを作り、同意画面を本番にして使う。
 - `--login` は 127.0.0.1 の空きポートで OAuth（PKCE、offline、consent）を受け、認可されたチャンネルを表示する。設定済み ID と違えば token を保存しない。token 行と、未設定時のチャンネル行だけを書き換える。認証情報は端末に出さない。
@@ -376,6 +386,15 @@ http://localhost:5173/mone-button/crop.html?clip=<base>&at=1.5&aspect=9:16
 - 切り抜きは正方形で切られているので、白フチは画像の矩形の内側だけに描く（切り口に白い線を出さない）。
 
 詳細・判断・検証残件は docs/tasks/11-02-thumbnail.md を参照。
+
+## あいさつバトル（battle.html、本番は未公開）
+
+カテゴリ「あいさつ」の 2 本を聞き比べて新しい配信を当てる 1 人用のゲーム。出題・採点は `src/battle/game.js`（テストは `scripts/battle/game.test.js`）。仕様は docs/feature/0014-aisatsu-battle.md。
+
+- 本番公開は保留している。`vite.config.ts` の build 入力に `battle.html` を入れず、メインのヘッダーのリンクも `import.meta.env.DEV` のときだけ出す。dev サーバでは `/mone-button/battle.html` で遊べる。公開するときは両方を戻す。
+- 画面の確認は `npm run shots -- --page battle --seed 42`。
+
+詳細は docs/tasks/11-27-aisatsu-battle-solo.md を参照。
 
 ## 音MAD の素材出力（otomad）
 

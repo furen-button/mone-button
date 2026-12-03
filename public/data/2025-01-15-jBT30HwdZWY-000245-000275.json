@@ -1,0 +1,37 @@
+{
+  "videoId": "jBT30HwdZWY",
+  "serif": "マリオなんちゃら委員会が うちにやってきて キノコの国に 連れてかれちゃうのかな",
+  "ruby": "まりおなんちゃらいいんかいがうちにやってきてきのこのくににつれてかれちゃうのかな",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=jBT30HwdZWY&t=249s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関がね」「然るべき機関に連れて行かれるよ」「然るべき機関来ちゃうか」「然るべき機関」「あ～然るべき機関はほっといてくれないか～」 @0:04:25",
+  "liveChat": {
+    "message": "然るべき機関がね",
+    "at": 265,
+    "streamStartedAt": "2025-01-15T12:00:43+09:00"
+  },
+  "trimming": {
+    "startTime": 249.82,
+    "endTime": 261.75,
+    "duration": 11.93,
+    "original": {
+      "startTime": 245,
+      "endTime": 275,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "jBT30HwdZWY",
+      "title": "【スーパーマリオブラザーズ３】完全初見🔰たぬきのマリオがいるんだよね！！😤【にじさんじ/梢桃音】",
+      "duration": 9737,
+      "thumbnail": "https://i.ytimg.com/vi/jBT30HwdZWY/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250115",
+      "viewCount": 31640,
+      "url": "https://www.youtube.com/watch?v=jBT30HwdZWY"
+    }
+  }
+}

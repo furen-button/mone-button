@@ -1,0 +1,37 @@
+{
+  "videoId": "1ucTRPes3r8",
+  "serif": "ヘッドハンティングって何？ 頭だけ持ってかれんの私 戦国時代？",
+  "ruby": "へっどはんてぃんぐってなにあたまだけもってかれんのわたしせんごくじだい",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=1ucTRPes3r8&t=14744s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関だ」「然るべき機関の人って事では？」 @4:06:03",
+  "liveChat": {
+    "message": "然るべき機関だ",
+    "at": 14763,
+    "streamStartedAt": "2024-11-24T10:00:23+09:00"
+  },
+  "trimming": {
+    "startTime": 14744.479427466864,
+    "endTime": 14754.678709499263,
+    "duration": 10.199282032400589,
+    "original": {
+      "startTime": 14743,
+      "endTime": 14773,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "1ucTRPes3r8",
+      "title": "【ポケモンSV#5】朝からぽやっとポケモン！まずは次のスター団のアジトに行こ！！【にじさんじ/梢桃音】",
+      "duration": 22228,
+      "thumbnail": "https://i.ytimg.com/vi/1ucTRPes3r8/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241124",
+      "viewCount": 32987,
+      "url": "https://www.youtube.com/watch?v=1ucTRPes3r8"
+    }
+  }
+}

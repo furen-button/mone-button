@@ -82,7 +82,7 @@ describe('loadConfig', () => {
   });
 
   it('effects.enhance の backend とシェーダ名を検証する', () => {
-    const badBackend = writeTempConfig({ effects: { enhance: { backend: 'realesrgan' } } });
+    const badBackend = writeTempConfig({ effects: { enhance: { backend: 'invalid' } } });
     assert.throws(() => loadConfig(['--config', badBackend, '--videoId', 'abc123']), /effects\.enhance\.backend/u);
     const badName = writeTempConfig({ effects: { enhance: { restore: 'Restore CNN M; rm -rf' } } });
     assert.throws(() => loadConfig(['--config', badName, '--videoId', 'abc123']), /effects\.enhance\.restore/u);
@@ -145,5 +145,25 @@ describe('camera の設定', () => {
     assert.equal(loadConfig(['--config', file]).effects.camera.enabled, true);
     assert.equal(loadConfig(['--config', file, '--no-camera']).effects.camera.enabled, false);
     assert.throws(() => loadConfig(['--config', writeTempConfig({ effects: { camera: { enabled: 'bad' } } })]), /camera/u);
+  });
+});
+
+describe('Real-ESRGAN 設定', () => {
+  it('既定値・CLI 上書き・不正オプションを検証する', () => {
+    const config = writeTempConfig({ effects: { enhance: { enabled: true } } });
+    const load = (...extra) => loadConfig(['--config', config, '--videoId', 'abc123', ...extra]);
+    assert.deepEqual(load().effects.enhance.realesrgan, { model: 'realesr-animevideov3', scale: 'auto', tile: 0 });
+    assert.equal(load('--enhance-backend', 'realesrgan', '--no-zoom').effects.enhance.backend, 'realesrgan');
+    assert.equal(load('--enhance-backend', 'realesrgan', '--no-enhance').effects.enhance.enabled, false);
+    assert.throws(() => load('--enhance-backend'), /backend/u);
+    for (const realesrgan of [{ scale: 1 }, { scale: '5' }, { scale: 'x4' }, { scale: 4.5 }, { tile: 1 }, { tile: -1 }, { model: '../unsafe' }]) {
+      const invalid = writeTempConfig({ effects: { enhance: { realesrgan } } });
+      assert.throws(() => loadConfig(['--config', invalid, '--videoId', 'abc123']), /effects.enhance.realesrgan/u);
+    }
+    // 設定エディタの選択欄は文字列で保存するので、数字の文字列も数値も受ける。
+    for (const scale of ['auto', '2', '3', '4', 2, 3, 4]) {
+      const valid = writeTempConfig({ effects: { enhance: { realesrgan: { scale } } } });
+      assert.equal(loadConfig(['--config', valid, '--videoId', 'abc123']).effects.enhance.realesrgan.scale, scale);
+    }
   });
 });

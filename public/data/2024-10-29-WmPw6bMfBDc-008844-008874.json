@@ -1,0 +1,37 @@
+{
+  "videoId": "WmPw6bMfBDc",
+  "serif": "あの中に入ってる間 宇宙人にさらわれて 脳みそに変なチップを 入れられてしまいました",
+  "ruby": "あのなかにはいってるまうちゅうじんにさらわれてのうみそにへんなちっぷをいれられてしまいました",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=WmPw6bMfBDc&t=8848s",
+  "memo": "yt-comment-archiver: ライブチャット「また然るべき機関か？」「しかるべき機関に監視されてるかもしれないしね」 @2:27:44",
+  "liveChat": {
+    "message": "また然るべき機関か？",
+    "at": 8864,
+    "streamStartedAt": "2024-10-29T12:00:12+09:00"
+  },
+  "trimming": {
+    "startTime": 8848.501794918999,
+    "endTime": 8865.639129234169,
+    "duration": 17.13733431516937,
+    "original": {
+      "startTime": 8844,
+      "endTime": 8874,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "WmPw6bMfBDc",
+      "title": "【あつまれどうぶつの森#12】家の家具×３件分の家具作り終わるまで終われないあつ森🏝️【にじさんじ/梢桃音】",
+      "duration": 14264,
+      "thumbnail": "https://i.ytimg.com/vi/WmPw6bMfBDc/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241029",
+      "viewCount": 11915,
+      "url": "https://www.youtube.com/watch?v=WmPw6bMfBDc"
+    }
+  }
+}

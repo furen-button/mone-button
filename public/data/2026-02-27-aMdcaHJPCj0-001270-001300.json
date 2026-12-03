@@ -1,0 +1,37 @@
+{
+  "videoId": "aMdcaHJPCj0",
+  "serif": "こんな時間に誰だろう？ どちら様ですか？",
+  "ruby": "こんなじかんにだれだろうどちらさまですか",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=aMdcaHJPCj0&t=1261s",
+  "memo": "yt-comment-archiver: ライブチャット「しかるべき機関だ！」「然るべき機関か！？！？！」「然るべき機関が来たか」 @0:21:30",
+  "liveChat": {
+    "message": "しかるべき機関だ！",
+    "at": 1290,
+    "streamStartedAt": "2026-02-27T20:59:28+09:00"
+  },
+  "trimming": {
+    "startTime": 1261.54,
+    "endTime": 1271.5637338917525,
+    "duration": 10.023733891752578,
+    "original": {
+      "startTime": 1270,
+      "endTime": 1300,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "aMdcaHJPCj0",
+      "title": "#梢桃音3D お披露目 - 魔法のお守り-  『 にじさんじ / 梢桃音 』",
+      "duration": 3562,
+      "thumbnail": "https://i.ytimg.com/vi/aMdcaHJPCj0/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260227",
+      "viewCount": 449921,
+      "url": "https://www.youtube.com/watch?v=aMdcaHJPCj0"
+    }
+  }
+}

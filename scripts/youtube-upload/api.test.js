@@ -193,3 +193,14 @@ test('failures は直近 10 件だけ残す', async (t) => {
   }
   assert.equal(readRecord(f.plan.videoPath).failures.length, 10);
 });
+
+test('公開予約の日時を private のまま videos.insert に渡し、upload.json に残す', async (t) => {
+  const f = fixture(t);
+  const status = { ...f.plan.requestBody.status, publishAt: '2099-01-01T09:00:00Z' };
+  const plan = { ...f.plan, requestBody: { ...f.plan.requestBody, status } };
+  const record = await uploadPlan(plan, { client: f.client, ...options, noThumbnail: true, noComment: true });
+  assert.equal(f.calls[1].args.requestBody.status.publishAt, '2099-01-01T09:00:00Z');
+  assert.equal(f.calls[1].args.requestBody.status.privacyStatus, 'private');
+  assert.equal(record.publishAt, '2099-01-01T09:00:00Z');
+  assert.equal(readRecord(plan.videoPath).publishAt, '2099-01-01T09:00:00Z');
+});

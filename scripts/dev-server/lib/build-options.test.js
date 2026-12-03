@@ -35,3 +35,9 @@ describe('qcArgv', () => {
     assert.throws(() => qcArgv('config.json', '../x'), /video/u);
   });
 });
+
+it('enhanceBackend を allowlist で検証して CLI に渡す', () => {
+  assert.ok(buildArgv('config-shorts.json', { enhanceBackend: 'realesrgan' }).includes('--enhance-backend'));
+  assert.ok(buildArgv('config-shorts.json', { enhanceBackend: 'anime4k' }).includes('anime4k'));
+  assert.throws(() => buildArgv('config-shorts.json', { enhanceBackend: 'invalid' }), /enhanceBackend/u);
+});

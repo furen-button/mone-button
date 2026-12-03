@@ -1,0 +1,37 @@
+{
+  "videoId": "akyRMr_TqNw",
+  "serif": "私が立派すぎて 然るべき機関に連れてかれちゃう",
+  "ruby": "わたしがりっぱすぎてしかるべききかんにつれてかれちゃう",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=akyRMr_TqNw&t=5249s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関来ないかなぁ」「然るべき機関まんじゅうよろしくね〜」「然るべき機関さん待って下さい！？」 @1:27:45",
+  "liveChat": {
+    "message": "然るべき機関来ないかなぁ",
+    "at": 5265,
+    "streamStartedAt": "2024-11-03T22:59:46+09:00"
+  },
+  "trimming": {
+    "startTime": 5249.033735272459,
+    "endTime": 5268.91315353461,
+    "duration": 19.87941826215022,
+    "original": {
+      "startTime": 5245,
+      "endTime": 5275,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "akyRMr_TqNw",
+      "title": "【縦型雑談】おやすみ前にお話ししよ🌙【にじさんじ/梢桃音】",
+      "duration": 13174,
+      "thumbnail": "https://i.ytimg.com/vi/akyRMr_TqNw/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241103",
+      "viewCount": 18378,
+      "url": "https://www.youtube.com/watch?v=akyRMr_TqNw"
+    }
+  }
+}

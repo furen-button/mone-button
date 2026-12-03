@@ -1,8 +1,23 @@
 export const MAX_RUN_UNITS: number
 export const IMPORT_WINDOW_SECONDS: number
 
-export type ClipIssueKind = 'video' | 'trim' | 'ruby' | 'serif'
-export type AcknowledgeableIssueKind = Exclude<ClipIssueKind, 'video'>
+export type ClipIssueKind = 'video' | 'auto' | 'trim' | 'ruby' | 'serif'
+export type AcknowledgeableIssueKind = 'trim' | 'ruby' | 'serif'
+
+// AI の自動修正が未レビューである印。人が承認して保存するとキーごと削除する。
+export type ClipAutoEdit = {
+  by: string
+  at: string
+  changes: Array<'trim' | 'serif' | 'ruby' | 'categories'>
+  before?: {
+    serif?: string
+    ruby?: string
+    categories?: string[]
+    trimming?: { startTime: number; endTime: number; duration: number }
+  }
+  transcript?: string
+  note?: string
+}
 
 export const ISSUE_KINDS: readonly ClipIssueKind[]
 export const ISSUE_LABELS: Readonly<Record<ClipIssueKind, string>>
@@ -49,5 +64,7 @@ export function toFullwidthPunctuation(serif: string): string
 export function findInvalidRubyChars(ruby: string): string[]
 export function isUntrimmedImportWindow(data: unknown): boolean
 export function normalizeReview(review: unknown, data: unknown): ClipReview | undefined
+export function autoEditValidationError(value: unknown): string | undefined
+export function normalizeAutoEdit(value: unknown): ClipAutoEdit | undefined
 export function reviewClip(data: unknown, options?: { hasVideo?: boolean }): ClipReviewResult
 export function summarizeReviews(reviews: Iterable<ClipReviewResult>): ReviewSummary

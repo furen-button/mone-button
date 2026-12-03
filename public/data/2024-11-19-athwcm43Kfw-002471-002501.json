@@ -1,0 +1,37 @@
+{
+  "videoId": "athwcm43Kfw",
+  "serif": "どうしよう私 ポケモン愛護団体に 訴えられるかもしれない",
+  "ruby": "どうしようわたしぽけもんあいごだんたいにうったえられるかもしれない",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=athwcm43Kfw&t=2476s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関が来ちゃう」「しかるべき機関にぶちこむね」 @0:41:31",
+  "liveChat": {
+    "message": "然るべき機関が来ちゃう",
+    "at": 2491,
+    "streamStartedAt": "2024-11-19T17:00:17+09:00"
+  },
+  "trimming": {
+    "startTime": 2476.7534057437406,
+    "endTime": 2482.6239330625613,
+    "duration": 5.87052731882057,
+    "original": {
+      "startTime": 2471,
+      "endTime": 2501,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "athwcm43Kfw",
+      "title": "【ポケモンSV#２】ディグダのドーナツ食べてから(現実)授業を受けるよ(ゲーム)【にじさんじ/梢桃音】",
+      "duration": 16507,
+      "thumbnail": "https://i.ytimg.com/vi/athwcm43Kfw/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241119",
+      "viewCount": 39652,
+      "url": "https://www.youtube.com/watch?v=athwcm43Kfw"
+    }
+  }
+}

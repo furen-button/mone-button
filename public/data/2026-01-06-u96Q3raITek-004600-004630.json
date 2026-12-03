@@ -1,0 +1,37 @@
+{
+  "videoId": "u96Q3raITek",
+  "serif": "然るべき機関に 連れて行かれてしまいます",
+  "ruby": "しかるべききかんにつれていかれてしまいます",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=u96Q3raITek&t=4591s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関www」「然るべき機関…動物園かな」 @1:17:00",
+  "liveChat": {
+    "message": "然るべき機関www",
+    "at": 4620,
+    "streamStartedAt": "2026-01-06T18:30:40+09:00"
+  },
+  "trimming": {
+    "startTime": 4591.535522827688,
+    "endTime": 4606.099999999999,
+    "duration": 14.564477172312225,
+    "original": {
+      "startTime": 4600,
+      "endTime": 4630,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "u96Q3raITek",
+      "title": "【スイカゲームぷらねっと】スイカゲーム最新作🍉いっぱいスイカ作る！！！【にじさんじ/梢桃音】",
+      "duration": 13014,
+      "thumbnail": "https://i.ytimg.com/vi/u96Q3raITek/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260106",
+      "viewCount": 15315,
+      "url": "https://www.youtube.com/watch?v=u96Q3raITek"
+    }
+  }
+}

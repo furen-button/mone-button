@@ -1,0 +1,37 @@
+{
+  "videoId": "jBT30HwdZWY",
+  "serif": "天才かも 然るべき機関が 来るかもしれない",
+  "ruby": "てんさいかもしかるべききかんがくるかもしれない",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=jBT30HwdZWY&t=806s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関多すぎるｗ」「これはしかるべき機関が黙ってない」「然るべき機関暇なのかな」「然るべき機関にスロットの目押しだけずっとする仕事させられrちゃうかも」 @0:13:45",
+  "liveChat": {
+    "message": "然るべき機関多すぎるｗ",
+    "at": 825,
+    "streamStartedAt": "2025-01-15T12:00:43+09:00"
+  },
+  "trimming": {
+    "startTime": 806.04,
+    "endTime": 817.35,
+    "duration": 11.309999999999999,
+    "original": {
+      "startTime": 805,
+      "endTime": 835,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "jBT30HwdZWY",
+      "title": "【スーパーマリオブラザーズ３】完全初見🔰たぬきのマリオがいるんだよね！！😤【にじさんじ/梢桃音】",
+      "duration": 9737,
+      "thumbnail": "https://i.ytimg.com/vi/jBT30HwdZWY/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250115",
+      "viewCount": 31640,
+      "url": "https://www.youtube.com/watch?v=jBT30HwdZWY"
+    }
+  }
+}

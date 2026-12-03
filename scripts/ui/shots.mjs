@@ -22,7 +22,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const EDITOR_PATH = '/mone-button/editor.html';
 const CROP_PATH = '/mone-button/crop.html';
 const THUMB_PATH = '/mone-button/thumb.html';
-const PAGES = ['editor', 'crop', 'thumb'];
+const PAGES = ['editor', 'crop', 'thumb', 'battle'];
 const TABS = ['clips', 'preview', 'settings', 'build', 'summary'];
 const CHROME_CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -47,6 +47,7 @@ function parseArgs(argv) {
     serverTimeoutMs: 90000,
     kind: null,
     page: 'editor',
+    seed: null,
     base: null,
     templates: ['kirinuki-left-title'],
     clip: null,
@@ -78,6 +79,8 @@ function parseArgs(argv) {
       options.kind = next();
     } else if (arg === '--page') {
       options.page = next();
+    } else if (arg === '--seed') {
+      options.seed = next();
     } else if (arg === '--base') {
       options.base = next();
     } else if (arg === '--template') {
@@ -125,7 +128,8 @@ function usage() {
   --width/--height    ビューポート（既定 1600x1000。既定はページ全体を撮る）
   --viewport          ページ全体ではなくビューポートだけ撮る
   --kind <k>          プレビュー対象（clip / card / opening / ending）
-  --page <p>          editor（既定）/ crop（切り出し）/ thumb（サムネイル）
+  --page <p>          editor（既定）/ crop（切り出し）/ thumb（サムネイル）/ battle（あいさつバトル）
+  --seed <number>     battle: 出題の種
   --base <name>       thumb: 動画の出力名
   --template <a,b,c>  thumb: テンプレートをまとめて撮る
   --clip <base>       crop: public/data のクリップを開く
@@ -201,6 +205,10 @@ function isSerious(message) {
 
 // 撮る画面の一覧。editor はタブごと、crop は 1 枚、thumb はテンプレートごと。
 function shotTargets(options, presetBase) {
+  if (options.page === 'battle') {
+    const query = options.seed === null ? '' : `?seed=${encodeURIComponent(options.seed)}`;
+    return [{ tab: 'battle', out: path.join(options.out, 'battle.png'), url: `${options.baseUrl}/mone-button/battle.html${query}` }];
+  }
   if (options.page === 'thumb') {
     return options.templates.map((template) => {
       const query = new URLSearchParams({ template });

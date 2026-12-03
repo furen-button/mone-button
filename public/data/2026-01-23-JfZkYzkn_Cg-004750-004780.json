@@ -1,0 +1,37 @@
+{
+  "videoId": "JfZkYzkn_Cg",
+  "serif": "人類が共通で見させられてる夢が 宇宙なんじゃないかって",
+  "ruby": "じんるいがきょうつうでみさせられてるゆめがうちゅうなんじゃないかって",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=JfZkYzkn_Cg&t=4754s",
+  "memo": "yt-comment-archiver: ライブチャット「それ以上は然るべき機関に消されるぞ」「そんなこと言ってると然るべき機関が来るよ」 @1:19:30",
+  "liveChat": {
+    "message": "それ以上は然るべき機関に消されるぞ",
+    "at": 4770,
+    "streamStartedAt": "2026-01-23T12:00:34+09:00"
+  },
+  "trimming": {
+    "startTime": 4754.409254418262,
+    "endTime": 4771.360000000001,
+    "duration": 16.950745581737852,
+    "original": {
+      "startTime": 4750,
+      "endTime": 4780,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "JfZkYzkn_Cg",
+      "title": "【 Minecraft 】まったり村回りを整備しよう🌳⛏️【にじさんじ/梢桃音】",
+      "duration": 10778,
+      "thumbnail": "https://i.ytimg.com/vi/JfZkYzkn_Cg/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260123",
+      "viewCount": 13908,
+      "url": "https://www.youtube.com/watch?v=JfZkYzkn_Cg"
+    }
+  }
+}

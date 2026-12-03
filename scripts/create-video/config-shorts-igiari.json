@@ -149,8 +149,8 @@
     },
     "enhance": {
       "enabled": true,
-      "restore": "Restore_CNN_M",
-      "upscale": "Upscale_CNN_x2_M",
+      "restore": "Restore_CNN_Soft_M",
+      "upscale": "Upscale_Denoise_CNN_x2_M",
       "minSourceHeight": 720,
       "required": false
     },

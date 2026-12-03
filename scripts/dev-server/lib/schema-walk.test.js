@@ -56,6 +56,11 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('upload.containsSyntheticMedia'), 'boolean');
     assert.equal(fields.get('summary.maxBytes'), 'number');
     assert.equal(fields.get('effects.camera.enabled'), 'boolean');
+    assert.equal(fields.get('effects.enhance.backend'), 'enum');
+    assert.equal(fields.get('effects.enhance.realesrgan'), 'object');
+    assert.equal(fields.get('effects.enhance.realesrgan.model'), 'enum');
+    assert.equal(fields.get('effects.enhance.realesrgan.scale'), 'enum');
+    assert.equal(fields.get('effects.enhance.realesrgan.tile'), 'number');
     assert.equal(fields.get('effects.reframe'), 'object');
     assert.equal(fields.get('effects.reframe.frames'), 'number');
     assert.equal(fields.get('effects.reframe.pick'), 'enum');

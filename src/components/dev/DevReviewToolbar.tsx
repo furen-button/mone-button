@@ -12,6 +12,7 @@ import type { ClipIssueKind, ReviewSummary } from '../../../scripts/dev-server/l
 
 const KIND_TITLES: Record<ClipIssueKind, string> = {
   video: 'public/videos に mp4 が無い（npm run download で取得）',
+  auto: 'AI が自動で直したクリップ。動画と serif を確認して編集モーダルで承認',
   trim: 'trimming.original が無く、取り込み時の 30 秒の窓のまま',
   ruby: 'ruby にひらがな・長音・数字・英字以外の文字がある、または空',
   serif: 'serif に半角スペース無しで 15 字を超える区間がある',

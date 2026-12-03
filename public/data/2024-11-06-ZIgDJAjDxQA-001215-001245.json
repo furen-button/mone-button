@@ -1,0 +1,37 @@
+{
+  "videoId": "ZIgDJAjDxQA",
+  "serif": "天才いるぞコメント欄に これこそ然るべき機関だよ",
+  "ruby": "てんさいいるぞこめんとらんにこれこそしかるべききかんだよ",
+  "categories": [
+    "然るべき機関"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=ZIgDJAjDxQA&t=1202s",
+  "memo": "yt-comment-archiver: ライブチャット「然るべき機関やっぱりぽやい」「もねちの世界には何種類の然るべき機関があるんだろう」 @0:20:35",
+  "liveChat": {
+    "message": "然るべき機関やっぱりぽやい",
+    "at": 1235,
+    "streamStartedAt": "2024-11-06T09:00:26+09:00"
+  },
+  "trimming": {
+    "startTime": 1202.424751472754,
+    "endTime": 1218.0520526509572,
+    "duration": 15.627301178203243,
+    "original": {
+      "startTime": 1215,
+      "endTime": 1245,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "ZIgDJAjDxQA",
+      "title": "【朝ごはん雑談】みんなの最強の朝ごはん教えてよ🍚🍳【にじさんじ/梢桃音】",
+      "duration": 4656,
+      "thumbnail": "https://i.ytimg.com/vi/ZIgDJAjDxQA/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241106",
+      "viewCount": 8335,
+      "url": "https://www.youtube.com/watch?v=ZIgDJAjDxQA"
+    }
+  }
+}
