@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alignCharacters, estimateSerifTiming, snapToSpeech, speechRegions, whisperTokens } from './serif-align.js';
+import { alignCharacters, estimateSerifTiming, snapFirstToSpeech, snapToSpeech, speechRegions, whisperTokens } from './serif-align.js';
 import { shouldEstimate, wavSamples } from './serif-timing.js';
 import { validateSerifTiming } from './serif-chunks.js';
 
@@ -22,8 +22,19 @@ test('トークン内按分と発話先頭への寄せ、発話の終端を保�
   assert.equal(validateSerifTiming('あい うえ', result, 4), true);
   const divided = await estimate({ tokens: [{ text: 'あいうえ', start: 1, end: 3 }], regions: [] });
   assert.deepEqual(divided.cues.map(({ start, end }) => [start, end]), [[1, 2], [2, 3]]);
-  assert.equal(snapToSpeech(1, [{ start: 1.36 }]), 1);
+  assert.equal(snapToSpeech(1, [{ start: 1.9 }]), 1);
+  assert.equal(snapToSpeech(1, [{ start: 1.7 }]), 1.7);
   assert.equal(snapToSpeech(1, [{ start: 0.66 }, { start: 1.1 }]), 1.1);
+  // 前のかたまりの発話の始まり（after より前）は、近くても候補にしない。
+  assert.equal(snapToSpeech(15.71, [{ start: 15.1 }, { start: 16.4 }], { after: 15.4 }), 16.4);
+});
+
+test('最初のかたまりは発話区間の途中なら区間の始まりへ戻し、遠ければ通常の寄せにする', () => {
+  // 「天才！」×5 を DP が 2 回目以降へ寄せて 1.12 秒になった例。区間 0.02〜1.5 の始まりへ戻す。
+  assert.equal(snapFirstToSpeech(1.12, [{ start: 0.02, end: 1.5 }, { start: 1.64, end: 2.32 }]), 0.02);
+  // 前の区間の始まりが 1.2 秒より遠ければ戻さず、±0.8 秒の通常の寄せも届かなければそのまま。
+  assert.equal(snapFirstToSpeech(2, [{ start: 0.3, end: 2.1 }, { start: 2.92, end: 3.7 }]), 2);
+  assert.equal(snapFirstToSpeech(0.5, [{ start: 0.9, end: 2 }]), 0.9);
 });
 
 test('対応率 0.5 未満なら発話区間の合計長を按分する（無音を除く）', async () => {

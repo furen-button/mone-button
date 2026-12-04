@@ -67,9 +67,23 @@ export function alignCharacters(expected, actual) {
   return matches;
 }
 
-export function snapToSpeech(start, regions, radius = 0.35) {
-  const nearest = regions.reduce((best, region) => Math.abs(region.start - start) < Math.abs(best - start) ? region.start : best, Infinity);
+// whisper のトークン時刻は 0.5〜0.8 秒ずれることがある。かたまりの境目（半角空白）は話の間と重なることが多いので、
+// ±radius 以内でいちばん近い発話の始まりへ寄せる（然るべき機関の数本で、0.35 秒では届かないずれが 0.7〜0.8 秒あった）。
+// after より前の始まり（前のかたまりの発話）へは寄せない。寄せると前のかたまりが minCueSec だけで消える。
+export function snapToSpeech(start, regions, { radius = 0.8, after = -Infinity } = {}) {
+  const nearest = regions.filter((region) => region.start >= after)
+    .reduce((best, region) => Math.abs(region.start - start) < Math.abs(best - start) ? region.start : best, Infinity);
   return Math.abs(nearest - start) <= radius ? nearest : start;
+}
+
+// 最初のかたまりは、DP が先頭の言い直しや繰り返しを飛ばして後ろへずれやすい（「天才！」×5 が 1.1 秒遅れた）。
+// 推定がある発話区間の途中にあれば、radius 以内に限ってその区間の始まりへ戻す。無ければ通常の寄せと同じ。
+export function snapFirstToSpeech(start, regions, radius = 1.2) {
+  const region = regions.filter((item) => item.start <= start).at(-1);
+  if (region && start - region.start <= radius) {
+    return region.start;
+  }
+  return snapToSpeech(start, regions);
 }
 
 function speechPosition(regions, fraction, isEnd = false) {
@@ -125,7 +139,7 @@ export async function estimateSerifTiming({ serif, tokens, regions, duration, mi
     }
     let start = method === 'align' && mapped.length ? mapped[0].start : speechPosition(intervals, offset / expected.length);
     let end = method === 'align' && mapped.length ? mapped.at(-1).end : speechPosition(intervals, (offset + length) / expected.length, true);
-    start = snapToSpeech(start, speech);
+    start = index === 0 ? snapFirstToSpeech(start, speech) : snapToSpeech(start, speech, { after: previous + minCueSec });
     const maxStart = latest - (chunks.length - 1 - index) * minCueSec;
     start = Math.max(previous + minCueSec, Math.min(maxStart, Math.max(0, start)));
     // 小数の丸めで下限間隔を割らないよう、保存はマイクロ秒へ揃える。
