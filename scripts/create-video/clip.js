@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { cacheRoot, downloadHighQuality, videosDir } from './assets.js';
+import { planSerifTiming } from './serif-chunks.js';
 import {
   buildAss,
   fitSingleLineTitle,
@@ -92,6 +93,7 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
     reframe: plan.reframe,
     camera: plan.camera,
     serifRange: plan.serifRange,
+    serifTiming: plan.serifTiming,
     avoid: plan.avoid,
     enhance: plan.enhance,
     transition: describeTransition(plan.transition),
@@ -165,6 +167,10 @@ export async function planClipRender({
   const serifOverrides = avoid?.applied ? { marginL: avoid.marginL, marginR: avoid.marginR } : null;
   const serifRange = planSerifRange({ config, reframe, size });
   const elements = buildClipElements({ clip, index, total, config, size, titleOverride, serifOverrides, serifRange });
+  const serifTiming = clipSerifTiming(clip, config);
+  if (serifTiming.reason === 'layout') {
+    log(`⚠️ serifTiming: ${clip.base} の space-lines は対象外です。`);
+  }
   const ass = buildAss(elements, { width: size.width, height: size.height, font: config.font });
 
   const upscale = enhance?.applied && enhance.upscalePreset ? upscaleFilter(enhance, size) : null;
@@ -206,6 +212,7 @@ export async function planClipRender({
       avoid,
       serifOverrides,
       serifRange,
+      serifTiming,
       elements,
       ass,
       transition: transitionPlan,
@@ -232,6 +239,7 @@ export async function planClipRender({
     avoid,
     serifOverrides,
     serifRange,
+    serifTiming,
     elements,
     ass,
     transition: transitionPlan,
@@ -406,7 +414,7 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
   }));
   const serifAlign = config.telops.serif.alignOverrides?.[clip.base];
-  elements.push(makeTextElement({
+  const serifArgs = {
     name: 'serif',
     text: clip.data.serif || '',
     // クリップごとの align 上書き（telops.serif.alignOverrides）。描画・矩形・QC はこの要素を共有する。
@@ -416,7 +424,28 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     duration,
     // 顔回避で左右非対称にする場合は marginL / marginR がここから入る。
     overrides: { layer: 6, ...(serifOverrides || {}), ...serifRangeOverrides(range, size, serifOverrides || {}) },
-  }));
+  };
+  const timing = clipSerifTiming(clip, config);
+  if (timing.applied && config.telops.serif.enabled) {
+    const fitted = timing.cues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text }));
+    const commonSize = Math.min(...fitted.filter(Boolean).map((element) => element.size));
+    for (const [cueIndex, cue] of timing.cues.entries()) {
+      if (cue.end <= cue.start) {
+        continue;
+      }
+      const fade = serifArgs.style.fade;
+      const style = {
+        ...serifArgs.style, size: commonSize, autoShrink: false,
+        fade: Array.isArray(fade) ? [cueIndex === 0 ? fade[0] : 0, cueIndex === timing.cues.length - 1 ? fade[1] : 0] : undefined,
+      };
+      elements.push(makeTextElement({
+        ...serifArgs, text: cue.text, style, duration: cue.end - cue.start,
+        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end },
+      }));
+    }
+  } else {
+    elements.push(makeTextElement(serifArgs));
+  }
 
   const progressText = (config.telops.progress.format || '{i} / {n}')
     .replaceAll('{i}', String(index + 1))
@@ -434,4 +463,10 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
   }));
 
   return elements.filter(Boolean);
+}
+
+export function clipSerifTiming(clip, config) {
+  return planSerifTiming(clip.data?.serif, clip.data?.serifTiming,
+    clip.duration || Math.max(0.1, clip.endTime - clip.startTime),
+    config.telops?.serif?.timing, config.telops?.serif?.layout);
 }

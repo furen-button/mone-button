@@ -542,7 +542,19 @@ export function buildAss(elements, { width, height, font }) {
 }
 
 function dialogue({ layer = 1, start = '0:00:00.00', end = '9:59:59.99', text }) {
-  return `Dialogue: ${layer},${start},${end},Default,,0,0,0,,${text}`;
+  return `Dialogue: ${layer},${assEventTime(start)},${assEventTime(end)},Default,,0,0,0,,${text}`;
+}
+
+// 既存の ASS 時刻文字列を保ち、秒数で渡された要素だけ centisecond へ変換する。
+function assEventTime(value) {
+  if (typeof value !== 'number') {
+    return value;
+  }
+  const cs = Math.max(0, Math.round(value * 100));
+  const hours = Math.floor(cs / 360000);
+  const minutes = String(Math.floor(cs / 6000) % 60).padStart(2, '0');
+  const seconds = String(Math.floor(cs / 100) % 60).padStart(2, '0');
+  return `${hours}:${minutes}:${seconds}.${String(cs % 100).padStart(2, '0')}`;
 }
 
 // outlines（内側→外側の縁取り）があれば、外側ほど太い \bord を持つ同じ本文を外側から順に重ねる。

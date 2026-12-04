@@ -914,6 +914,16 @@
       "additionalProperties": false,
       "description": "セリフ（メインの発話ボックス）のスタイル。telops.serif と cards.serif が共有。",
       "properties": {
+        "timing": {
+          "type": "object",
+          "title": "セリフの表示タイミング",
+          "description": "保存した serifTiming でかたまりを切り替える。space-lines は対象外。",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false, "description": "かたまりごとの表示を有効にする。" },
+            "minCueSec": { "type": "number", "exclusiveMinimum": 0, "default": 0.3, "description": "推定時の開始間隔の下限（秒）。" }
+          },
+          "additionalProperties": false
+        },
         "faceRange": {
           "type": "object",
           "additionalProperties": false,

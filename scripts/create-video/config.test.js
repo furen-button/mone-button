@@ -167,3 +167,12 @@ describe('Real-ESRGAN 設定', () => {
     }
   });
 });
+
+describe('serifTiming CLI', () => {
+  it('グローバルに上書きして minCueSec を維持する', () => {
+    const enabled = loadConfig(['--category', '然るべき機関', '--serif-timing']);
+    assert.equal(enabled.telops.serif.timing.enabled, true);
+    assert.equal(enabled.telops.serif.timing.minCueSec, 0.3);
+    assert.equal(loadConfig(['--category', '然るべき機関', '--no-serif-timing']).telops.serif.timing.enabled, false);
+  });
+});

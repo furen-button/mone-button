@@ -487,3 +487,16 @@ describe('1 行タイトル帯', () => {
     assert.equal(countLines(wrapText(fit.text, maxUnitsFor(width, marginH, marginH, fit.size))), 1);
   });
 });
+
+describe('秒数付き要素', () => {
+  it('本文とボックスの表示時刻を ASS 形式へ変換する', () => {
+    const element = makeTextElement({ name: 'serif', text: 'テスト',
+      style: { enabled: true, size: 48, box: { enabled: true, fill: 'FFFFFF' } },
+      width: 1280, height: 720, duration: 2,
+      overrides: { start: 1.23, end: 3.45 } });
+    const ass = buildAss([element], { width: 1280, height: 720, font: 'Arial' });
+    const lines = ass.split('\n').filter((line) => line.startsWith('Dialogue:'));
+    assert.ok(lines.length >= 2);
+    assert.ok(lines.every((line) => line.includes(',0:00:01.23,0:00:03.45,')));
+  });
+});

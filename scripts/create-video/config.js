@@ -79,6 +79,7 @@ export const DEFAULTS = {
       color: 'FFFFFF',
     },
     serif: {
+      timing: { enabled: false, minCueSec: 0.3 },
       enabled: true,
       align: 'bottom-center',
       size: 0.08,
@@ -595,6 +596,10 @@ function cliConfig(opts) {
 
   // --avoid-face / --no-avoid-face はセリフの顔回避のグローバル切り替え。
   // --no-serif などの telops フラグと同じ out.telops へ merge する（後勝ちで潰さない）。
+  const serifTiming = optBool(opts, 'serif-timing');
+  if (serifTiming !== undefined) {
+    out.telops = { ...out.telops, serif: { ...out.telops?.serif, timing: { enabled: serifTiming } } };
+  }
   const avoidFace = optBool(opts, 'avoid-face');
   if (avoidFace !== undefined) {
     out.telops = {
@@ -677,6 +682,10 @@ function validateConfig(config) {
     if (!layouts.includes(config.telops[name]?.layout)) {
       errors.push(`telops.${name}.layout が不正です。`);
     }
+  }
+  const timing = config.telops.serif.timing;
+  if (typeof timing?.enabled !== 'boolean' || !Number.isFinite(timing?.minCueSec) || timing.minCueSec <= 0) {
+    errors.push('telops.serif.timing は enabled（boolean）と minCueSec（正の秒数）で指定してください。');
   }
   const faceRange = config.telops.serif.faceRange;
   if (!faceRange || typeof faceRange.enabled !== 'boolean') {

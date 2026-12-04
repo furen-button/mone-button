@@ -31,3 +31,36 @@ describe('buildClipElements', () => {
     assert.equal(config.telops.serif.align, 'bottom-center');
   });
 });
+
+describe('serifTiming', () => {
+  const serif = '{短い|FF0000} 手動\n改行のある長いかたまりを表示します';
+  const timing = { source: 'manual', cues: [
+    { text: '{短い|FF0000}', start: 0.4, end: 1 },
+    { text: '手動\n改行のある長いかたまりを表示します', start: 2, end: 3 },
+  ] };
+  const clip = { base: 'target', data: { serif, serifTiming: timing }, duration: 4, meta: {} };
+  const config = deepMerge(DEFAULTS, { telops: { serif: {
+    timing: { enabled: true }, fade: [200, 300], alignOverrides: { target: 'center' },
+    outlines: [{ width: 2, color: 'FFFFFF' }],
+  } } });
+  const elements = (settings = config) => buildClipElements({ clip, index: 0, total: 1, config: settings, size })
+    .filter((element) => element.name === 'serif');
+  it('同じ大きさ・共通スタイルで、間の fade を切り、次の開始まで表示する', () => {
+    const actual = elements();
+    assert.equal(actual.length, 2);
+    assert.equal(actual[0].size, actual[1].size);
+    assert.deepEqual(actual.map(({ start, end, fade }) => ({ start, end, fade })), [
+      { start: 0.4, end: 2, fade: [200, 0] }, { start: 2, end: 4, fade: [0, 300] },
+    ]);
+    assert.equal(actual[0].align, 'center');
+    assert.equal(actual[0].emphasis.spans[0].color, 'FF0000');
+    assert.deepEqual(actual[0].outlines, config.telops.serif.outlines);
+  });
+  it('無効・stale・space-lines は全文へ戻る', () => {
+    assert.equal(elements(deepMerge(config, { telops: { serif: { timing: { enabled: false } } } })).length, 1);
+    assert.equal(elements(deepMerge(config, { telops: { serif: { layout: 'space-lines' } } })).length, 1);
+    const stale = structuredClone(clip);
+    stale.data.serifTiming.cues[0].text = '変更';
+    assert.equal(buildClipElements({ clip: stale, index: 0, total: 1, config, size }).filter((el) => el.name === 'serif').length, 1);
+  });
+});
