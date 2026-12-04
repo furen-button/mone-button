@@ -427,7 +427,9 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
   };
   const timing = clipSerifTiming(clip, config);
   if (timing.applied && config.telops.serif.enabled) {
-    const fitted = timing.cues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text }));
+    // 各かたまりを語の途中で折らずに（手動改行の所だけで）収まる大きさを求め、その最小値に揃える。
+    // 折り返しを許す autoShrink の大きさで揃えると、大きいまま「やっぱ然/るべき機関か」のように割れる。
+    const fitted = timing.cues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text, keepLines: true }));
     const commonSize = Math.min(...fitted.filter(Boolean).map((element) => element.size));
     for (const [cueIndex, cue] of timing.cues.entries()) {
       if (cue.end <= cue.start) {

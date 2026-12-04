@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { elementTextRect } from './ass.js';
+import { countLines, elementTextRect } from './ass.js';
 import { buildClipElements } from './clip.js';
 import { DEFAULTS, deepMerge } from './config.js';
 
@@ -55,6 +55,23 @@ describe('serifTiming', () => {
     assert.equal(actual[0].align, 'center');
     assert.equal(actual[0].emphasis.spans[0].color, 'FF0000');
     assert.deepEqual(actual[0].outlines, config.telops.serif.outlines);
+  });
+  it('大きいセリフでも、各かたまりを語の途中で折らない大きさに揃える', () => {
+    // config-kirinuki 系の大きさ（211px・ボックス無し）だと 2 つ目のかたまりは 7 字で折れる。折り返しを許す
+    // autoShrink の大きさ（2 行が高さに収まる 172px）で揃えると、かたまりが語の途中で 2 行に割れていた。
+    const big = deepMerge(config, { telops: { serif: {
+      size: 0.195, minSize: 0.06, maxHeight: 0.4, marginH: 0.06, autoShrink: true, box: { enabled: false },
+    } } });
+    const long = { ...clip, data: { serif: 'あい やっぱ然るべき機関か 手動\n改行', serifTiming: { source: 'manual', cues: [
+      { text: 'あい', start: 0, end: 1 }, { text: 'やっぱ然るべき機関か', start: 1, end: 2 },
+      { text: '手動\n改行', start: 2, end: 3 },
+    ] } } };
+    const actual = buildClipElements({ clip: long, index: 0, total: 1, config: big, size })
+      .filter((element) => element.name === 'serif');
+    assert.equal(actual.length, 3);
+    assert.equal(new Set(actual.map((element) => element.size)).size, 1);
+    assert.ok(actual[0].size < 211);
+    assert.deepEqual(actual.map((element) => countLines(element.text)), [1, 1, 2]);
   });
   it('無効・stale・space-lines は全文へ戻る', () => {
     assert.equal(elements(deepMerge(config, { telops: { serif: { timing: { enabled: false } } } })).length, 1);

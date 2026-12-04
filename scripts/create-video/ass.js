@@ -992,7 +992,9 @@ function karaokeText(text, duration) {
     .join('');
 }
 
-export function makeTextElement({ name, text, style, width, height, duration, index, total, overrides = {} }) {
+// keepLines は手動改行の無い文も「改行した所以外では折らない」大きさを優先する（serifTiming のかたまり。
+// 語の途中で折らないよう、かたまり全体を 1 行に収める）。serif だけに効く。
+export function makeTextElement({ name, text, style, width, height, duration, index, total, overrides = {}, keepLines = false }) {
   if (!style?.enabled || !text) {
     return null;
   }
@@ -1037,6 +1039,7 @@ export function makeTextElement({ name, text, style, width, height, duration, in
         budget,
         box: style.box?.enabled ? style.box : {},
         keepManualLines: name === 'serif',
+        keepLines: name === 'serif' && keepLines,
       }));
     }
   }
@@ -1085,7 +1088,7 @@ export function makeTextElement({ name, text, style, width, height, duration, in
   return element;
 }
 
-function fitTextToBoxHeight({ text, width, marginL, marginR, minFs, baseFs, budget, box, keepManualLines = false }) {
+function fitTextToBoxHeight({ text, width, marginL, marginR, minFs, baseFs, budget, box, keepManualLines = false, keepLines = false }) {
   const pad = Number(box.pad || 0);
   const border = Number(box.borderWidth || 0);
   const wrapAt = (fs) => wrapText(text, maxUnitsFor(width, marginL, marginR, fs));
@@ -1094,7 +1097,7 @@ function fitTextToBoxHeight({ text, width, marginL, marginR, minFs, baseFs, budg
   // 手動改行は「ここで折る」だけでなく「ほかでは折らない」の指定として扱う。大きさを優先すると、
   // 2 行で小さく出すより行の中の空白で折った 3 行のほうが大きく出せて選ばれてしまうため。
   // 最小サイズでも行の中で折れるときだけ、下の大きさ優先の探索に任せる。
-  if (keepManualLines && /\r?\n/u.test(text)) {
+  if (keepManualLines && (keepLines || /\r?\n/u.test(text))) {
     const manualLines = countLines(wrapText(text, 0));
     const kept = largestFs(minFs, baseFs, wrapAt, (fs, wrapped) => countLines(wrapped) === manualLines && fits(fs, wrapped));
     if (kept) {
