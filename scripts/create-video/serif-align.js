@@ -339,7 +339,7 @@ function speechSpans(readings, actual, times, matches, options) {
     others, warnings };
 }
 
-function displayGroups(spans, duration, options, others) {
+export function displayGroups(spans, duration, options, others) {
   const groups = spans.map((span, index) => ({ indices: [index], start: span?.start, end: span?.end }));
   const merge = (index) => {
     const first = groups[index];
