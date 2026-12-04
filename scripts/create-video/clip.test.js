@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { countLines, elementTextRect } from './ass.js';
+import { countLines, elementTextRect, makeTextElement } from './ass.js';
 import { buildClipElements } from './clip.js';
 import { DEFAULTS, deepMerge } from './config.js';
 
@@ -45,12 +45,12 @@ describe('serifTiming', () => {
   } } });
   const elements = (settings = config) => buildClipElements({ clip, index: 0, total: 1, config: settings, size })
     .filter((element) => element.name === 'serif');
-  it('同じ大きさ・共通スタイルで、間の fade を切り、次の開始まで表示する', () => {
+  it('同じ大きさ・共通スタイルで、間の fade を切り、保存したendで表示を終える', () => {
     const actual = elements();
     assert.equal(actual.length, 2);
     assert.equal(actual[0].size, actual[1].size);
     assert.deepEqual(actual.map(({ start, end, fade }) => ({ start, end, fade })), [
-      { start: 0.4, end: 2, fade: [200, 0] }, { start: 2, end: 4, fade: [0, 300] },
+      { start: 0.4, end: 1, fade: [200, 0] }, { start: 2, end: 3, fade: [0, 300] },
     ]);
     assert.equal(actual[0].align, 'center');
     assert.equal(actual[0].emphasis.spans[0].color, 'FF0000');
@@ -72,6 +72,21 @@ describe('serifTiming', () => {
     assert.equal(new Set(actual.map((element) => element.size)).size, 1);
     assert.ok(actual[0].size < 211);
     assert.deepEqual(actual.map((element) => countLines(element.text)), [1, 1, 2]);
+  });
+  it('同じstart/endのかたまりを改行で結合し、結合本文で大きさを揃える', () => {
+    const merged = structuredClone(clip);
+    merged.data.serifTiming.cues[1].start = 0.4;
+    merged.data.serifTiming.cues[1].end = 1;
+    const actual = buildClipElements({ clip: merged, index: 0, total: 1, config, size })
+      .filter((element) => element.name === 'serif');
+    assert.equal(actual.length, 1);
+    assert.equal(countLines(actual[0].text), 3);
+    assert.deepEqual(actual[0].fade, [200, 300]);
+    assert.equal(actual[0].start, 0.4);
+    assert.equal(actual[0].end, 1);
+    const fitted = makeTextElement({ name: 'serif', text: serif.replace(' 手動', '\n手動'),
+      style: config.telops.serif, width: size.width, height: size.height, duration: 4, keepLines: true });
+    assert.equal(actual[0].size, fitted.size);
   });
   it('無効・stale・space-lines は全文へ戻る', () => {
     assert.equal(elements(deepMerge(config, { telops: { serif: { timing: { enabled: false } } } })).length, 1);

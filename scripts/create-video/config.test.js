@@ -169,10 +169,18 @@ describe('Real-ESRGAN 設定', () => {
 });
 
 describe('serifTiming CLI', () => {
-  it('グローバルに上書きして minCueSec を維持する', () => {
+  it('minShowSecの上書きと正の数の検証', () => {
+    const load = (timing) => loadConfig(['--config', writeTempConfig({ telops: { serif: { timing } } }), '--videoId', 'abc123']);
+    assert.equal(load({ minShowSec: 1.2 }).telops.serif.timing.minShowSec, 1.2);
+    for (const minShowSec of [0, -1, '0.7', null]) {
+      assert.throws(() => load({ minShowSec }), /minShowSec/u);
+    }
+    assert.throws(() => load({ enabled: 'yes' }), /enabled/u);
+  });
+  it('グローバルに上書きして minShowSec を維持する', () => {
     const enabled = loadConfig(['--category', '然るべき機関', '--serif-timing']);
     assert.equal(enabled.telops.serif.timing.enabled, true);
-    assert.equal(enabled.telops.serif.timing.minCueSec, 0.3);
+    assert.equal(enabled.telops.serif.timing.minShowSec, 0.7);
     assert.equal(loadConfig(['--category', '然るべき機関', '--no-serif-timing']).telops.serif.timing.enabled, false);
   });
 });

@@ -162,6 +162,17 @@ describe('セリフの表示タイミング', () => {
     assert.equal(check({ serif: 'あ い' })[0].level, 'warn');
     assert.deepEqual(check({ serif: 'あ' }), []);
   });
+  it('minShowSec未満の表示単位をwarnにし、結合したcueは1件として測る', () => {
+    const config = baseConfig({ telops: { serif: { timing: { enabled: true, minShowSec: 0.7 } } } });
+    const data = { serif: 'あ い う', serifTiming: { cues: [
+      { text: 'あ', start: 0.2, end: 0.8 }, { text: 'い', start: 0.2, end: 0.8 },
+      { text: 'う', start: 1, end: 1.7 },
+    ] } };
+    const warnings = runStaticChecks({ config, clips: [clip({ data })], size })
+      .filter((item) => item.code === 'serif_timing_short');
+    assert.equal(warnings.length, 1);
+    assert.equal(warnings[0].level, 'warn');
+  });
   it('同時に出ないかたまり同士は衝突させず、行数の検査は効く', () => {
     const config = baseConfig({ telops: { serif: { timing: { enabled: true } } } });
     const data = { serif: 'あ 1\n2\n3\n4\n5', serifTiming: { cues: [

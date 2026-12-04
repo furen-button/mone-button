@@ -79,7 +79,7 @@ export const DEFAULTS = {
       color: 'FFFFFF',
     },
     serif: {
-      timing: { enabled: false, minCueSec: 0.3 },
+      timing: { enabled: false, minShowSec: 0.7 },
       enabled: true,
       align: 'bottom-center',
       size: 0.08,
@@ -684,8 +684,8 @@ function validateConfig(config) {
     }
   }
   const timing = config.telops.serif.timing;
-  if (typeof timing?.enabled !== 'boolean' || !Number.isFinite(timing?.minCueSec) || timing.minCueSec <= 0) {
-    errors.push('telops.serif.timing は enabled（boolean）と minCueSec（正の秒数）で指定してください。');
+  if (typeof timing?.enabled !== 'boolean' || !Number.isFinite(timing?.minShowSec) || timing.minShowSec <= 0) {
+    errors.push('telops.serif.timing は enabled（boolean）と minShowSec（正の秒数）で指定してください。');
   }
   const faceRange = config.telops.serif.faceRange;
   if (!faceRange || typeof faceRange.enabled !== 'boolean') {

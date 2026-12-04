@@ -21,17 +21,23 @@ export function chunkKey(text) {
     .replace(/[\r\n]/gu, '').trim();
 }
 
+// 推定は public/videos の mp4 の実尺で終わりを決めるが、createVideo はトリム範囲の長さを使う。両者は数十 ms ずれる
+// （mp4 のほうが 10.30 秒、トリム範囲が 10.268 秒など）ので、終わりはこの分だけはみ出してよい（描画では切り詰める）。
+// QC のクリップ実尺の許容（qc.thresholds.clipDurationMs 既定 250ms）と同じ幅。
+export const END_TOLERANCE_SEC = 0.25;
+
 export function validateSerifTiming(serif, timing, duration) {
   const chunks = splitSerifChunks(serif);
   if (!Array.isArray(timing?.cues) || timing.cues.length !== chunks.length || !Number.isFinite(duration) || duration <= 0) {
     return false;
   }
-  // トリムで端へ寄せた複数 cue は同じ開始になり得る。順序の逆転だけを stale にする。
-  let previous = -Infinity;
+  let previous;
   return timing.cues.every((cue, index) => {
     const valid = cue && chunkKey(cue.text) === chunkKey(chunks[index])
-      && Number.isFinite(cue.start) && cue.start >= 0 && cue.start <= duration && cue.start >= previous;
-    previous = cue?.start;
+      && Number.isFinite(cue.start) && cue.start >= 0
+      && Number.isFinite(cue.end) && cue.start <= cue.end && cue.end <= duration + END_TOLERANCE_SEC
+      && (!previous || (previous.start === cue.start && previous.end === cue.end) || previous.end <= cue.start);
+    previous = cue;
     return valid;
   });
 }
@@ -53,11 +59,17 @@ export function planSerifTiming(serif, timing, duration, setting = {}, layout) {
   if (reason) {
     return { applied: false, cues: [], reason };
   }
-  const cues = chunks.map((text, index) => ({
-    text,
-    start: index === 0 && timing.cues[0].start < 0.1 ? 0 : timing.cues[index].start,
-    end: timing.cues[index + 1]?.start ?? duration,
-  }));
+  const cues = [];
+  for (const [index, text] of chunks.entries()) {
+    const cue = timing.cues[index];
+    const previous = timing.cues[index - 1];
+    if (previous && previous.start === cue.start && previous.end === cue.end) {
+      cues.at(-1).text += `\n${text}`;
+    } else {
+      const start = cues.length === 0 && cue.start < 0.1 ? 0 : Math.min(duration, cue.start);
+      cues.push({ text, start, end: Math.min(duration, cue.end) });
+    }
+  }
   return { applied: true, cues, reason: null };
 }
 

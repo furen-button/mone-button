@@ -24,6 +24,13 @@ export function runStaticChecks({ config, clips, size, titleOverride = null }) {
     if (['missing', 'stale'].includes(timing.reason)) {
       results.push(result('warn', `serif_timing_${timing.reason}`, `${clip.base} の serifTiming が${timing.reason === 'missing' ? '未設定' : '古い状態'}です。`));
     }
+    if (timing.applied && config.telops.serif.enabled) {
+      for (const cue of timing.cues) {
+        if (cue.end > cue.start && cue.end - cue.start < config.telops.serif.timing.minShowSec - 1e-9) {
+          results.push(result('warn', 'serif_timing_short', `${clip.base} の「${cue.text}」の表示が minShowSec 未満です。`));
+        }
+      }
+    }
   }
   results.push(...checkDuplicates(clips));
   results.push(...checkOrder(config, clips));

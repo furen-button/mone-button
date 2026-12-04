@@ -6,9 +6,9 @@ import { pathToFileURL } from 'node:url';
 import { loadConfig, parseArgs, projectRoot } from './config.js';
 import { collectClips } from './select.js';
 import { resolveFfmpeg, probeDuration } from './ffmpeg.js';
-import { splitSerifChunks, validateSerifTiming } from './serif-chunks.js';
+import { splitSerifChunks, validateSerifTiming, planSerifTiming } from './serif-chunks.js';
 import { estimateSerifTiming, speechRegions, whisperTokens } from './serif-align.js';
-import { resolveWhisperConfig, toRuby } from '../dev-server/lib/transcribe.js';
+import { normalizeForRuby, resolveWhisperConfig, toRuby, toRubyTokens } from '../dev-server/lib/transcribe.js';
 import { loadEnv } from '../youtube-upload/env.js';
 
 export function shouldEstimate(clip, duration, force = false) {
@@ -82,7 +82,9 @@ export async function runSerifTiming(argv = process.argv.slice(2)) {
       const tokens = whisperTokens(JSON.parse(fs.readFileSync(`${prefix}.json`, 'utf8')));
       const regions = speechRegions(wavSamples(fs.readFileSync(wav)));
       const timing = await estimateSerifTiming({ serif: clip.data.serif, tokens, regions, duration,
-        minCueSec: config.telops.serif.timing.minCueSec, toRuby });
+        minShowSec: config.telops.serif.timing.minShowSec, toRuby, toRubyTokens, normalizeText: normalizeForRuby }).catch((error) => {
+        throw new Error(`${clip.base}: ${error.message}`);
+      });
       if (!validateSerifTiming(clip.data.serif, timing, duration)) {
         throw new Error(`${clip.base}: 推定した時刻が不正です。`);
       }
@@ -95,7 +97,11 @@ export async function runSerifTiming(argv = process.argv.slice(2)) {
         fs.writeFileSync(clip.filePath, JSON.stringify({ ...current, serifTiming: timing }, null, 2));
       }
       results.push({ base: clip.base, chunks: timing.cues.length,
-        starts: timing.cues.map((cue) => cue.start.toFixed(3)).join(', '), method: timing.method, confidence: timing.confidence, timing });
+        display: planSerifTiming(clip.data.serif, timing, duration, { enabled: true }).cues
+          .map((cue) => `${cue.start.toFixed(2)}–${cue.end.toFixed(2)} ${cue.text.replace(/\n/gu, '＋')}`).join(' | '),
+        method: timing.method, confidence: timing.confidence,
+        hiddenSec: timing.diagnostics.others.reduce((sum, span) => sum + span.end - span.start, 0).toFixed(2),
+        warnings: timing.diagnostics.warnings.join(' / '), timing });
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

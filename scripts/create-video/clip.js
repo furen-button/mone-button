@@ -427,18 +427,16 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
   };
   const timing = clipSerifTiming(clip, config);
   if (timing.applied && config.telops.serif.enabled) {
-    // 各かたまりを語の途中で折らずに（手動改行の所だけで）収まる大きさを求め、その最小値に揃える。
+    // 一緒に出すかたまりは planSerifTiming で改行結合済み。その本文を手動改行以外では折らずに測り、最小値に揃える。
     // 折り返しを許す autoShrink の大きさで揃えると、大きいまま「やっぱ然/るべき機関か」のように割れる。
-    const fitted = timing.cues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text, keepLines: true }));
+    const visibleCues = timing.cues.filter((cue) => cue.end > cue.start);
+    const fitted = visibleCues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text, keepLines: true }));
     const commonSize = Math.min(...fitted.filter(Boolean).map((element) => element.size));
-    for (const [cueIndex, cue] of timing.cues.entries()) {
-      if (cue.end <= cue.start) {
-        continue;
-      }
+    for (const [cueIndex, cue] of visibleCues.entries()) {
       const fade = serifArgs.style.fade;
       const style = {
         ...serifArgs.style, size: commonSize, autoShrink: false,
-        fade: Array.isArray(fade) ? [cueIndex === 0 ? fade[0] : 0, cueIndex === timing.cues.length - 1 ? fade[1] : 0] : undefined,
+        fade: Array.isArray(fade) ? [cueIndex === 0 ? fade[0] : 0, cueIndex === visibleCues.length - 1 ? fade[1] : 0] : undefined,
       };
       elements.push(makeTextElement({
         ...serifArgs, text: cue.text, style, duration: cue.end - cue.start,
