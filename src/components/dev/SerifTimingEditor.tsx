@@ -53,6 +53,20 @@ function TimingControls({ clip, serif, timing, dirty, disabled, onChange }: Omit
     regions: number[][]
   } | null>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  // タブで隠される（display: none で幅が 0 になる）と、見えない所で鳴り続けないよう止める。
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) {
+      return
+    }
+    const observer = new ResizeObserver(() => {
+      if (video.clientWidth === 0) {
+        video.pause()
+      }
+    })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const timelineRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ group: number; edge: 'start' | 'end'; timing: SerifTiming } | null>(null)

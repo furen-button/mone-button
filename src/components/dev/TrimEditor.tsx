@@ -418,6 +418,21 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
     }
   }, [currentPlaybackTime, stopPlayback])
 
+  // タブで隠される（display: none で幅が 0 になる）と、見えない所で鳴り続けないよう一時停止する。
+  useEffect(() => {
+    const element = waveformWrapRef.current
+    if (!element) {
+      return
+    }
+    const observer = new ResizeObserver(() => {
+      if (element.clientWidth === 0) {
+        pausePlayback()
+      }
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [pausePlayback])
+
   // 再生位置から残す範囲の終わりまで流す。再生位置が残す範囲の外（終わりまで流し終えた所も含む）なら、残す範囲の頭から。
   const playFrom = useCallback((time: number) => {
     const from = time >= keepStartRef.current && time < keepEndRef.current - EDGE_EPSILON_SECONDS

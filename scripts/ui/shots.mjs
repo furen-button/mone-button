@@ -254,13 +254,16 @@ function pageReadyExpression(page) {
     return "document.body.dataset.ready === '1'";
   }
   if (page === 'clip-edit') {
-    // モーダル内をスクロールし、読み込み済みのタイミング欄を撮る。
+    // タイミング欄の読み込みを待つ。広い画面（2 列）は全体が見えているのでそのまま、
+    // 狭い画面（タブ）はモーダル内をタイミング欄までスクロールして撮る。
     return `(() => {
       const editor = document.querySelector('.clip-edit-modal .serif-timing');
       if (editor?.dataset.ready !== 'true') {
         return false;
       }
-      editor.scrollIntoView({ block: 'center' });
+      if (!document.querySelector('.clip-edit-modal.is-wide')) {
+        editor.scrollIntoView({ block: 'center' });
+      }
       return true;
     })()`;
   }
