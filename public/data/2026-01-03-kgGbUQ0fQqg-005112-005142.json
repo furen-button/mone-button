@@ -33,5 +33,27 @@
       "viewCount": 33132,
       "url": "https://www.youtube.com/watch?v=kgGbUQ0fQqg"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9286,
+    "cues": [
+      {
+        "text": "もねちは嘘をついている",
+        "start": 3.24,
+        "end": 5.18
+      },
+      {
+        "text": "世界の秘密が…",
+        "start": 7.913333,
+        "end": 9.94
+      },
+      {
+        "text": "うわっ何をする…",
+        "start": 9.94,
+        "end": 11.366666
+      }
+    ]
   }
 }

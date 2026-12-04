@@ -33,5 +33,22 @@
       "viewCount": 24544,
       "url": "https://www.youtube.com/watch?v=gHn9ojdfuCk"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9524,
+    "cues": [
+      {
+        "text": "ルールを破ると",
+        "start": 0,
+        "end": 1.6739
+      },
+      {
+        "text": "然るべき機関に消される",
+        "start": 1.6739,
+        "end": 4.603225
+      }
+    ]
   }
 }

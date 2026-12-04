@@ -33,5 +33,22 @@
       "viewCount": 31118,
       "url": "https://www.youtube.com/watch?v=KMABhKG-Ovc"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8125,
+    "cues": [
+      {
+        "text": "「マイナスの利子",
+        "start": 4.988,
+        "end": 6.437
+      },
+      {
+        "text": "受け取りに来ました！」",
+        "start": 6.437,
+        "end": 8.533333
+      }
+    ]
   }
 }

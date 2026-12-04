@@ -33,5 +33,27 @@
       "viewCount": 32987,
       "url": "https://www.youtube.com/watch?v=1ucTRPes3r8"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9714,
+    "cues": [
+      {
+        "text": "ヘッドハンティングって何？",
+        "start": 4.533028,
+        "end": 6.637648
+      },
+      {
+        "text": "頭だけ持ってかれんの私",
+        "start": 6.637648,
+        "end": 9.066056
+      },
+      {
+        "text": "戦国時代？",
+        "start": 9.066056,
+        "end": 10.2
+      }
+    ]
   }
 }

@@ -33,5 +33,27 @@
       "viewCount": 19693,
       "url": "https://www.youtube.com/watch?v=-eFJw9B0a-8"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "知りすぎた",
+        "start": 3.786667,
+        "end": 5.725161
+      },
+      {
+        "text": "この世の真理に",
+        "start": 6.867097,
+        "end": 8.694194
+      },
+      {
+        "text": "近づいてしまったかもしれない",
+        "start": 8.694194,
+        "end": 12.233333
+      }
+    ]
   }
 }

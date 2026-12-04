@@ -33,5 +33,32 @@
       "viewCount": 20658,
       "url": "https://www.youtube.com/watch?v=pLn3xR_98HU"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8605,
+    "cues": [
+      {
+        "text": "誰かが呼んでる音がする",
+        "start": 0.1,
+        "end": 1.64375
+      },
+      {
+        "text": "なーさんのところの",
+        "start": 1.64375,
+        "end": 4.052308
+      },
+      {
+        "text": "サーカスで",
+        "start": 4.052308,
+        "end": 5.18
+      },
+      {
+        "text": "毎日火の輪くぐりするしかない",
+        "start": 5.18,
+        "end": 8.968571
+      }
+    ]
   }
 }

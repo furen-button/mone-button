@@ -33,5 +33,22 @@
       "viewCount": 13682,
       "url": "https://www.youtube.com/watch?v=08NZgAiqomA"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.95,
+    "cues": [
+      {
+        "text": "「妹が人を食ったら",
+        "start": 0,
+        "end": 1.548865
+      },
+      {
+        "text": "もねちはどうする？」",
+        "start": 1.548865,
+        "end": 2.710513
+      }
+    ]
   }
 }

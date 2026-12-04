@@ -33,5 +33,32 @@
       "viewCount": 15807,
       "url": "https://www.youtube.com/watch?v=Z-PB9v3m3rM"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9444,
+    "cues": [
+      {
+        "text": "みょんみょん宇宙人がやってきて",
+        "start": 0.626842,
+        "end": 2.739474
+      },
+      {
+        "text": "恐竜さん全部食べちゃった",
+        "start": 2.739474,
+        "end": 4.734737
+      },
+      {
+        "text": "本当はダメなんだけど",
+        "start": 14.197778,
+        "end": 15.984444
+      },
+      {
+        "text": "みんな言っちゃ",
+        "start": 15.984444,
+        "end": 17.333333
+      }
+    ]
   }
 }

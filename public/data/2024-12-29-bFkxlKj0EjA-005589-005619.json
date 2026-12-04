@@ -33,5 +33,27 @@
       "viewCount": 13620,
       "url": "https://www.youtube.com/watch?v=bFkxlKj0EjA"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9111,
+    "cues": [
+      {
+        "text": "詐欺罪とかで訴えられないかな",
+        "start": 0.12,
+        "end": 1.912
+      },
+      {
+        "text": "憲法に引っかかりますみたいな",
+        "start": 8.48,
+        "end": 11.892245
+      },
+      {
+        "text": "どうしよういきなり来たら",
+        "start": 11.892245,
+        "end": 13.753469
+      }
+    ]
   }
 }

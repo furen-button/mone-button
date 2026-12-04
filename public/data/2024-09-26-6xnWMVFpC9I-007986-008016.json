@@ -33,5 +33,27 @@
       "viewCount": 8585,
       "url": "https://www.youtube.com/watch?v=6xnWMVFpC9I"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9333,
+    "cues": [
+      {
+        "text": "また別の機関の",
+        "start": 2.16625,
+        "end": 5.3
+      },
+      {
+        "text": "ゲームうまうまプレイ機関",
+        "start": 5.3,
+        "end": 7.38
+      },
+      {
+        "text": "みたいなのが来て",
+        "start": 10.22,
+        "end": 11.904211
+      }
+    ]
   }
 }

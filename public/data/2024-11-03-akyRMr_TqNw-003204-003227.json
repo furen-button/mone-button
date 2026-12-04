@@ -33,5 +33,32 @@
       "viewCount": 18378,
       "url": "https://www.youtube.com/watch?v=akyRMr_TqNw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9722,
+    "cues": [
+      {
+        "text": "「やめてください",
+        "start": 4.394595,
+        "end": 5.72
+      },
+      {
+        "text": "もねちをそんなところに",
+        "start": 5.72,
+        "end": 6.766897
+      },
+      {
+        "text": "連れて行かせるわけ",
+        "start": 6.766897,
+        "end": 7.623448
+      },
+      {
+        "text": "ないじゃないですか！」",
+        "start": 7.623448,
+        "end": 8.68
+      }
+    ]
   }
 }

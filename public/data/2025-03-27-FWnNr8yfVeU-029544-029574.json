@@ -33,5 +33,27 @@
       "viewCount": 40466,
       "url": "https://www.youtube.com/watch?v=FWnNr8yfVeU"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "「言えないんだごめんね」",
+        "start": 0,
+        "end": 1.441111
+      },
+      {
+        "text": "いいよ",
+        "start": 1.441111,
+        "end": 5
+      },
+      {
+        "text": "やっぱり明かしちゃいけない\n秘密ってあるもん",
+        "start": 1.441111,
+        "end": 5
+      }
+    ]
   }
 }

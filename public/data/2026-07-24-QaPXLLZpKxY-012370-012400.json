@@ -33,5 +33,32 @@
       "viewCount": 11879,
       "url": "https://www.youtube.com/watch?v=QaPXLLZpKxY"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8684,
+    "cues": [
+      {
+        "text": "どうしよう",
+        "start": 0,
+        "end": 0.73
+      },
+      {
+        "text": "然るべき機関が来て",
+        "start": 1.44,
+        "end": 3.3925
+      },
+      {
+        "text": "「迷惑ですのでやめてください」",
+        "start": 3.3925,
+        "end": 6.055
+      },
+      {
+        "text": "とか言われたら",
+        "start": 6.055,
+        "end": 7.266666
+      }
+    ]
   }
 }

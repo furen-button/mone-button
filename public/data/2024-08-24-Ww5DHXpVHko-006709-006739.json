@@ -33,5 +33,22 @@
       "viewCount": 24754,
       "url": "https://www.youtube.com/watch?v=Ww5DHXpVHko"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "天才、もしかして？",
+        "start": 1.328,
+        "end": 3.803333
+      },
+      {
+        "text": "然るべき機関に\n送った方がいい？",
+        "start": 10.417143,
+        "end": 12.28
+      }
+    ]
   }
 }

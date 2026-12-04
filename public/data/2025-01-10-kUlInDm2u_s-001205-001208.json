@@ -33,5 +33,27 @@
       "viewCount": 12044,
       "url": "https://www.youtube.com/watch?v=kUlInDm2u_s"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "使用料とか取ったら",
+        "start": 0,
+        "end": 1.171579
+      },
+      {
+        "text": "私が然るべき機関に",
+        "start": 1.171579,
+        "end": 2.838947
+      },
+      {
+        "text": "連れてかれちゃう",
+        "start": 2.838947,
+        "end": 3.666667
+      }
+    ]
   }
 }

@@ -33,5 +33,22 @@
       "viewCount": 10254,
       "url": "https://www.youtube.com/watch?v=qfwEnSHltJw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8421,
+    "cues": [
+      {
+        "text": "逃げなきゃ！",
+        "start": 0.12,
+        "end": 2.60625
+      },
+      {
+        "text": "然るべき機関が来ちゃうよ！",
+        "start": 2.60625,
+        "end": 5.833333
+      }
+    ]
   }
 }

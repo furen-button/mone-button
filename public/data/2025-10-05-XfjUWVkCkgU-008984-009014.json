@@ -33,5 +33,22 @@
       "viewCount": 11449,
       "url": "https://www.youtube.com/watch?v=XfjUWVkCkgU"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "もねちが酔っ払うと",
+        "start": 3.941333,
+        "end": 6.567826
+      },
+      {
+        "text": "お金がもらえたり\nするんですか？",
+        "start": 6.567826,
+        "end": 8.341739
+      }
+    ]
   }
 }

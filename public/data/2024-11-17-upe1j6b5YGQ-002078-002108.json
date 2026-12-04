@@ -33,5 +33,22 @@
       "viewCount": 15572,
       "url": "https://www.youtube.com/watch?v=upe1j6b5YGQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.5882,
+    "cues": [
+      {
+        "text": "ねえやーめて",
+        "start": 0,
+        "end": 1.89
+      },
+      {
+        "text": "バイバイって言わないで",
+        "start": 1.89,
+        "end": 3.966667
+      }
+    ]
   }
 }

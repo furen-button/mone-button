@@ -33,5 +33,22 @@
       "viewCount": 18378,
       "url": "https://www.youtube.com/watch?v=akyRMr_TqNw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.963,
+    "cues": [
+      {
+        "text": "私が立派すぎて",
+        "start": 1.81975,
+        "end": 3.35225
+      },
+      {
+        "text": "然るべき機関に\n連れてかれちゃう",
+        "start": 3.96525,
+        "end": 6.5705
+      }
+    ]
   }
 }

@@ -33,5 +33,27 @@
       "viewCount": 15727,
       "url": "https://www.youtube.com/watch?v=1woUc77XYxI"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9667,
+    "cues": [
+      {
+        "text": "天才がすぎるでしょ",
+        "start": 0.847059,
+        "end": 2.710588
+      },
+      {
+        "text": "然るべき機関に",
+        "start": 3.953077,
+        "end": 5.164615
+      },
+      {
+        "text": "連れて行かれちゃうな",
+        "start": 5.164615,
+        "end": 7.066666
+      }
+    ]
   }
 }

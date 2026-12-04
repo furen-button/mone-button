@@ -33,5 +33,22 @@
       "viewCount": 28253,
       "url": "https://www.youtube.com/watch?v=6JkM4kCH23A"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.913,
+    "cues": [
+      {
+        "text": "然るべき機関のフリして",
+        "start": 3.530833,
+        "end": 4.971667
+      },
+      {
+        "text": "うちに訪ねてきたら",
+        "start": 4.971667,
+        "end": 6.433333
+      }
+    ]
   }
 }

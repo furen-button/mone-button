@@ -33,5 +33,27 @@
       "viewCount": 25051,
       "url": "https://www.youtube.com/watch?v=omHqIW7M5To"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "あるよ",
+        "start": 2.857143,
+        "end": 3.852941
+      },
+      {
+        "text": "とある組織はよ",
+        "start": 3.852941,
+        "end": 5.264706
+      },
+      {
+        "text": "あるだろうがよ",
+        "start": 5.264706,
+        "end": 6.8
+      }
+    ]
   }
 }

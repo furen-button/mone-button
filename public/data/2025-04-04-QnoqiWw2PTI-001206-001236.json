@@ -33,5 +33,27 @@
       "viewCount": 9306,
       "url": "https://www.youtube.com/watch?v=QnoqiWw2PTI"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8837,
+    "cues": [
+      {
+        "text": "謎の生き物（もねゴン）発生",
+        "start": 1.935294,
+        "end": 3.281176
+      },
+      {
+        "text": "然るべき機関の人が来て",
+        "start": 4.62,
+        "end": 6.281935
+      },
+      {
+        "text": "3匹ぐらい連れて行かれるよ",
+        "start": 6.281935,
+        "end": 8.566667
+      }
+    ]
   }
 }

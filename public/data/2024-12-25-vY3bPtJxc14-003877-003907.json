@@ -33,5 +33,27 @@
       "viewCount": 60917,
       "url": "https://www.youtube.com/watch?v=vY3bPtJxc14"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.825,
+    "cues": [
+      {
+        "text": "梢桃音天才すぎて",
+        "start": 0,
+        "end": 2.82
+      },
+      {
+        "text": "やばいかもしれない",
+        "start": 2.82,
+        "end": 4.62
+      },
+      {
+        "text": "3年後には新札になってるかも",
+        "start": 4.62,
+        "end": 9.6
+      }
+    ]
   }
 }

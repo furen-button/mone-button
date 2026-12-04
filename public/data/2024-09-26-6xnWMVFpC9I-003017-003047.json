@@ -33,5 +33,22 @@
       "viewCount": 8585,
       "url": "https://www.youtube.com/watch?v=6xnWMVFpC9I"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "然るべき機関って",
+        "start": 0,
+        "end": 1.542069
+      },
+      {
+        "text": "もしかして水曜日定休なのかも",
+        "start": 1.542069,
+        "end": 3.795862
+      }
+    ]
   }
 }

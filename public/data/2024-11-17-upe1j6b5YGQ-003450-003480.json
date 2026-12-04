@@ -33,5 +33,27 @@
       "viewCount": 15572,
       "url": "https://www.youtube.com/watch?v=upe1j6b5YGQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8667,
+    "cues": [
+      {
+        "text": "「きのこの真実を",
+        "start": 0.26,
+        "end": 1.19913
+      },
+      {
+        "text": "知ってしまったからにはもう」",
+        "start": 1.19913,
+        "end": 2.555652
+      },
+      {
+        "text": "え？私消される？",
+        "start": 2.555652,
+        "end": 5.58
+      }
+    ]
   }
 }

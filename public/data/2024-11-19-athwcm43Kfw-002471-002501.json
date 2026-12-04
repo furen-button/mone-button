@@ -33,5 +33,27 @@
       "viewCount": 39652,
       "url": "https://www.youtube.com/watch?v=athwcm43Kfw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "どうしよう私",
+        "start": 0.14,
+        "end": 1.273333
+      },
+      {
+        "text": "ポケモン愛護団体に",
+        "start": 1.273333,
+        "end": 3.377931
+      },
+      {
+        "text": "訴えられるかもしれない",
+        "start": 3.377931,
+        "end": 4.902069
+      }
+    ]
   }
 }

@@ -33,5 +33,22 @@
       "viewCount": 10404,
       "url": "https://www.youtube.com/watch?v=4-DJPhCaiUQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "気づいちゃったから",
+        "start": 9.36,
+        "end": 10.305
+      },
+      {
+        "text": "記憶消されたんじゃん",
+        "start": 10.305,
+        "end": 11.957143
+      }
+    ]
   }
 }

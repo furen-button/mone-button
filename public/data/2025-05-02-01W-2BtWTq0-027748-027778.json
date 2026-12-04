@@ -33,5 +33,22 @@
       "viewCount": 99841,
       "url": "https://www.youtube.com/watch?v=01W-2BtWTq0"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "然るべき評価で",
+        "start": 2.535,
+        "end": 4.82
+      },
+      {
+        "text": "然るべき機関が来ちゃうかも",
+        "start": 4.82,
+        "end": 7.38
+      }
+    ]
   }
 }

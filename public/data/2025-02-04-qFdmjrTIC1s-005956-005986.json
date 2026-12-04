@@ -33,5 +33,27 @@
       "viewCount": 18810,
       "url": "https://www.youtube.com/watch?v=qFdmjrTIC1s"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "何らかの法に触れるかも",
+        "start": 0.757073,
+        "end": 3.217561
+      },
+      {
+        "text": "私が今ここで",
+        "start": 3.217561,
+        "end": 4.920976
+      },
+      {
+        "text": "もねち語を話すということは",
+        "start": 4.920976,
+        "end": 7.570732
+      }
+    ]
   }
 }

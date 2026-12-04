@@ -33,5 +33,22 @@
       "viewCount": 13908,
       "url": "https://www.youtube.com/watch?v=JfZkYzkn_Cg"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "人類が共通で\n見させられてる夢が",
+        "start": 12.92,
+        "end": 15.23
+      },
+      {
+        "text": "宇宙なんじゃないかって",
+        "start": 15.23,
+        "end": 16.966666
+      }
+    ]
   }
 }

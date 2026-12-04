@@ -33,5 +33,22 @@
       "viewCount": 9573,
       "url": "https://www.youtube.com/watch?v=MF3wihCzD2M"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9565,
+    "cues": [
+      {
+        "text": "公安警察とかに",
+        "start": 10.919167,
+        "end": 12.01
+      },
+      {
+        "text": "追われてるのかもしれない",
+        "start": 12.01,
+        "end": 13.466666
+      }
+    ]
   }
 }

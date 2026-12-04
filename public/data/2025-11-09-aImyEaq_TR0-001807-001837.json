@@ -33,5 +33,27 @@
       "viewCount": 13688,
       "url": "https://www.youtube.com/watch?v=aImyEaq_TR0"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "もねちは",
+        "start": 4.788571,
+        "end": 7.631786
+      },
+      {
+        "text": "消されてしまうことでしょう",
+        "start": 4.788571,
+        "end": 7.631786
+      },
+      {
+        "text": "存在ごと",
+        "start": 7.631786,
+        "end": 8.529643
+      }
+    ]
   }
 }

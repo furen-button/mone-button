@@ -32,5 +32,27 @@
       "viewCount": 16777,
       "url": "https://www.youtube.com/watch?v=QsmTsjtt2F8"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9429,
+    "cues": [
+      {
+        "text": "もしその人のこと",
+        "start": 0,
+        "end": 0.973864
+      },
+      {
+        "text": "好きなんだったら",
+        "start": 0.973864,
+        "end": 3.533333
+      },
+      {
+        "text": "然るべき機関に電話してください",
+        "start": 0.973864,
+        "end": 3.533333
+      }
+    ]
   }
 }

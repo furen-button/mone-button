@@ -33,5 +33,22 @@
       "viewCount": 12044,
       "url": "https://www.youtube.com/watch?v=kUlInDm2u_s"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.963,
+    "cues": [
+      {
+        "text": "極悪非道の",
+        "start": 0,
+        "end": 0.779259
+      },
+      {
+        "text": "悪い子VTuberじゃ\nなくなっちゃう",
+        "start": 0.779259,
+        "end": 2.5
+      }
+    ]
   }
 }

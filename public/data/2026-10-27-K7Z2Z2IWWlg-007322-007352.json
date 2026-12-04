@@ -33,5 +33,22 @@
       "viewCount": 15751,
       "url": "https://www.youtube.com/watch?v=K7Z2Z2IWWlg"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "もねちが世界の真実を\n捉えすぎて",
+        "start": 2.227451,
+        "end": 4.343529
+      },
+      {
+        "text": "然るべき機関来ちゃう",
+        "start": 4.343529,
+        "end": 5.88
+      }
+    ]
   }
 }

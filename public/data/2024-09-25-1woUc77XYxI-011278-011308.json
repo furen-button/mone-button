@@ -33,5 +33,27 @@
       "viewCount": 15727,
       "url": "https://www.youtube.com/watch?v=1woUc77XYxI"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "「あんなに賢いだなんて」って",
+        "start": 0.939459,
+        "end": 2.944865
+      },
+      {
+        "text": "言われて私然るべき機関に",
+        "start": 6.955676,
+        "end": 9.247568
+      },
+      {
+        "text": "連れてかれるんだから",
+        "start": 9.247568,
+        "end": 10.8
+      }
+    ]
   }
 }

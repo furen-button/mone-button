@@ -33,5 +33,37 @@
       "viewCount": 15215,
       "url": "https://www.youtube.com/watch?v=KhJHLjqISSk"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "めっちゃかしこかしこうるわし",
+        "start": 1.250909,
+        "end": 2.918788
+      },
+      {
+        "text": "お姉さんだから",
+        "start": 2.918788,
+        "end": 4.17
+      },
+      {
+        "text": "頭はめっちゃいいかな",
+        "start": 4.17,
+        "end": 7.313939
+      },
+      {
+        "text": "世界で1位2位を争うレベルの",
+        "start": 7.313939,
+        "end": 9.916364
+      },
+      {
+        "text": "頭の良さはしてるかな",
+        "start": 9.916364,
+        "end": 11.733333
+      }
+    ]
   }
 }

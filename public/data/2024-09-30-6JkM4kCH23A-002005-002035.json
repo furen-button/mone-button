@@ -33,5 +33,27 @@
       "viewCount": 28253,
       "url": "https://www.youtube.com/watch?v=6JkM4kCH23A"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8261,
+    "cues": [
+      {
+        "text": "天才かもしれない",
+        "start": 11.956652,
+        "end": 14.633333
+      },
+      {
+        "text": "私の才能が今夜発掘されて",
+        "start": 11.956652,
+        "end": 14.633333
+      },
+      {
+        "text": "私のことを連れていっちゃうかも",
+        "start": 11.956652,
+        "end": 14.633333
+      }
+    ]
   }
 }

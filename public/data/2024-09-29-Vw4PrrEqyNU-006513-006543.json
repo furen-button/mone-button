@@ -33,5 +33,22 @@
       "viewCount": 14089,
       "url": "https://www.youtube.com/watch?v=Vw4PrrEqyNU"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "あまりの賢さに",
+        "start": 3.435949,
+        "end": 4.502278
+      },
+      {
+        "text": "然るべき機関が迎えに来る予想",
+        "start": 4.502278,
+        "end": 7.582785
+      }
+    ]
   }
 }

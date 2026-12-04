@@ -33,5 +33,32 @@
       "viewCount": 18981,
       "url": "https://www.youtube.com/watch?v=0dOwb4ItVgM"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "トイボクシングの",
+        "start": 0.2,
+        "end": 1.715556
+      },
+      {
+        "text": "プロになれるし",
+        "start": 1.715556,
+        "end": 2.88
+      },
+      {
+        "text": "トイボクシング評論家として",
+        "start": 4.111724,
+        "end": 5.634483
+      },
+      {
+        "text": "世界に名を馳せてるし",
+        "start": 5.634483,
+        "end": 8.266666
+      }
+    ]
   }
 }

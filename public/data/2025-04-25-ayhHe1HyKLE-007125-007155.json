@@ -33,5 +33,22 @@
       "viewCount": 17065,
       "url": "https://www.youtube.com/watch?v=ayhHe1HyKLE"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "口が悪いと思われて",
+        "start": 8.409375,
+        "end": 9.810938
+      },
+      {
+        "text": "独房に送られたらどうしよう",
+        "start": 11.562891,
+        "end": 13.431641
+      }
+    ]
   }
 }

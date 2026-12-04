@@ -33,5 +33,22 @@
       "viewCount": 22928,
       "url": "https://www.youtube.com/watch?v=lEQ3DmJ1oVI"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "やばい賢いどうしよう",
+        "start": 0,
+        "end": 1.74678
+      },
+      {
+        "text": "然るべき機関に\n連れてかれちゃう",
+        "start": 1.74678,
+        "end": 4.221384
+      }
+    ]
   }
 }

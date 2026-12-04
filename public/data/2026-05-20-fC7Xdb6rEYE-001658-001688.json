@@ -33,5 +33,22 @@
       "viewCount": 17125,
       "url": "https://www.youtube.com/watch?v=fC7Xdb6rEYE"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "この世界の真理に",
+        "start": 0,
+        "end": 1.184444
+      },
+      {
+        "text": "触れちゃったかも",
+        "start": 1.184444,
+        "end": 2.5
+      }
+    ]
   }
 }

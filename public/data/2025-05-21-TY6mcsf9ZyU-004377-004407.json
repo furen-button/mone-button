@@ -33,5 +33,27 @@
       "viewCount": 16941,
       "url": "https://www.youtube.com/watch?v=TY6mcsf9ZyU"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9487,
+    "cues": [
+      {
+        "text": "普通の生活を送れなくなって",
+        "start": 13.294419,
+        "end": 15.310698
+      },
+      {
+        "text": "然るべき機関に送られたら",
+        "start": 15.310698,
+        "end": 17.089767
+      },
+      {
+        "text": "どうするんだよ！",
+        "start": 17.089767,
+        "end": 18.133333
+      }
+    ]
   }
 }

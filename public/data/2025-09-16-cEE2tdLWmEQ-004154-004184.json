@@ -33,5 +33,32 @@
       "viewCount": 12300,
       "url": "https://www.youtube.com/watch?v=cEE2tdLWmEQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9394,
+    "cues": [
+      {
+        "text": "ほんと夢じゃないし",
+        "start": 0,
+        "end": 1.782857
+      },
+      {
+        "text": "寝ぼけてないし",
+        "start": 1.782857,
+        "end": 3.209143
+      },
+      {
+        "text": "寝てないけどあったの",
+        "start": 3.209143,
+        "end": 5.170286
+      },
+      {
+        "text": "一回だけ",
+        "start": 5.170286,
+        "end": 6.566667
+      }
+    ]
   }
 }

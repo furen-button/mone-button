@@ -33,5 +33,27 @@
       "viewCount": 64754,
       "url": "https://www.youtube.com/watch?v=1epr2SMbjjQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9688,
+    "cues": [
+      {
+        "text": "大学からスカウト来て",
+        "start": 4.6675,
+        "end": 6.803269
+      },
+      {
+        "text": "もねち教授に",
+        "start": 6.803269,
+        "end": 8.583077
+      },
+      {
+        "text": "なっちゃうかもしれない",
+        "start": 8.583077,
+        "end": 10.540865
+      }
+    ]
   }
 }

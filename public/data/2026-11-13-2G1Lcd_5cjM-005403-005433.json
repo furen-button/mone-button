@@ -33,5 +33,27 @@
       "viewCount": 24496,
       "url": "https://www.youtube.com/watch?v=2G1Lcd_5cjM"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "この世の中の人間を",
+        "start": 0,
+        "end": 1.512308
+      },
+      {
+        "text": "健康にしようと思ってる",
+        "start": 1.512308,
+        "end": 3.23
+      },
+      {
+        "text": "然るべき機関の策略",
+        "start": 3.23,
+        "end": 4.947692
+      }
+    ]
   }
 }
