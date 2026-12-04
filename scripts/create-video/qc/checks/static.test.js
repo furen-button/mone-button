@@ -151,3 +151,24 @@ describe('L0 static checks', () => {
     assert.equal(lineResult?.level, 'warn');
   });
 });
+
+describe('セリフの表示タイミング', () => {
+  it('未設定と stale を warn にし、単一かたまりは除く', () => {
+    const config = baseConfig({ telops: { serif: { timing: { enabled: true } } } });
+    const check = (data) => runStaticChecks({ config, clips: [clip({ data })], size })
+      .filter((item) => item.code.startsWith('serif_timing_'));
+    assert.equal(check({ serif: 'あ い' })[0].code, 'serif_timing_missing');
+    assert.equal(check({ serif: 'あ い', serifTiming: { cues: [] } })[0].code, 'serif_timing_stale');
+    assert.equal(check({ serif: 'あ い' })[0].level, 'warn');
+    assert.deepEqual(check({ serif: 'あ' }), []);
+  });
+  it('同時に出ないかたまり同士は衝突させず、行数の検査は効く', () => {
+    const config = baseConfig({ telops: { serif: { timing: { enabled: true } } } });
+    const data = { serif: 'あ 1\n2\n3\n4\n5', serifTiming: { cues: [
+      { text: 'あ', start: 0, end: 0.5 }, { text: '1\n2\n3\n4\n5', start: 1, end: 2 },
+    ] } };
+    const results = runStaticChecks({ config, clips: [clip({ data })], size });
+    assert.equal(results.some((item) => item.code === 'static_telop_collision'), false);
+    assert.equal(results.some((item) => item.code === 'static_serif_lines'), true);
+  });
+});

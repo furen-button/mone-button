@@ -179,6 +179,9 @@ function segmentManifest(segment, size) {
   if (segment.reframe?.applied) {
     out.reframe = segment.reframe;
   }
+  if (segment.serifTiming) {
+    out.serifTiming = segment.serifTiming;
+  }
   if (segment.serifRange) {
     out.serifRange = segment.serifRange;
   }
@@ -237,6 +240,8 @@ function telopManifest(el, size) {
   return {
     name: el.name,
     text: el.text,
+    start: el.start ?? 0,
+    end: el.end ?? el.duration,
     lines: countLines(el.text),
     fontSize: el.lineSizes ? Math.max(...el.lineSizes) : Number(el.size),
     ...(el.lineSizes ? { lineSizes: el.lineSizes, lineRects: elementTextLineRects(el, size.width, size.height) } : {}),

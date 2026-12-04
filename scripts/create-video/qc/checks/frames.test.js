@@ -50,3 +50,14 @@ describe('フリーズ検出の区間スコープ', () => {
     assert.deepEqual(results.map((item) => item.code), ['frames_freeze_detected', 'frames_freeze_detected']);
   });
 });
+
+describe('かたまりの焼き込み検査時刻', () => {
+  it('各要素の区間とトランジション外の共通区間を測る', async () => {
+    const { telopSampleTime } = await import('./frames.js');
+    const segment = { durationSec: 5, transition: { in: { end: 0.3 }, out: { start: 4.7 } } };
+    assert.equal(telopSampleTime(segment, { start: 2, end: 3 }), 2.5);
+    assert.equal(telopSampleTime(segment, { start: 0, end: 0.2 }), null);
+    assert.ok(telopSampleTime(segment, { start: 0, end: 1 }) > 0.3);
+    assert.ok(telopSampleTime(segment, { start: 4, end: 5 }) < 4.7);
+  });
+});

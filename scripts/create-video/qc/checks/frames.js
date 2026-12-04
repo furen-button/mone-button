@@ -2,7 +2,6 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { afterTransitionIn } from './sync.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const moduleDir = path.dirname(__filename);
@@ -48,8 +47,13 @@ export function runTelopFillChecks({ tools, videoPath, manifest, config, workDir
       continue;
     }
     // 入りのトランジション中はテロップも画面ごと流れているので、その区間が終わってから測る。
-    const at = Number(segment.atSec) + afterTransitionIn(segment, Math.min(Math.max(Number(segment.durationSec) / 2, 0.05), 0.3));
     for (const telop of telops) {
+      const localAt = telopSampleTime(segment, telop);
+      if (localAt === null) {
+        results.push(result('info', 'frames_telop_interval_skip', `${segment.base} の ${telop.name} はトランジション外に表示区間がありません。`));
+        continue;
+      }
+      const at = Number(segment.atSec) + localAt;
       const crop = safeCrop(telop.rect, manifest.signature);
       if (!crop) {
         results.push(result('error', 'frames_telop_rect_invalid', `${segment.base} の ${telop.name} 矩形が不正です。`));
@@ -262,4 +266,13 @@ function safeName(value) {
 
 function result(level, code, message, detail = null) {
   return { level, code, message, ...(detail ? { detail } : {}) };
+}
+
+export function telopSampleTime(segment, telop) {
+  const start = Math.max(telop.start ?? 0, segment.transition?.in?.end ?? 0);
+  const end = Math.min(telop.end ?? segment.durationSec, segment.transition?.out?.start ?? segment.durationSec);
+  if (end <= start) {
+    return null;
+  }
+  return start + (end - start) / 2;
 }

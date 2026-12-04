@@ -11,7 +11,7 @@ import {
   lineBreakViolations,
 } from '../../ass.js';
 import { buildCardElements } from '../../card.js';
-import { buildClipElements } from '../../clip.js';
+import { buildClipElements, clipSerifTiming } from '../../clip.js';
 import { resolveProjectPath } from '../../config.js';
 import { buildChapters, buildSummaryEntry, renderCommentList, renderYoutubeDescription } from '../../summary.js';
 
@@ -19,6 +19,12 @@ export function runStaticChecks({ config, clips, size, titleOverride = null }) {
   const results = [];
   results.push(...checkAssets(config, clips));
   results.push(...checkClipMetadata(clips));
+  for (const clip of clips) {
+    const timing = clipSerifTiming(clip, config);
+    if (['missing', 'stale'].includes(timing.reason)) {
+      results.push(result('warn', `serif_timing_${timing.reason}`, `${clip.base} の serifTiming が${timing.reason === 'missing' ? '未設定' : '古い状態'}です。`));
+    }
+  }
   results.push(...checkDuplicates(clips));
   results.push(...checkOrder(config, clips));
   results.push(...checkTelops(config, clips, size, titleOverride));
@@ -133,7 +139,7 @@ function checkTelops(config, clips, size, titleOverride) {
       }
       const occluders = occluderRects(entry.element, size);
       if (occluders.length > 0) {
-        rects.push({ name: entry.element.name, rects: occluders });
+        rects.push({ name: entry.element.name, rects: occluders, start: entry.element.start ?? 0, end: entry.element.end ?? Infinity });
       }
       results.push(...checkSerifFit(config, entry.element, size, segment.label));
       results.push(...checkKinsoku(entry.element, segment.label));
@@ -311,6 +317,9 @@ function checkCollisions(label, rects, minAreaRatio) {
     for (let j = i + 1; j < rects.length; j++) {
       const a = rects[i];
       const b = rects[j];
+      if (Math.max(a.start, b.start) >= Math.min(a.end, b.end)) {
+        continue;
+      }
       const worst = worstOverlap(a.rects, b.rects);
       if (worst.ratio >= minAreaRatio) {
         collisions.push({
