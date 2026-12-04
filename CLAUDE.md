@@ -71,6 +71,7 @@ npm run import   # sync → extract → download を一括実行
 注意:
 - serif / ruby / categories の入力は **youtube-clip-tool 側で行う**（取込後に上書きされない）。既存クリップの内容を直したい場合は `public/data` を直接編集するか、当該ファイルを削除して再取込する。
 - dev サイトのクリップ編集モーダルの「🎤 文字起こし」は、ローカルの `whisper-cli` と Whisper モデルで現在の mp4 全体を文字起こしする。`WHISPER_CLI` / `WHISPER_MODEL_PATH` / `WHISPER_LANGUAGE` は `.env`・`.env.local` またはプロセス環境変数で設定できる（プロセス環境変数を優先）。`WHISPER_MODEL_PATH`（モデルの絶対パス）は必須で既定値は無く、マシン固有の値なので git 管理外の `.env.local` に書く。ruby は kuromoji で生成し（半角カナは NFKC で全角に揃えてからひらがなにする）、手修正後は「serif から読みを作る」で再生成できる。結果は入力欄に入り、**「保存」を押すまで JSON に書き込まない**。設定エディタ `editor.html` は対象外。
+- dev サイトのクリップ編集モーダルの「⏱ セリフのタイミング」で `serifTiming` を手で直せる（`src/components/dev/SerifTimingEditor.tsx`。計算はブラウザと Node で共有する `scripts/create-video/serif-timing-edit.js`）。動画にかたまりの文字を重ねて再生し、波形の上の表示の帯の端をドラッグ、表示ごとの開始・終わりを秒で入力（Enter か欄を離れたときに確定、Esc で戻す）、「↑ 前と一緒に出す」「分ける（n｜n+1）」で一緒に出すかを切り替える。発話区間（推定と同じ `speechRegions`）を押してかたまりとの対応を選び、「対応から作り直す」で推定と同じ表示規則で作り直す（対応を変えていない所は今の時刻を保つ）。「保存」で `source: manual` になり、`npm run serifTiming` で上書きされない。serif だけを変えて保存すると古いタイミングが残り、createVideo は全文表示に戻る。保存の検査はサーバ側のプラグインなので、取り込んだ後は dev サーバを再起動する。詳細は docs/tasks/12-04-serif-timing.md の 2 段階目。
 - dev サイトのクリップ編集モーダルの serif 区切りプレビューは、半角の `!` `?` を赤く囲って示し、「！？ 全角にする」で serif の半角 `!` `?` を全角 `！` `？` に置き換える（保存まで JSON には書かない）。モーダルは外側を押しても閉じず、「保存」は成功すると閉じる（失敗したら開いたまま）。「🗑 削除」（上部の保存の隣とフッター左。「閉じる」も上下にある）は 2 回押し（1 回目で「もう一度押すと削除」に変わり 4 秒で戻る。上下で状態を共有する）で、情報モーダルの削除と同じく json と mp4 を `trash/` へ退避してモーダルを閉じる。高画質キャッシュは退避しない。
 - dev サイトのクリップ編集モーダルでは、波形を見ながら先頭・末尾を **短縮のみ** でトリムできる。ファイル名は変えず、旧 `public/videos` は `trash/videos`、高画質キャッシュは `trash/cache` へ退避して次回 createVideo で再 DL させる。
 - 波形トリムと「この範囲を別クリップに切り出す」は、切る区間の音量を ebur128 で測って `volume` で -23 LUFS に揃える（取り込みの ffmpeg-normalize と同じ基準。上げるときは true peak -2 dBTP で止め、無音などで測れなければ触らない。`scripts/dev-server/lib/loudness.js`）。元の mp4 は取り込み時の範囲全体で揃えてあるので、そのまま切ると短い叫びほど大きく外れる（揃える前に作った 718 件のうち 131 件が ±2 LU 外、最大 +10 / -18 LU）。区間は `atrim` で -af の先頭で切って測る（出力側の `-ss/-to` は -af の後ろで効くので区間が測れない）。
@@ -338,6 +339,7 @@ npm run shots -- --preset config-mone.json --tab preview,build
 npm run shots -- --tab preview --kind card       # 区切りカードのプレビュー
 npm run shots -- --strict                    # コンソールに深刻な出力があれば exit 1
 npm run shots -- --page crop --clip <base> --at 1.5   # 切り出しツール（crop.html）
+npm run shots -- --page clip-edit --clip <base> --viewport   # クリップ編集モーダル（dev の ?edit=<base>）
 ```
 
 - 実装は `scripts/ui/shots.mjs` と `scripts/ui/cdp.mjs`（Node 組み込みの WebSocket だけで CDP を話す。依存は増やさない）。
