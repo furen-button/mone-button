@@ -17,6 +17,7 @@
     "extract": "node scripts/extract.js",
     "download": "node scripts/download.js",
     "import": "npm run sync && npm run extract && npm run download",
+    "serifTiming": "node scripts/create-video/serif-timing.js",
     "createVideo": "node scripts/create-video/index.js",
     "upload": "node scripts/youtube-upload/index.js",
     "qc": "node scripts/create-video/qc/index.js",
