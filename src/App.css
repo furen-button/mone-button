@@ -963,6 +963,60 @@
   color: #6a3fb0;
 }
 
+.clip-trim-seek {
+  position: relative;
+  height: 18px;
+  border: 1px solid #d5c2ab;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.clip-trim-seek[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.clip-trim-seek:focus-visible {
+  outline: 3px solid rgba(116, 68, 211, 0.3);
+  outline-offset: 2px;
+}
+
+.clip-trim-seek-range {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  background: rgba(116, 68, 211, 0.18);
+  pointer-events: none;
+}
+
+.clip-trim-seek-thumb {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  border-radius: 999px;
+  background: #d33f49;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.clip-trim-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clip-trim-transport .clip-trim-range {
+  margin: 0;
+}
+
+.clip-trim-play {
+  min-width: 110px;
+}
+
 .clip-trim-waveform {
   position: relative;
   height: 128px;
