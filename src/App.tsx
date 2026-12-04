@@ -26,6 +26,7 @@ import { deleteClipData } from './lib/devDataEditor'
 import { trackSortChange, trackYoutubeLinkClick } from './lib/analytics'
 import { withVideoCacheBust } from './lib/videoPath'
 import {
+  voiceClips,
   categoryCounts,
   categoryOptions,
   withDisplaySerif,
@@ -85,7 +86,10 @@ function App() {
   const { volume, setVolume } = useVolume(appShellRef, playback.floatingClips)
 
   const [infoClip, setInfoClip] = useState<VoiceClip | null>(null)
-  const [editClip, setEditClip] = useState<VoiceClip | null>(null)
+  const [editClip, setEditClip] = useState<VoiceClip | null>(() => {
+    const base = enableDevEditor ? new URLSearchParams(window.location.search).get('edit') : null
+    return base ? voiceClips.find((clip) => clip.fileBaseName === base) ?? null : null
+  })
 
   const handleSortChange = useCallback((nextSortType: SortType) => {
     setSortType(nextSortType)
@@ -133,6 +137,7 @@ function App() {
               ...current,
               ...withDisplaySerif(updated),
               autoEdit: updated.autoEdit,
+              serifTiming: updated.serifTiming,
               videoPath: withVideoCacheBust(current.videoPath, nextVideoVersion),
             }
           : current,
@@ -143,6 +148,7 @@ function App() {
               ...current,
               ...withDisplaySerif(updated),
               autoEdit: updated.autoEdit,
+              serifTiming: updated.serifTiming,
               videoPath: withVideoCacheBust(current.videoPath, nextVideoVersion),
             }
           : current,

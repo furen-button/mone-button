@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { generateRuby, transcribeClip } from '../../lib/devDataEditor'
+import { generateRuby, saveClipData, transcribeClip } from '../../lib/devDataEditor'
 import type { KeyboardEvent } from 'react'
 import { normalizeSerifForDisplay } from '../../voiceData'
 import type { ClipReview, VoiceClip, VoiceData } from '../../voiceData'
@@ -7,6 +7,7 @@ import { normalizeAutoEdit, reviewClip, toFullwidthPunctuation } from '../../../
 import type { AcknowledgeableIssueKind } from '../../../scripts/dev-server/lib/clip-review.js'
 import { ClipReviewPanel } from './ClipReviewPanel'
 import { SerifSpacingPreview } from './SerifSpacingPreview'
+import { SerifTimingEditor } from './SerifTimingEditor'
 import { TrimEditor } from './TrimEditor'
 
 // dev 限定のクリップ編集モーダル。本番ビルドには含めない（App 側で import.meta.env.DEV でガード）。
@@ -47,6 +48,13 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
   // 表示用に改行・強調記法を落とした serif ではなく JSON の値から始める。そのまま保存しても、
   // まとめ動画のテロップ用の改行と強調記法が消えないように。
   const [serif, setSerif] = useState(clip.rawSerif)
+  const [timingDraft, setTimingDraft] = useState<VoiceData['serifTiming'] | null | undefined>(undefined)
+  const [timingClip, setTimingClip] = useState(clip)
+  // トリム後はサーバがずらした時刻を正本にする。本文の入力は保持する。
+  if (timingClip !== clip) {
+    setTimingClip(clip)
+    setTimingDraft(undefined)
+  }
   const [ruby, setRuby] = useState(clip.ruby)
   const [memo, setMemo] = useState(clip.memo)
   const [categories, setCategories] = useState<string[]>(clip.categories)
@@ -203,26 +211,11 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
     setErrorMessage('')
 
     try {
-      const response = await fetch('/__data/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fileBaseName: clip.fileBaseName,
-          serif,
-          ruby,
-          memo,
-          categories,
-          review,
-          ...(autoEditApproved ? { autoEdit: null } : {}),
-        }),
+      const updated = await saveClipData(clip.fileBaseName, {
+        serif, ruby, memo, categories, review,
+        ...(autoEditApproved ? { autoEdit: null } : {}),
+        ...(timingDraft !== undefined ? { serifTiming: timingDraft } : {}),
       })
-
-      if (!response.ok) {
-        const detail = (await response.json().catch(() => null)) as { error?: string } | null
-        throw new Error(detail?.error ?? `保存に失敗しました (${response.status})`)
-      }
-
-      const updated = (await response.json()) as VoiceData
       onSaved(clip.fileBaseName, updated)
       // 保存できたら閉じる。失敗したときは入力を残したまま開いておく。
       handleClose()
@@ -349,6 +342,17 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
             onFullwidthPunctuation={() => setSerif((current) => toFullwidthPunctuation(current))}
           />
         </div>
+
+        <SerifTimingEditor
+          key={`${clip.fileBaseName}:${clip.videoPath}:${JSON.stringify(clip.serifTiming)}`}
+          clip={clip}
+          serif={serif}
+          timing={timingDraft === undefined ? clip.serifTiming : timingDraft ?? undefined}
+          dirty={timingDraft !== undefined}
+          hasVideo={hasVideo}
+          disabled={busy}
+          onChange={setTimingDraft}
+        />
 
         <div className="clip-edit-field">
           <div className="clip-edit-label-row">

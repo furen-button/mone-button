@@ -2031,3 +2031,42 @@
   opacity: 0.5;
   cursor: default;
 }
+
+/* dev のセリフ時刻編集。帯・発話・波形は同じ時間軸に重ねる。 */
+.serif-timing { display: grid; gap: 12px; }
+.serif-timing-video { position: relative; width: min(100%, 440px); margin: auto; }
+.serif-timing-video video { display: block; width: 100%; max-height: 240px; background: #211b27; }
+.serif-timing-subtitle { position: absolute; bottom: 48px; left: 5%; right: 5%; text-align: center; white-space: pre-line; color: white; font-weight: 700; text-shadow: 0 1px 3px black, 1px 0 3px black; pointer-events: none; line-height: 1.4; }
+.serif-timing-timeline { position: relative; background: #fff7ed; border: 1px solid #ead8c4; border-radius: 8px; touch-action: none; cursor: crosshair; }
+.serif-timing-bands { position: relative; height: 42px; margin: 8px 0; }
+.serif-timing-band { position: absolute; top: 0; height: 42px; border-radius: 5px; color: white; min-width: 2px; }
+.serif-timing-band > span { display: block; overflow: hidden; white-space: nowrap; padding: 10px 9px; font-size: 12px; }
+.serif-timing-edge { position: absolute; top: 0; bottom: 0; width: 10px; padding: 0; border: 0; background: #ffffff60; cursor: ew-resize; touch-action: none; }
+.serif-timing-edge.is-start { left: 0; }
+.serif-timing-edge.is-end { right: 0; }
+.serif-timing-regions { position: relative; height: 30px; margin-bottom: 8px; }
+.serif-timing-regions button { position: absolute; height: 28px; padding: 0; border: 1px solid white; border-radius: 3px; color: white; overflow: hidden; font-size: 11px; cursor: pointer; }
+.serif-timing-regions .is-selected { outline: 3px solid #342243; z-index: 1; }
+.serif-timing-waveform { display: block; width: 100%; height: 90px; }
+.serif-timing-playhead { position: absolute; top: 0; bottom: 0; border-left: 2px solid #d33f49; pointer-events: none; }
+.serif-timing-assignment { display: flex; flex-wrap: wrap; gap: 8px; border: 1px solid #d8c5e5; border-radius: 8px; }
+.serif-timing-assignment label { font-size: 12px; }
+.serif-timing-rows { display: grid; gap: 6px; }
+.serif-timing-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 6px; background: #ffffff80; border-radius: 6px; }
+.serif-timing-row > span { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; color: #3e2514; }
+.serif-timing-row label { display: grid; gap: 2px; font-size: 11px; font-weight: 700; color: #7a5a44; }
+.serif-timing-row input { width: 78px; padding: 5px; border: 1px solid #d5c2ab; border-radius: 5px; background: #fff; color: #3e2514; font-variant-numeric: tabular-nums; }
+.serif-timing .clip-trim-secondary { min-height: 30px; padding: 0 12px; font-size: 12px; }
+.serif-timing-assignment { color: #3e2514; }
+@media (max-width: 550px) {
+  .serif-timing-row { grid-template-columns: 1fr 1fr auto; }
+  .serif-timing-row > span { grid-column: 1 / -1; }
+}
+
+.serif-timing-group-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
