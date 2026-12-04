@@ -96,6 +96,10 @@
       "karaoke": false,
       "avoidFace": {
         "enabled": false
+      },
+      "timing": {
+        "enabled": true,
+        "minShowSec": 0.7
       }
     },
     "progress": {
