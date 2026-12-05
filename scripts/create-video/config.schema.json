@@ -525,18 +525,18 @@
         },
         "siteUrl": {
           "type": ["string", "null"],
-          "default": null,
-          "description": "もねボタンの URL。未指定なら「▼ボタンで遊べるサイト」節ごと省く。"
+          "default": "https://furen-button.github.io/mone-button/",
+          "description": "もねボタンの URL。null なら節ごと省く。"
         },
         "officialChannelUrl": {
           "type": ["string", "null"],
-          "default": null,
-          "description": "公式チャンネルの URL。未指定なら「▼公式チャンネル」節ごと省く。"
+          "default": "https://www.youtube.com/@KozueMone",
+          "description": "公式チャンネルの URL。null なら節ごと省く。"
         },
         "footer": {
           "type": "array",
           "items": { "type": "string" },
-          "default": [],
+          "default": ["#梢桃音 #にじさんじ #にじさんじ切り抜き"],
           "description": "概要欄の末尾へ追加する任意の段落。ハッシュタグやクレジットなど。"
         },
         "titleCandidates": {
@@ -551,17 +551,28 @@
           "default": [],
           "description": "YouTube のタグ。.meta.json にのみ出力する。"
         },
+        "sourcesOverflow": {
+          "type": "string",
+          "enum": ["comment", "keep"],
+          "default": "comment",
+          "description": "概要欄が上限を超えた場合、comment は出典を固定コメントへ案内し、keep は概要欄に残す。"
+        },
+        "sourcesCommentNote": {
+          "type": "string",
+          "default": "元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。",
+          "description": "出典を固定コメントへ回したときの案内文。"
+        },
         "maxBytes": {
           "type": "number",
           "minimum": 0,
           "default": 5000,
-          "description": "概要欄のバイト数上限。超過は警告する。0 で警告を無効にしても upload の 5,000 バイト検査は有効。"
+          "description": "概要欄のバイト数上限。上限内の候補へ切り替え、すべて超過なら警告する。0 で警告を無効にしても upload の 5,000 バイト検査は有効。"
         },
         "maxChars": {
           "type": "number",
           "minimum": 0,
           "default": 5000,
-          "description": "概要欄と固定コメントの文字数上限。概要欄は超過を警告するだけ、固定コメントは分割する。0 で無効。"
+          "description": "概要欄と固定コメントの文字数上限。概要欄は上限内の候補へ切り替え（すべて超過なら警告）、固定コメントは分割する。0 で無効。"
         },
         "chapters": {
           "type": "object",
@@ -575,9 +586,15 @@
             },
             "by": {
               "type": "string",
-              "enum": ["clip", "stream"],
+              "enum": ["clip", "stream", "quarter"],
               "default": "clip",
-              "description": "チャプターの切り方。clip はセリフごと（見出しはまとめたセリフを「 / 」でつなぎ、出典は元動画ごとに初登場のタイムスタンプ付き URL）、stream は直前のクリップと videoId が変わった位置（見出しは配信タイトル、出典は配信一覧）。"
+              "description": "チャプターの切り方。quarter は配信日の連続する 3 か月ごと。clip はセリフごと（見出しはまとめたセリフを「 / 」でつなぎ、出典は元動画ごとに初登場のタイムスタンプ付き URL）、stream は直前のクリップと videoId が変わった位置（見出しは配信タイトル、出典は配信一覧）。"
+            },
+            "fallback": {
+              "type": "string",
+              "enum": ["quarter", "none"],
+              "default": "quarter",
+              "description": "概要欄が上限を超えた場合、quarter は 3 か月ごとの候補も試し、none は設定した切り方を保つ。"
             },
             "minSec": {
               "type": "number",

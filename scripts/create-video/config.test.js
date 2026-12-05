@@ -184,3 +184,22 @@ describe('serifTiming CLI', () => {
     assert.equal(loadConfig(['--category', '然るべき機関', '--no-serif-timing']).telops.serif.timing.enabled, false);
   });
 });
+
+describe('概要欄テンプレート設定', () => {
+  const load = (summary = {}) => loadConfig(['--config', writeTempConfig({ summary }), '--videoId', 'abc123']);
+  it('既定 URL・footer とフォールバック設定を持つ', () => {
+    const { summary } = load();
+    assert.equal(summary.siteUrl, 'https://furen-button.github.io/mone-button/');
+    assert.equal(summary.officialChannelUrl, 'https://www.youtube.com/@KozueMone');
+    assert.deepEqual(summary.footer, ['#梢桃音 #にじさんじ #にじさんじ切り抜き']);
+    assert.equal(summary.chapters.fallback, 'quarter');
+    assert.equal(summary.sourcesOverflow, 'comment');
+    assert.equal(summary.sourcesCommentNote, '元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。');
+  });
+  it('quarter / none / keep を受け付け、不正な enum と案内文を拒否する', () => {
+    assert.equal(load({ chapters: { by: 'quarter', fallback: 'none' }, sourcesOverflow: 'keep' }).summary.chapters.by, 'quarter');
+    for (const summary of [{ chapters: { by: 'year' } }, { chapters: { fallback: 'year' } }, { sourcesOverflow: 'omit' }, { sourcesCommentNote: 1 }]) {
+      assert.throws(() => load(summary), /summary\./);
+    }
+  });
+});

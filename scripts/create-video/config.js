@@ -229,17 +229,20 @@ export const DEFAULTS = {
     enabled: true,
     intro: null,
     notice: null,
-    siteUrl: null,
-    officialChannelUrl: null,
-    footer: [],
+    siteUrl: 'https://furen-button.github.io/mone-button/',
+    officialChannelUrl: 'https://www.youtube.com/@KozueMone',
+    footer: ['#梢桃音 #にじさんじ #にじさんじ切り抜き'],
     titleCandidates: [],
     tags: [],
     maxChars: 5000,
     maxBytes: 5000,
+    sourcesOverflow: 'comment',
+    sourcesCommentNote: '元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。',
     chapters: {
       enabled: true,
-      // clip = セリフごと（10 秒未満はまとめる）/ stream = 配信が変わる位置。
+      // clip = セリフごと / stream = 配信が変わる位置 / quarter = 配信日の 3 か月ごと。
       by: 'clip',
+      fallback: 'quarter',
       minSec: 10,
       labels: {},
     },
@@ -735,10 +738,22 @@ function validateTransitions(config, errors) {
     errors.push(`endcaps.ending.layout が不正です: ${layout}`);
   }
   const chaptersBy = config.summary?.chapters?.by;
-  if (chaptersBy !== undefined && !['clip', 'stream'].includes(chaptersBy)) {
+  if (chaptersBy !== undefined && !['clip', 'stream', 'quarter'].includes(chaptersBy)) {
     errors.push(`summary.chapters.by が不正です: ${chaptersBy}`);
   }
   // チャプターは YouTube の概要欄用で、YouTube は各 10 秒以上を要求する。短くすると概要欄のチャプターが無効になる。
+  for (const [key, value, allowed] of [
+    ['summary.chapters.fallback', config.summary?.chapters?.fallback, ['quarter', 'none']],
+    ['summary.sourcesOverflow', config.summary?.sourcesOverflow, ['comment', 'keep']],
+  ]) {
+    if (value !== undefined && !allowed.includes(value)) {
+      errors.push(`${key} が不正です: ${value}`);
+    }
+  }
+  if (typeof config.summary?.sourcesCommentNote !== 'string') {
+    errors.push('summary.sourcesCommentNote は文字列で指定してください。');
+  }
+
   const minSec = config.summary?.chapters?.minSec;
   if (minSec !== undefined && !(Number(minSec) >= YOUTUBE_MIN_CHAPTER_SEC)) {
     errors.push(`summary.chapters.minSec は ${YOUTUBE_MIN_CHAPTER_SEC} 以上で指定してください（YouTube のチャプターは各 ${YOUTUBE_MIN_CHAPTER_SEC} 秒以上）: ${minSec}`);

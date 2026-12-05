@@ -6,6 +6,8 @@ import { describe, it } from 'node:test';
 
 import {
   resolveUpload,
+  buildQuarterChapters,
+  selectYoutubeDescription,
   writeSummary,
   buildChapters,
   buildClipSources,
@@ -465,5 +467,101 @@ describe('アップロード用タイトル', () => {
     config.summary.maxChars = 10;
     result = writeSummary({ videoOutPath, entries: [], totalSec: 1, config });
     assert.ok(result.warnings.some((warning) => warning.includes('文字で上限')));
+  });
+});
+
+describe('配信日の四半期チャプター', () => {
+  const dated = (sec, date) => ({ ...entry(sec, `v${sec}`, '配信'), uploadDate: date });
+  it('単独の四半期、同年の結合、年またぎの見出しを作る', () => {
+    assert.equal(buildQuarterChapters([dated(0, '20240701')], 20)[0].label, '2024年7〜9月');
+    assert.equal(buildQuarterChapters([dated(0, '20260101'), dated(4, '20260401')], 25)[0].label, '2026年1〜6月');
+    assert.equal(buildQuarterChapters([dated(0, '20251001'), dated(4, '20260101')], 25)[0].label, '2025年10月〜2026年3月');
+  });
+  it('連続した四半期だけをまとめ、先頭 0:00 と bases / urls を保つ', () => {
+    const entries = [dated(3, '2024-07-01'), dated(8, '20240901'), dated(24.6, '20241001'), dated(45, '20240701')];
+    const { chapters } = buildChapters(entries, 70, { by: 'quarter' });
+    assert.deepEqual(chapters.map((c) => c.time), ['0:00', '0:25', '0:45']);
+    assert.deepEqual(chapters.map((c) => c.label), ['2024年7〜9月', '2024年10〜12月', '2024年7〜9月']);
+    assert.deepEqual(chapters[0].bases, entries.slice(0, 2).map((e) => e.base));
+    assert.deepEqual(chapters[0].urls, entries.slice(0, 2).map((e) => e.clipUrl));
+  });
+  it('短いまとまりは後ろとまとめ、末尾だけ短ければ直前へ寄せる', () => {
+    const entries = ['20260101', '20260401', '20260701', '20261001'].map((d, i) => dated([2, 4, 20, 40][i], d));
+    const chapters = buildQuarterChapters(entries, 44);
+    assert.deepEqual(chapters.map((c) => [c.sec, c.label]), [[0, '2026年1〜6月'], [20, '2026年7〜12月']]);
+    assert.equal(buildChapters(entries, 44, { by: 'quarter' }).warnings.length, 1);
+  });
+  it('uploadDate が無いとき base の日付を使い、不明な日付はエラーにする', () => {
+    const e = { ...dated(0, ''), base: '2024-07-01-video' };
+    assert.equal(buildQuarterChapters([e], 20)[0].label, '2024年7〜9月');
+    assert.throws(() => buildQuarterChapters([{ ...e, base: 'unknown' }], 20), /四半期を判定できません/);
+  });
+});
+
+describe('概要欄の候補選択', () => {
+  // 各四半期に長いセリフを 2 件ずつ置き、候補のサイズが ① > ② > ③ > ④ になる構成。
+  const entries = Array.from({ length: 6 }, (_, i) => ({
+    ...entry(i * 20, `v${i}`, '配信', 'あ'.repeat(100)),
+    uploadDate: ['20240101', '20240101', '20240401', '20240401', '20240701', '20240701'][i],
+  }));
+  const labels = Object.fromEntries(entries.map((e) => [e.base, '章'.repeat(200)]));
+  const sources = buildSources(entries);
+  const clipSources = buildClipSources(entries);
+  const textFor = (by, comment, summary = {}) => renderYoutubeDescription({
+    chapters: buildChapters(entries, 120, { by, labels }).chapters, sources, clipSources,
+    sourcesInComment: comment, summary,
+  });
+  const sizes = [textFor('clip', false), textFor('clip', true), textFor('quarter', false), textFor('quarter', true)].map((text) => Buffer.byteLength(text));
+  for (const [i, expected] of [['clip', 'description'], ['clip', 'comment'], ['quarter', 'description'], ['quarter', 'comment']].entries()) {
+    it(`候補 ${i + 1} が最初に収まれば採用する`, () => {
+      assert.ok(sizes.every((size, j) => j === 0 || sizes[j - 1] > size));
+      const result = selectYoutubeDescription({ entries, totalSec: 120, summary: { chapters: { labels }, maxBytes: sizes[i], maxChars: 0 } });
+      assert.deepEqual([result.description.chapters, result.description.sources], expected);
+      assert.equal(result.description.bytes, sizes[i]);
+      assert.equal(result.description.chars, result.youtube.length);
+      assert.equal(result.warnings.length, i === 0 ? 0 : 1);
+      if (i % 2) {
+        assert.ok(result.youtube.includes('▼出典\n元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。'));
+      }
+    });
+  }
+  it('すべて超過なら④を使い、writeSummary の超過警告と meta を残す', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'summary-fallback-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const videoOutPath = path.join(root, 'test.mp4');
+    const result = writeSummary({ entries, totalSec: 120, videoOutPath, config: { summary: { maxBytes: 1, maxChars: 1 } } });
+    const meta = JSON.parse(fs.readFileSync(summaryPathsFor(videoOutPath).meta));
+    assert.equal(meta.description.chapters, 'quarter');
+    assert.equal(meta.description.sources, 'comment');
+    assert.deepEqual(meta.chapters, result.chapters);
+    assert.deepEqual(meta.sources, sources);
+    assert.ok(result.warnings.some((w) => w.includes('バイトで上限')));
+    assert.ok(result.warnings.some((w) => w.includes('文字で上限')));
+  });
+  it('文字とバイトの両方の上限を満たす候補を選ぶ', () => {
+    const result = selectYoutubeDescription({ entries, totalSec: 120,
+      summary: { chapters: { labels }, maxBytes: sizes[1], maxChars: textFor('quarter', true).length } });
+    assert.equal(result.description.chapters, 'quarter');
+    assert.equal(result.description.sources, 'comment');
+  });
+  it('fallback:none / sourcesOverflow:keep で対応する候補を作らない', () => {
+    const choose = (summary) => selectYoutubeDescription({ entries, totalSec: 120, summary: { maxBytes: 1, ...summary } }).description;
+    assert.equal(choose({ chapters: { fallback: 'none' } }).chapters, 'clip');
+    assert.equal(choose({ sourcesOverflow: 'keep' }).sources, 'description');
+    assert.deepEqual([choose({ chapters: { fallback: 'none' }, sourcesOverflow: 'keep' }).chapters,
+      choose({ chapters: { fallback: 'none' }, sourcesOverflow: 'keep' }).sources], ['clip', 'description']);
+  });
+  it('by:quarter は最初から四半期、案内文を上書きできる', () => {
+    const result = selectYoutubeDescription({ entries, totalSec: 120,
+      summary: { chapters: { by: 'quarter' }, maxBytes: 1, sourcesCommentNote: '固定コメントをご覧ください。' } });
+    assert.equal(result.description.chapters, 'quarter');
+    assert.ok(result.youtube.includes('▼出典\n固定コメントをご覧ください。'));
+    assert.ok(!result.warnings[0].includes('3 か月'));
+  });
+  it('stream の出典は四半期へ切り替わっても配信一覧を使う', () => {
+    const result = selectYoutubeDescription({ entries, totalSec: 120,
+      summary: { chapters: { by: 'stream' }, maxBytes: 1, sourcesOverflow: 'keep' } });
+    assert.equal(result.description.chapters, 'quarter');
+    assert.ok(result.youtube.includes('▼出典（配信一覧）'));
   });
 });

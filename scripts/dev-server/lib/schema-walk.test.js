@@ -55,6 +55,10 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('upload.categoryId'), 'string');
     assert.equal(fields.get('upload.containsSyntheticMedia'), 'boolean');
     assert.equal(fields.get('summary.maxBytes'), 'number');
+    assert.equal(fields.get('summary.chapters.by'), 'enum');
+    assert.equal(fields.get('summary.chapters.fallback'), 'enum');
+    assert.equal(fields.get('summary.sourcesOverflow'), 'enum');
+    assert.equal(fields.get('summary.sourcesCommentNote'), 'string');
     assert.equal(fields.get('effects.camera.enabled'), 'boolean');
     assert.equal(fields.get('effects.enhance.backend'), 'enum');
     assert.equal(fields.get('effects.enhance.realesrgan'), 'object');
