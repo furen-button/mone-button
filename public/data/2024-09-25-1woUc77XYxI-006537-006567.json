@@ -35,23 +35,21 @@
     }
   },
   "serifTiming": {
-    "source": "auto",
-    "method": "speech",
-    "confidence": 0.9189,
+    "source": "manual",
     "cues": [
       {
         "text": "世界かしこかしこ",
-        "start": 1.229787,
-        "end": 2.336596
+        "start": 1.23,
+        "end": 3.56
       },
       {
         "text": "なんちゃら機関の人が",
-        "start": 3.566383,
-        "end": 5.042128
+        "start": 3.566,
+        "end": 5.042
       },
       {
         "text": "明日の朝家に来てピンポーン",
-        "start": 5.042128,
+        "start": 5.042,
         "end": 7.56
       }
     ]

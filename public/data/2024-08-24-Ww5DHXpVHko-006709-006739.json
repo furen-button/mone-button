@@ -35,19 +35,17 @@
     }
   },
   "serifTiming": {
-    "source": "auto",
-    "method": "speech",
-    "confidence": 1,
+    "source": "manual",
     "cues": [
       {
         "text": "天才、もしかして？",
-        "start": 1.328,
-        "end": 3.803333
+        "start": 2.56,
+        "end": 6.67
       },
       {
         "text": "然るべき機関に\n送った方がいい？",
-        "start": 10.417143,
-        "end": 12.28
+        "start": 9.82,
+        "end": 14.65
       }
     ]
   }
