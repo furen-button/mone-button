@@ -1,0 +1,6680 @@
+{
+  "clips": {
+    "FRDMvO4-PIs-372.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 364,
+      "end": 372.6,
+      "serif": "あ できない！ あ 無理だ！ ちょっと待って",
+      "kind": "death+scream",
+      "deathNo": 1,
+      "note": "点数 1.438",
+      "short": {
+        "start": 369.6,
+        "end": 372.6
+      }
+    },
+    "FRDMvO4-PIs-410.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 406,
+      "end": 410.6,
+      "serif": "おーーーーー",
+      "kind": "death",
+      "deathNo": 2,
+      "note": "点数 0.3",
+      "short": {
+        "start": 408.8,
+        "end": 410.6
+      }
+    },
+    "FRDMvO4-PIs-444.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 439.5,
+      "end": 444.1,
+      "serif": "さあ行くん",
+      "kind": "death",
+      "deathNo": 3,
+      "note": "点数 0.3",
+      "short": {
+        "start": 442.3,
+        "end": 444.1
+      }
+    },
+    "FRDMvO4-PIs-474.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 470,
+      "end": 474.6,
+      "serif": "こいつってローリングじゃ倒せない",
+      "kind": "death",
+      "deathNo": 4,
+      "note": "点数 0.3",
+      "short": {
+        "start": 472.8,
+        "end": 474.6
+      }
+    },
+    "FRDMvO4-PIs-498.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 493.7,
+      "end": 498.3,
+      "serif": "あいつ倒せない場合があるの？",
+      "kind": "death",
+      "deathNo": 5,
+      "note": "点数 0.3",
+      "short": {
+        "start": 496.5,
+        "end": 498.3
+      }
+    },
+    "FRDMvO4-PIs-607.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 603.3,
+      "end": 607.9,
+      "serif": "はぁ…",
+      "kind": "death",
+      "deathNo": 6,
+      "note": "点数 0.7",
+      "short": {
+        "start": 606.1,
+        "end": 607.9
+      }
+    },
+    "FRDMvO4-PIs-632.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 627.9,
+      "end": 633.6,
+      "serif": "ねえもうちょっと手前で疲れてくれない？",
+      "kind": "death+scream",
+      "deathNo": 7,
+      "note": "点数 1.787",
+      "short": {
+        "start": 630.7,
+        "end": 633.7
+      }
+    },
+    "FRDMvO4-PIs-705.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 701,
+      "end": 706.9,
+      "serif": "アホー！ バカ！ マヌケ！",
+      "kind": "death+scream",
+      "deathNo": 8,
+      "note": "点数 1.688"
+    },
+    "FRDMvO4-PIs-749.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 745.2,
+      "end": 750.8,
+      "serif": "痛い痛い",
+      "kind": "death+scream",
+      "deathNo": 9,
+      "note": "点数 1.175",
+      "short": {
+        "start": 747.1,
+        "end": 749.8
+      }
+    },
+    "FRDMvO4-PIs-782.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 778.3,
+      "end": 785.3,
+      "serif": "難しい",
+      "kind": "death+scream",
+      "deathNo": 10,
+      "note": "点数 1",
+      "short": {
+        "start": 779.9,
+        "end": 782.9
+      }
+    },
+    "FRDMvO4-PIs-884.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 880.2,
+      "end": 884.8,
+      "serif": "6時中356日ん？ 356日",
+      "kind": "death",
+      "deathNo": 11,
+      "note": "点数 1",
+      "short": {
+        "start": 883,
+        "end": 884.8
+      }
+    },
+    "FRDMvO4-PIs-916.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 912.2,
+      "end": 917.2,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 12,
+      "note": "点数 1.088",
+      "short": {
+        "start": 914.1,
+        "end": 916.8
+      }
+    },
+    "FRDMvO4-PIs-955.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 950.5,
+      "end": 955.1,
+      "serif": "いってっ！ くぅ…",
+      "kind": "death",
+      "deathNo": 13,
+      "note": "点数 0.3",
+      "short": {
+        "start": 953.4,
+        "end": 955.1
+      }
+    },
+    "FRDMvO4-PIs-991.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 987,
+      "end": 992.7,
+      "serif": "この世の中から全ての棘を取っ払って",
+      "kind": "death+scream",
+      "deathNo": 14,
+      "note": "点数 1.263",
+      "short": {
+        "start": 989.6,
+        "end": 991.6
+      }
+    },
+    "FRDMvO4-PIs-1024.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1020.1,
+      "end": 1024.9,
+      "serif": "だから勢い余るのって",
+      "kind": "death+scream",
+      "deathNo": 15,
+      "note": "点数 1.238",
+      "short": {
+        "start": 1021.9,
+        "end": 1024.7
+      }
+    },
+    "FRDMvO4-PIs-1095.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1091.3,
+      "end": 1095.9,
+      "serif": "もう終わりです モネチは",
+      "kind": "death",
+      "deathNo": 16,
+      "note": "点数 0.6",
+      "short": {
+        "start": 1094.1,
+        "end": 1095.9
+      }
+    },
+    "FRDMvO4-PIs-1144.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1139.9,
+      "end": 1144.5,
+      "serif": "いったー！",
+      "kind": "death+scream",
+      "deathNo": 17,
+      "note": "点数 1.063",
+      "short": {
+        "start": 1141.7,
+        "end": 1144.5
+      }
+    },
+    "FRDMvO4-PIs-1187.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1182.5,
+      "end": 1187.1,
+      "serif": "いた！ え？",
+      "kind": "death+scream",
+      "deathNo": 18,
+      "note": "点数 1.1",
+      "short": {
+        "start": 1184.1,
+        "end": 1187.1
+      }
+    },
+    "FRDMvO4-PIs-1211.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1206.8,
+      "end": 1211.4,
+      "serif": "ここで飛ぶん？",
+      "kind": "death",
+      "deathNo": 19,
+      "note": "点数 0.4",
+      "short": {
+        "start": 1209.6,
+        "end": 1211.4
+      }
+    },
+    "FRDMvO4-PIs-1265.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1260.9,
+      "end": 1265.5,
+      "serif": "父の血って言った人誰だっけああああああ",
+      "kind": "death+scream",
+      "deathNo": 20,
+      "note": "点数 1.088",
+      "short": {
+        "start": 1262.5,
+        "end": 1265.5
+      }
+    },
+    "FRDMvO4-PIs-1337.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1333.4,
+      "end": 1338,
+      "serif": "んー！",
+      "kind": "death",
+      "deathNo": 21,
+      "note": "点数 0.3",
+      "short": {
+        "start": 1336.2,
+        "end": 1338
+      }
+    },
+    "FRDMvO4-PIs-1374.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1370.4,
+      "end": 1375,
+      "serif": "なんかそのうわああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 22,
+      "note": "点数 1.225",
+      "short": {
+        "start": 1372,
+        "end": 1375
+      }
+    },
+    "FRDMvO4-PIs-1429.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1424.9,
+      "end": 1429.5,
+      "serif": "ねえ ここも長いね",
+      "kind": "death",
+      "deathNo": 23,
+      "note": "点数 0.7",
+      "short": {
+        "start": 1427.7,
+        "end": 1429.5
+      }
+    },
+    "FRDMvO4-PIs-1470.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1466.3,
+      "end": 1470.9,
+      "serif": "ああ！ 無事！ もう一回",
+      "kind": "death+scream",
+      "deathNo": 24,
+      "note": "点数 1.063",
+      "short": {
+        "start": 1467.9,
+        "end": 1470.9
+      }
+    },
+    "FRDMvO4-PIs-1517.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 1512.6,
+      "end": 1518.5,
+      "serif": "うなんで心トゲでトゲトゲするんですかもう一回です",
+      "kind": "death+scream",
+      "deathNo": 25,
+      "note": "点数 1.125",
+      "short": {
+        "start": 1514.2,
+        "end": 1517.2
+      }
+    },
+    "FRDMvO4-PIs-2825.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2821.3,
+      "end": 2825.9,
+      "serif": "うぇぇぇぇぇぇぇぇぇぇ",
+      "kind": "death+scream",
+      "deathNo": 26,
+      "note": "点数 1.35",
+      "short": {
+        "start": 2822.9,
+        "end": 2825.9
+      }
+    },
+    "FRDMvO4-PIs-2850.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2846.2,
+      "end": 2850.8,
+      "serif": "うううううううううう",
+      "kind": "death",
+      "deathNo": 27,
+      "note": "点数 0.3",
+      "short": {
+        "start": 2849,
+        "end": 2850.8
+      }
+    },
+    "FRDMvO4-PIs-2872.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2867.5,
+      "end": 2872.1,
+      "serif": "続々の方が簡単だね絶対に",
+      "kind": "death",
+      "deathNo": 28,
+      "note": "点数 0.5",
+      "short": {
+        "start": 2870.3,
+        "end": 2872.1
+      }
+    },
+    "FRDMvO4-PIs-2894.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2889.9,
+      "end": 2894.5,
+      "serif": "me",
+      "kind": "death",
+      "deathNo": 29,
+      "note": "点数 0.3",
+      "short": {
+        "start": 2892.7,
+        "end": 2894.5
+      }
+    },
+    "FRDMvO4-PIs-2928.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2924,
+      "end": 2928.6,
+      "serif": "うわああああああ",
+      "kind": "death+scream",
+      "deathNo": 30,
+      "note": "点数 1.188",
+      "short": {
+        "start": 2925.6,
+        "end": 2928.6
+      }
+    },
+    "FRDMvO4-PIs-2952.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2947.5,
+      "end": 2952.1,
+      "serif": "ん？",
+      "kind": "death",
+      "deathNo": 31,
+      "note": "点数 0.4",
+      "short": {
+        "start": 2950.3,
+        "end": 2952.1
+      }
+    },
+    "FRDMvO4-PIs-2976.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 2971.7,
+      "end": 2976.3,
+      "serif": "なんでどうして",
+      "kind": "death",
+      "deathNo": 32,
+      "note": "点数 0.3",
+      "short": {
+        "start": 2974.5,
+        "end": 2976.3
+      }
+    },
+    "FRDMvO4-PIs-3011.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3006.5,
+      "end": 3011.1,
+      "serif": "はっはっはっはっ",
+      "kind": "death",
+      "deathNo": 33,
+      "note": "点数 0.4",
+      "short": {
+        "start": 3009.3,
+        "end": 3011.1
+      }
+    },
+    "FRDMvO4-PIs-3066.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3061.8,
+      "end": 3066.4,
+      "serif": "ん？ いわゆるいわゆる",
+      "kind": "death",
+      "deathNo": 34,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3064.6,
+        "end": 3066.4
+      }
+    },
+    "FRDMvO4-PIs-3116.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3112,
+      "end": 3116.6,
+      "serif": "ん？ ん？ ん？ ん？",
+      "kind": "death",
+      "deathNo": 35,
+      "note": "点数 0.4",
+      "short": {
+        "start": 3114.8,
+        "end": 3116.6
+      }
+    },
+    "FRDMvO4-PIs-3169.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3165.2,
+      "end": 3169.8,
+      "serif": "する必要があるんだよ 痛いなぁ",
+      "kind": "death+scream",
+      "deathNo": 36,
+      "note": "点数 1.3",
+      "short": {
+        "start": 3166.9,
+        "end": 3169.8
+      }
+    },
+    "FRDMvO4-PIs-3205.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3200.5,
+      "end": 3205.1,
+      "serif": "ううううううう",
+      "kind": "death",
+      "deathNo": 37,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3203.3,
+        "end": 3205.1
+      }
+    },
+    "FRDMvO4-PIs-3293.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3289.3,
+      "end": 3293.9,
+      "serif": "怖いーあーどっちー",
+      "kind": "death",
+      "deathNo": 38,
+      "note": "点数 0.6",
+      "short": {
+        "start": 3292.1,
+        "end": 3293.9
+      }
+    },
+    "FRDMvO4-PIs-3322.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3312.4,
+      "end": 3322.4,
+      "serif": "痛い 痛い 痛い！",
+      "kind": "death+scream",
+      "deathNo": 39,
+      "note": "点数 0.975",
+      "short": {
+        "start": 3319.4,
+        "end": 3322.4
+      }
+    },
+    "FRDMvO4-PIs-3341.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3337.3,
+      "end": 3341.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 40,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3340.1,
+        "end": 3341.9
+      }
+    },
+    "FRDMvO4-PIs-3375.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3370.7,
+      "end": 3375.3,
+      "serif": "いなーい",
+      "kind": "death",
+      "deathNo": 41,
+      "note": "点数 0.4",
+      "short": {
+        "start": 3373.5,
+        "end": 3375.3
+      }
+    },
+    "FRDMvO4-PIs-3397.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3393.4,
+      "end": 3398,
+      "serif": "ああ",
+      "kind": "death",
+      "deathNo": 42,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3396.2,
+        "end": 3398
+      }
+    },
+    "FRDMvO4-PIs-3430.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3426.4,
+      "end": 3431,
+      "serif": "うわああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 43,
+      "note": "点数 1.4",
+      "short": {
+        "start": 3428.2,
+        "end": 3431
+      }
+    },
+    "FRDMvO4-PIs-3468.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3464.4,
+      "end": 3469,
+      "serif": "んー",
+      "kind": "death",
+      "deathNo": 44,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3467.2,
+        "end": 3469
+      }
+    },
+    "FRDMvO4-PIs-3519.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3514.9,
+      "end": 3519.5,
+      "serif": "今だ今じゃない",
+      "kind": "death",
+      "deathNo": 45,
+      "note": "点数 0.5",
+      "short": {
+        "start": 3517.7,
+        "end": 3519.5
+      }
+    },
+    "FRDMvO4-PIs-3547.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3542.7,
+      "end": 3547.3,
+      "serif": "んーーーーーーーー",
+      "kind": "death",
+      "deathNo": 46,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3545.5,
+        "end": 3547.3
+      }
+    },
+    "FRDMvO4-PIs-3583.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3578.7,
+      "end": 3583.3,
+      "serif": "うおぉぉぉぉぉぉ",
+      "kind": "death",
+      "deathNo": 47,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3581.5,
+        "end": 3583.3
+      }
+    },
+    "FRDMvO4-PIs-3643.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3639.4,
+      "end": 3644,
+      "serif": "なぁ",
+      "kind": "death+scream",
+      "deathNo": 48,
+      "note": "点数 1.05",
+      "short": {
+        "start": 3641.4,
+        "end": 3644
+      }
+    },
+    "FRDMvO4-PIs-3713.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3708.8,
+      "end": 3713.4,
+      "serif": "塗ったにしてない痛い写真全",
+      "kind": "death",
+      "deathNo": 49,
+      "note": "点数 0.3",
+      "short": {
+        "start": 3711.6,
+        "end": 3713.4
+      }
+    },
+    "FRDMvO4-PIs-3809.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3805.1,
+      "end": 3809.7,
+      "serif": "こっちか？ ここどうやって通り",
+      "kind": "death",
+      "deathNo": 50,
+      "note": "点数 0.4",
+      "short": {
+        "start": 3807.9,
+        "end": 3809.7
+      }
+    },
+    "FRDMvO4-PIs-3910.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3906.1,
+      "end": 3910.7,
+      "serif": "うわああああああ",
+      "kind": "death+scream",
+      "deathNo": 51,
+      "note": "点数 1.55",
+      "short": {
+        "start": 3907.8,
+        "end": 3910.7
+      }
+    },
+    "FRDMvO4-PIs-4003.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 3999.4,
+      "end": 4005,
+      "serif": "うわーだめなのそれうーん",
+      "kind": "death+scream",
+      "deathNo": 52,
+      "note": "点数 1.25",
+      "short": {
+        "start": 4001.5,
+        "end": 4004
+      }
+    },
+    "FRDMvO4-PIs-4039.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4034.5,
+      "end": 4039.1,
+      "serif": "いてっ",
+      "kind": "death",
+      "deathNo": 53,
+      "note": "点数 0.4",
+      "short": {
+        "start": 4037.3,
+        "end": 4039.1
+      }
+    },
+    "FRDMvO4-PIs-4062.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4057.9,
+      "end": 4062.5,
+      "serif": "はぁっはぁっはぁっ",
+      "kind": "death",
+      "deathNo": 54,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4060.8,
+        "end": 4062.5
+      }
+    },
+    "FRDMvO4-PIs-4093.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4089,
+      "end": 4093.6,
+      "serif": "てい",
+      "kind": "death",
+      "deathNo": 55,
+      "note": "点数 0.4",
+      "short": {
+        "start": 4091.8,
+        "end": 4093.6
+      }
+    },
+    "FRDMvO4-PIs-4115.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4111.3,
+      "end": 4115.9,
+      "serif": "うーん",
+      "kind": "death",
+      "deathNo": 56,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4114.1,
+        "end": 4115.9
+      }
+    },
+    "FRDMvO4-PIs-4163.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4159.4,
+      "end": 4164,
+      "serif": "すー 鍋カーを似合わない時あるなこれ",
+      "kind": "death",
+      "deathNo": 57,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4162.2,
+        "end": 4164
+      }
+    },
+    "FRDMvO4-PIs-4185.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4181.4,
+      "end": 4186,
+      "serif": "いったっ",
+      "kind": "death",
+      "deathNo": 58,
+      "note": "点数 0.4",
+      "short": {
+        "start": 4184.2,
+        "end": 4186
+      }
+    },
+    "FRDMvO4-PIs-4300.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4293.6,
+      "end": 4300.3,
+      "serif": "どっちが正解？ あわがんなー",
+      "kind": "death+scream",
+      "deathNo": 59,
+      "note": "点数 1.488",
+      "short": {
+        "start": 4297.3,
+        "end": 4300.3
+      }
+    },
+    "FRDMvO4-PIs-4425.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4421.4,
+      "end": 4426,
+      "serif": "なるほど ここに出てくるのね ok",
+      "kind": "death",
+      "deathNo": 60,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4423.8,
+        "end": 4426
+      }
+    },
+    "FRDMvO4-PIs-4464.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4456.3,
+      "end": 4464.1,
+      "serif": "待って待って待って焦りすぎない？ 焦りすぎない？",
+      "kind": "death+scream",
+      "deathNo": 61,
+      "note": "点数 1.2",
+      "short": {
+        "start": 4461.1,
+        "end": 4464.1
+      }
+    },
+    "FRDMvO4-PIs-4494.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4489.2,
+      "end": 4494.8,
+      "serif": "お腹を走り続け",
+      "kind": "death+scream",
+      "deathNo": 62,
+      "note": "点数 1.05",
+      "short": {
+        "start": 4491.8,
+        "end": 4494.8
+      }
+    },
+    "FRDMvO4-PIs-4536.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4530.1,
+      "end": 4536.7,
+      "serif": "コーナーで差をつけられて 焦っちゃった",
+      "kind": "death+scream",
+      "deathNo": 63,
+      "note": "点数 1.613"
+    },
+    "FRDMvO4-PIs-4577.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4571.8,
+      "end": 4577.9,
+      "serif": "うわ！ ムーンズ！",
+      "kind": "death+scream",
+      "deathNo": 64,
+      "note": "点数 0.988",
+      "short": {
+        "start": 4574.9,
+        "end": 4577.9
+      }
+    },
+    "FRDMvO4-PIs-4635.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4627.7,
+      "end": 4635.5,
+      "serif": "アテネスポンチャートで呼ばせてもらうね",
+      "kind": "death+scream",
+      "deathNo": 65,
+      "note": "点数 2.563",
+      "short": {
+        "start": 4632.5,
+        "end": 4635.5
+      }
+    },
+    "FRDMvO4-PIs-4677.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4673.1,
+      "end": 4677.7,
+      "serif": "あ リナのこと煽ったらやられちゃった",
+      "kind": "death",
+      "deathNo": 66,
+      "note": "点数 0.5",
+      "short": {
+        "start": 4675.5,
+        "end": 4677.7
+      }
+    },
+    "FRDMvO4-PIs-4713.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4708.6,
+      "end": 4713.2,
+      "serif": "あ あ 痛い…あはははは…",
+      "kind": "death",
+      "deathNo": 67,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4711.1,
+        "end": 4713.2
+      }
+    },
+    "FRDMvO4-PIs-4752.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4745.9,
+      "end": 4752.8,
+      "serif": "痛い痛い痛い痛い痛い",
+      "kind": "death+scream",
+      "deathNo": 68,
+      "note": "点数 0.875",
+      "short": {
+        "start": 4749.8,
+        "end": 4752.8
+      }
+    },
+    "FRDMvO4-PIs-4795.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4791,
+      "end": 4795.6,
+      "serif": "いいいいいいいい",
+      "kind": "death",
+      "deathNo": 69,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4793.4,
+        "end": 4795.6
+      }
+    },
+    "FRDMvO4-PIs-4851.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4846.7,
+      "end": 4851.3,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 70,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4849,
+        "end": 4851.3
+      }
+    },
+    "FRDMvO4-PIs-4890.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4886,
+      "end": 4890.6,
+      "serif": "痛いうううううううう",
+      "kind": "death",
+      "deathNo": 71,
+      "note": "点数 0.4",
+      "short": {
+        "start": 4888.4,
+        "end": 4890.6
+      }
+    },
+    "FRDMvO4-PIs-4929.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4925,
+      "end": 4929.6,
+      "serif": "痛い痛い痛いあー王を取る人用の救済処置ってこと？",
+      "kind": "death",
+      "deathNo": 72,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4927.3,
+        "end": 4929.6
+      }
+    },
+    "FRDMvO4-PIs-4969.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 4965.4,
+      "end": 4970,
+      "serif": "んー…",
+      "kind": "death",
+      "deathNo": 73,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4967.8,
+        "end": 4970
+      }
+    },
+    "FRDMvO4-PIs-5024.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5020.3,
+      "end": 5024.9,
+      "serif": "ここなんか違う気がする",
+      "kind": "death",
+      "deathNo": 74,
+      "note": "点数 0.4",
+      "short": {
+        "start": 5022.7,
+        "end": 5024.9
+      }
+    },
+    "FRDMvO4-PIs-5058.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5053.8,
+      "end": 5058.4,
+      "serif": "どこだ？ ここだっけ？ ん？ 違うっけ？ うーん",
+      "kind": "death",
+      "deathNo": 75,
+      "note": "点数 0.5",
+      "short": {
+        "start": 5056.1,
+        "end": 5058.4
+      }
+    },
+    "FRDMvO4-PIs-5095.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5090.1,
+      "end": 5095.2,
+      "serif": "うああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 76,
+      "note": "点数 1.363",
+      "short": {
+        "start": 5092.2,
+        "end": 5095.2
+      }
+    },
+    "FRDMvO4-PIs-5130.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5121.3,
+      "end": 5131.3,
+      "serif": "めっちゃすごくない？",
+      "kind": "death+scream",
+      "deathNo": 77,
+      "note": "点数 1.338",
+      "short": {
+        "start": 5128.3,
+        "end": 5131.3
+      }
+    },
+    "FRDMvO4-PIs-5206.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5200.3,
+      "end": 5206.2,
+      "serif": "見失った道を",
+      "kind": "death+scream",
+      "deathNo": 78,
+      "note": "点数 0.975",
+      "short": {
+        "start": 5203.2,
+        "end": 5206.2
+      }
+    },
+    "FRDMvO4-PIs-5264.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5260.4,
+      "end": 5265,
+      "serif": "いや 下もコインだけか ああ？ 迷路じゃん！",
+      "kind": "death+scream",
+      "deathNo": 79,
+      "note": "点数 1.1",
+      "short": {
+        "start": 5262,
+        "end": 5265
+      }
+    },
+    "FRDMvO4-PIs-5300.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5294.5,
+      "end": 5300.4,
+      "serif": "うわーうわーやっちゃった",
+      "kind": "death+scream",
+      "deathNo": 80,
+      "note": "点数 0.838",
+      "short": {
+        "start": 5297.4,
+        "end": 5300.4
+      }
+    },
+    "FRDMvO4-PIs-5355.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5350,
+      "end": 5355.5,
+      "serif": "こっちっぽい！ オッケーオッケーオッケーオッケー",
+      "kind": "death+scream",
+      "deathNo": 81,
+      "note": "点数 1.188",
+      "short": {
+        "start": 5352.5,
+        "end": 5355.5
+      }
+    },
+    "FRDMvO4-PIs-5426.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5422.4,
+      "end": 5427,
+      "serif": "うーんもうちょいだま",
+      "kind": "death",
+      "deathNo": 82,
+      "note": "点数 0.5",
+      "short": {
+        "start": 5424.8,
+        "end": 5427
+      }
+    },
+    "FRDMvO4-PIs-5476.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5470.5,
+      "end": 5476.3,
+      "serif": "うううううううううう",
+      "kind": "death+scream",
+      "deathNo": 83,
+      "note": "点数 0.987",
+      "short": {
+        "start": 5473.3,
+        "end": 5476.3
+      }
+    },
+    "FRDMvO4-PIs-5516.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5512.2,
+      "end": 5516.8,
+      "serif": "もうちょっとどーん",
+      "kind": "death",
+      "deathNo": 84,
+      "note": "点数 0.3",
+      "short": {
+        "start": 5514.5,
+        "end": 5516.8
+      }
+    },
+    "FRDMvO4-PIs-5574.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5565.9,
+      "end": 5574.4,
+      "serif": "あ あーあーあーもう一回もう一回もう一回ふぅー",
+      "kind": "death+scream",
+      "deathNo": 85,
+      "note": "点数 1.175",
+      "short": {
+        "start": 5571.4,
+        "end": 5574.4
+      }
+    },
+    "FRDMvO4-PIs-5628.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5623.3,
+      "end": 5629,
+      "serif": "うわああああああ",
+      "kind": "death+scream",
+      "deathNo": 86,
+      "note": "点数 1.538",
+      "short": {
+        "start": 5626,
+        "end": 5629
+      }
+    },
+    "FRDMvO4-PIs-5676.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5672,
+      "end": 5676.6,
+      "serif": "なっ！ ふーーーーーーーーーー",
+      "kind": "death",
+      "deathNo": 87,
+      "note": "点数 0.3",
+      "short": {
+        "start": 5674.4,
+        "end": 5676.6
+      }
+    },
+    "FRDMvO4-PIs-5729.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5725.3,
+      "end": 5729.9,
+      "serif": "やんじゃーたーーーーー",
+      "kind": "death",
+      "deathNo": 88,
+      "note": "点数 0.3",
+      "short": {
+        "start": 5727.7,
+        "end": 5729.9
+      }
+    },
+    "FRDMvO4-PIs-5807.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5801.6,
+      "end": 5808.5,
+      "serif": "もうちょいもうちょいもうちょいだよ",
+      "kind": "death+scream",
+      "deathNo": 89,
+      "note": "点数 1.163",
+      "short": {
+        "start": 5805.6,
+        "end": 5808.6
+      }
+    },
+    "FRDMvO4-PIs-5856.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5852.3,
+      "end": 5856.9,
+      "serif": "やっちゃったー",
+      "kind": "death",
+      "deathNo": 90,
+      "note": "点数 0.3",
+      "short": {
+        "start": 5854.6,
+        "end": 5856.9
+      }
+    },
+    "FRDMvO4-PIs-5898.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5892.6,
+      "end": 5898.5,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 91,
+      "note": "点数 1.287",
+      "short": {
+        "start": 5895.5,
+        "end": 5898.5
+      }
+    },
+    "FRDMvO4-PIs-5981.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 5974.9,
+      "end": 5981.1,
+      "serif": "うぅぅぅぅん！ うぅぅぅぅぅぅぅぅん！",
+      "kind": "death+scream",
+      "deathNo": 92,
+      "note": "点数 1.588",
+      "short": {
+        "start": 5978.1,
+        "end": 5981.1
+      }
+    },
+    "FRDMvO4-PIs-6036.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6030.8,
+      "end": 6036.5,
+      "serif": "うわぁーふぅー",
+      "kind": "death+scream",
+      "deathNo": 93,
+      "note": "点数 1.125",
+      "short": {
+        "start": 6033.5,
+        "end": 6036.5
+      }
+    },
+    "FRDMvO4-PIs-6082.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6077.6,
+      "end": 6082.2,
+      "serif": "んー",
+      "kind": "death",
+      "deathNo": 94,
+      "note": "点数 0.5",
+      "short": {
+        "start": 6080,
+        "end": 6082.2
+      }
+    },
+    "FRDMvO4-PIs-6148.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6144.4,
+      "end": 6149,
+      "serif": "うううううううううう",
+      "kind": "death",
+      "deathNo": 95,
+      "note": "点数 0.4",
+      "short": {
+        "start": 6146.8,
+        "end": 6149
+      }
+    },
+    "FRDMvO4-PIs-6234.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6228.6,
+      "end": 6234.7,
+      "serif": "うわああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 96,
+      "note": "点数 1.8",
+      "short": {
+        "start": 6231.7,
+        "end": 6234.7
+      }
+    },
+    "FRDMvO4-PIs-6289.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6285.1,
+      "end": 6289.7,
+      "serif": "ふざけんなよ私のことトゲトゲにしていい？",
+      "kind": "death",
+      "deathNo": 97,
+      "note": "点数 0.3",
+      "short": {
+        "start": 6287.6,
+        "end": 6289.7
+      }
+    },
+    "FRDMvO4-PIs-6337.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6333,
+      "end": 6337.6,
+      "serif": "あ やっちゃった",
+      "kind": "death",
+      "deathNo": 98,
+      "note": "点数 0.4",
+      "short": {
+        "start": 6335.4,
+        "end": 6337.6
+      }
+    },
+    "FRDMvO4-PIs-6397.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6391.4,
+      "end": 6397.3,
+      "serif": "この野郎",
+      "kind": "death+scream",
+      "deathNo": 99,
+      "note": "点数 1.463",
+      "short": {
+        "start": 6394.3,
+        "end": 6397.3
+      }
+    },
+    "FRDMvO4-PIs-6431.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6426.7,
+      "end": 6431.3,
+      "serif": "いなーい",
+      "kind": "death",
+      "deathNo": 100,
+      "note": "点数 0.3",
+      "short": {
+        "start": 6429.1,
+        "end": 6431.3
+      }
+    },
+    "FRDMvO4-PIs-6500.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6494.2,
+      "end": 6501.4,
+      "serif": "あー！ そんなー！",
+      "kind": "death+scream",
+      "deathNo": 101,
+      "note": "点数 1.325",
+      "short": {
+        "start": 6497.3,
+        "end": 6500.3
+      }
+    },
+    "FRDMvO4-PIs-6549.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6545.3,
+      "end": 6549.9,
+      "serif": "こうやってトギにぶっ刺さったりします",
+      "kind": "death",
+      "deathNo": 102,
+      "note": "点数 0.5",
+      "short": {
+        "start": 6547.8,
+        "end": 6549.9
+      }
+    },
+    "FRDMvO4-PIs-6612.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6606.5,
+      "end": 6613,
+      "serif": "ブーブー言っ",
+      "kind": "death+scream",
+      "deathNo": 103,
+      "note": "点数 1.175",
+      "short": {
+        "start": 6610,
+        "end": 6613
+      }
+    },
+    "FRDMvO4-PIs-6694.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6688.2,
+      "end": 6694.5,
+      "serif": "あーさっきもやられたこいつにー",
+      "kind": "death+scream",
+      "deathNo": 104,
+      "note": "点数 1.525",
+      "short": {
+        "start": 6691.5,
+        "end": 6694.5
+      }
+    },
+    "FRDMvO4-PIs-6779.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6774,
+      "end": 6780.6,
+      "serif": "え？ そこ？ 本当にあとちょっとじゃない？",
+      "kind": "death+scream",
+      "deathNo": 105,
+      "note": "点数 1.875"
+    },
+    "FRDMvO4-PIs-7048.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7044.3,
+      "end": 7048.9,
+      "serif": "え？ え なんだ？ え？",
+      "kind": "death",
+      "deathNo": 106,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7047.2,
+        "end": 7048.9
+      }
+    },
+    "FRDMvO4-PIs-7077.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7073,
+      "end": 7078.7,
+      "serif": "それ火がついてるところにつけたりするのかな",
+      "kind": "death+scream",
+      "deathNo": 107,
+      "note": "点数 0.863",
+      "short": {
+        "start": 7076,
+        "end": 7077.6
+      }
+    },
+    "FRDMvO4-PIs-7100.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7095.8,
+      "end": 7100.4,
+      "serif": "飛べれないなぁ",
+      "kind": "death+scream",
+      "deathNo": 108,
+      "note": "点数 0.863",
+      "short": {
+        "start": 7098,
+        "end": 7100.4
+      }
+    },
+    "FRDMvO4-PIs-7150.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7143.2,
+      "end": 7150.8,
+      "serif": "コントローラー本当だかわいいやめて逃がさせてあー",
+      "kind": "death+scream",
+      "deathNo": 109,
+      "note": "点数 1.287",
+      "short": {
+        "start": 7147.7,
+        "end": 7150.7
+      }
+    },
+    "FRDMvO4-PIs-7178.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7173.8,
+      "end": 7178.4,
+      "serif": "いたいたいったならそれ",
+      "kind": "death+scream",
+      "deathNo": 110,
+      "note": "点数 0.975",
+      "short": {
+        "start": 7175.4,
+        "end": 7178.4
+      }
+    },
+    "FRDMvO4-PIs-7228.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7223.7,
+      "end": 7228.3,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 111,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7226.5,
+        "end": 7228.3
+      }
+    },
+    "FRDMvO4-PIs-7254.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7249.6,
+      "end": 7254.2,
+      "serif": "ようにしてうーん待って出てくるやつとトゲトゲには",
+      "kind": "death",
+      "deathNo": 112,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7252.4,
+        "end": 7254.2
+      }
+    },
+    "FRDMvO4-PIs-7294.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7290.3,
+      "end": 7296,
+      "serif": "痛い避けれる場所が減る",
+      "kind": "death+scream",
+      "deathNo": 113,
+      "note": "点数 0.9",
+      "short": {
+        "start": 7292.6,
+        "end": 7295.6
+      }
+    },
+    "FRDMvO4-PIs-7341.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7336.6,
+      "end": 7341.2,
+      "serif": "2階…ううううううううう",
+      "kind": "death",
+      "deathNo": 114,
+      "note": "点数 0.3",
+      "short": {
+        "start": 7339.4,
+        "end": 7341.2
+      }
+    },
+    "FRDMvO4-PIs-7392.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7388.1,
+      "end": 7393.9,
+      "serif": "だけ吸い込まれすりゃあーーーーーーーーーむずーー",
+      "kind": "death+scream",
+      "deathNo": 115,
+      "note": "点数 1.475",
+      "short": {
+        "start": 7389.8,
+        "end": 7392.8
+      }
+    },
+    "FRDMvO4-PIs-7435.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7431.1,
+      "end": 7435.7,
+      "serif": "真ん中か逆にいやダメか避けて真ん中",
+      "kind": "death",
+      "deathNo": 116,
+      "note": "点数 0.3",
+      "short": {
+        "start": 7433.9,
+        "end": 7435.7
+      }
+    },
+    "FRDMvO4-PIs-7477.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7473,
+      "end": 7478.7,
+      "serif": "あ~ダメか~う~ん",
+      "kind": "death+scream",
+      "deathNo": 117,
+      "note": "点数 1.138",
+      "short": {
+        "start": 7475.4,
+        "end": 7477.6
+      }
+    },
+    "FRDMvO4-PIs-7518.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7513.7,
+      "end": 7518.3,
+      "serif": "え 前に行く？",
+      "kind": "death",
+      "deathNo": 118,
+      "note": "点数 0.5",
+      "short": {
+        "start": 7516.5,
+        "end": 7518.3
+      }
+    },
+    "FRDMvO4-PIs-7554.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7550.3,
+      "end": 7554.9,
+      "serif": "あううううううう",
+      "kind": "death",
+      "deathNo": 119,
+      "note": "点数 0.3",
+      "short": {
+        "start": 7553.1,
+        "end": 7554.9
+      }
+    },
+    "FRDMvO4-PIs-7859.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7855,
+      "end": 7859.6,
+      "serif": "んー",
+      "kind": "death",
+      "deathNo": 120,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7857.8,
+        "end": 7859.6
+      }
+    },
+    "FRDMvO4-PIs-7908.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7903.7,
+      "end": 7908.3,
+      "serif": "ダメだぁ",
+      "kind": "death",
+      "deathNo": 121,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7906.5,
+        "end": 7908.3
+      }
+    },
+    "FRDMvO4-PIs-7938.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7934.4,
+      "end": 7939,
+      "serif": "あ ダメだ おぉぉぉぉぉぉぉぉぉぉ",
+      "kind": "death",
+      "deathNo": 122,
+      "note": "点数 0.3",
+      "short": {
+        "start": 7937.2,
+        "end": 7939
+      }
+    },
+    "FRDMvO4-PIs-7969.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 7965,
+      "end": 7969.6,
+      "serif": "ちょっと待って終わったなんか",
+      "kind": "death",
+      "deathNo": 123,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7967.8,
+        "end": 7969.6
+      }
+    },
+    "FRDMvO4-PIs-8018.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8014.1,
+      "end": 8019.8,
+      "serif": "真ん中か痛っこれで反対側に逃げるのか",
+      "kind": "death+scream",
+      "deathNo": 124,
+      "note": "点数 1.013",
+      "short": {
+        "start": 8015.9,
+        "end": 8018.7
+      }
+    },
+    "FRDMvO4-PIs-8063.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8059.2,
+      "end": 8063.8,
+      "serif": "あ！ うわー！ んーでもここで",
+      "kind": "death+scream",
+      "deathNo": 125,
+      "note": "点数 1.288",
+      "short": {
+        "start": 8060.9,
+        "end": 8063.8
+      }
+    },
+    "FRDMvO4-PIs-8106.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8102.4,
+      "end": 8107,
+      "serif": "早い2回目早い",
+      "kind": "death+scream",
+      "deathNo": 126,
+      "note": "点数 1.213",
+      "short": {
+        "start": 8104,
+        "end": 8107
+      }
+    },
+    "FRDMvO4-PIs-8175.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8171.2,
+      "end": 8177,
+      "serif": "はぁ！？ はぇぇぇぇぇぇぇぇぇぇ",
+      "kind": "death+scream",
+      "deathNo": 127,
+      "note": "点数 1.288",
+      "short": {
+        "start": 8173.9,
+        "end": 8176.8
+      }
+    },
+    "FRDMvO4-PIs-8225.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8220.7,
+      "end": 8225.3,
+      "serif": "もう一回",
+      "kind": "death+scream",
+      "deathNo": 128,
+      "note": "点数 1.075",
+      "short": {
+        "start": 8223.1,
+        "end": 8225.3
+      }
+    },
+    "FRDMvO4-PIs-8254.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8249.7,
+      "end": 8254.3,
+      "serif": "サタキ~痛ぇ",
+      "kind": "death",
+      "deathNo": 129,
+      "note": "点数 0.3",
+      "short": {
+        "start": 8252.5,
+        "end": 8254.3
+      }
+    },
+    "FRDMvO4-PIs-8278.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8273.8,
+      "end": 8279.5,
+      "serif": "やばい やばい アホ アホ アホアホー",
+      "kind": "death+scream",
+      "deathNo": 130,
+      "note": "点数 1.363",
+      "short": {
+        "start": 8276.3,
+        "end": 8279.3
+      }
+    },
+    "FRDMvO4-PIs-8355.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8349,
+      "end": 8355.9,
+      "serif": "なんだそのやられ方は でもなんかわかったぞ",
+      "kind": "death+scream",
+      "deathNo": 131,
+      "note": "点数 1.85"
+    },
+    "FRDMvO4-PIs-8400.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8395.8,
+      "end": 8400.4,
+      "serif": "なんかデクシーじゃないディッティの音",
+      "kind": "death",
+      "deathNo": 132,
+      "note": "点数 0.4",
+      "short": {
+        "start": 8398.6,
+        "end": 8400.4
+      }
+    },
+    "FRDMvO4-PIs-8449.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8444.9,
+      "end": 8449.5,
+      "serif": "チューチューチューチューチューアーッ！",
+      "kind": "death+scream",
+      "deathNo": 133,
+      "note": "点数 1.463",
+      "short": {
+        "start": 8446.5,
+        "end": 8449.5
+      }
+    },
+    "FRDMvO4-PIs-8480.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8476.3,
+      "end": 8480.9,
+      "serif": "始まった~お~",
+      "kind": "death",
+      "deathNo": 134,
+      "note": "点数 0.3",
+      "short": {
+        "start": 8479.2,
+        "end": 8480.9
+      }
+    },
+    "FRDMvO4-PIs-8565.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8558.2,
+      "end": 8566.5,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 135,
+      "note": "点数 1.625",
+      "short": {
+        "start": 8562.9,
+        "end": 8565.9
+      }
+    },
+    "FRDMvO4-PIs-8631.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8627.1,
+      "end": 8632.7,
+      "serif": "いやギリギリまで行くと刺さるんだよなぁ",
+      "kind": "death+scream",
+      "deathNo": 136,
+      "note": "点数 1.013",
+      "short": {
+        "start": 8629.4,
+        "end": 8631.7
+      }
+    },
+    "FRDMvO4-PIs-8684.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8677.3,
+      "end": 8684.4,
+      "serif": "最高あー嘘でしょあーうー",
+      "kind": "death+scream",
+      "deathNo": 137,
+      "note": "点数 1.4",
+      "short": {
+        "start": 8681.4,
+        "end": 8684.4
+      }
+    },
+    "FRDMvO4-PIs-8713.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8708.8,
+      "end": 8713.4,
+      "serif": "あー",
+      "kind": "death",
+      "deathNo": 138,
+      "note": "点数 0.3",
+      "short": {
+        "start": 8711.6,
+        "end": 8713.4
+      }
+    },
+    "FRDMvO4-PIs-8743.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8739.4,
+      "end": 8744,
+      "serif": "いやこれむずいな一匹でこれどうしてディティー",
+      "kind": "death",
+      "deathNo": 139,
+      "note": "点数 0.3",
+      "short": {
+        "start": 8742.2,
+        "end": 8744
+      }
+    },
+    "FRDMvO4-PIs-8794.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8789.6,
+      "end": 8794.2,
+      "serif": "間違えた",
+      "kind": "death+scream",
+      "deathNo": 140,
+      "note": "点数 0.95",
+      "short": {
+        "start": 8791.2,
+        "end": 8794.2
+      }
+    },
+    "FRDMvO4-PIs-8870.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8865.6,
+      "end": 8871.3,
+      "serif": "うわああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 141,
+      "note": "点数 1.313",
+      "short": {
+        "start": 8867.7,
+        "end": 8870.2
+      }
+    },
+    "FRDMvO4-PIs-8893.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8889.1,
+      "end": 8894,
+      "serif": "アリバーなぁ ああああああ",
+      "kind": "death+scream",
+      "deathNo": 142,
+      "note": "点数 1.038",
+      "short": {
+        "start": 8891.4,
+        "end": 8893.7
+      }
+    },
+    "FRDMvO4-PIs-8988.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 8983.7,
+      "end": 8988.4,
+      "serif": "うわぁ無理なぁ",
+      "kind": "death+scream",
+      "deathNo": 143,
+      "note": "点数 0.875",
+      "short": {
+        "start": 8985.8,
+        "end": 8988.3
+      }
+    },
+    "FRDMvO4-PIs-9025.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9020.7,
+      "end": 9025.3,
+      "serif": "痛い！ 痛い！ 痛い！",
+      "kind": "death+scream",
+      "deathNo": 144,
+      "note": "点数 1.3",
+      "short": {
+        "start": 9022.3,
+        "end": 9025.3
+      }
+    },
+    "FRDMvO4-PIs-9115.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9111.3,
+      "end": 9115.9,
+      "serif": "んー！",
+      "kind": "death",
+      "deathNo": 145,
+      "note": "点数 0.5",
+      "short": {
+        "start": 9114.1,
+        "end": 9115.9
+      }
+    },
+    "FRDMvO4-PIs-9160.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9155.8,
+      "end": 9160.4,
+      "serif": "ああーぶつかるなー",
+      "kind": "death",
+      "deathNo": 146,
+      "note": "点数 0.3",
+      "short": {
+        "start": 9158.6,
+        "end": 9160.4
+      }
+    },
+    "FRDMvO4-PIs-9228.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9223.9,
+      "end": 9228.5,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 147,
+      "note": "点数 0.3",
+      "short": {
+        "start": 9226.6,
+        "end": 9228.5
+      }
+    },
+    "FRDMvO4-PIs-9298.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9294,
+      "end": 9299.7,
+      "serif": "いや間に合わないこれどうやったら間に合うんだ",
+      "kind": "death+scream",
+      "deathNo": 148,
+      "note": "点数 1.163",
+      "short": {
+        "start": 9296.5,
+        "end": 9298.6
+      }
+    },
+    "FRDMvO4-PIs-9344.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9339.7,
+      "end": 9344.3,
+      "serif": "あ間違えたーーー",
+      "kind": "death",
+      "deathNo": 149,
+      "note": "点数 0.3",
+      "short": {
+        "start": 9342.5,
+        "end": 9344.3
+      }
+    },
+    "FRDMvO4-PIs-9394.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9389.7,
+      "end": 9394.3,
+      "serif": "いいなぁ",
+      "kind": "death+scream",
+      "deathNo": 150,
+      "note": "点数 1.325",
+      "short": {
+        "start": 9391.8,
+        "end": 9394.3
+      }
+    },
+    "FRDMvO4-PIs-9427.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9423,
+      "end": 9428.5,
+      "serif": "あってダメだー",
+      "kind": "death+scream",
+      "deathNo": 151,
+      "note": "点数 1.287",
+      "short": {
+        "start": 9425.3,
+        "end": 9427.6
+      }
+    },
+    "FRDMvO4-PIs-9514.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9509.6,
+      "end": 9515,
+      "serif": "あーでもなんかわかってきたかも",
+      "kind": "death+scream",
+      "deathNo": 152,
+      "note": "点数 1.563",
+      "short": {
+        "start": 9511.5,
+        "end": 9514.2
+      }
+    },
+    "FRDMvO4-PIs-9602.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9597.8,
+      "end": 9602.4,
+      "serif": "うわっ！ 避けなきゃいけない",
+      "kind": "death",
+      "deathNo": 153,
+      "note": "点数 0.3",
+      "short": {
+        "start": 9600.6,
+        "end": 9602.4
+      }
+    },
+    "FRDMvO4-PIs-9656.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9652.3,
+      "end": 9656.9,
+      "serif": "痛いうーん",
+      "kind": "death+scream",
+      "deathNo": 154,
+      "note": "点数 0.913",
+      "short": {
+        "start": 9654.3,
+        "end": 9656.9
+      }
+    },
+    "FRDMvO4-PIs-9740.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9735.7,
+      "end": 9740.3,
+      "serif": "いんだっ",
+      "kind": "death",
+      "deathNo": 155,
+      "note": "点数 0.4",
+      "short": {
+        "start": 9738.5,
+        "end": 9740.3
+      }
+    },
+    "FRDMvO4-PIs-9762.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9757.5,
+      "end": 9762.1,
+      "serif": "もうダメ ちょっと待って",
+      "kind": "death",
+      "deathNo": 156,
+      "note": "点数 0.4",
+      "short": {
+        "start": 9760.3,
+        "end": 9762.1
+      }
+    },
+    "FRDMvO4-PIs-9829.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9825.3,
+      "end": 9829.9,
+      "serif": "うーん…",
+      "kind": "death",
+      "deathNo": 157,
+      "note": "点数 0.3",
+      "short": {
+        "start": 9828.1,
+        "end": 9829.9
+      }
+    },
+    "FRDMvO4-PIs-9852.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9848.1,
+      "end": 9852.7,
+      "serif": "1回やり直させて",
+      "kind": "death",
+      "deathNo": 158,
+      "note": "点数 0.5",
+      "short": {
+        "start": 9850.9,
+        "end": 9852.7
+      }
+    },
+    "FRDMvO4-PIs-9938.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 9933.8,
+      "end": 9939.5,
+      "serif": "うーんうーんうーんうーんうーん",
+      "kind": "death+scream",
+      "deathNo": 159,
+      "note": "点数 1.875",
+      "short": {
+        "start": 9935.9,
+        "end": 9938.4
+      }
+    },
+    "FRDMvO4-PIs-10033.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10028.9,
+      "end": 10033.5,
+      "serif": "おい 回るな！",
+      "kind": "death+scream",
+      "deathNo": 160,
+      "note": "点数 1.038",
+      "short": {
+        "start": 10031.5,
+        "end": 10033.5
+      }
+    },
+    "FRDMvO4-PIs-10120.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10116,
+      "end": 10121.8,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 161,
+      "note": "点数 1.363",
+      "short": {
+        "start": 10118,
+        "end": 10120.6
+      }
+    },
+    "FRDMvO4-PIs-10164.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10159.7,
+      "end": 10165.1,
+      "serif": "炎に焼かれるなぁ",
+      "kind": "death+scream",
+      "deathNo": 162,
+      "note": "点数 1.1",
+      "short": {
+        "start": 10162.2,
+        "end": 10164.3
+      }
+    },
+    "FRDMvO4-PIs-10240.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10236,
+      "end": 10241.7,
+      "serif": "あーだめだー",
+      "kind": "death+scream",
+      "deathNo": 163,
+      "note": "点数 1.463",
+      "short": {
+        "start": 10238.5,
+        "end": 10240.6
+      }
+    },
+    "FRDMvO4-PIs-10406.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10401.6,
+      "end": 10407.4,
+      "serif": "あ？ なんだこいつら？",
+      "kind": "death+scream",
+      "deathNo": 164,
+      "note": "点数 1.45",
+      "short": {
+        "start": 10404.3,
+        "end": 10406.2
+      }
+    },
+    "FRDMvO4-PIs-10548.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10543.8,
+      "end": 10549.5,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 165,
+      "note": "点数 1.663",
+      "short": {
+        "start": 10545.6,
+        "end": 10548.4
+      }
+    },
+    "FRDMvO4-PIs-10626.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10622.1,
+      "end": 10626.7,
+      "serif": "あーもう一回崩れるともう崩れちゃうっていう",
+      "kind": "death",
+      "deathNo": 166,
+      "note": "点数 0.4",
+      "short": {
+        "start": 10624.9,
+        "end": 10626.7
+      }
+    },
+    "FRDMvO4-PIs-10713.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10709.3,
+      "end": 10713.9,
+      "serif": "あーもう無理だよー",
+      "kind": "death",
+      "deathNo": 167,
+      "note": "点数 0.4",
+      "short": {
+        "start": 10712.1,
+        "end": 10713.9
+      }
+    },
+    "FRDMvO4-PIs-11101.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11096.5,
+      "end": 11101.1,
+      "serif": "無理が無理だなぁ",
+      "kind": "death",
+      "deathNo": 168,
+      "note": "点数 0.3",
+      "short": {
+        "start": 11099.3,
+        "end": 11101.1
+      }
+    },
+    "FRDMvO4-PIs-11180.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11175.8,
+      "end": 11180.4,
+      "serif": "間違え何したあんた",
+      "kind": "death+scream",
+      "deathNo": 169,
+      "note": "点数 1.138",
+      "short": {
+        "start": 11177.4,
+        "end": 11180.4
+      }
+    },
+    "FRDMvO4-PIs-11268.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11264.4,
+      "end": 11269,
+      "serif": "んーんー",
+      "kind": "death",
+      "deathNo": 170,
+      "note": "点数 0.3",
+      "short": {
+        "start": 11267.2,
+        "end": 11269
+      }
+    },
+    "FRDMvO4-PIs-11359.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11355.4,
+      "end": 11360,
+      "serif": "ねぇ~余計に動かない~",
+      "kind": "death",
+      "deathNo": 171,
+      "note": "点数 0.5",
+      "short": {
+        "start": 11358.2,
+        "end": 11360
+      }
+    },
+    "FRDMvO4-PIs-11448.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11443.6,
+      "end": 11448.2,
+      "serif": "ねえもうだめだめだあれは",
+      "kind": "death",
+      "deathNo": 172,
+      "note": "点数 0.3",
+      "short": {
+        "start": 11446.4,
+        "end": 11448.2
+      }
+    },
+    "FRDMvO4-PIs-11538.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11534.2,
+      "end": 11538.8,
+      "serif": "あーこれもしゃがむか",
+      "kind": "death",
+      "deathNo": 173,
+      "note": "点数 0.5",
+      "short": {
+        "start": 11537,
+        "end": 11538.8
+      }
+    },
+    "FRDMvO4-PIs-11623.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11619.1,
+      "end": 11623.7,
+      "serif": "ええええええ",
+      "kind": "death",
+      "deathNo": 174,
+      "note": "点数 0.4",
+      "short": {
+        "start": 11621.9,
+        "end": 11623.7
+      }
+    },
+    "FRDMvO4-PIs-11721.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11716.5,
+      "end": 11721.1,
+      "serif": "うーんとちょっとな感じで",
+      "kind": "death",
+      "deathNo": 175,
+      "note": "点数 1.3",
+      "short": {
+        "start": 11719.3,
+        "end": 11721.1
+      }
+    },
+    "FRDMvO4-PIs-11771.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11767.4,
+      "end": 11772,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 176,
+      "note": "点数 1.163",
+      "short": {
+        "start": 11770,
+        "end": 11772
+      }
+    },
+    "FRDMvO4-PIs-11889.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 11884.7,
+      "end": 11891.1,
+      "serif": "痛ぇなぁ痛ぇなぁ",
+      "kind": "death+scream",
+      "deathNo": 177,
+      "note": "点数 1.388",
+      "short": {
+        "start": 11886.7,
+        "end": 11889.3
+      }
+    },
+    "FRDMvO4-PIs-12004.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12000,
+      "end": 12004.6,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 178,
+      "note": "点数 0.4",
+      "short": {
+        "start": 12002.8,
+        "end": 12004.6
+      }
+    },
+    "FRDMvO4-PIs-12072.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12068.4,
+      "end": 12073,
+      "serif": "アホー！",
+      "kind": "death+scream",
+      "deathNo": 179,
+      "note": "点数 1.5",
+      "short": {
+        "start": 12070.7,
+        "end": 12073
+      }
+    },
+    "FRDMvO4-PIs-12162.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12157.5,
+      "end": 12162.1,
+      "serif": "盗み！",
+      "kind": "death+scream",
+      "deathNo": 180,
+      "note": "点数 1.2",
+      "short": {
+        "start": 12159.5,
+        "end": 12162.1
+      }
+    },
+    "FRDMvO4-PIs-12231.8": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12227.3,
+      "end": 12231.9,
+      "serif": "なくなったん あれっ",
+      "kind": "death",
+      "deathNo": 181,
+      "note": "点数 0.4",
+      "short": {
+        "start": 12230.1,
+        "end": 12231.9
+      }
+    },
+    "FRDMvO4-PIs-12263.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12259,
+      "end": 12263.6,
+      "serif": "べる人はちょっと相当物過ぎって感じなんじゃない？",
+      "kind": "death",
+      "deathNo": 182,
+      "note": "点数 0.8",
+      "short": {
+        "start": 12261.8,
+        "end": 12263.6
+      }
+    },
+    "FRDMvO4-PIs-12408.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12404.1,
+      "end": 12408.7,
+      "serif": "これしゃがんだらよけれるんじゃ",
+      "kind": "death",
+      "deathNo": 183,
+      "note": "点数 0.4",
+      "short": {
+        "start": 12406.9,
+        "end": 12408.7
+      }
+    },
+    "FRDMvO4-PIs-12537.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12532.5,
+      "end": 12537.1,
+      "serif": "んー？",
+      "kind": "death",
+      "deathNo": 184,
+      "note": "点数 0.3",
+      "short": {
+        "start": 12535.3,
+        "end": 12537.1
+      }
+    },
+    "FRDMvO4-PIs-12622.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12618.4,
+      "end": 12623,
+      "serif": "んー",
+      "kind": "death",
+      "deathNo": 185,
+      "note": "点数 0.3",
+      "short": {
+        "start": 12621.2,
+        "end": 12623
+      }
+    },
+    "FRDMvO4-PIs-12734.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12729.8,
+      "end": 12734.4,
+      "serif": "本能ってさぁ",
+      "kind": "death",
+      "deathNo": 186,
+      "note": "点数 0.3",
+      "short": {
+        "start": 12732.6,
+        "end": 12734.4
+      }
+    },
+    "FRDMvO4-PIs-12824.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12819.3,
+      "end": 12824.1,
+      "serif": "あーなんか掴んできたかも",
+      "kind": "death+scream",
+      "deathNo": 187,
+      "note": "点数 1.538",
+      "short": {
+        "start": 12821.1,
+        "end": 12824.1
+      }
+    },
+    "FRDMvO4-PIs-12892.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12887.7,
+      "end": 12892.3,
+      "serif": "わあああああ",
+      "kind": "death+scream",
+      "deathNo": 188,
+      "note": "点数 1.475",
+      "short": {
+        "start": 12889.4,
+        "end": 12892.3
+      }
+    },
+    "FRDMvO4-PIs-12980.1": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 12975.6,
+      "end": 12980.2,
+      "serif": "あー これくぐる！ うーん なるほど",
+      "kind": "death",
+      "deathNo": 189,
+      "note": "点数 0.4",
+      "short": {
+        "start": 12978.4,
+        "end": 12980.2
+      }
+    },
+    "FRDMvO4-PIs-13075.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13070.7,
+      "end": 13076.4,
+      "serif": "あーーーーーー！！",
+      "kind": "death+scream",
+      "deathNo": 190,
+      "note": "点数 2.837"
+    },
+    "FRDMvO4-PIs-13104.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13100.2,
+      "end": 13104.8,
+      "serif": "考えた方がいいのかもしれない私は痛ってこの野郎",
+      "kind": "death",
+      "deathNo": 191,
+      "note": "点数 0.5",
+      "short": {
+        "start": 13103.1,
+        "end": 13104.8
+      }
+    },
+    "FRDMvO4-PIs-13158.6": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13151.1,
+      "end": 13158.7,
+      "serif": "ブーブーだけだなぁああああああ",
+      "kind": "death+scream",
+      "deathNo": 192,
+      "note": "点数 1.375",
+      "short": {
+        "start": 13155.7,
+        "end": 13158.7
+      }
+    },
+    "FRDMvO4-PIs-13274.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13269.8,
+      "end": 13274.6,
+      "serif": "うわぁ…うわぁ…うわぁ…",
+      "kind": "death+scream",
+      "deathNo": 193,
+      "note": "点数 1.563",
+      "short": {
+        "start": 13272.4,
+        "end": 13274.4
+      }
+    },
+    "FRDMvO4-PIs-13319.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13315.2,
+      "end": 13319.8,
+      "serif": "くるくる回る人間になりたいな外周をただスースー",
+      "kind": "death",
+      "deathNo": 194,
+      "note": "点数 0.3",
+      "short": {
+        "start": 13318,
+        "end": 13319.8
+      }
+    },
+    "FRDMvO4-PIs-13410.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13405.8,
+      "end": 13410.4,
+      "serif": "あ あ あ あ あ あ",
+      "kind": "death+scream",
+      "deathNo": 195,
+      "note": "点数 1.513",
+      "short": {
+        "start": 13407.4,
+        "end": 13410.4
+      }
+    },
+    "FRDMvO4-PIs-13511.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13506.5,
+      "end": 13511.3,
+      "serif": "うわーあとちょっと変わるな",
+      "kind": "death+scream",
+      "deathNo": 196,
+      "note": "点数 1.575",
+      "short": {
+        "start": 13508.1,
+        "end": 13511.1
+      }
+    },
+    "FRDMvO4-PIs-13607.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13602.8,
+      "end": 13608.9,
+      "serif": "お前も跳ねんだった そうだった",
+      "kind": "death+scream",
+      "deathNo": 197,
+      "note": "点数 2.363"
+    },
+    "FRDMvO4-PIs-13673.5": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13669,
+      "end": 13673.6,
+      "serif": "タイミングが終わり申し上げた",
+      "kind": "death",
+      "deathNo": 198,
+      "note": "点数 0.3",
+      "short": {
+        "start": 13671.9,
+        "end": 13673.6
+      }
+    },
+    "FRDMvO4-PIs-13776.3": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13771.8,
+      "end": 13776.4,
+      "serif": "ああああああああああ",
+      "kind": "death",
+      "deathNo": 199,
+      "note": "点数 0.5",
+      "short": {
+        "start": 13774.7,
+        "end": 13776.4
+      }
+    },
+    "FRDMvO4-PIs-13881.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13876.9,
+      "end": 13881.5,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 200,
+      "note": "点数 0.3",
+      "short": {
+        "start": 13879.7,
+        "end": 13881.5
+      }
+    },
+    "FRDMvO4-PIs-13985.4": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13980.9,
+      "end": 13986.5,
+      "serif": "あーむずいなーこの最後の3つがむずいなー",
+      "kind": "death+scream",
+      "deathNo": 201,
+      "note": "点数 1.3",
+      "short": {
+        "start": 13982.5,
+        "end": 13985.5
+      }
+    },
+    "FRDMvO4-PIs-14061.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 14056.5,
+      "end": 14063.3,
+      "serif": "あ やばい…あ\"あ\"あ\"あ\"あ\"",
+      "kind": "death+scream",
+      "deathNo": 202,
+      "note": "点数 1.325",
+      "short": {
+        "start": 14059,
+        "end": 14062
+      }
+    },
+    "FRDMvO4-PIs-14194.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 14189.7,
+      "end": 14195.4,
+      "serif": "うわああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 203,
+      "note": "点数 2.175",
+      "short": {
+        "start": 14191.4,
+        "end": 14194.3
+      }
+    },
+    "FRDMvO4-PIs-14321.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 14316.5,
+      "end": 14321.1,
+      "serif": "いえ うわっ もどっ え はぁ？",
+      "kind": "death+scream",
+      "deathNo": 204,
+      "note": "点数 1.438",
+      "short": {
+        "start": 14318.2,
+        "end": 14321.1
+      }
+    },
+    "r9nast8PwPA-356.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 349.4,
+      "end": 358,
+      "serif": "そうだったわあ そうなら…あ！ へっへへっへっ",
+      "kind": "death+scream",
+      "deathNo": 205,
+      "note": "点数 1.5",
+      "short": {
+        "start": 353.9,
+        "end": 356.9
+      }
+    },
+    "r9nast8PwPA-442.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 437.9,
+      "end": 443.7,
+      "serif": "あ あ ここからだよねここからが難しいんだよ",
+      "kind": "death+scream",
+      "deathNo": 206,
+      "note": "点数 1.363",
+      "short": {
+        "start": 440.1,
+        "end": 443.1
+      }
+    },
+    "r9nast8PwPA-528.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 523.5,
+      "end": 529,
+      "serif": "よくないって今思っちゃったけどあんまくぐれねーな",
+      "kind": "death+scream",
+      "deathNo": 207,
+      "note": "点数 1.162",
+      "short": {
+        "start": 525.6,
+        "end": 528.1
+      }
+    },
+    "r9nast8PwPA-623.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 615.5,
+      "end": 624.5,
+      "serif": "1回当たったくらいじゃおい頑張れよ頑張ってくれよ",
+      "kind": "death+scream",
+      "deathNo": 208,
+      "note": "点数 1.25",
+      "short": {
+        "start": 620.4,
+        "end": 623.4
+      }
+    },
+    "r9nast8PwPA-712.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 708.4,
+      "end": 714.1,
+      "serif": "わー！ おいしいー！",
+      "kind": "death+scream",
+      "deathNo": 209,
+      "note": "点数 2.238",
+      "short": {
+        "start": 710.2,
+        "end": 713
+      }
+    },
+    "r9nast8PwPA-769.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 765,
+      "end": 770.7,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 210,
+      "note": "点数 1.613",
+      "short": {
+        "start": 767.1,
+        "end": 769.6
+      }
+    },
+    "r9nast8PwPA-813.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 808.6,
+      "end": 813.2,
+      "serif": "早くない？ クルール今日ちょっと！",
+      "kind": "death+scream",
+      "deathNo": 211,
+      "note": "点数 1.025",
+      "short": {
+        "start": 810.6,
+        "end": 813.2
+      }
+    },
+    "r9nast8PwPA-855.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 850.8,
+      "end": 857.8,
+      "serif": "あ いやいやいやいやいや",
+      "kind": "death+scream",
+      "deathNo": 212,
+      "note": "点数 0.95",
+      "short": {
+        "start": 852.4,
+        "end": 855.4
+      }
+    },
+    "r9nast8PwPA-946.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 942.3,
+      "end": 947,
+      "serif": "逃げ出すなよ~頑張れよ~頑張れよ~",
+      "kind": "death+scream",
+      "deathNo": 213,
+      "note": "点数 1.213",
+      "short": {
+        "start": 944.5,
+        "end": 946.9
+      }
+    },
+    "r9nast8PwPA-998.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 991.2,
+      "end": 998.4,
+      "serif": "お前逆だって逆だって頑張れおにゃあー",
+      "kind": "death+scream",
+      "deathNo": 214,
+      "note": "点数 1.938",
+      "short": {
+        "start": 995.4,
+        "end": 998.4
+      }
+    },
+    "r9nast8PwPA-1044.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 1039.6,
+      "end": 1044.2,
+      "serif": "うううううううううう",
+      "kind": "death+scream",
+      "deathNo": 215,
+      "note": "点数 1.338",
+      "short": {
+        "start": 1041.4,
+        "end": 1044.2
+      }
+    },
+    "r9nast8PwPA-1140.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 1136.4,
+      "end": 1142.1,
+      "serif": "うーーーーー安定してここを越える",
+      "kind": "death+scream",
+      "deathNo": 216,
+      "note": "点数 1.013",
+      "short": {
+        "start": 1138.3,
+        "end": 1141
+      }
+    },
+    "r9nast8PwPA-1241.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 1237.1,
+      "end": 1244.1,
+      "serif": "ああああああ ああああああ",
+      "kind": "death+scream",
+      "deathNo": 217,
+      "note": "点数 1.55",
+      "short": {
+        "start": 1239.3,
+        "end": 1241.7
+      }
+    },
+    "r9nast8PwPA-1311.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 1307.2,
+      "end": 1311.8,
+      "serif": "れやらなきゃこれやらなきゃってさうーん思いを抱え",
+      "kind": "death",
+      "deathNo": 218,
+      "note": "点数 0.3",
+      "short": {
+        "start": 1310,
+        "end": 1311.8
+      }
+    },
+    "r9nast8PwPA-1399.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 1394.3,
+      "end": 1399.1,
+      "serif": "跳ねる くずああくぐれた",
+      "kind": "death+scream",
+      "deathNo": 219,
+      "note": "点数 1.45",
+      "short": {
+        "start": 1396.1,
+        "end": 1399.1
+      }
+    },
+    "r9nast8PwPA-1507.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 1500.4,
+      "end": 1508.5,
+      "serif": "わっねーくぐるの大きいー",
+      "kind": "death+scream",
+      "deathNo": 220,
+      "note": "点数 1.625",
+      "short": {
+        "start": 1505.6,
+        "end": 1508.6
+      }
+    },
+    "r9nast8PwPA-1592.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 1585.1,
+      "end": 1592.4,
+      "serif": "飛ぶ！ くぐる！ くぐったら飛ぶ！",
+      "kind": "death+scream",
+      "deathNo": 221,
+      "note": "点数 0.875",
+      "short": {
+        "start": 1589.4,
+        "end": 1592.4
+      }
+    },
+    "r9nast8PwPA-1681.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 1673.1,
+      "end": 1683.1,
+      "serif": "ダメだあーもう猿が終わったから終わりだと思ったら",
+      "kind": "death+scream",
+      "deathNo": 222,
+      "note": "点数 1.888",
+      "short": {
+        "start": 1678.6,
+        "end": 1681.6
+      }
+    },
+    "r9nast8PwPA-1821.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 1816.5,
+      "end": 1822,
+      "serif": "なんでだ？",
+      "kind": "death+scream",
+      "deathNo": 223,
+      "note": "点数 2.313"
+    },
+    "r9nast8PwPA-1872.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 1868.2,
+      "end": 1873.9,
+      "serif": "だめだーだめだー",
+      "kind": "death+scream",
+      "deathNo": 224,
+      "note": "点数 1.438",
+      "short": {
+        "start": 1869.9,
+        "end": 1872.8
+      }
+    },
+    "r9nast8PwPA-1964.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 1960.1,
+      "end": 1964.7,
+      "serif": "くぐってくぐってと飛んでくぐって",
+      "kind": "death",
+      "deathNo": 225,
+      "note": "点数 0.3",
+      "short": {
+        "start": 1962.9,
+        "end": 1964.7
+      }
+    },
+    "r9nast8PwPA-2036.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 2032.4,
+      "end": 2037,
+      "serif": "うわぁ！ え？ あ",
+      "kind": "death+scream",
+      "deathNo": 226,
+      "note": "点数 1.438",
+      "short": {
+        "start": 2034.4,
+        "end": 2037
+      }
+    },
+    "r9nast8PwPA-2285.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 2280.5,
+      "end": 2285.1,
+      "serif": "うわー！ わー！ わーれば！",
+      "kind": "death",
+      "deathNo": 227,
+      "note": "点数 0.4",
+      "short": {
+        "start": 2283.3,
+        "end": 2285.1
+      }
+    },
+    "r9nast8PwPA-2446.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 2442.4,
+      "end": 2447,
+      "serif": "ダメでしたふぅ~",
+      "kind": "death",
+      "deathNo": 228,
+      "note": "点数 0.3",
+      "short": {
+        "start": 2445.2,
+        "end": 2447
+      }
+    },
+    "r9nast8PwPA-2508.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 2502.5,
+      "end": 2510,
+      "serif": "に対して 何でだろうなって",
+      "kind": "death+scream",
+      "deathNo": 229,
+      "note": "点数 1.25",
+      "short": {
+        "start": 2505.8,
+        "end": 2508.8
+      }
+    },
+    "r9nast8PwPA-2575.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 2570.7,
+      "end": 2575.3,
+      "serif": "構成されてるから",
+      "kind": "death+scream",
+      "deathNo": 230,
+      "note": "点数 1.625",
+      "short": {
+        "start": 2572.3,
+        "end": 2575.3
+      }
+    },
+    "r9nast8PwPA-2641.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 2636.7,
+      "end": 2641.3,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 231,
+      "note": "点数 1.363",
+      "short": {
+        "start": 2638.7,
+        "end": 2641.3
+      }
+    },
+    "r9nast8PwPA-2671.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 2661.3,
+      "end": 2671.3,
+      "serif": "言葉の定義みたいなのを 感じちゃああああ",
+      "kind": "death+scream",
+      "deathNo": 232,
+      "note": "点数 2.675",
+      "serifTiming": {
+        "range": {
+          "start": 2661.3,
+          "end": 2671.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "言葉の定義みたいなのを",
+            "start": 6,
+            "end": 7.5
+          },
+          {
+            "text": "感じちゃああああ",
+            "start": 7.5,
+            "end": 10
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-2770.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 2762,
+      "end": 2771.8,
+      "serif": "くぐる… くぐる… あああああ",
+      "kind": "death+scream",
+      "deathNo": 233,
+      "note": "点数 2.325",
+      "serifTiming": {
+        "range": {
+          "start": 2762,
+          "end": 2771.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "くぐる…",
+            "start": 0,
+            "end": 0.8
+          },
+          {
+            "text": "くぐる…",
+            "start": 0.8,
+            "end": 2
+          },
+          {
+            "text": "あああああ",
+            "start": 2,
+            "end": 9.8
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-2900.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 2896.2,
+      "end": 2901.9,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 234,
+      "note": "点数 1.763",
+      "short": {
+        "start": 2897.8,
+        "end": 2900.8
+      }
+    },
+    "r9nast8PwPA-3024.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 3020,
+      "end": 3026.6,
+      "serif": "ああああああああああ ああああああ",
+      "kind": "death+scream",
+      "deathNo": 235,
+      "note": "点数 1.725",
+      "short": {
+        "start": 3021.8,
+        "end": 3024.8
+      }
+    },
+    "r9nast8PwPA-3158.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 3151.4,
+      "end": 3159.8,
+      "serif": "これだよね今えーそんなでも低い位置に来ても",
+      "kind": "death+scream",
+      "deathNo": 236,
+      "note": "点数 1.313",
+      "short": {
+        "start": 3155.7,
+        "end": 3158.7
+      }
+    },
+    "r9nast8PwPA-3284.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 3278,
+      "end": 3285.8,
+      "serif": "飛ばなきゃよくない！ わからない！ わからない！",
+      "kind": "death+scream",
+      "deathNo": 237,
+      "note": "点数 1.613",
+      "short": {
+        "start": 3281.7,
+        "end": 3284.7
+      }
+    },
+    "r9nast8PwPA-3395.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 3387.9,
+      "end": 3396.6,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 238,
+      "note": "点数 1.825",
+      "short": {
+        "start": 3392.8,
+        "end": 3395.8
+      }
+    },
+    "r9nast8PwPA-3539.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 3535.1,
+      "end": 3540.8,
+      "serif": "がるとやられるんだよな過ぎてったやつにわーでも前",
+      "kind": "death+scream",
+      "deathNo": 239,
+      "note": "点数 1.388",
+      "short": {
+        "start": 3536.9,
+        "end": 3539.7
+      }
+    },
+    "r9nast8PwPA-3631.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 3627.4,
+      "end": 3632,
+      "serif": "プラマイゼロってことやば ダメだ",
+      "kind": "death",
+      "deathNo": 240,
+      "note": "点数 0.7",
+      "short": {
+        "start": 3630.2,
+        "end": 3632
+      }
+    },
+    "r9nast8PwPA-3707.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 3703.2,
+      "end": 3707.8,
+      "serif": "うううううううううう",
+      "kind": "death",
+      "deathNo": 241,
+      "note": "点数 1.5",
+      "short": {
+        "start": 3706,
+        "end": 3707.8
+      }
+    },
+    "r9nast8PwPA-3823.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 3819,
+      "end": 3824.7,
+      "serif": "あ あーあーあーここ3コマって絶対上に",
+      "kind": "death+scream",
+      "deathNo": 242,
+      "note": "点数 1.275",
+      "short": {
+        "start": 3820.6,
+        "end": 3823.6
+      }
+    },
+    "r9nast8PwPA-3934.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 3930.3,
+      "end": 3936,
+      "serif": "うわっなー3つ目がいや4つ目もっとやばいな",
+      "kind": "death+scream",
+      "deathNo": 243,
+      "note": "点数 1.425",
+      "short": {
+        "start": 3931.9,
+        "end": 3934.9
+      }
+    },
+    "r9nast8PwPA-4136.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 4131.7,
+      "end": 4137.4,
+      "serif": "うわあああああそこから2…",
+      "kind": "death+scream",
+      "deathNo": 244,
+      "note": "点数 1.538",
+      "short": {
+        "start": 4133.3,
+        "end": 4136.3
+      }
+    },
+    "r9nast8PwPA-4268.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 4263.9,
+      "end": 4268.8,
+      "serif": "あーあーあーあー",
+      "kind": "death+scream",
+      "deathNo": 245,
+      "note": "点数 1.488",
+      "short": {
+        "start": 4265.7,
+        "end": 4268.5
+      }
+    },
+    "r9nast8PwPA-4395.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 4390.6,
+      "end": 4395.2,
+      "serif": "あっ やっちゃうぅぅぅぅ…これ",
+      "kind": "death",
+      "deathNo": 246,
+      "note": "点数 0.3",
+      "short": {
+        "start": 4393.4,
+        "end": 4395.2
+      }
+    },
+    "r9nast8PwPA-4514.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 4507.6,
+      "end": 4514.2,
+      "serif": "こうかうわっうわあああああえ",
+      "kind": "death+scream",
+      "deathNo": 247,
+      "note": "点数 1.75",
+      "short": {
+        "start": 4511.2,
+        "end": 4514.2
+      }
+    },
+    "r9nast8PwPA-4598.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 4594.2,
+      "end": 4599.9,
+      "serif": "あれーーーーーーーーーー",
+      "kind": "death+scream",
+      "deathNo": 248,
+      "note": "点数 1.3",
+      "short": {
+        "start": 4596.1,
+        "end": 4598.8
+      }
+    },
+    "r9nast8PwPA-4705.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 4700.6,
+      "end": 4705.2,
+      "serif": "来る？",
+      "kind": "death",
+      "deathNo": 249,
+      "note": "点数 0.4",
+      "short": {
+        "start": 4703.4,
+        "end": 4705.2
+      }
+    },
+    "r9nast8PwPA-4737.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 4733.2,
+      "end": 4740.2,
+      "serif": "1時間経ってるの？",
+      "kind": "death+scream",
+      "deathNo": 250,
+      "note": "点数 1.363",
+      "short": {
+        "start": 4735.9,
+        "end": 4737.8
+      }
+    },
+    "r9nast8PwPA-4904.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 4900,
+      "end": 4905.1,
+      "serif": "あいなー",
+      "kind": "death+scream",
+      "deathNo": 251,
+      "note": "点数 1.338",
+      "short": {
+        "start": 4901.8,
+        "end": 4904.6
+      }
+    },
+    "r9nast8PwPA-5004.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 4999.5,
+      "end": 5004.1,
+      "serif": "締め切り守るのああああああ",
+      "kind": "death+scream",
+      "deathNo": 252,
+      "note": "点数 1.488",
+      "short": {
+        "start": 5001.5,
+        "end": 5004.1
+      }
+    },
+    "r9nast8PwPA-5135.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 5126.4,
+      "end": 5136.4,
+      "serif": "きたきたきたきた うわー そこまで うわーうわー",
+      "kind": "death+scream",
+      "deathNo": 253,
+      "note": "点数 2.887",
+      "serifTiming": {
+        "range": {
+          "start": 5126.4,
+          "end": 5136.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "きたきたきたきた",
+            "start": 0.8,
+            "end": 4.1
+          },
+          {
+            "text": "うわー",
+            "start": 6.45,
+            "end": 8.2
+          },
+          {
+            "text": "そこまで",
+            "start": 6.45,
+            "end": 8.2
+          },
+          {
+            "text": "うわーうわー",
+            "start": 8.2,
+            "end": 10
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-5303.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 5299.2,
+      "end": 5304.5,
+      "serif": "やれねーかやれねーか",
+      "kind": "death+scream",
+      "deathNo": 254,
+      "note": "点数 2.1",
+      "short": {
+        "start": 5301,
+        "end": 5303.8
+      }
+    },
+    "r9nast8PwPA-5416.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 5409.6,
+      "end": 5417.7,
+      "serif": "ああ やっちゃったあ うそー！",
+      "kind": "death+scream",
+      "deathNo": 255,
+      "note": "点数 1.3",
+      "short": {
+        "start": 5413.9,
+        "end": 5416.9
+      }
+    },
+    "r9nast8PwPA-5475.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 5471.3,
+      "end": 5476.6,
+      "serif": "痛い！ この野郎！",
+      "kind": "death+scream",
+      "deathNo": 256,
+      "note": "点数 1.5",
+      "serifTiming": {
+        "range": {
+          "start": 5471.3,
+          "end": 5476.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "痛い！",
+            "start": 1.85,
+            "end": 4.1
+          },
+          {
+            "text": "この野郎！",
+            "start": 4.1,
+            "end": 5.3
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-5596.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 5591.9,
+      "end": 5596.5,
+      "serif": "うわーダイナー",
+      "kind": "death+scream",
+      "deathNo": 257,
+      "note": "点数 1.875",
+      "short": {
+        "start": 5593.6,
+        "end": 5596.5
+      }
+    },
+    "r9nast8PwPA-5884.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 5879.9,
+      "end": 5885.2,
+      "serif": "うううううううううう",
+      "kind": "death+scream",
+      "deathNo": 258,
+      "note": "点数 1.163",
+      "short": {
+        "start": 5881.9,
+        "end": 5884.5
+      }
+    },
+    "r9nast8PwPA-5969.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 5964.8,
+      "end": 5969.4,
+      "serif": "ねっ",
+      "kind": "death",
+      "deathNo": 259,
+      "note": "点数 0.3",
+      "short": {
+        "start": 5967.6,
+        "end": 5969.4
+      }
+    },
+    "r9nast8PwPA-6071.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 6067.2,
+      "end": 6072.9,
+      "serif": "ダメだー 集中できなくなったー",
+      "kind": "death+scream",
+      "deathNo": 260,
+      "note": "点数 1.675",
+      "serifTiming": {
+        "range": {
+          "start": 6067.2,
+          "end": 6072.9
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ダメだー",
+            "start": 2.7,
+            "end": 3.6
+          },
+          {
+            "text": "集中できなくなったー",
+            "start": 3.6,
+            "end": 5.7
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-6199.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 6195.3,
+      "end": 6201,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 261,
+      "note": "点数 1.7",
+      "short": {
+        "start": 6197.1,
+        "end": 6199.9
+      }
+    },
+    "r9nast8PwPA-6309.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 6304.8,
+      "end": 6310,
+      "serif": "でもこういうことでさぁいや難しいなぁ難しいなぁ",
+      "kind": "death+scream",
+      "deathNo": 262,
+      "note": "点数 1.088",
+      "short": {
+        "start": 6307,
+        "end": 6310
+      }
+    },
+    "r9nast8PwPA-6442.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 6437.9,
+      "end": 6443.9,
+      "serif": "んーちょっとこの2つは飛びきれないかビクシーでも",
+      "kind": "death+scream",
+      "deathNo": 263,
+      "note": "点数 1.8",
+      "short": {
+        "start": 6439.8,
+        "end": 6442.8
+      }
+    },
+    "r9nast8PwPA-6496.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 6491.6,
+      "end": 6496.2,
+      "serif": "らだと思うんだけどさでもさ私ぐらい下手くそだとさ",
+      "kind": "death",
+      "deathNo": 264,
+      "note": "点数 0.3",
+      "short": {
+        "start": 6494.4,
+        "end": 6496.2
+      }
+    },
+    "r9nast8PwPA-6542.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 6538.3,
+      "end": 6544,
+      "serif": "朝ごはんのちょうどいい集中力割れました",
+      "kind": "death+scream",
+      "deathNo": 265,
+      "note": "点数 1.338",
+      "short": {
+        "start": 6540.3,
+        "end": 6542.9
+      }
+    },
+    "r9nast8PwPA-6645.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 6640.5,
+      "end": 6646.3,
+      "serif": "あんかくぐれなぐらた",
+      "kind": "death+scream",
+      "deathNo": 266,
+      "note": "点数 1.413",
+      "short": {
+        "start": 6642.7,
+        "end": 6645.7
+      }
+    },
+    "r9nast8PwPA-6741.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 6737.1,
+      "end": 6742.8,
+      "serif": "れなんでこれさあれなんか今だってくぐるタイミング",
+      "kind": "death+scream",
+      "deathNo": 267,
+      "note": "点数 1.088",
+      "short": {
+        "start": 6739.1,
+        "end": 6741.7
+      }
+    },
+    "r9nast8PwPA-7145.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 7140.6,
+      "end": 7145.2,
+      "serif": "どうなんでしょうか終わりましたへっへっへっへ",
+      "kind": "death",
+      "deathNo": 268,
+      "note": "点数 0.4",
+      "short": {
+        "start": 7143.4,
+        "end": 7145.2
+      }
+    },
+    "r9nast8PwPA-7394.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 7389.7,
+      "end": 7395.4,
+      "serif": "しょ下がりすぎちゃいけないんですよそうなんですよ",
+      "kind": "death+scream",
+      "deathNo": 269,
+      "note": "点数 1.3",
+      "short": {
+        "start": 7391.3,
+        "end": 7394.3
+      }
+    },
+    "r9nast8PwPA-7519.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 7514.9,
+      "end": 7520.7,
+      "serif": "こいつらがねえなぜすべがない",
+      "kind": "death+scream",
+      "deathNo": 270,
+      "note": "点数 1.538",
+      "short": {
+        "start": 7516.5,
+        "end": 7519.5
+      }
+    },
+    "r9nast8PwPA-7609.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 7604.6,
+      "end": 7609.2,
+      "serif": "やる権限があまりし自由にはなかった",
+      "kind": "death",
+      "deathNo": 271,
+      "note": "点数 1",
+      "short": {
+        "start": 7607.4,
+        "end": 7609.2
+      }
+    },
+    "r9nast8PwPA-7726.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 7722,
+      "end": 7726.6,
+      "serif": "うううううううううう",
+      "kind": "death",
+      "deathNo": 272,
+      "note": "点数 0.8",
+      "short": {
+        "start": 7724.8,
+        "end": 7726.6
+      }
+    },
+    "r9nast8PwPA-7842.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 7832.3,
+      "end": 7842.3,
+      "serif": "ちょっとん",
+      "kind": "death+scream",
+      "deathNo": 273,
+      "note": "点数 2.738",
+      "short": {
+        "start": 7839.3,
+        "end": 7842.3
+      }
+    },
+    "r9nast8PwPA-8024.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 8020.2,
+      "end": 8025.9,
+      "serif": "なになに？ え？ なーにそれー！",
+      "kind": "death+scream",
+      "deathNo": 274,
+      "note": "点数 1.438",
+      "short": {
+        "start": 8022.4,
+        "end": 8025.3
+      }
+    },
+    "r9nast8PwPA-8134.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 8130,
+      "end": 8135.7,
+      "serif": "ここ1回リズム崩れると立ち直せない",
+      "kind": "death+scream",
+      "deathNo": 275,
+      "note": "点数 0.863",
+      "short": {
+        "start": 8133.5,
+        "end": 8134.6
+      }
+    },
+    "r9nast8PwPA-8261.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 8256.5,
+      "end": 8262.2,
+      "serif": "こいつらが これがこうして そうして",
+      "kind": "death+scream",
+      "deathNo": 276,
+      "note": "点数 1.425",
+      "short": {
+        "start": 8258.3,
+        "end": 8261.1
+      }
+    },
+    "r9nast8PwPA-8373.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 8368.6,
+      "end": 8373.2,
+      "serif": "ものになっちゃうんだなって言いながらやられました",
+      "kind": "death",
+      "deathNo": 277,
+      "note": "点数 0.9",
+      "short": {
+        "start": 8371.4,
+        "end": 8373.2
+      }
+    },
+    "r9nast8PwPA-8481.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 8477.1,
+      "end": 8484.1,
+      "serif": "急ぎすぎてもダメだけど待ちすぎて",
+      "kind": "death+scream",
+      "deathNo": 278,
+      "note": "点数 1.238",
+      "short": {
+        "start": 8478.7,
+        "end": 8481.7
+      }
+    },
+    "r9nast8PwPA-8600.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 8596,
+      "end": 8601,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 279,
+      "note": "点数 1.325",
+      "short": {
+        "start": 8597.6,
+        "end": 8600.6
+      }
+    },
+    "r9nast8PwPA-8763.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 8759.4,
+      "end": 8764,
+      "serif": "んー？ この3個目だなー",
+      "kind": "death",
+      "deathNo": 280,
+      "note": "点数 0.4",
+      "short": {
+        "start": 8762.2,
+        "end": 8764
+      }
+    },
+    "r9nast8PwPA-8898.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 8888.5,
+      "end": 8898.5,
+      "serif": "怖い！ 怖い！ 怖い！ 怖い！ 怖い！",
+      "kind": "death+scream",
+      "deathNo": 281,
+      "note": "点数 1.7",
+      "short": {
+        "start": 8895.5,
+        "end": 8898.5
+      }
+    },
+    "r9nast8PwPA-9006.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 9002.3,
+      "end": 9007,
+      "serif": "うそうそうそうそ",
+      "kind": "death+scream",
+      "deathNo": 282,
+      "note": "点数 0.912",
+      "short": {
+        "start": 9004.1,
+        "end": 9006.9
+      }
+    },
+    "r9nast8PwPA-9097.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 9092.9,
+      "end": 9098.2,
+      "serif": "ああああああああああ ここ行けるとき",
+      "kind": "death+scream",
+      "deathNo": 283,
+      "note": "点数 1.45",
+      "short": {
+        "start": 9094.7,
+        "end": 9097.5
+      }
+    },
+    "r9nast8PwPA-9210.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 9206,
+      "end": 9210.6,
+      "serif": "うわぁー！ うぅぅぅ",
+      "kind": "death+scream",
+      "deathNo": 284,
+      "note": "点数 1.238",
+      "short": {
+        "start": 9207.9,
+        "end": 9210.6
+      }
+    },
+    "r9nast8PwPA-9393.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 9389.1,
+      "end": 9393.7,
+      "serif": "透明化した！？",
+      "kind": "death+scream",
+      "deathNo": 285,
+      "note": "点数 1.75",
+      "short": {
+        "start": 9390.7,
+        "end": 9393.7
+      }
+    },
+    "r9nast8PwPA-9536.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 9532.3,
+      "end": 9536.9,
+      "serif": "絶対にああ",
+      "kind": "death+scream",
+      "deathNo": 286,
+      "note": "点数 1.225",
+      "short": {
+        "start": 9534,
+        "end": 9536.9
+      }
+    },
+    "r9nast8PwPA-9640.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 9636.4,
+      "end": 9642.1,
+      "serif": "ああああああ ああああああ",
+      "kind": "death+scream",
+      "deathNo": 287,
+      "note": "点数 1.4",
+      "short": {
+        "start": 9638.2,
+        "end": 9641
+      }
+    },
+    "r9nast8PwPA-9948.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 9943.7,
+      "end": 9948.3,
+      "serif": "ああっす",
+      "kind": "death",
+      "deathNo": 288,
+      "note": "点数 0.3",
+      "short": {
+        "start": 9946.5,
+        "end": 9948.3
+      }
+    },
+    "r9nast8PwPA-10013.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 10008.9,
+      "end": 10013.5,
+      "serif": "探したけどさダメだ",
+      "kind": "death",
+      "deathNo": 289,
+      "note": "点数 0.4",
+      "short": {
+        "start": 10011.7,
+        "end": 10013.5
+      }
+    },
+    "r9nast8PwPA-10104.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 10100.1,
+      "end": 10104.7,
+      "serif": "あぁぁぁぁぁぁぁぁぁぁ",
+      "kind": "death+scream",
+      "deathNo": 290,
+      "note": "点数 0.95",
+      "short": {
+        "start": 10102,
+        "end": 10104.7
+      }
+    },
+    "r9nast8PwPA-10226.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 10222.2,
+      "end": 10227.9,
+      "serif": "アーアーアーアーアー",
+      "kind": "death+scream",
+      "deathNo": 291,
+      "note": "点数 1.275",
+      "short": {
+        "start": 10223.8,
+        "end": 10226.8
+      }
+    },
+    "r9nast8PwPA-10285.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 10278.9,
+      "end": 10285.5,
+      "serif": "終わりにするです",
+      "kind": "death+scream",
+      "deathNo": 292,
+      "note": "点数 0.863",
+      "short": {
+        "start": 10282.5,
+        "end": 10285.5
+      }
+    },
+    "r9nast8PwPA-10372.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 10368.4,
+      "end": 10373,
+      "serif": "ちょっと今外出しててみたいな感じで",
+      "kind": "death",
+      "deathNo": 293,
+      "note": "点数 0.6",
+      "short": {
+        "start": 10371.2,
+        "end": 10373
+      }
+    },
+    "r9nast8PwPA-10485.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 10481.4,
+      "end": 10487.1,
+      "serif": "よいしょ~おえ~へへw",
+      "kind": "death+scream",
+      "deathNo": 294,
+      "note": "点数 1.275",
+      "short": {
+        "start": 10484.1,
+        "end": 10486
+      }
+    },
+    "r9nast8PwPA-10639.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 10634.9,
+      "end": 10639.5,
+      "serif": "うわ もうちょい早く行くか足音 足音",
+      "kind": "death",
+      "deathNo": 295,
+      "note": "点数 0.3",
+      "short": {
+        "start": 10637.7,
+        "end": 10639.5
+      }
+    },
+    "r9nast8PwPA-10700.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 10696,
+      "end": 10700.6,
+      "serif": "仕事行きたくないなぁシクシクシクって思いながら",
+      "kind": "death",
+      "deathNo": 296,
+      "note": "点数 0.3",
+      "short": {
+        "start": 10698.8,
+        "end": 10700.6
+      }
+    },
+    "r9nast8PwPA-10766.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 10762.4,
+      "end": 10767,
+      "serif": "だ顔に慣れてない優しいあーもう一回優しいバイト先",
+      "kind": "death+scream",
+      "deathNo": 297,
+      "note": "点数 1.575",
+      "short": {
+        "start": 10764.4,
+        "end": 10767
+      }
+    },
+    "r9nast8PwPA-10856.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 10852,
+      "end": 10856.6,
+      "serif": "うーんダメだもう一回",
+      "kind": "death+scream",
+      "deathNo": 298,
+      "note": "点数 0.988",
+      "short": {
+        "start": 10853.8,
+        "end": 10856.6
+      }
+    },
+    "r9nast8PwPA-10947.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 10942.9,
+      "end": 10947.5,
+      "serif": "今何やったお前",
+      "kind": "death",
+      "deathNo": 299,
+      "note": "点数 0.5",
+      "short": {
+        "start": 10945.8,
+        "end": 10947.5
+      }
+    },
+    "r9nast8PwPA-11037.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 11033.2,
+      "end": 11039,
+      "serif": "なんかくぐる…くぐるスピードがわからなくなる…",
+      "kind": "death+scream",
+      "deathNo": 300,
+      "note": "点数 0.938",
+      "short": {
+        "start": 11034.9,
+        "end": 11037.8
+      }
+    },
+    "r9nast8PwPA-11187.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 11182.5,
+      "end": 11187.5,
+      "serif": "ええ それ潰せれないんですか？",
+      "kind": "death+scream",
+      "deathNo": 301,
+      "note": "点数 1.288",
+      "short": {
+        "start": 11184.3,
+        "end": 11187.1
+      }
+    },
+    "r9nast8PwPA-11291.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 11287.4,
+      "end": 11292,
+      "serif": "もう一回",
+      "kind": "death+scream",
+      "deathNo": 302,
+      "note": "点数 1.25",
+      "short": {
+        "start": 11289.9,
+        "end": 11292
+      }
+    },
+    "r9nast8PwPA-11399.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 11395.2,
+      "end": 11399.8,
+      "serif": "け落ちしてもなんでもいいけどさ迷惑かけんなよって",
+      "kind": "death",
+      "deathNo": 303,
+      "note": "点数 0.5",
+      "short": {
+        "start": 11398,
+        "end": 11399.8
+      }
+    },
+    "r9nast8PwPA-11542.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 11537.7,
+      "end": 11542.3,
+      "serif": "うわー どういうか…うぅ…",
+      "kind": "death+scream",
+      "deathNo": 304,
+      "note": "点数 1.563",
+      "short": {
+        "start": 11539.4,
+        "end": 11542.3
+      }
+    },
+    "r9nast8PwPA-11714.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 11709.9,
+      "end": 11714.5,
+      "serif": "えっ ああああああ",
+      "kind": "death+scream",
+      "deathNo": 305,
+      "note": "点数 2.3",
+      "serifTiming": {
+        "range": {
+          "start": 11709.9,
+          "end": 11714.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えっ",
+            "start": 2.2,
+            "end": 2.9
+          },
+          {
+            "text": "ああああああ",
+            "start": 2.9,
+            "end": 4.6
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-11804.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 11800.2,
+      "end": 11804.8,
+      "serif": "やだやだやだやだもう一回",
+      "kind": "death",
+      "deathNo": 306,
+      "note": "点数 0.4",
+      "short": {
+        "start": 11803,
+        "end": 11804.8
+      }
+    },
+    "r9nast8PwPA-12021.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 12012.3,
+      "end": 12021.9,
+      "serif": "えっやだ やだ逆がいいこっちでいい痛いダメだ",
+      "kind": "death+scream",
+      "deathNo": 307,
+      "note": "点数 1.675",
+      "short": {
+        "start": 12018.9,
+        "end": 12021.9
+      }
+    },
+    "r9nast8PwPA-12106.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 12099.3,
+      "end": 12107.5,
+      "serif": "ーと思ったけど全然飛んでなーいあーあーあー頭がー",
+      "kind": "death+scream",
+      "deathNo": 308,
+      "note": "点数 1.45",
+      "short": {
+        "start": 12103.4,
+        "end": 12106.4
+      }
+    },
+    "r9nast8PwPA-12274.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 12265,
+      "end": 12275,
+      "serif": "猿だけでどうやって 避けろってんですか",
+      "kind": "death+scream",
+      "deathNo": 309,
+      "note": "点数 1.713",
+      "serifTiming": {
+        "range": {
+          "start": 12265,
+          "end": 12275
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "猿だけでどうやって",
+            "start": 0.2,
+            "end": 3.1
+          },
+          {
+            "text": "避けろってんですか",
+            "start": 3.1,
+            "end": 5.8
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-12393.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 12389.3,
+      "end": 12393.9,
+      "serif": "あー ダメだ！ んーーーーーーーーーー",
+      "kind": "death+scream",
+      "deathNo": 310,
+      "note": "点数 1.1",
+      "short": {
+        "start": 12391,
+        "end": 12393.9
+      }
+    },
+    "r9nast8PwPA-12484.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 12480.1,
+      "end": 12485.8,
+      "serif": "うわっはっうわっはっうわーっうわっはー",
+      "kind": "death+scream",
+      "deathNo": 311,
+      "note": "点数 1.375",
+      "short": {
+        "start": 12481.9,
+        "end": 12484.7
+      }
+    },
+    "r9nast8PwPA-12553.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 12548.7,
+      "end": 12553.3,
+      "serif": "それじゃあ間に合わない",
+      "kind": "death",
+      "deathNo": 312,
+      "note": "点数 0.4",
+      "short": {
+        "start": 12551.5,
+        "end": 12553.3
+      }
+    },
+    "r9nast8PwPA-12626.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 12622.2,
+      "end": 12626.8,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 313,
+      "note": "点数 0.4",
+      "short": {
+        "start": 12625,
+        "end": 12626.8
+      }
+    },
+    "r9nast8PwPA-12822.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 12812.5,
+      "end": 12822.5,
+      "serif": "何？ 何を映してる？",
+      "kind": "death+scream",
+      "deathNo": 314,
+      "note": "点数 2.825",
+      "serifTiming": {
+        "range": {
+          "start": 12812.5,
+          "end": 12822.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "何？",
+            "start": 8.9,
+            "end": 10
+          },
+          {
+            "text": "何を映してる？",
+            "start": 8.9,
+            "end": 10
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-12899.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 12891.9,
+      "end": 12899.9,
+      "serif": "ん ディクシー青いお前はウサギなおいん",
+      "kind": "death+scream",
+      "deathNo": 315,
+      "note": "点数 1.25",
+      "short": {
+        "start": 12896.9,
+        "end": 12899.9
+      }
+    },
+    "r9nast8PwPA-13010.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 13006.2,
+      "end": 13010.8,
+      "serif": "やべっ",
+      "kind": "death",
+      "deathNo": 316,
+      "note": "点数 0.4",
+      "short": {
+        "start": 13009,
+        "end": 13010.8
+      }
+    },
+    "r9nast8PwPA-13112.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 13107.7,
+      "end": 13112.3,
+      "serif": "残像みたいなのに騙されちゃうあ痛い痛いよ",
+      "kind": "death",
+      "deathNo": 317,
+      "note": "点数 0.5",
+      "short": {
+        "start": 13110.5,
+        "end": 13112.3
+      }
+    },
+    "r9nast8PwPA-13305.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 13301.1,
+      "end": 13305.7,
+      "serif": "あれなんか終わったもっと距離をとれって",
+      "kind": "death",
+      "deathNo": 318,
+      "note": "点数 0.3",
+      "short": {
+        "start": 13303.9,
+        "end": 13305.7
+      }
+    },
+    "r9nast8PwPA-13349.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 13345.3,
+      "end": 13349.9,
+      "serif": "はどこに暮らす誰なのかわからなくな…あー痛いよー",
+      "kind": "death",
+      "deathNo": 319,
+      "note": "点数 0.4",
+      "short": {
+        "start": 13348.1,
+        "end": 13349.9
+      }
+    },
+    "r9nast8PwPA-13489.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 13484.5,
+      "end": 13489.1,
+      "serif": "うわーだめだーうーん",
+      "kind": "death+scream",
+      "deathNo": 320,
+      "note": "点数 1.688",
+      "short": {
+        "start": 13486.1,
+        "end": 13489.1
+      }
+    },
+    "r9nast8PwPA-13599.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 13594.8,
+      "end": 13599.4,
+      "serif": "ワニさんたちがなんかピョコピョコ遊んでるよー",
+      "kind": "death",
+      "deathNo": 321,
+      "note": "点数 0.5",
+      "short": {
+        "start": 13597.6,
+        "end": 13599.4
+      }
+    },
+    "r9nast8PwPA-13717.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 13712.7,
+      "end": 13717.3,
+      "serif": "痛い！",
+      "kind": "death+scream",
+      "deathNo": 322,
+      "note": "点数 1.15",
+      "short": {
+        "start": 13714.5,
+        "end": 13717.3
+      }
+    },
+    "r9nast8PwPA-13785.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 13781.4,
+      "end": 13786,
+      "serif": "へっへっへー",
+      "kind": "death",
+      "deathNo": 323,
+      "note": "点数 0.3",
+      "short": {
+        "start": 13784.2,
+        "end": 13786
+      }
+    },
+    "r9nast8PwPA-14610.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 14601.8,
+      "end": 14611.8,
+      "serif": "空…空中に入れるからいいよねって",
+      "kind": "death+scream",
+      "deathNo": 324,
+      "note": "点数 2.375",
+      "short": {
+        "start": 14607.7,
+        "end": 14610.7
+      }
+    },
+    "r9nast8PwPA-14731.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 14726.8,
+      "end": 14731.4,
+      "serif": "あ ダメだー！ はぁー…",
+      "kind": "death+scream",
+      "deathNo": 325,
+      "note": "点数 1.688",
+      "short": {
+        "start": 14728.4,
+        "end": 14731.4
+      }
+    },
+    "r9nast8PwPA-14920.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 14915.8,
+      "end": 14921.5,
+      "serif": "あー！ あー！ あー！",
+      "kind": "death+scream",
+      "deathNo": 326,
+      "note": "点数 2.75",
+      "serifTiming": {
+        "range": {
+          "start": 14915.8,
+          "end": 14921.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あー！",
+            "start": 1.55,
+            "end": 5.7
+          },
+          {
+            "text": "あー！",
+            "start": 1.55,
+            "end": 5.7
+          },
+          {
+            "text": "あー！",
+            "start": 1.55,
+            "end": 5.7
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-15014.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 15009.5,
+      "end": 15014.5,
+      "serif": "うーんうおそうしてんのにえー嘘でしょー",
+      "kind": "death+scream",
+      "deathNo": 327,
+      "note": "点数 1.325",
+      "short": {
+        "start": 15011.5,
+        "end": 15014.5
+      }
+    },
+    "r9nast8PwPA-15163.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 15159.3,
+      "end": 15165.1,
+      "serif": "いやー うぇーい うぇーい うぇーい",
+      "kind": "death+scream",
+      "deathNo": 328,
+      "note": "点数 1.2",
+      "short": {
+        "start": 15161,
+        "end": 15164
+      }
+    },
+    "r9nast8PwPA-15284.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 15279.8,
+      "end": 15285.5,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 329,
+      "note": "点数 1.438",
+      "short": {
+        "start": 15281.5,
+        "end": 15284.4
+      }
+    },
+    "r9nast8PwPA-15394.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 15386.7,
+      "end": 15394.2,
+      "serif": "んん",
+      "kind": "death+scream",
+      "deathNo": 330,
+      "note": "点数 1.363",
+      "short": {
+        "start": 15391.2,
+        "end": 15394.2
+      }
+    },
+    "r9nast8PwPA-15479.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 15475.3,
+      "end": 15480.4,
+      "serif": "なんで飛んだの？ なんで今飛んだの？",
+      "kind": "death+scream",
+      "deathNo": 331,
+      "note": "点数 1.05",
+      "short": {
+        "start": 15476.9,
+        "end": 15479.9
+      }
+    },
+    "r9nast8PwPA-15608.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 15604,
+      "end": 15609.6,
+      "serif": "あ 痛いよー",
+      "kind": "death+scream",
+      "deathNo": 332,
+      "note": "点数 1.775",
+      "short": {
+        "start": 15605.6,
+        "end": 15608.6
+      }
+    },
+    "r9nast8PwPA-15850.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 15844.2,
+      "end": 15851.6,
+      "serif": "うわー！ なんか右と左だー！ はっはっ",
+      "kind": "death+scream",
+      "deathNo": 333,
+      "note": "点数 1.9",
+      "short": {
+        "start": 15847.4,
+        "end": 15850.4
+      }
+    },
+    "r9nast8PwPA-16032.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 16028.4,
+      "end": 16034.1,
+      "serif": "あ あーーーーーーーーーー",
+      "kind": "death+scream",
+      "deathNo": 334,
+      "note": "点数 1.25",
+      "short": {
+        "start": 16030,
+        "end": 16033
+      }
+    },
+    "r9nast8PwPA-16215.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 16211.3,
+      "end": 16215.9,
+      "serif": "うわっいや急インだよ",
+      "kind": "death",
+      "deathNo": 335,
+      "note": "点数 1.6",
+      "short": {
+        "start": 16214.1,
+        "end": 16215.9
+      }
+    },
+    "r9nast8PwPA-16433.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 16427,
+      "end": 16433.8,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 336,
+      "note": "点数 2.262",
+      "short": {
+        "start": 16430.8,
+        "end": 16433.8
+      }
+    },
+    "r9nast8PwPA-16744.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 16740.3,
+      "end": 16744.9,
+      "serif": "うーん",
+      "kind": "death",
+      "deathNo": 337,
+      "note": "点数 0.4",
+      "short": {
+        "start": 16743.1,
+        "end": 16744.9
+      }
+    },
+    "r9nast8PwPA-16814.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 16807.9,
+      "end": 16815.8,
+      "serif": "落ち着いて 落ち着いて私 暴走する ああああ",
+      "kind": "death+scream",
+      "deathNo": 338,
+      "note": "点数 2.825",
+      "serifTiming": {
+        "range": {
+          "start": 16807.9,
+          "end": 16815.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "落ち着いて",
+            "start": 0.5,
+            "end": 1.4
+          },
+          {
+            "text": "落ち着いて私",
+            "start": 1.4,
+            "end": 2.7
+          },
+          {
+            "text": "暴走する",
+            "start": 2.7,
+            "end": 4.4
+          },
+          {
+            "text": "ああああ",
+            "start": 4.4,
+            "end": 8
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-16899.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 16895.3,
+      "end": 16899.9,
+      "serif": "あれ？ あれ？ ほえ？ ほえ？ ほえ？ ほえ？",
+      "kind": "death",
+      "deathNo": 339,
+      "note": "点数 0.4",
+      "short": {
+        "start": 16898.1,
+        "end": 16899.9
+      }
+    },
+    "r9nast8PwPA-17037.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 17032.7,
+      "end": 17037.3,
+      "serif": "なぁ",
+      "kind": "death+scream",
+      "deathNo": 340,
+      "note": "点数 1",
+      "short": {
+        "start": 17034.5,
+        "end": 17037.3
+      }
+    },
+    "r9nast8PwPA-17174.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 17169.6,
+      "end": 17174.2,
+      "serif": "って話だかわかんないけどさああちゃんとさ探偵とか",
+      "kind": "death+scream",
+      "deathNo": 341,
+      "note": "点数 1.188",
+      "short": {
+        "start": 17171.5,
+        "end": 17174.2
+      }
+    },
+    "r9nast8PwPA-17312.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 17307,
+      "end": 17312.3,
+      "serif": "あと少しの辛抱だって言ってるだろう",
+      "kind": "death+scream",
+      "deathNo": 342,
+      "note": "点数 1.138",
+      "short": {
+        "start": 17309.3,
+        "end": 17312.3
+      }
+    },
+    "r9nast8PwPA-17512.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 17508.4,
+      "end": 17514.1,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 343,
+      "note": "点数 2.513",
+      "short": {
+        "start": 17510.4,
+        "end": 17513
+      }
+    },
+    "r9nast8PwPA-17618.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 17614.4,
+      "end": 17619,
+      "serif": "ん",
+      "kind": "death",
+      "deathNo": 344,
+      "note": "点数 0.5",
+      "short": {
+        "start": 17617.2,
+        "end": 17619
+      }
+    },
+    "r9nast8PwPA-17707.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 17702.6,
+      "end": 17707.2,
+      "serif": "痛いあれ？ あれ？ あれれれれ？",
+      "kind": "death",
+      "deathNo": 345,
+      "note": "点数 0.3",
+      "short": {
+        "start": 17705.4,
+        "end": 17707.2
+      }
+    },
+    "r9nast8PwPA-17852.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 17848.2,
+      "end": 17852.8,
+      "serif": "いてぇ",
+      "kind": "death+scream",
+      "deathNo": 346,
+      "note": "点数 1.663",
+      "short": {
+        "start": 17850,
+        "end": 17852.8
+      }
+    },
+    "r9nast8PwPA-18061.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 18056.8,
+      "end": 18062.5,
+      "serif": "うううううううううう",
+      "kind": "death+scream",
+      "deathNo": 347,
+      "note": "点数 1.075",
+      "short": {
+        "start": 18058.5,
+        "end": 18061.4
+      }
+    },
+    "r9nast8PwPA-18185.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 18180.5,
+      "end": 18185.1,
+      "serif": "ううううううう",
+      "kind": "death",
+      "deathNo": 348,
+      "note": "点数 0.5",
+      "short": {
+        "start": 18183.3,
+        "end": 18185.1
+      }
+    },
+    "r9nast8PwPA-18360.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 18355.6,
+      "end": 18360.2,
+      "serif": "待って待って…今のくぐり方わかんなくな…",
+      "kind": "death",
+      "deathNo": 349,
+      "note": "点数 0.3",
+      "short": {
+        "start": 18358.4,
+        "end": 18360.2
+      }
+    },
+    "r9nast8PwPA-18411.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 18406.7,
+      "end": 18411.6,
+      "serif": "うぉぉぉぉぉぉぉぉぉぉ",
+      "kind": "death+scream",
+      "deathNo": 350,
+      "note": "点数 0.963",
+      "short": {
+        "start": 18409.5,
+        "end": 18411.3
+      }
+    },
+    "r9nast8PwPA-18520.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 18515.7,
+      "end": 18520.3,
+      "serif": "え？ なんでググれなくなっちゃったんだ",
+      "kind": "death",
+      "deathNo": 351,
+      "note": "点数 0.4",
+      "short": {
+        "start": 18518.5,
+        "end": 18520.3
+      }
+    },
+    "r9nast8PwPA-18881.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 18876.8,
+      "end": 18881.4,
+      "serif": "ダメガァァァァァァァァァァ",
+      "kind": "death+scream",
+      "deathNo": 352,
+      "note": "点数 1.013",
+      "short": {
+        "start": 18878.7,
+        "end": 18881.4
+      }
+    },
+    "r9nast8PwPA-18986.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 18981.5,
+      "end": 18986.1,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 353,
+      "note": "点数 1.237",
+      "short": {
+        "start": 18983.3,
+        "end": 18986.1
+      }
+    },
+    "r9nast8PwPA-19032.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 19027.5,
+      "end": 19032.1,
+      "serif": "え え え わ わいぼた",
+      "kind": "death",
+      "deathNo": 354,
+      "note": "点数 0.6",
+      "short": {
+        "start": 19030.3,
+        "end": 19032.1
+      }
+    },
+    "r9nast8PwPA-19125.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 19120.7,
+      "end": 19125.3,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 355,
+      "note": "点数 1.713",
+      "short": {
+        "start": 19122.4,
+        "end": 19125.3
+      }
+    },
+    "r9nast8PwPA-19234.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 19229.6,
+      "end": 19235.4,
+      "serif": "なにしたの？ わたし今あれ？ あ あ~うわ~",
+      "kind": "death+scream",
+      "deathNo": 356,
+      "note": "点数 1.375",
+      "short": {
+        "start": 19232.7,
+        "end": 19235.3
+      }
+    },
+    "r9nast8PwPA-19309.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 19304.6,
+      "end": 19309.2,
+      "serif": "終わった",
+      "kind": "death",
+      "deathNo": 357,
+      "note": "点数 0.4",
+      "short": {
+        "start": 19307.4,
+        "end": 19309.2
+      }
+    },
+    "r9nast8PwPA-19517.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 19512.7,
+      "end": 19518.5,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 358,
+      "note": "点数 1.5",
+      "short": {
+        "start": 19514.6,
+        "end": 19517.3
+      }
+    },
+    "r9nast8PwPA-19624.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 19620.2,
+      "end": 19624.8,
+      "serif": "はっはっはっはっ",
+      "kind": "death",
+      "deathNo": 359,
+      "note": "点数 0.5",
+      "short": {
+        "start": 19623,
+        "end": 19624.8
+      }
+    },
+    "r9nast8PwPA-19743.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 19739.4,
+      "end": 19744.3,
+      "serif": "防具もつけずに戦ってるのによ",
+      "kind": "death+scream",
+      "deathNo": 360,
+      "note": "点数 1.425",
+      "short": {
+        "start": 19741,
+        "end": 19744
+      }
+    },
+    "r9nast8PwPA-19891.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 19886.4,
+      "end": 19891.7,
+      "serif": "補充の猿が来ると思ったら 来ませんでした",
+      "kind": "death+scream",
+      "deathNo": 361,
+      "note": "点数 2.575",
+      "serifTiming": {
+        "range": {
+          "start": 19886.4,
+          "end": 19891.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "補充の猿が来ると思ったら",
+            "start": 1.8,
+            "end": 4.1
+          },
+          {
+            "text": "来ませんでした",
+            "start": 4.1,
+            "end": 5.3
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-20010.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 20003.1,
+      "end": 20010.1,
+      "serif": "ブルールのワニ痛ぇな！ この野郎！",
+      "kind": "death+scream",
+      "deathNo": 362,
+      "note": "点数 1.438",
+      "short": {
+        "start": 20007.1,
+        "end": 20010.1
+      }
+    },
+    "r9nast8PwPA-20267.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 20259.8,
+      "end": 20268.9,
+      "serif": "なにこれー",
+      "kind": "death+scream",
+      "deathNo": 363,
+      "note": "点数 2.825"
+    },
+    "r9nast8PwPA-20348.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 20341.6,
+      "end": 20348.7,
+      "serif": "アホなのね アホなの頑張れ頑張れ頑張れ！",
+      "kind": "death+scream",
+      "deathNo": 364,
+      "note": "点数 1.275",
+      "short": {
+        "start": 20345.7,
+        "end": 20348.7
+      }
+    },
+    "r9nast8PwPA-20480.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 20473.2,
+      "end": 20482.8,
+      "serif": "ういいいいいいいい",
+      "kind": "death+scream",
+      "deathNo": 365,
+      "note": "点数 2.387",
+      "short": {
+        "start": 20477.6,
+        "end": 20480.6
+      }
+    },
+    "r9nast8PwPA-20691.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 20683,
+      "end": 20693,
+      "serif": "これは終わったかも おい ふざけんな",
+      "kind": "death+scream",
+      "deathNo": 366,
+      "note": "点数 2.887",
+      "serifTiming": {
+        "range": {
+          "start": 20683,
+          "end": 20693
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "これは終わったかも",
+            "start": 0,
+            "end": 1.95
+          },
+          {
+            "text": "おい",
+            "start": 1.95,
+            "end": 4.3
+          },
+          {
+            "text": "ふざけんな",
+            "start": 1.95,
+            "end": 4.3
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-20912.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 20907.9,
+      "end": 20913.6,
+      "serif": "こっちに居続ければまだ",
+      "kind": "death+scream",
+      "deathNo": 367,
+      "note": "点数 1.563",
+      "short": {
+        "start": 20909.5,
+        "end": 20912.5
+      }
+    },
+    "r9nast8PwPA-21038.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 21033.5,
+      "end": 21038.1,
+      "serif": "うわあああああ",
+      "kind": "death+scream",
+      "deathNo": 368,
+      "note": "点数 1.3",
+      "short": {
+        "start": 21035.3,
+        "end": 21038.1
+      }
+    },
+    "r9nast8PwPA-21158.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 21153.7,
+      "end": 21158.3,
+      "serif": "油断した！",
+      "kind": "death",
+      "deathNo": 369,
+      "note": "点数 1.4",
+      "short": {
+        "start": 21156.5,
+        "end": 21158.3
+      }
+    },
+    "r9nast8PwPA-21232.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 21228.4,
+      "end": 21233,
+      "serif": "来る時が来るよね？ あ",
+      "kind": "death",
+      "deathNo": 370,
+      "note": "点数 1",
+      "short": {
+        "start": 21231.2,
+        "end": 21233
+      }
+    },
+    "r9nast8PwPA-21363.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 21358.8,
+      "end": 21364.5,
+      "serif": "頑張れないサルか？",
+      "kind": "death+scream",
+      "deathNo": 371,
+      "note": "点数 1.4",
+      "short": {
+        "start": 21360.8,
+        "end": 21363.4
+      }
+    },
+    "r9nast8PwPA-21416.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 21412,
+      "end": 21416.6,
+      "serif": "宮山！ 宮山！ 宮山太郎",
+      "kind": "death+scream",
+      "deathNo": 372,
+      "note": "点数 1.15",
+      "short": {
+        "start": 21413.6,
+        "end": 21416.6
+      }
+    },
+    "r9nast8PwPA-21515.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 21510.8,
+      "end": 21515.4,
+      "serif": "だからに ああああああ",
+      "kind": "death+scream",
+      "deathNo": 373,
+      "note": "点数 1.338",
+      "short": {
+        "start": 21512.8,
+        "end": 21515.4
+      }
+    },
+    "r9nast8PwPA-21666.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 21662,
+      "end": 21667.8,
+      "serif": "わーわー金ありがとう金",
+      "kind": "death+scream",
+      "deathNo": 374,
+      "note": "点数 1.287",
+      "short": {
+        "start": 21663.8,
+        "end": 21666.6
+      }
+    },
+    "r9nast8PwPA-21798.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 21792.1,
+      "end": 21800.2,
+      "serif": "あれ？ あ あ あ 早すぎたー！",
+      "kind": "death+scream",
+      "deathNo": 375,
+      "note": "点数 2.275",
+      "serifTiming": {
+        "range": {
+          "start": 21792.1,
+          "end": 21800.2
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あれ？",
+            "start": 0.95,
+            "end": 1.65
+          },
+          {
+            "text": "あ",
+            "start": 1.65,
+            "end": 2.35
+          },
+          {
+            "text": "あ",
+            "start": 2.35,
+            "end": 3.05
+          },
+          {
+            "text": "あ",
+            "start": 3.05,
+            "end": 3.75
+          },
+          {
+            "text": "早すぎたー！",
+            "start": 3.75,
+            "end": 8.1
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-21955.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 21950.7,
+      "end": 21956.5,
+      "serif": "じゃあってよく考えたら痛ぇぇぇぇぇ痛ぇよぉ",
+      "kind": "death+scream",
+      "deathNo": 376,
+      "note": "点数 1.363",
+      "short": {
+        "start": 21952.5,
+        "end": 21955.3
+      }
+    },
+    "r9nast8PwPA-22259.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 22255.2,
+      "end": 22260.9,
+      "serif": "アタリカーーーーーーーーーー",
+      "kind": "death+scream",
+      "deathNo": 377,
+      "note": "点数 2.25",
+      "short": {
+        "start": 22256.8,
+        "end": 22259.8
+      }
+    },
+    "r9nast8PwPA-22388.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 22384,
+      "end": 22388.6,
+      "serif": "大丈夫",
+      "kind": "death+scream",
+      "deathNo": 378,
+      "note": "点数 1.425",
+      "short": {
+        "start": 22386,
+        "end": 22388.6
+      }
+    },
+    "r9nast8PwPA-22514.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 22507.7,
+      "end": 22514.9,
+      "serif": "痛ぇや！ 痛ぇや！ この野郎！",
+      "kind": "death+scream",
+      "deathNo": 379,
+      "note": "点数 1.488",
+      "short": {
+        "start": 22511.8,
+        "end": 22514.8
+      }
+    },
+    "r9nast8PwPA-22631.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 22626.5,
+      "end": 22633.3,
+      "serif": "わ わー！ わー！ わ！ わー！",
+      "kind": "death+scream",
+      "deathNo": 380,
+      "note": "点数 1.463",
+      "short": {
+        "start": 22628.4,
+        "end": 22631.1
+      }
+    },
+    "r9nast8PwPA-22821.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 22817.4,
+      "end": 22822,
+      "serif": "ダメかー",
+      "kind": "death+scream",
+      "deathNo": 381,
+      "note": "点数 1.488",
+      "short": {
+        "start": 22819.2,
+        "end": 22822
+      }
+    },
+    "r9nast8PwPA-22929.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 22924.8,
+      "end": 22929.4,
+      "serif": "もう1サルも退場しちゃった",
+      "kind": "death",
+      "deathNo": 382,
+      "note": "点数 0.5",
+      "short": {
+        "start": 22927.6,
+        "end": 22929.4
+      }
+    },
+    "r9nast8PwPA-23049.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 23044.5,
+      "end": 23050.2,
+      "serif": "逆！ 逆！ 逆！",
+      "kind": "death+scream",
+      "deathNo": 383,
+      "note": "点数 1.15",
+      "short": {
+        "start": 23046.1,
+        "end": 23049.1
+      }
+    },
+    "r9nast8PwPA-23277.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 23272.5,
+      "end": 23277.1,
+      "serif": "あ あーーーーーー",
+      "kind": "death+scream",
+      "deathNo": 384,
+      "note": "点数 2.85",
+      "serifTiming": {
+        "range": {
+          "start": 23272.5,
+          "end": 23277.1
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あ",
+            "start": 1.75,
+            "end": 2.45
+          },
+          {
+            "text": "あーーーーーー",
+            "start": 2.45,
+            "end": 4.6
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-23457.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 23453.1,
+      "end": 23457.7,
+      "serif": "うわ！ うわ！ うわぁ！ うわぁ！",
+      "kind": "death+scream",
+      "deathNo": 385,
+      "note": "点数 1.313",
+      "short": {
+        "start": 23454.8,
+        "end": 23457.7
+      }
+    },
+    "r9nast8PwPA-23677.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 23673.3,
+      "end": 23677.9,
+      "serif": "これダメなの？",
+      "kind": "death+scream",
+      "deathNo": 386,
+      "note": "点数 2.063",
+      "short": {
+        "start": 23675.6,
+        "end": 23677.9
+      }
+    },
+    "r9nast8PwPA-23895.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 23886.4,
+      "end": 23896.4,
+      "serif": "おい ふざけるな 逃げるな 何やってんの",
+      "kind": "death+scream",
+      "deathNo": 387,
+      "note": "点数 2.825",
+      "serifTiming": {
+        "range": {
+          "start": 23886.4,
+          "end": 23896.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "おい",
+            "start": 7.2,
+            "end": 8.5
+          },
+          {
+            "text": "ふざけるな",
+            "start": 7.2,
+            "end": 8.5
+          },
+          {
+            "text": "逃げるな",
+            "start": 8.5,
+            "end": 9.25
+          },
+          {
+            "text": "何やってんの",
+            "start": 9.25,
+            "end": 10
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-24018.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 24013.8,
+      "end": 24018.4,
+      "serif": "うぅぅぅぅぅぅぅぅぅぅもう一回",
+      "kind": "death+scream",
+      "deathNo": 388,
+      "note": "点数 1.538",
+      "short": {
+        "start": 24015.6,
+        "end": 24018.4
+      }
+    },
+    "r9nast8PwPA-24284.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 24279.5,
+      "end": 24285.7,
+      "serif": "ダメだなーでも一人だと切り替わるタイミングが",
+      "kind": "death+scream",
+      "deathNo": 389,
+      "note": "点数 1.863",
+      "short": {
+        "start": 24281.6,
+        "end": 24284.6
+      }
+    },
+    "r9nast8PwPA-24487.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 24483.4,
+      "end": 24488,
+      "serif": "んーーーーーーーーーー",
+      "kind": "death",
+      "deathNo": 390,
+      "note": "点数 0.4",
+      "short": {
+        "start": 24486.3,
+        "end": 24488
+      }
+    },
+    "r9nast8PwPA-24644.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 24639.6,
+      "end": 24644.3,
+      "serif": "あっあっあっあっあっ ミスった",
+      "kind": "death+scream",
+      "deathNo": 391,
+      "note": "点数 1.925",
+      "short": {
+        "start": 24641.3,
+        "end": 24644.3
+      }
+    },
+    "r9nast8PwPA-24827.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 24823,
+      "end": 24827.6,
+      "serif": "ダメかぁ",
+      "kind": "death",
+      "deathNo": 392,
+      "note": "点数 0.6",
+      "short": {
+        "start": 24825.8,
+        "end": 24827.6
+      }
+    },
+    "r9nast8PwPA-25036.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 25032.2,
+      "end": 25036.8,
+      "serif": "えっ？ それダメなの？",
+      "kind": "death",
+      "deathNo": 393,
+      "note": "点数 1.8",
+      "short": {
+        "start": 25035.1,
+        "end": 25036.8
+      }
+    },
+    "r9nast8PwPA-25300.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 25296,
+      "end": 25300.8,
+      "serif": "あっ あっ あっ あっ",
+      "kind": "death+scream",
+      "deathNo": 394,
+      "note": "点数 2.7",
+      "serifTiming": {
+        "range": {
+          "start": 25296,
+          "end": 25300.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あっ",
+            "start": 1.55,
+            "end": 2.25
+          },
+          {
+            "text": "あっ",
+            "start": 2.25,
+            "end": 2.95
+          },
+          {
+            "text": "あっ",
+            "start": 2.95,
+            "end": 3.65
+          },
+          {
+            "text": "あっ",
+            "start": 3.65,
+            "end": 4.8
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-25520.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 25516.4,
+      "end": 25521,
+      "serif": "止めてよー！ ん？ ん？ ん？ ん？",
+      "kind": "death",
+      "deathNo": 395,
+      "note": "点数 1.2",
+      "short": {
+        "start": 25519.2,
+        "end": 25521
+      }
+    },
+    "r9nast8PwPA-25680.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 25675.7,
+      "end": 25681.5,
+      "serif": "あれ~？ 待ってさっき我の調子は~",
+      "kind": "death+scream",
+      "deathNo": 396,
+      "note": "点数 1.475",
+      "short": {
+        "start": 25677.9,
+        "end": 25680.3
+      }
+    },
+    "r9nast8PwPA-25798.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 25793.6,
+      "end": 25799.4,
+      "serif": "煙のとこまで行けなくらい",
+      "kind": "death+scream",
+      "deathNo": 397,
+      "note": "点数 1.35",
+      "short": {
+        "start": 25795.3,
+        "end": 25798.2
+      }
+    },
+    "r9nast8PwPA-25917.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 25912.9,
+      "end": 25918.6,
+      "serif": "あれ？ あれ？ あれ？ あれ？ あれ？",
+      "kind": "death+scream",
+      "deathNo": 398,
+      "note": "点数 0.838",
+      "short": {
+        "start": 25914.7,
+        "end": 25917.5
+      }
+    },
+    "r9nast8PwPA-26059.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 26054.9,
+      "end": 26060.6,
+      "serif": "えっ えっ えっ！ そんなー！",
+      "kind": "death+scream",
+      "deathNo": 399,
+      "note": "点数 2.238",
+      "serifTiming": {
+        "range": {
+          "start": 26054.9,
+          "end": 26060.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えっ",
+            "start": 2.05,
+            "end": 2.75
+          },
+          {
+            "text": "えっ",
+            "start": 2.75,
+            "end": 3.45
+          },
+          {
+            "text": "えっ！",
+            "start": 3.45,
+            "end": 4.3
+          },
+          {
+            "text": "そんなー！",
+            "start": 4.3,
+            "end": 5.7
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-26272.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 26268.3,
+      "end": 26272.9,
+      "serif": "え マジで避けれない！ え これ本当？",
+      "kind": "death",
+      "deathNo": 400,
+      "note": "点数 1.8",
+      "serifTiming": {
+        "range": {
+          "start": 26268.3,
+          "end": 26272.9
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "え",
+            "start": 1.85,
+            "end": 3.9
+          },
+          {
+            "text": "マジで避けれない！",
+            "start": 1.85,
+            "end": 3.9
+          },
+          {
+            "text": "え",
+            "start": 3.9,
+            "end": 4.6
+          },
+          {
+            "text": "これ本当？",
+            "start": 3.9,
+            "end": 4.6
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-26534.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 26530.4,
+      "end": 26536.2,
+      "serif": "何を見ているあいつは うわぁダメなのか",
+      "kind": "death+scream",
+      "deathNo": 401,
+      "note": "点数 2.025",
+      "short": {
+        "start": 26533.1,
+        "end": 26535
+      }
+    },
+    "r9nast8PwPA-26630.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 26625.8,
+      "end": 26630.4,
+      "serif": "あ あ あ あ あ あ",
+      "kind": "death",
+      "deathNo": 402,
+      "note": "点数 0.4",
+      "short": {
+        "start": 26628.6,
+        "end": 26630.4
+      }
+    },
+    "r9nast8PwPA-26745.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 26740.9,
+      "end": 26745.5,
+      "serif": "ああやっちゃっ",
+      "kind": "death",
+      "deathNo": 403,
+      "note": "点数 0.3",
+      "short": {
+        "start": 26743.8,
+        "end": 26745.5
+      }
+    },
+    "r9nast8PwPA-26928.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 26923.5,
+      "end": 26928.1,
+      "serif": "へへへへへへへ",
+      "kind": "death",
+      "deathNo": 404,
+      "note": "点数 0.7",
+      "short": {
+        "start": 26926.3,
+        "end": 26928.1
+      }
+    },
+    "r9nast8PwPA-26971.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 26966.8,
+      "end": 26971.4,
+      "serif": "終わっちゃった~",
+      "kind": "death",
+      "deathNo": 405,
+      "note": "点数 0.3",
+      "short": {
+        "start": 26969.6,
+        "end": 26971.4
+      }
+    },
+    "r9nast8PwPA-27084.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 27080,
+      "end": 27084.6,
+      "serif": "あっ！ ごめん",
+      "kind": "death+scream",
+      "deathNo": 406,
+      "note": "点数 1.125",
+      "short": {
+        "start": 27081.6,
+        "end": 27084.6
+      }
+    },
+    "r9nast8PwPA-27172.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 27167.6,
+      "end": 27172.3,
+      "serif": "パッパッパッパッパッ",
+      "kind": "death+scream",
+      "deathNo": 407,
+      "note": "点数 0.963",
+      "short": {
+        "start": 27169.3,
+        "end": 27172.2
+      }
+    },
+    "r9nast8PwPA-27291.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 27283.8,
+      "end": 27291.8,
+      "serif": "乗ってきた 君を油断させるために乗ってきた",
+      "kind": "death+scream",
+      "deathNo": 408,
+      "note": "点数 2.838",
+      "serifTiming": {
+        "range": {
+          "start": 27283.8,
+          "end": 27291.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "乗ってきた",
+            "start": 1.45,
+            "end": 3.9
+          },
+          {
+            "text": "君を油断させるために乗ってきた",
+            "start": 3.9,
+            "end": 8
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-27489.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 27485.3,
+      "end": 27489.9,
+      "serif": "うぃーーーーーーーーーー",
+      "kind": "death",
+      "deathNo": 409,
+      "note": "点数 1.5",
+      "short": {
+        "start": 27488.1,
+        "end": 27489.9
+      }
+    },
+    "r9nast8PwPA-27699.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 27694.9,
+      "end": 27699.9,
+      "serif": "早かったー！",
+      "kind": "death+scream",
+      "deathNo": 410,
+      "note": "点数 2.738"
+    },
+    "r9nast8PwPA-27864.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 27859.8,
+      "end": 27864.4,
+      "serif": "うわぁ ちょっと待って もう一回 もう一回",
+      "kind": "death",
+      "deathNo": 411,
+      "note": "点数 0.7",
+      "short": {
+        "start": 27862.6,
+        "end": 27864.4
+      }
+    },
+    "r9nast8PwPA-27912.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 27908.3,
+      "end": 27912.9,
+      "serif": "クルールさん！ クルールさんそれサルがやがて",
+      "kind": "death",
+      "deathNo": 412,
+      "note": "点数 0.4",
+      "short": {
+        "start": 27911.1,
+        "end": 27912.9
+      }
+    },
+    "r9nast8PwPA-28043.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 28039.2,
+      "end": 28044.1,
+      "serif": "いいよ え あーだめかー",
+      "kind": "death+scream",
+      "deathNo": 413,
+      "note": "点数 1.3",
+      "short": {
+        "start": 28041.3,
+        "end": 28043.8
+      }
+    },
+    "r9nast8PwPA-28207.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 28200.3,
+      "end": 28207.9,
+      "serif": "だめだー 待ってー あー",
+      "kind": "death+scream",
+      "deathNo": 414,
+      "note": "点数 2.238",
+      "serifTiming": {
+        "range": {
+          "start": 28200.3,
+          "end": 28207.9
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "だめだー",
+            "start": 1.2,
+            "end": 2.3
+          },
+          {
+            "text": "待ってー",
+            "start": 2.3,
+            "end": 5.15
+          },
+          {
+            "text": "あー",
+            "start": 5.15,
+            "end": 7.6
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-28304.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 28299.8,
+      "end": 28304.4,
+      "serif": "うわぁ",
+      "kind": "death",
+      "deathNo": 415,
+      "note": "点数 0.3",
+      "short": {
+        "start": 28302.6,
+        "end": 28304.4
+      }
+    },
+    "r9nast8PwPA-28471.6": {
+      "videoId": "r9nast8PwPA",
+      "start": 28467.1,
+      "end": 28472.8,
+      "serif": "ああああああああああ",
+      "kind": "death+scream",
+      "deathNo": 416,
+      "note": "点数 2.2",
+      "short": {
+        "start": 28468.8,
+        "end": 28471.7
+      }
+    },
+    "r9nast8PwPA-28539.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 28534.9,
+      "end": 28540.6,
+      "serif": "あ うわ わー！ 私 集中力がなくなった！",
+      "kind": "death+scream",
+      "deathNo": 417,
+      "note": "点数 1.513",
+      "short": {
+        "start": 28536.8,
+        "end": 28539.5
+      }
+    },
+    "r9nast8PwPA-28737.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 28730.6,
+      "end": 28737.2,
+      "serif": "ああああああ ああああああ",
+      "kind": "death+scream",
+      "deathNo": 418,
+      "note": "点数 1.563",
+      "short": {
+        "start": 28734.2,
+        "end": 28737.2
+      }
+    },
+    "r9nast8PwPA-28856.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 28851.7,
+      "end": 28856.3,
+      "serif": "ああああああ",
+      "kind": "death",
+      "deathNo": 419,
+      "note": "点数 0.6",
+      "short": {
+        "start": 28854.5,
+        "end": 28856.3
+      }
+    },
+    "r9nast8PwPA-28989.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 28984.7,
+      "end": 28991.7,
+      "serif": "アホーアホーアホー",
+      "kind": "death+scream",
+      "deathNo": 420,
+      "note": "点数 1.725",
+      "short": {
+        "start": 28986.5,
+        "end": 28989.3
+      }
+    },
+    "r9nast8PwPA-29385.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 29380.7,
+      "end": 29386.2,
+      "serif": "意外と行けるかと思ったけど行けなかった",
+      "kind": "death+scream",
+      "deathNo": 421,
+      "note": "点数 1.713",
+      "short": {
+        "start": 29382.7,
+        "end": 29385.3
+      }
+    },
+    "r9nast8PwPA-29507.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 29502.9,
+      "end": 29507.5,
+      "serif": "痛い痛い",
+      "kind": "death",
+      "deathNo": 422,
+      "note": "点数 0.3",
+      "short": {
+        "start": 29505.7,
+        "end": 29507.5
+      }
+    },
+    "r9nast8PwPA-29701.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 29697.3,
+      "end": 29701.9,
+      "serif": "しゃがんどくいったんでもダメか",
+      "kind": "death",
+      "deathNo": 423,
+      "note": "点数 1.1",
+      "short": {
+        "start": 29700.1,
+        "end": 29701.9
+      }
+    },
+    "r9nast8PwPA-29883.4": {
+      "videoId": "r9nast8PwPA",
+      "start": 29878.9,
+      "end": 29883.5,
+      "serif": "頑張れ 頑張れ ダメだダメだー",
+      "kind": "death",
+      "deathNo": 424,
+      "note": "点数 1",
+      "short": {
+        "start": 29881.7,
+        "end": 29883.5
+      }
+    },
+    "r9nast8PwPA-30010.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 30005.8,
+      "end": 30011.7,
+      "serif": "えっええええええええええ",
+      "kind": "death+scream",
+      "deathNo": 425,
+      "note": "点数 1.675",
+      "short": {
+        "start": 30007.8,
+        "end": 30010.4
+      }
+    },
+    "r9nast8PwPA-30187.8": {
+      "videoId": "r9nast8PwPA",
+      "start": 30183.3,
+      "end": 30187.9,
+      "serif": "うわ ダメだ 部下がいるんだろうな",
+      "kind": "death",
+      "deathNo": 426,
+      "note": "点数 0.4",
+      "short": {
+        "start": 30186.2,
+        "end": 30187.9
+      }
+    },
+    "r9nast8PwPA-30302.5": {
+      "videoId": "r9nast8PwPA",
+      "start": 30298,
+      "end": 30302.6,
+      "serif": "え？ え？",
+      "kind": "death",
+      "deathNo": 427,
+      "note": "点数 0.6",
+      "short": {
+        "start": 30300.8,
+        "end": 30302.6
+      }
+    },
+    "r9nast8PwPA-30435.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 30426.6,
+      "end": 30436.5,
+      "serif": "今身震いしてるよ 神様許して",
+      "kind": "death+scream",
+      "deathNo": 428,
+      "note": "点数 2.35",
+      "serifTiming": {
+        "range": {
+          "start": 30426.6,
+          "end": 30436.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "今身震いしてるよ",
+            "start": 1.4,
+            "end": 5.9
+          },
+          {
+            "text": "神様許して",
+            "start": 5.9,
+            "end": 9.9
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-30607.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 30603.4,
+      "end": 30608,
+      "serif": "うわー ダメかー 早すぎ",
+      "kind": "death+scream",
+      "deathNo": 429,
+      "note": "点数 1.275",
+      "short": {
+        "start": 30605.4,
+        "end": 30608
+      }
+    },
+    "r9nast8PwPA-30745.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 30737.6,
+      "end": 30747.6,
+      "serif": "お前はできなかったサルだ じゃあ お前はできないサルだ",
+      "kind": "death+scream",
+      "deathNo": 430,
+      "note": "点数 2.762",
+      "serifTiming": {
+        "range": {
+          "start": 30737.6,
+          "end": 30747.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "お前はできなかったサルだ",
+            "start": 3.95,
+            "end": 6.45
+          },
+          {
+            "text": "じゃあ",
+            "start": 6.45,
+            "end": 9
+          },
+          {
+            "text": "お前はできないサルだ",
+            "start": 6.45,
+            "end": 9
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-31002.7": {
+      "videoId": "r9nast8PwPA",
+      "start": 30997.6,
+      "end": 31002.8,
+      "serif": "ああああああ",
+      "kind": "death+scream",
+      "deathNo": 431,
+      "note": "点数 2.238",
+      "short": {
+        "start": 30999.8,
+        "end": 31002.8
+      }
+    },
+    "r9nast8PwPA-31050.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 31041,
+      "end": 31051,
+      "serif": "うぅ…うぅ…",
+      "kind": "death+scream",
+      "deathNo": 432,
+      "note": "点数 1.088",
+      "short": {
+        "start": 31048,
+        "end": 31051
+      }
+    },
+    "r9nast8PwPA-31287.9": {
+      "videoId": "r9nast8PwPA",
+      "start": 31283.4,
+      "end": 31288,
+      "serif": "ダメなのぉぉぉ",
+      "kind": "death",
+      "deathNo": 433,
+      "note": "点数 1.8"
+    },
+    "r9nast8PwPA-31533.0": {
+      "videoId": "r9nast8PwPA",
+      "start": 31520,
+      "end": 31537,
+      "serif": "行けた！行けた！行けた！ あ！ ドンキー！ お前動けたんかい！",
+      "kind": "scream",
+      "note": "点数 2.775。最後の砲弾（31522.5）が入るよう 31528 → 31520 に広げ、砲弾の所の「行けた行けた行けた」をセリフに足した（2026-12-11 ユーザー判断）",
+      "serifTiming": {
+        "range": {
+          "start": 31520,
+          "end": 31537
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "行けた！行けた！行けた！",
+            "start": 2.8,
+            "end": 4.5
+          },
+          {
+            "text": "あ！",
+            "start": 11.1,
+            "end": 14.9
+          },
+          {
+            "text": "ドンキー！",
+            "start": 11.1,
+            "end": 14.9
+          },
+          {
+            "text": "お前動けたんかい！",
+            "start": 14.9,
+            "end": 17
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-25039.3": {
+      "videoId": "r9nast8PwPA",
+      "start": 25034.3,
+      "end": 25043.3,
+      "serif": "えっ えっ それダメなの？ 今の今のダメなの？",
+      "kind": "scream",
+      "note": "点数 2.6",
+      "serifTiming": {
+        "range": {
+          "start": 25034.3,
+          "end": 25043.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えっ",
+            "start": 0.25,
+            "end": 3.1
+          },
+          {
+            "text": "えっ",
+            "start": 0.25,
+            "end": 3.1
+          },
+          {
+            "text": "それダメなの？",
+            "start": 0.25,
+            "end": 3.1
+          },
+          {
+            "text": "今の今のダメなの？",
+            "start": 3.1,
+            "end": 9
+          }
+        ]
+      }
+    },
+    "r9nast8PwPA-3700.1": {
+      "videoId": "r9nast8PwPA",
+      "start": 3697.1,
+      "end": 3704.1,
+      "serif": "逆逆逆逆 だから逆だ",
+      "kind": "scream",
+      "note": "点数 2.413",
+      "serifTiming": {
+        "range": {
+          "start": 3697.1,
+          "end": 3704.1
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "逆逆逆逆",
+            "start": 2.55,
+            "end": 4.6
+          },
+          {
+            "text": "だから逆だ",
+            "start": 4.6,
+            "end": 7
+          }
+        ]
+      }
+    },
+    "FRDMvO4-PIs-10356.2": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 10347.9,
+      "end": 10357.6,
+      "serif": "逆やお前！ 頑張れ！ 逆やお前！",
+      "kind": "scream",
+      "note": "点数 2.238"
+    },
+    "FRDMvO4-PIs-6864.7": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 6861.5,
+      "end": 6868.7,
+      "serif": "2着おめでとう！ やったね！",
+      "kind": "scream",
+      "note": "点数 1.513"
+    },
+    "FRDMvO4-PIs-13785.9": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 13781.2,
+      "end": 13789.6,
+      "serif": "鉄球だってこんな飛び方 しないんだよ！ ふざけるな！",
+      "kind": "scream",
+      "note": "点数 1.2"
+    },
+    "FRDMvO4-PIs-14184.0": {
+      "videoId": "FRDMvO4-PIs",
+      "start": 14180.7,
+      "end": 14185.3,
+      "serif": "なにそれ！ キモ！",
+      "kind": "scream",
+      "note": "点数 1.688"
+    },
+    "r9nast8PwPA-5194.2": {
+      "videoId": "r9nast8PwPA",
+      "start": 5189.2,
+      "end": 5198.2,
+      "serif": "やっぱ私って 社会に必要ないんだ 生産性がないんだ",
+      "kind": "scream",
+      "note": "点数 2.513",
+      "serifTiming": {
+        "range": {
+          "start": 5189.2,
+          "end": 5198.2
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やっぱ私って",
+            "start": 0,
+            "end": 0.8
+          },
+          {
+            "text": "社会に必要ないんだ",
+            "start": 0.8,
+            "end": 2.4
+          },
+          {
+            "text": "生産性がないんだ",
+            "start": 4.1,
+            "end": 6.4
+          }
+        ]
+      }
+    }
+  },
+  "all": [
+    "FRDMvO4-PIs-372.5",
+    "FRDMvO4-PIs-410.5",
+    "FRDMvO4-PIs-444.0",
+    "FRDMvO4-PIs-474.5",
+    "FRDMvO4-PIs-498.2",
+    "FRDMvO4-PIs-607.8",
+    "FRDMvO4-PIs-632.4",
+    "FRDMvO4-PIs-705.7",
+    "FRDMvO4-PIs-749.7",
+    "FRDMvO4-PIs-782.8",
+    "FRDMvO4-PIs-884.7",
+    "FRDMvO4-PIs-916.7",
+    "FRDMvO4-PIs-955.0",
+    "FRDMvO4-PIs-991.5",
+    "FRDMvO4-PIs-1024.6",
+    "FRDMvO4-PIs-1095.8",
+    "FRDMvO4-PIs-1144.4",
+    "FRDMvO4-PIs-1187.0",
+    "FRDMvO4-PIs-1211.3",
+    "FRDMvO4-PIs-1265.4",
+    "FRDMvO4-PIs-1337.9",
+    "FRDMvO4-PIs-1374.9",
+    "FRDMvO4-PIs-1429.4",
+    "FRDMvO4-PIs-1470.8",
+    "FRDMvO4-PIs-1517.1",
+    "FRDMvO4-PIs-2825.8",
+    "FRDMvO4-PIs-2850.7",
+    "FRDMvO4-PIs-2872.0",
+    "FRDMvO4-PIs-2894.4",
+    "FRDMvO4-PIs-2928.5",
+    "FRDMvO4-PIs-2952.0",
+    "FRDMvO4-PIs-2976.2",
+    "FRDMvO4-PIs-3011.0",
+    "FRDMvO4-PIs-3066.3",
+    "FRDMvO4-PIs-3116.5",
+    "FRDMvO4-PIs-3169.7",
+    "FRDMvO4-PIs-3205.0",
+    "FRDMvO4-PIs-3293.8",
+    "FRDMvO4-PIs-3322.3",
+    "FRDMvO4-PIs-3341.8",
+    "FRDMvO4-PIs-3375.2",
+    "FRDMvO4-PIs-3397.9",
+    "FRDMvO4-PIs-3430.9",
+    "FRDMvO4-PIs-3468.9",
+    "FRDMvO4-PIs-3519.4",
+    "FRDMvO4-PIs-3547.2",
+    "FRDMvO4-PIs-3583.2",
+    "FRDMvO4-PIs-3643.9",
+    "FRDMvO4-PIs-3713.3",
+    "FRDMvO4-PIs-3809.6",
+    "FRDMvO4-PIs-3910.6",
+    "FRDMvO4-PIs-4003.9",
+    "FRDMvO4-PIs-4039.0",
+    "FRDMvO4-PIs-4062.4",
+    "FRDMvO4-PIs-4093.5",
+    "FRDMvO4-PIs-4115.8",
+    "FRDMvO4-PIs-4163.9",
+    "FRDMvO4-PIs-4185.9",
+    "FRDMvO4-PIs-4300.2",
+    "FRDMvO4-PIs-4425.9",
+    "FRDMvO4-PIs-4464.0",
+    "FRDMvO4-PIs-4494.7",
+    "FRDMvO4-PIs-4536.6",
+    "FRDMvO4-PIs-4577.8",
+    "FRDMvO4-PIs-4635.4",
+    "FRDMvO4-PIs-4677.6",
+    "FRDMvO4-PIs-4713.1",
+    "FRDMvO4-PIs-4752.7",
+    "FRDMvO4-PIs-4795.5",
+    "FRDMvO4-PIs-4851.2",
+    "FRDMvO4-PIs-4890.5",
+    "FRDMvO4-PIs-4929.5",
+    "FRDMvO4-PIs-4969.9",
+    "FRDMvO4-PIs-5024.8",
+    "FRDMvO4-PIs-5058.3",
+    "FRDMvO4-PIs-5095.1",
+    "FRDMvO4-PIs-5130.0",
+    "FRDMvO4-PIs-5206.1",
+    "FRDMvO4-PIs-5264.9",
+    "FRDMvO4-PIs-5300.3",
+    "FRDMvO4-PIs-5355.4",
+    "FRDMvO4-PIs-5426.9",
+    "FRDMvO4-PIs-5476.2",
+    "FRDMvO4-PIs-5516.7",
+    "FRDMvO4-PIs-5574.3",
+    "FRDMvO4-PIs-5628.9",
+    "FRDMvO4-PIs-5676.5",
+    "FRDMvO4-PIs-5729.8",
+    "FRDMvO4-PIs-5807.3",
+    "FRDMvO4-PIs-5856.8",
+    "FRDMvO4-PIs-5898.4",
+    "FRDMvO4-PIs-5981.0",
+    "FRDMvO4-PIs-6036.4",
+    "FRDMvO4-PIs-6082.1",
+    "FRDMvO4-PIs-6148.9",
+    "FRDMvO4-PIs-6234.6",
+    "FRDMvO4-PIs-6289.6",
+    "FRDMvO4-PIs-6337.5",
+    "FRDMvO4-PIs-6397.2",
+    "FRDMvO4-PIs-6431.2",
+    "FRDMvO4-PIs-6500.2",
+    "FRDMvO4-PIs-6549.8",
+    "FRDMvO4-PIs-6612.9",
+    "FRDMvO4-PIs-6694.4",
+    "FRDMvO4-PIs-6779.4",
+    "FRDMvO4-PIs-7048.8",
+    "FRDMvO4-PIs-7077.5",
+    "FRDMvO4-PIs-7100.3",
+    "FRDMvO4-PIs-7150.6",
+    "FRDMvO4-PIs-7178.3",
+    "FRDMvO4-PIs-7228.2",
+    "FRDMvO4-PIs-7254.1",
+    "FRDMvO4-PIs-7294.8",
+    "FRDMvO4-PIs-7341.1",
+    "FRDMvO4-PIs-7392.7",
+    "FRDMvO4-PIs-7435.6",
+    "FRDMvO4-PIs-7477.5",
+    "FRDMvO4-PIs-7518.2",
+    "FRDMvO4-PIs-7554.8",
+    "FRDMvO4-PIs-7859.5",
+    "FRDMvO4-PIs-7908.2",
+    "FRDMvO4-PIs-7938.9",
+    "FRDMvO4-PIs-7969.5",
+    "FRDMvO4-PIs-8018.6",
+    "FRDMvO4-PIs-8063.7",
+    "FRDMvO4-PIs-8106.9",
+    "FRDMvO4-PIs-8175.7",
+    "FRDMvO4-PIs-8225.2",
+    "FRDMvO4-PIs-8254.2",
+    "FRDMvO4-PIs-8278.3",
+    "FRDMvO4-PIs-8355.2",
+    "FRDMvO4-PIs-8400.3",
+    "FRDMvO4-PIs-8449.4",
+    "FRDMvO4-PIs-8480.8",
+    "FRDMvO4-PIs-8565.8",
+    "FRDMvO4-PIs-8631.6",
+    "FRDMvO4-PIs-8684.3",
+    "FRDMvO4-PIs-8713.3",
+    "FRDMvO4-PIs-8743.9",
+    "FRDMvO4-PIs-8794.1",
+    "FRDMvO4-PIs-8870.1",
+    "FRDMvO4-PIs-8893.6",
+    "FRDMvO4-PIs-8988.2",
+    "FRDMvO4-PIs-9025.2",
+    "FRDMvO4-PIs-9115.8",
+    "FRDMvO4-PIs-9160.3",
+    "FRDMvO4-PIs-9228.4",
+    "FRDMvO4-PIs-9298.5",
+    "FRDMvO4-PIs-9344.2",
+    "FRDMvO4-PIs-9394.2",
+    "FRDMvO4-PIs-9427.5",
+    "FRDMvO4-PIs-9514.1",
+    "FRDMvO4-PIs-9602.3",
+    "FRDMvO4-PIs-9656.8",
+    "FRDMvO4-PIs-9740.2",
+    "FRDMvO4-PIs-9762.0",
+    "FRDMvO4-PIs-9829.8",
+    "FRDMvO4-PIs-9852.6",
+    "FRDMvO4-PIs-9938.3",
+    "FRDMvO4-PIs-10033.4",
+    "FRDMvO4-PIs-10120.5",
+    "FRDMvO4-PIs-10164.2",
+    "FRDMvO4-PIs-10240.5",
+    "FRDMvO4-PIs-10406.1",
+    "FRDMvO4-PIs-10548.3",
+    "FRDMvO4-PIs-10626.6",
+    "FRDMvO4-PIs-10713.8",
+    "FRDMvO4-PIs-11101.0",
+    "FRDMvO4-PIs-11180.3",
+    "FRDMvO4-PIs-11268.9",
+    "FRDMvO4-PIs-11359.9",
+    "FRDMvO4-PIs-11448.1",
+    "FRDMvO4-PIs-11538.7",
+    "FRDMvO4-PIs-11623.6",
+    "FRDMvO4-PIs-11721.0",
+    "FRDMvO4-PIs-11771.9",
+    "FRDMvO4-PIs-11889.2",
+    "FRDMvO4-PIs-12004.5",
+    "FRDMvO4-PIs-12072.9",
+    "FRDMvO4-PIs-12162.0",
+    "FRDMvO4-PIs-12231.8",
+    "FRDMvO4-PIs-12263.5",
+    "FRDMvO4-PIs-12408.6",
+    "FRDMvO4-PIs-12537.0",
+    "FRDMvO4-PIs-12622.9",
+    "FRDMvO4-PIs-12734.3",
+    "FRDMvO4-PIs-12824.0",
+    "FRDMvO4-PIs-12892.2",
+    "FRDMvO4-PIs-12980.1",
+    "FRDMvO4-PIs-13075.2",
+    "FRDMvO4-PIs-13104.7",
+    "FRDMvO4-PIs-13158.6",
+    "FRDMvO4-PIs-13274.3",
+    "FRDMvO4-PIs-13319.7",
+    "FRDMvO4-PIs-13410.3",
+    "FRDMvO4-PIs-13511.0",
+    "FRDMvO4-PIs-13607.3",
+    "FRDMvO4-PIs-13673.5",
+    "FRDMvO4-PIs-13776.3",
+    "FRDMvO4-PIs-13881.4",
+    "FRDMvO4-PIs-13985.4",
+    "FRDMvO4-PIs-14061.0",
+    "FRDMvO4-PIs-14194.2",
+    "FRDMvO4-PIs-14321.0",
+    "r9nast8PwPA-356.8",
+    "r9nast8PwPA-442.4",
+    "r9nast8PwPA-528.0",
+    "r9nast8PwPA-623.3",
+    "r9nast8PwPA-712.9",
+    "r9nast8PwPA-769.5",
+    "r9nast8PwPA-813.1",
+    "r9nast8PwPA-855.3",
+    "r9nast8PwPA-946.8",
+    "r9nast8PwPA-998.3",
+    "r9nast8PwPA-1044.1",
+    "r9nast8PwPA-1140.9",
+    "r9nast8PwPA-1241.6",
+    "r9nast8PwPA-1311.7",
+    "r9nast8PwPA-1399.0",
+    "r9nast8PwPA-1507.3",
+    "r9nast8PwPA-1592.3",
+    "r9nast8PwPA-1681.5",
+    "r9nast8PwPA-1821.0",
+    "r9nast8PwPA-1872.7",
+    "r9nast8PwPA-1964.6",
+    "r9nast8PwPA-2036.9",
+    "r9nast8PwPA-2285.0",
+    "r9nast8PwPA-2446.9",
+    "r9nast8PwPA-2508.7",
+    "r9nast8PwPA-2575.2",
+    "r9nast8PwPA-2641.2",
+    "r9nast8PwPA-2671.2",
+    "r9nast8PwPA-2770.5",
+    "r9nast8PwPA-2900.7",
+    "r9nast8PwPA-3024.7",
+    "r9nast8PwPA-3158.6",
+    "r9nast8PwPA-3284.6",
+    "r9nast8PwPA-3395.7",
+    "r9nast8PwPA-3539.6",
+    "r9nast8PwPA-3631.9",
+    "r9nast8PwPA-3707.7",
+    "r9nast8PwPA-3823.5",
+    "r9nast8PwPA-3934.8",
+    "r9nast8PwPA-4136.2",
+    "r9nast8PwPA-4268.4",
+    "r9nast8PwPA-4395.1",
+    "r9nast8PwPA-4514.1",
+    "r9nast8PwPA-4598.7",
+    "r9nast8PwPA-4705.1",
+    "r9nast8PwPA-4737.7",
+    "r9nast8PwPA-4904.5",
+    "r9nast8PwPA-5004.0",
+    "r9nast8PwPA-5135.6",
+    "r9nast8PwPA-5303.7",
+    "r9nast8PwPA-5416.8",
+    "r9nast8PwPA-5475.8",
+    "r9nast8PwPA-5596.4",
+    "r9nast8PwPA-5884.4",
+    "r9nast8PwPA-5969.3",
+    "r9nast8PwPA-6071.7",
+    "r9nast8PwPA-6199.8",
+    "r9nast8PwPA-6309.9",
+    "r9nast8PwPA-6442.7",
+    "r9nast8PwPA-6496.1",
+    "r9nast8PwPA-6542.8",
+    "r9nast8PwPA-6645.0",
+    "r9nast8PwPA-6741.6",
+    "r9nast8PwPA-7145.1",
+    "r9nast8PwPA-7394.2",
+    "r9nast8PwPA-7519.4",
+    "r9nast8PwPA-7609.1",
+    "r9nast8PwPA-7726.5",
+    "r9nast8PwPA-7842.2",
+    "r9nast8PwPA-8024.7",
+    "r9nast8PwPA-8134.5",
+    "r9nast8PwPA-8261.0",
+    "r9nast8PwPA-8373.1",
+    "r9nast8PwPA-8481.6",
+    "r9nast8PwPA-8600.5",
+    "r9nast8PwPA-8763.9",
+    "r9nast8PwPA-8898.4",
+    "r9nast8PwPA-9006.8",
+    "r9nast8PwPA-9097.4",
+    "r9nast8PwPA-9210.5",
+    "r9nast8PwPA-9393.6",
+    "r9nast8PwPA-9536.8",
+    "r9nast8PwPA-9640.9",
+    "r9nast8PwPA-9948.2",
+    "r9nast8PwPA-10013.4",
+    "r9nast8PwPA-10104.6",
+    "r9nast8PwPA-10226.7",
+    "r9nast8PwPA-10285.4",
+    "r9nast8PwPA-10372.9",
+    "r9nast8PwPA-10485.9",
+    "r9nast8PwPA-10639.4",
+    "r9nast8PwPA-10700.5",
+    "r9nast8PwPA-10766.9",
+    "r9nast8PwPA-10856.5",
+    "r9nast8PwPA-10947.4",
+    "r9nast8PwPA-11037.7",
+    "r9nast8PwPA-11187.0",
+    "r9nast8PwPA-11291.9",
+    "r9nast8PwPA-11399.7",
+    "r9nast8PwPA-11542.2",
+    "r9nast8PwPA-11714.4",
+    "r9nast8PwPA-11804.7",
+    "r9nast8PwPA-12021.8",
+    "r9nast8PwPA-12106.3",
+    "r9nast8PwPA-12274.9",
+    "r9nast8PwPA-12393.8",
+    "r9nast8PwPA-12484.6",
+    "r9nast8PwPA-12553.2",
+    "r9nast8PwPA-12626.7",
+    "r9nast8PwPA-12822.4",
+    "r9nast8PwPA-12899.8",
+    "r9nast8PwPA-13010.7",
+    "r9nast8PwPA-13112.2",
+    "r9nast8PwPA-13305.6",
+    "r9nast8PwPA-13349.8",
+    "r9nast8PwPA-13489.0",
+    "r9nast8PwPA-13599.3",
+    "r9nast8PwPA-13717.2",
+    "r9nast8PwPA-13785.9",
+    "r9nast8PwPA-14610.6",
+    "r9nast8PwPA-14731.3",
+    "r9nast8PwPA-14920.3",
+    "r9nast8PwPA-15014.4",
+    "r9nast8PwPA-15163.9",
+    "r9nast8PwPA-15284.3",
+    "r9nast8PwPA-15394.1",
+    "r9nast8PwPA-15479.8",
+    "r9nast8PwPA-15608.5",
+    "r9nast8PwPA-15850.3",
+    "r9nast8PwPA-16032.9",
+    "r9nast8PwPA-16215.8",
+    "r9nast8PwPA-16433.7",
+    "r9nast8PwPA-16744.8",
+    "r9nast8PwPA-16814.6",
+    "r9nast8PwPA-16899.8",
+    "r9nast8PwPA-17037.2",
+    "r9nast8PwPA-17174.1",
+    "r9nast8PwPA-17312.2",
+    "r9nast8PwPA-17512.9",
+    "r9nast8PwPA-17618.9",
+    "r9nast8PwPA-17707.1",
+    "r9nast8PwPA-17852.7",
+    "r9nast8PwPA-18061.3",
+    "r9nast8PwPA-18185.0",
+    "r9nast8PwPA-18360.1",
+    "r9nast8PwPA-18411.2",
+    "r9nast8PwPA-18520.2",
+    "r9nast8PwPA-18881.3",
+    "r9nast8PwPA-18986.0",
+    "r9nast8PwPA-19032.0",
+    "r9nast8PwPA-19125.2",
+    "r9nast8PwPA-19234.1",
+    "r9nast8PwPA-19309.1",
+    "r9nast8PwPA-19517.2",
+    "r9nast8PwPA-19624.7",
+    "r9nast8PwPA-19743.9",
+    "r9nast8PwPA-19891.2",
+    "r9nast8PwPA-20010.0",
+    "r9nast8PwPA-20267.6",
+    "r9nast8PwPA-20348.6",
+    "r9nast8PwPA-20480.5",
+    "r9nast8PwPA-20691.8",
+    "r9nast8PwPA-20912.4",
+    "r9nast8PwPA-21038.0",
+    "r9nast8PwPA-21158.2",
+    "r9nast8PwPA-21232.9",
+    "r9nast8PwPA-21363.3",
+    "r9nast8PwPA-21416.5",
+    "r9nast8PwPA-21515.3",
+    "r9nast8PwPA-21666.5",
+    "r9nast8PwPA-21798.9",
+    "r9nast8PwPA-21955.2",
+    "r9nast8PwPA-22259.7",
+    "r9nast8PwPA-22388.5",
+    "r9nast8PwPA-22514.7",
+    "r9nast8PwPA-22631.0",
+    "r9nast8PwPA-22821.9",
+    "r9nast8PwPA-22929.3",
+    "r9nast8PwPA-23049.0",
+    "r9nast8PwPA-23277.0",
+    "r9nast8PwPA-23457.6",
+    "r9nast8PwPA-23677.8",
+    "r9nast8PwPA-23895.1",
+    "r9nast8PwPA-24018.3",
+    "r9nast8PwPA-24284.5",
+    "r9nast8PwPA-24487.9",
+    "r9nast8PwPA-24644.2",
+    "r9nast8PwPA-24827.5",
+    "r9nast8PwPA-25036.7",
+    "r9nast8PwPA-25300.7",
+    "r9nast8PwPA-25520.9",
+    "r9nast8PwPA-25680.2",
+    "r9nast8PwPA-25798.1",
+    "r9nast8PwPA-25917.4",
+    "r9nast8PwPA-26059.4",
+    "r9nast8PwPA-26272.8",
+    "r9nast8PwPA-26534.9",
+    "r9nast8PwPA-26630.3",
+    "r9nast8PwPA-26745.4",
+    "r9nast8PwPA-26928.0",
+    "r9nast8PwPA-26971.3",
+    "r9nast8PwPA-27084.5",
+    "r9nast8PwPA-27172.1",
+    "r9nast8PwPA-27291.7",
+    "r9nast8PwPA-27489.8",
+    "r9nast8PwPA-27699.4",
+    "r9nast8PwPA-27864.3",
+    "r9nast8PwPA-27912.8",
+    "r9nast8PwPA-28043.7",
+    "r9nast8PwPA-28207.8",
+    "r9nast8PwPA-28304.3",
+    "r9nast8PwPA-28471.6",
+    "r9nast8PwPA-28539.4",
+    "r9nast8PwPA-28737.1",
+    "r9nast8PwPA-28856.2",
+    "r9nast8PwPA-28989.2",
+    "r9nast8PwPA-29385.2",
+    "r9nast8PwPA-29507.4",
+    "r9nast8PwPA-29701.8",
+    "r9nast8PwPA-29883.4",
+    "r9nast8PwPA-30010.3",
+    "r9nast8PwPA-30187.8",
+    "r9nast8PwPA-30302.5",
+    "r9nast8PwPA-30435.3",
+    "r9nast8PwPA-30607.9",
+    "r9nast8PwPA-30745.2",
+    "r9nast8PwPA-31002.7",
+    "r9nast8PwPA-31050.9",
+    "r9nast8PwPA-31287.9"
+  ],
+  "best": [
+    "FRDMvO4-PIs-705.7",
+    "FRDMvO4-PIs-4536.6",
+    "FRDMvO4-PIs-6779.4",
+    "FRDMvO4-PIs-6864.7",
+    "FRDMvO4-PIs-8355.2",
+    "FRDMvO4-PIs-10356.2",
+    "FRDMvO4-PIs-13075.2",
+    "FRDMvO4-PIs-13607.3",
+    "FRDMvO4-PIs-13785.9",
+    "FRDMvO4-PIs-14184.0",
+    "r9nast8PwPA-1821.0",
+    "r9nast8PwPA-2671.2",
+    "r9nast8PwPA-2770.5",
+    "r9nast8PwPA-3700.1",
+    "r9nast8PwPA-5135.6",
+    "r9nast8PwPA-5194.2",
+    "r9nast8PwPA-5475.8",
+    "r9nast8PwPA-6071.7",
+    "r9nast8PwPA-11714.4",
+    "r9nast8PwPA-12274.9",
+    "r9nast8PwPA-12822.4",
+    "r9nast8PwPA-14920.3",
+    "r9nast8PwPA-16814.6",
+    "r9nast8PwPA-19891.2",
+    "r9nast8PwPA-20267.6",
+    "r9nast8PwPA-20691.8",
+    "r9nast8PwPA-21798.9",
+    "r9nast8PwPA-23277.0",
+    "r9nast8PwPA-23895.1",
+    "r9nast8PwPA-25039.3",
+    "r9nast8PwPA-25300.7",
+    "r9nast8PwPA-26059.4",
+    "r9nast8PwPA-26272.8",
+    "r9nast8PwPA-27291.7",
+    "r9nast8PwPA-27699.4",
+    "r9nast8PwPA-28207.8",
+    "r9nast8PwPA-30435.3",
+    "r9nast8PwPA-30745.2",
+    "r9nast8PwPA-31287.9",
+    "r9nast8PwPA-31533.0"
+  ],
+  "promote": [],
+  "rejected": {
+    "FRDMvO4-PIs-1550.1": "マップからファンキーの飛行機屋に入る暗転",
+    "FRDMvO4-PIs-2558.5": "残機稼ぎでステージを抜けた暗転（風船を取った直後）",
+    "FRDMvO4-PIs-2703.0": "残機稼ぎでステージを抜けた暗転（風船を取った直後）",
+    "FRDMvO4-PIs-2727.7": "マップからファンキーの飛行機屋に入る暗転",
+    "FRDMvO4-PIs-6880.7": "クランキーの学校からセーブ画面に移る暗転",
+    "FRDMvO4-PIs-6935.3": "クランキーの学校からマップに戻る暗転",
+    "FRDMvO4-PIs-6976.9": "マップからファンキーの飛行機屋に入る暗転",
+    "FRDMvO4-PIs-6984.5": "ファンキーの飛行機屋から飛んでいく暗転",
+    "FRDMvO4-PIs-7005.8": "クランキーの学校からマップに戻る暗転",
+    "r9nast8PwPA-26325.7": "ゲームオーバーの後に Select Game からマップへ移る暗転",
+    "r9nast8PwPA-27769.0": "ゲームオーバーの後に Select Game からマップへ移る暗転",
+    "r9nast8PwPA-29208.5": "ゲームオーバーの後に Select Game からマップへ移る暗転"
+  }
+}
