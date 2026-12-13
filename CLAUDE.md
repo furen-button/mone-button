@@ -82,6 +82,7 @@ npm run import   # sync → extract → download を一括実行
 - トリムすると `public/data` 全体を見ている ASS golden が変わる。意図したトリム後は `npm run golden:ass` で `scripts/create-video/__fixtures__/ass-golden.json` を更新する。
 - dev サイトでは各カードに要対応バッジ（📥 未DL / ✂️ 未カット / 🔤 ルビ / ␣ 区切り）を出し、並び替えの下の DEV ツールバーで件数の確認と種類ごとの絞り込み（絞り込み中はカテゴリの選択を無視）ができる。判定は `scripts/dev-server/lib/clip-review.js` に 1 か所で持つ。未DL は `public/videos` に mp4 が無い（`GET /__data/status` の一覧。タブに戻ると取り直す）、未カットは `trimming.original` が無く長さが 30 秒（youtube-clip-tool の ±15 秒窓）のまま、ルビは toRuby の字種（ひらがな・長音・数字・英字）以外を含むか空、区切りは半角スペース無しで 15 字超。編集モーダルの要対応パネルの「このままで良い」で JSON に `review`（`trim: true` / `ruby` / `serif` は確認したときの値）を記録でき、値が変わる・波形で切ると確認は自動で外れる。🤖 AI 修正は `autoEdit` がある未レビューのクリップで、DEV ツールバーで件数の確認・絞り込みができる。編集モーダルで変更前後・AI のメモ・文字起こしを確認し、「確認した」→「保存」で `autoEdit` を削除して承認する（保存までは取り消し可能）。未カットのクリップを AI が文字起こしと波形で切って serif を直し、`autoEdit` を付ける手順は `.claude/skills/clip-auto-trim`（道具は同所の `scripts/auto.mjs`。書き換えはすべて dev サーバの API 経由）。詳細は docs/tasks/10-30-clip-review-status.md と docs/tasks/11-28-auto-edit-review.md。
 - データは build 時に glob 取込されるため、取り込み後の表示反映には `npm run dev` または `npm run build` が必要。
+- サイトの build では、クリップ JSON の `memo` と `autoEdit`（作業メモ・AI のメモ・文字起こし）を公開物から落とす（`plugins/vite-plugin-public-data.ts`。バンドルに入る JSON と、public/ から写る `dist/data` の両方）。dev サーバと `public/data` の元ファイルはそのまま。落とす項目は `scripts/public-data.js` の `PRIVATE_CLIP_FIELDS` で決める。サイトで使う項目をここに入れると本番だけ消えるので注意。
 
 詳細は docs/tasks/06-19-clip-import.md を参照。
 
