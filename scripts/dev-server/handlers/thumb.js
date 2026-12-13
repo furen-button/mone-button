@@ -200,9 +200,9 @@ function templates(context) {
 }
 
 async function assets(context, deps) {
-  const root = path.join(context.projectRoot, 'public/face-focus');
-  const index = readJson(path.join(root, 'index.json'));
   const dirs = thumbnailDirs(context);
+  const root = dirs.faces;
+  const index = readJson(path.join(root, 'index.json'));
   const faces = [];
   for (const kind of names(root).filter((name) => /^[a-z0-9-]+$/u.test(name))) {
     for (const file of names(path.join(root, kind, 'crop')).filter((name) => /^[\w-]+\.png$/u.test(name))) {
