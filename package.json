@@ -27,7 +27,8 @@
     "shots": "node scripts/ui/shots.mjs",
     "cropVideo": "node scripts/create-video/crop-export.js",
     "thumb": "vite --open /mone-button/thumb.html",
-    "otomad": "node scripts/otomad/index.js"
+    "otomad": "node scripts/otomad/index.js",
+    "gagShort": "node scripts/gag-short/index.js"
   },
   "dependencies": {
     "firebase": "^13.1.0",
