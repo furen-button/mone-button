@@ -277,23 +277,23 @@ export function renderYoutubeDescription({ chapters, sources, clipSources = [], 
     blocks.push(head.join('\n'));
   }
   if (summary.siteUrl) {
-    blocks.push(`▼ボタンで遊べるサイト「もねボタン」\n${summary.siteUrl}`);
+    blocks.push(`◆ボタンで遊べるサイト「もねボタン」\n${summary.siteUrl}`);
   }
   if (summary.officialChannelUrl) {
-    blocks.push(`▼梢桃音さん 公式チャンネル\n${summary.officialChannelUrl}`);
+    blocks.push(`◆梢桃音さん 公式チャンネル\n${summary.officialChannelUrl}`);
   }
   if (chapters.length > 0) {
     const lines = chapters.map((c) => `${c.time} ${c.label}`.trimEnd());
-    blocks.push(['▼チャプター', ...lines].join('\n'));
+    blocks.push(['◆チャプター', ...lines].join('\n'));
   }
   if (sourcesInComment) {
-    blocks.push(`▼出典\n${summary.sourcesCommentNote ?? '元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。'}`);
+    blocks.push(`◆出典\n${summary.sourcesCommentNote ?? '元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。'}`);
   } else if (clipSources.length > 0) {
     const groups = clipSources.map((s) => [s.label, s.url].filter(Boolean).join('\n'));
-    blocks.push(`▼出典\n${groups.join('\n\n')}`);
+    blocks.push(`◆出典\n${groups.join('\n\n')}`);
   } else if (sources.length > 0) {
     const lines = sources.flatMap((s) => [s.title, s.url].filter(Boolean));
-    blocks.push(['▼出典（配信一覧）', ...lines].join('\n'));
+    blocks.push(['◆出典（配信一覧）', ...lines].join('\n'));
   }
   for (const extra of summary.footer || []) {
     blocks.push(extra);

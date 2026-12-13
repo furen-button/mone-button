@@ -251,11 +251,11 @@ describe('renderYoutubeDescription', () => {
 
   it('設定が空の節は見出しごと落とす', () => {
     const text = renderYoutubeDescription({ chapters, sources, summary: {} });
-    assert.ok(!text.includes('▼ボタンで遊べるサイト'));
-    assert.ok(!text.includes('▼梢桃音さん 公式チャンネル'));
+    assert.ok(!text.includes('◆ボタンで遊べるサイト'));
+    assert.ok(!text.includes('◆梢桃音さん 公式チャンネル'));
     assert.ok(!text.includes('null'));
-    assert.ok(text.includes('▼チャプター'));
-    assert.ok(text.includes('▼出典（配信一覧）'));
+    assert.ok(text.includes('◆チャプター'));
+    assert.ok(text.includes('◆出典（配信一覧）'));
   });
 
   it('設定した URL と文言を出す', () => {
@@ -274,7 +274,7 @@ describe('renderYoutubeDescription', () => {
 
   it('チャプターが空なら節ごと出さない', () => {
     const text = renderYoutubeDescription({ chapters: [], sources, summary: {} });
-    assert.ok(!text.includes('▼チャプター'));
+    assert.ok(!text.includes('◆チャプター'));
   });
 
   it('clipSources があれば動画ごとに見出しと URL を並べ、配信一覧は出さない', () => {
@@ -283,10 +283,10 @@ describe('renderYoutubeDescription', () => {
       { label: 'さん', url: 'https://example.test/3' },
     ];
     const text = renderYoutubeDescription({ chapters, sources, clipSources, summary: {} });
-    assert.ok(text.includes('▼出典\nいち / に\nhttps://example.test/1\n\nさん\nhttps://example.test/3'));
-    assert.ok(!text.includes('▼出典（配信一覧）'));
+    assert.ok(text.includes('◆出典\nいち / に\nhttps://example.test/1\n\nさん\nhttps://example.test/3'));
+    assert.ok(!text.includes('◆出典（配信一覧）'));
     // 出典の見出しに時刻を付けると、YouTube がそれもチャプターとして読み取ってしまう。
-    const sourceLines = text.split('▼出典\n')[1].split('\n');
+    const sourceLines = text.split('◆出典\n')[1].split('\n');
     assert.ok(sourceLines.every((line) => !/^\d+:\d{2}/.test(line)));
   });
 });
@@ -521,7 +521,7 @@ describe('概要欄の候補選択', () => {
       assert.equal(result.description.chars, result.youtube.length);
       assert.equal(result.warnings.length, i === 0 ? 0 : 1);
       if (i % 2) {
-        assert.ok(result.youtube.includes('▼出典\n元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。'));
+        assert.ok(result.youtube.includes('◆出典\n元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。'));
       }
     });
   }
@@ -555,13 +555,13 @@ describe('概要欄の候補選択', () => {
     const result = selectYoutubeDescription({ entries, totalSec: 120,
       summary: { chapters: { by: 'quarter' }, maxBytes: 1, sourcesCommentNote: '固定コメントをご覧ください。' } });
     assert.equal(result.description.chapters, 'quarter');
-    assert.ok(result.youtube.includes('▼出典\n固定コメントをご覧ください。'));
+    assert.ok(result.youtube.includes('◆出典\n固定コメントをご覧ください。'));
     assert.ok(!result.warnings[0].includes('3 か月'));
   });
   it('stream の出典は四半期へ切り替わっても配信一覧を使う', () => {
     const result = selectYoutubeDescription({ entries, totalSec: 120,
       summary: { chapters: { by: 'stream' }, maxBytes: 1, sourcesOverflow: 'keep' } });
     assert.equal(result.description.chapters, 'quarter');
-    assert.ok(result.youtube.includes('▼出典（配信一覧）'));
+    assert.ok(result.youtube.includes('◆出典（配信一覧）'));
   });
 });

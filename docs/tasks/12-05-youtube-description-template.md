@@ -14,7 +14,7 @@ YouTube 概要欄は upload の事前検査でも 5,000 バイトが上限。ク
    | ③ | 3 か月ごと | 見出し付き |
    | ④ | 3 か月ごと | 固定コメントへ案内 |
 
-   by:stream の出典は従来どおり配信一覧。案内時は `▼出典` と案内文だけを置く。固定コメントには引き続きクリップの時刻・セリフ・配信タイトル・時刻付き URL を出力する。
+   by:stream の出典は従来どおり配信一覧。案内時は `◆出典` と案内文だけを置く。固定コメントには引き続きクリップの時刻・セリフ・配信タイトル・時刻付き URL を出力する。
 3. 下表の設定を DEFAULTS・検証・schema で揃える。schema の説明は日本語、設定エディタの schema walk で enum / string として分類する。
 4. 配信日の四半期が同じ、かつ並び順で連続するクリップをまとめる。日付は entry.uploadDate（実データは YYYYMMDD、YYYY-MM-DD も対応）、未収録なら base 先頭の YYYY-MM-DD。短いまとまりは minSec に達するまで後ろと結合し、短い末尾は直前へ寄せる。見出しは `2024年7〜9月`、`2026年1〜6月`、`2025年10月〜2026年3月` の形式。先頭 0:00、他は先頭クリップの atSec を clip と同じ整数秒へ丸める。3 個未満は警告して省略。QC 用に bases / urls を保持する。
 5. meta.json.chapters は実際に採用したものにする。description に chapters（clip / stream / quarter）、sources（description / comment）、bytes、chars を残す。再生リスト用の sources 配信一覧は維持する。
