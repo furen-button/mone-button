@@ -10,6 +10,7 @@ import {
   stripEmoji,
   stripEmphasis,
 } from './ass.js';
+import { buildSurvivalCardElements, survivalData } from './survival.js';
 import { clipSourcePathFor } from './clip.js';
 import { deepMerge, resolveProjectPath } from './config.js';
 import { cacheThumbnail, optionalAsset } from './assets.js';
@@ -111,6 +112,18 @@ export async function renderEndingCard({ tools, clips, config, workDir, size }) 
   });
 }
 
+export async function renderSurvivalCard({ tools, clips, config, workDir, size }) {
+  if (!config.endcaps.survival?.enabled) {
+    return null;
+  }
+  if (!survivalData(clips)) {
+    console.warn('⚠️ 生存時間データが無いためグラフ画面を省略します。');
+    return null;
+  }
+  return renderCard({ tools, kind: 'survival', clips, config, workDir, size,
+    duration: config.endcaps.survival.duration });
+}
+
 async function renderCard({ tools, kind, clip, clips, index, total, config, workDir, size, thumbnail, title, duration }) {
   const plan = planCardRender({ kind, clip, clips, index, total, config, size, title, duration, thumbnail });
   const assPath = path.join(workDir, `${plan.safeKind}.ass`);
@@ -151,6 +164,9 @@ export function isEndscreen(config) {
 }
 
 export function buildCardElements({ kind, clip, clips, index, total, config, size, title, duration }) {
+  if (kind === 'survival') {
+    return buildSurvivalCardElements({ clips, config, size, duration });
+  }
   if (kind === 'opening') {
     const first = clips[0];
     const mainTitle = title || config.endcaps.opening.title || makeMatomeTitle(config, first);
@@ -387,7 +403,7 @@ export function buildCardVideoGraph({ kind, clips, assPath, config, size, durati
 
 // カードの音声グラフ。SE が無ければ無音を敷いて concat の署名を揃える。エンドスクリーンは常に無音。
 function buildCardAudioGraph({ kind, config, duration, audioIndex }) {
-  const silent = kind === 'ending' && isEndscreen(config);
+  const silent = kind === 'survival' || (kind === 'ending' && isEndscreen(config));
   const sePath = !silent && config.cards.se?.enabled ? optionalAsset(config.cards.se.file, 'カードSE') : null;
   const inputs = sePath
     ? ['-i', sePath]
@@ -423,10 +439,10 @@ export function buildCardCommand({ kind, clips, assPath, outPath, config, size, 
 // カードの背景。エンドスクリーンで background.type が lastClip なら、最後のクリップの最終フレームを
 // ぼかして暗くした静止画にする。ソースが無ければ通常のカード背景へ戻す（requested で元の指定を残す）。
 function cardBackground({ kind, clips, config, size, duration }) {
-  if (kind !== 'ending' || !isEndscreen(config)) {
+  if (kind !== 'survival' && (kind !== 'ending' || !isEndscreen(config))) {
     return backgroundInput(config, size, duration);
   }
-  const bg = config.endcaps.ending.endscreen?.background || {};
+  const bg = (kind === 'survival' ? config.endcaps.survival.background : config.endcaps.ending.endscreen?.background) || {};
   if (bg.type !== 'lastClip') {
     return backgroundInput(config, size, duration);
   }

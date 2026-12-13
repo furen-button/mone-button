@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { formatDate, formatTimestamp, stripEmphasis } from './ass.js';
+import { clipProgress } from './clip.js';
 
 // 出力は 3 系統。用途ごとに文字数上限も分割方針も違うため 1 ファイルにまとめない。
 //   <name>.comment.txt … 固定コメント用のクリップ単位一覧
@@ -36,6 +37,7 @@ export function buildSummaryEntry(clip, atSec) {
     atSec,
     base: clip.base || '',
     serif,
+    progress: clip.data?.progress,
     videoId: clip.videoId || '',
     title: (meta.title || '').trim(),
     sourceUrl: meta.url || (clip.videoId ? `https://www.youtube.com/watch?v=${clip.videoId}` : ''),
@@ -73,7 +75,9 @@ export function buildChapters(entries, totalSec, options = {}) {
     ? buildStreamChapters(entries, totalSec, minSec, labels)
     : options.by === 'quarter'
       ? buildQuarterChapters(entries, totalSec, minSec)
-      : buildClipChapters(entries, totalSec, minSec, labels);
+      : options.by === 'progress'
+        ? buildProgressChapters(entries, totalSec, minSec, options)
+        : buildClipChapters(entries, totalSec, minSec, labels);
   if (chapters.length < YOUTUBE_MIN_CHAPTERS) {
     const warnings = [
       `チャプターが ${chapters.length} 個しかないため概要欄から省きます`
@@ -162,6 +166,46 @@ export function buildQuarterChapters(entries, totalSec, minSec = 10) {
     return { sec, time: formatTimestamp(sec), label,
       bases: members.map((entry) => entry.base),
       urls: members.map((entry) => entry.clipUrl).filter(Boolean) };
+  });
+}
+
+// 進行番号の区間を作り、番号の無いクリップは直前へ（先頭なら最初の区間へ）含める。
+function buildProgressChapters(entries, totalSec, minSec, options) {
+  const step = options.progressStep ?? 50;
+  const template = options.progressLabel ?? '{from}〜{to}';
+  const runs = [];
+  for (const [index, entry] of entries.entries()) {
+    const progress = clipProgress({ clip: { data: { progress: entry.progress } }, index, total: entries.length });
+    const number = progress?.index;
+    const bucket = number == null ? null : Math.floor((number - 1) / step);
+    const last = runs.at(-1);
+    if (last && (bucket === null || last.bucket === null || last.bucket === bucket)) {
+      last.bucket ??= bucket;
+      last.entries.push(entry);
+      if (number != null) {
+        last.numbers.push(number);
+      }
+    } else {
+      runs.push({ bucket, entries: [entry], numbers: number == null ? [] : [number] });
+    }
+  }
+  const groups = groupClipChapters(runs.map((run) => ({ atSec: run.entries[0].atSec, run })), totalSec, minSec);
+  return groups.map((group, i) => {
+    const groupedRuns = group.entries.map((entry) => entry.run);
+    const members = groupedRuns.flatMap((run) => run.entries);
+    const numbers = groupedRuns.flatMap((run) => run.numbers);
+    const label = numbers.length > 0
+      ? template.replaceAll('{from}', String(Math.min(...numbers))).replaceAll('{to}', String(Math.max(...numbers)))
+      : serifLabel(members);
+    const sec = i === 0 ? 0 : Math.round(group.start);
+    return {
+      sec,
+      time: formatTimestamp(sec),
+      label: options.labels?.[members[0].base] || label,
+      videoId: members[0].videoId,
+      bases: members.map((entry) => entry.base),
+      urls: members.map((entry) => entry.clipUrl).filter(Boolean),
+    };
   });
 }
 
@@ -302,10 +346,13 @@ export function renderYoutubeDescription({ chapters, sources, clipSources = [], 
 }
 
 // 固定コメント用のクリップ単位一覧。上限を超えたら空行の区切りで分割する。
-export function renderCommentList(entries, maxChars) {
+export function renderCommentList(entries, maxChars, commentClips = 'all') {
   const items = [];
   let prevTitle = null;
   for (const entry of entries) {
+    if (commentClips === 'serif' && !stripEmphasis(String(entry.serif || '')).trim()) {
+      continue;
+    }
     items.push({
       head: `${formatTimestamp(entry.atSec)} ${entry.serif}`.trimEnd(),
       title: entry.title || '',
@@ -402,7 +449,7 @@ export function buildMeta({ entries, chapters, sources, summary, totalSec, video
     titleCandidates: summary.titleCandidates || [],
     tags: summary.tags || [],
     upload: upload || resolveUpload({ entries }).upload,
-    // clip / quarter は、QC が時刻を突き合わせるクリップ名と出典 URL も残す。
+    // clip / quarter / progress は、QC が時刻を突き合わせるクリップ名と出典 URL も残す。
     chapters: chapters.map(({ sec, time, label, bases, urls }) => ({
       sec,
       time,
@@ -478,7 +525,18 @@ export function writeSummary({ videoOutPath, entries, totalSec, config, part = 1
     warnings.push(`概要欄が ${bytes} バイトで上限 ${maxBytes} を超えています。`);
   }
 
-  const chunks = renderCommentList(entries, maxChars);
+  const chunks = renderCommentList(entries, maxChars, summary.commentClips);
+  // 再生成で分割数が減ったときや対象が 0 本になったとき、古い一覧を残さない。
+  const commentNames = new Set(chunks.map((_, i) => chunks.length === 1
+    ? path.basename(paths.comment) : `${paths.base}.comment-${i + 1}.txt`));
+  const commentPrefix = `${paths.base}.comment-`;
+  for (const name of fs.readdirSync(path.dirname(paths.comment))) {
+    const isComment = name === path.basename(paths.comment)
+      || (name.startsWith(commentPrefix) && /^\d+\.txt$/u.test(name.slice(commentPrefix.length)));
+    if (isComment && !commentNames.has(name)) {
+      fs.unlinkSync(path.join(path.dirname(paths.comment), name));
+    }
+  }
   if (chunks.length === 1) {
     fs.writeFileSync(paths.comment, chunks[0]);
     written.push(paths.comment);
@@ -489,7 +547,9 @@ export function writeSummary({ videoOutPath, entries, totalSec, config, part = 1
       fs.writeFileSync(target, chunk);
       written.push(target);
     }
-    warnings.push(`クリップ一覧が上限 ${maxChars} 文字を超えるため ${chunks.length} 分割しました。`);
+    if (chunks.length > 1) {
+      warnings.push(`クリップ一覧が上限 ${maxChars} 文字を超えるため ${chunks.length} 分割しました。`);
+    }
   }
 
   const resolved = resolveUpload({ entries, config, part, parts });

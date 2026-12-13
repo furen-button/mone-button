@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { buildSurvivalElements } from './survival.js';
 import { cacheRoot, downloadHighQuality, videosDir } from './assets.js';
 import { planSerifTiming } from './serif-chunks.js';
 import {
@@ -447,22 +448,42 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     elements.push(makeTextElement(serifArgs));
   }
 
-  const progressText = (config.telops.progress.format || '{i} / {n}')
-    .replaceAll('{i}', String(index + 1))
-    .replaceAll('{n}', String(total));
-  elements.push(makeTextElement({
-    name: 'progress',
-    text: progressText,
-    style: config.telops.progress,
-    width: size.width,
-    height: size.height,
-    duration,
-    index: index + 1,
-    total,
-    overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
-  }));
+  const progress = clipProgress({ clip, index, total });
+  if (progress) {
+    const progressText = (config.telops.progress.format || '{i} / {n}')
+      .replaceAll('{i}', String(progress.index))
+      .replaceAll('{n}', String(progress.total));
+    elements.push(makeTextElement({
+      name: 'progress',
+      text: progressText,
+      style: config.telops.progress,
+      width: size.width,
+      height: size.height,
+      duration,
+      index: progress.index,
+      total: progress.total,
+      overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
+    }));
+  }
 
+  elements.push(...buildSurvivalElements({ clip, config, size, duration }));
   return elements.filter(Boolean);
+}
+
+/**
+ * 進行表示の番号（1 始まり）。既定は並びの何本目か。クリップ JSON の progress で上書きできる:
+ * false はそのクリップに出さない、{ index, total } はその番号（total を省けば並びの本数）。
+ * npm run yarare の短くつないだ版が、やられだけを数えるのに使う。
+ */
+export function clipProgress({ clip, index, total }) {
+  const p = clip.data?.progress;
+  if (p === false) {
+    return null;
+  }
+  if (p && typeof p === 'object' && Number.isInteger(p.index) && p.index > 0) {
+    return { index: p.index, total: Number.isInteger(p.total) && p.total > 0 ? p.total : total };
+  }
+  return { index: index + 1, total };
 }
 
 export function clipSerifTiming(clip, config) {

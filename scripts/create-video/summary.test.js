@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { loadConfig } from './config.js';
 
 import {
   resolveUpload,
@@ -563,5 +564,118 @@ describe('概要欄の候補選択', () => {
       summary: { chapters: { by: 'stream' }, maxBytes: 1, sourcesOverflow: 'keep' } });
     assert.equal(result.description.chapters, 'quarter');
     assert.ok(result.youtube.includes('◆出典（配信一覧）'));
+  });
+});
+
+describe('進行番号のチャプター', () => {
+  it('新しい設定を検証し、不正な区切り幅・見出し・一覧設定・許可設定を拒否する', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'summary-config-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const file = path.join(root, 'config.json');
+    const load = (value) => {
+      fs.writeFileSync(file, JSON.stringify(value));
+      return loadConfig(['--config', file, '--videoId', 'abc123']);
+    };
+    assert.doesNotThrow(() => load({
+      summary: { chapters: { by: 'progress' }, commentClips: 'serif' }, qc: { allowEmptySerif: true },
+    }));
+    for (const progressStep of [0, -1, 1.5, '50']) {
+      assert.throws(() => load({ summary: { chapters: { progressStep } } }), /progressStep/u);
+    }
+    assert.throws(() => load({ summary: { chapters: { progressLabel: 1 } } }), /progressLabel/u);
+    assert.throws(() => load({ summary: { commentClips: 'invalid' } }), /commentClips/u);
+    assert.throws(() => load({ qc: { allowEmptySerif: 'true' } }), /allowEmptySerif/u);
+  });
+
+  const numbered = (atSec, progress) => buildSummaryEntry({
+    base: `clip-${atSec}`, videoId: 'v', meta: { title: '配信', uploadDate: '20260101' },
+    data: { serif: '声', progress },
+  }, atSec);
+
+  it('50 ごとに区切り、番号なしを直前へ、先頭の番号なしを最初の区間へ含める', () => {
+    const entries = [numbered(3, false), numbered(5, { index: 1, total: 433 }),
+      numbered(8, { index: 50 }), numbered(12, false), numbered(20, { index: 51 }),
+      numbered(25, { index: 100 }), numbered(40, { index: 101 }), numbered(45, { index: 133 })];
+    const { chapters } = buildChapters(entries, 60, { by: 'progress', progressLabel: 'やられ {from}〜{to} 回目' });
+    assert.deepEqual(chapters.map((c) => [c.time, c.label]), [
+      ['0:00', 'やられ 1〜50 回目'], ['0:20', 'やられ 51〜100 回目'], ['0:40', 'やられ 101〜133 回目'],
+    ]);
+    assert.deepEqual(chapters[0].bases, entries.slice(0, 4).map((e) => e.base));
+    assert.deepEqual(chapters[0].urls, entries.slice(0, 4).map((e) => e.clipUrl));
+    assert.equal(buildChapters(entries, 60, { by: 'progress', labels: { 'clip-3': 'はじめ' } }).chapters[0].label, 'はじめ');
+    const meta = buildMeta({ entries, chapters, sources: [], summary: {}, totalSec: 60, videoOutPath: 'test.mp4' });
+    assert.deepEqual(meta.chapters[0].bases, chapters[0].bases);
+  });
+
+  it('番号指定がなければ並びの index+1 を使い、指定の区切り幅と既定の見出しで切る', () => {
+    const entries = Array.from({ length: 6 }, (_, i) => numbered(i * 10));
+    assert.deepEqual(buildChapters(entries, 60, { by: 'progress', progressStep: 2 }).chapters.map((c) => c.label),
+      ['1〜2', '3〜4', '5〜6']);
+  });
+
+  it('短い途中は後ろへまとめ、短い末尾は直前へ寄せて見出しの最小・最大も更新する', () => {
+    const entries = [0, 4, 20, 40, 60].map((sec, i) => numbered(sec, { index: i + 1 }));
+    const { chapters } = buildChapters(entries, 64, { by: 'progress', progressStep: 1 });
+    assert.deepEqual(chapters.map((c) => [c.sec, c.label]), [[0, '1〜2'], [20, '3〜3'], [40, '4〜5']]);
+    assert.deepEqual(chapters[2].bases, ['clip-40', 'clip-60']);
+  });
+
+  it('番号の最小・最大で見出しを作り、番号が全く無ければチャプターを省く', () => {
+    const entries = [50, 1, 51, 101].map((index, i) => numbered(i * 20, { index }));
+    assert.equal(buildChapters(entries, 80, { by: 'progress' }).chapters[0].label, '1〜50');
+    assert.deepEqual(buildChapters([numbered(0, false), numbered(20, false)], 40, { by: 'progress' }).chapters, []);
+  });
+
+  it('progress も概要欄の四つの候補と clip と同じ出典を使う', () => {
+    const entries = Array.from({ length: 6 }, (_, i) => ({
+      ...numbered(i * 20, { index: i + 1 }), serif: 'あ'.repeat(100),
+      uploadDate: ['20240101', '20240101', '20240401', '20240401', '20240701', '20240701'][i],
+    }));
+    const options = { by: 'progress', progressStep: 1,
+      labels: Object.fromEntries(entries.map((e) => [e.base, '章'.repeat(200)])) };
+    for (const [mode, sourceMode] of [['progress', 'description'], ['progress', 'comment'], ['quarter', 'description'], ['quarter', 'comment']]) {
+      const text = renderYoutubeDescription({ chapters: buildChapters(entries, 120, { ...options, by: mode }).chapters,
+        sources: buildSources(entries), clipSources: buildClipSources(entries), sourcesInComment: sourceMode === 'comment', summary: {} });
+      const selected = selectYoutubeDescription({ entries, totalSec: 120,
+        summary: { chapters: options, maxBytes: Buffer.byteLength(text), maxChars: 0 } });
+      assert.equal(selected.youtube, text);
+      assert.deepEqual([selected.description.chapters, selected.description.sources], [mode, sourceMode]);
+    }
+  });
+});
+
+describe('セリフのあるクリップだけの固定コメント', () => {
+  it('強調記法を除いて空のセリフを外し、直前に載せた配信のタイトルで省略する', () => {
+    const entries = [entry(0, 'a', '配信A', '声1'), entry(10, 'b', '配信B', '{  |FF0000}'),
+      entry(20, 'a', '配信A', '声2'), entry(30, 'b', '配信B', '声3')];
+    const [text] = renderCommentList(entries, 5000, 'serif');
+    assert.equal((text.match(/配信A/gu) || []).length, 1);
+    assert.equal((text.match(/配信B/gu) || []).length, 1);
+    assert.ok(!text.includes('0:10'));
+    assert.ok(text.includes('0:20 声2\nhttps://'));
+    const chunks = renderCommentList(entries, 70, 'serif');
+    assert.equal(chunks.length, 3);
+    assert.ok(chunks[1].includes('配信A'));
+    assert.ok(renderCommentList(entries, 5000)[0].includes('0:10'));
+  });
+
+  it('再生成で古い分割一覧を除き、概要欄・チャプター・meta は全件を保つ', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'summary-serif-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const videoOutPath = path.join(root, 'test.mp4');
+    const entries = [entry(0, 'a', '配信A', '声1'), entry(20, 'b', '配信B', '  '), entry(40, 'a', '配信A', '声2')];
+    fs.writeFileSync(path.join(root, 'test.comment-6.txt'), '古い一覧');
+    fs.writeFileSync(path.join(root, 'other.comment-6.txt'), '別の動画');
+    const config = { summary: { commentClips: 'serif' } };
+    const result = writeSummary({ entries, totalSec: 60, videoOutPath, config });
+    assert.equal(result.chapters.length, 3);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'test.meta.json'))).clipCount, 3);
+    assert.ok(fs.readFileSync(path.join(root, 'test.youtube.txt'), 'utf8').includes('watch?v=b'));
+    assert.ok(!fs.readFileSync(path.join(root, 'test.comment.txt'), 'utf8').includes('0:20'));
+    assert.ok(!fs.existsSync(path.join(root, 'test.comment-6.txt')));
+    assert.ok(fs.existsSync(path.join(root, 'other.comment-6.txt')));
+    const empty = writeSummary({ entries: [entries[1]], totalSec: 20, videoOutPath, config });
+    assert.ok(!fs.existsSync(path.join(root, 'test.comment.txt')));
+    assert.ok(!empty.warnings.some((warning) => warning.includes('分割')));
   });
 });

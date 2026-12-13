@@ -34,6 +34,34 @@ export function wavSamples(buffer) {
   throw new Error('WAV の data チャンクがありません。');
 }
 
+/**
+ * 16kHz モノラル PCM の WAV 1 本から、半角空白区切りのセリフの表示区間を推定する（Whisper の語の時刻 + 発話区間）。
+ * npm run serifTiming と yarare の timing（長尺から切った範囲）が共有する。dir には Whisper の出力を置く。
+ * Whisper の失敗はそのまま投げる（呼び出し側で stderr を出さないため）。推定の失敗は message だけの Error。
+ */
+export async function estimateTimingFromWav({ whisper, wav, dir, serif, duration, minShowSec }) {
+  const prefix = path.join(dir, 'transcript');
+  const whisperArgs = ['-m', whisper.modelPath, '-l', whisper.language, '-mc', '0', '-np', '-ojf',
+    '-of', prefix, '-f', wav];
+  try {
+    execFileSync(whisper.cli, whisperArgs, { stdio: 'pipe', timeout: 120000 });
+  } catch (error) {
+    if (error.signal !== 'SIGABRT') {
+      throw error;
+    }
+    console.log('Whisper が異常終了したため CPU で再試行します。');
+    execFileSync(whisper.cli, [...whisperArgs, '-ng'], { stdio: 'pipe', timeout: 120000 });
+  }
+  const tokens = whisperTokens(JSON.parse(fs.readFileSync(`${prefix}.json`, 'utf8')));
+  const regions = speechRegions(wavSamples(fs.readFileSync(wav)));
+  const timing = await estimateSerifTiming({ serif, tokens, regions, duration, minShowSec, toRuby, toRubyTokens,
+    normalizeText: normalizeForRuby });
+  if (!validateSerifTiming(serif, timing, duration)) {
+    throw new Error('推定した時刻が不正です。');
+  }
+  return timing;
+}
+
 export async function runSerifTiming(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
   if (opts['dry-run'] !== undefined && typeof opts['dry-run'] !== 'boolean') {
@@ -64,30 +92,14 @@ export async function runSerifTiming(argv = process.argv.slice(2)) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mone-serif-timing-'));
     try {
       const wav = path.join(dir, 'audio.wav');
-      const prefix = path.join(dir, 'transcript');
       execFileSync(tools.ffmpeg, ['-nostdin', '-v', 'error', '-y', '-i', videoPath,
         '-vn', '-ar', '16000', '-ac', '1', '-c:a', 'pcm_s16le', wav], { stdio: 'pipe' });
       console.log(`推定中: ${clip.base}`);
-      const whisperArgs = ['-m', whisper.modelPath, '-l', whisper.language, '-mc', '0', '-np', '-ojf',
-        '-of', prefix, '-f', wav];
-      try {
-        execFileSync(whisper.cli, whisperArgs, { stdio: 'pipe', timeout: 120000 });
-      } catch (error) {
-        if (error.signal !== 'SIGABRT') {
-          throw error;
-        }
-        console.log('Whisper が異常終了したため CPU で再試行します。');
-        execFileSync(whisper.cli, [...whisperArgs, '-ng'], { stdio: 'pipe', timeout: 120000 });
-      }
-      const tokens = whisperTokens(JSON.parse(fs.readFileSync(`${prefix}.json`, 'utf8')));
-      const regions = speechRegions(wavSamples(fs.readFileSync(wav)));
-      const timing = await estimateSerifTiming({ serif: clip.data.serif, tokens, regions, duration,
-        minShowSec: config.telops.serif.timing.minShowSec, toRuby, toRubyTokens, normalizeText: normalizeForRuby }).catch((error) => {
-        throw new Error(`${clip.base}: ${error.message}`);
+      const timing = await estimateTimingFromWav({ whisper, wav, dir, serif: clip.data.serif, duration,
+        minShowSec: config.telops.serif.timing.minShowSec }).catch((error) => {
+        // Whisper の失敗（status あり）はそのまま。stderr（モデルの絶対パス等）を message に混ぜない。
+        throw error.status !== undefined || error.signal ? error : new Error(`${clip.base}: ${error.message}`);
       });
-      if (!validateSerifTiming(clip.data.serif, timing, duration)) {
-        throw new Error(`${clip.base}: 推定した時刻が不正です。`);
-      }
       if (opts['dry-run'] !== true) {
         const current = JSON.parse(fs.readFileSync(clip.filePath, 'utf8'));
         // 推定中に手修正された場合も上書きしない。

@@ -55,6 +55,11 @@
           "minimum": 1,
           "default": null,
           "description": "クリップ数の上限。null で無制限。CLI の --limit で上書き可。"
+        },
+        "dataDir": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "クリップ JSON を読むフォルダ（リポジトリ内の相対パス）。null で public/data。サイトのボタンにしないクリップ（npm run yarare の書き出しなど）を使うときに指定する。"
         }
       }
     },
@@ -91,9 +96,11 @@
             "by": {
               "type": "string",
               "enum": [
-                "stream"
+                "stream",
+                "clip"
               ],
-              "default": "stream"
+              "default": "stream",
+              "description": "stream = 連続する同じ配信を塊にして配信の途中では切らない / clip = クリップごとに切ってよい（1 配信から多数のクリップを取ったとき）。"
             },
             "minSec": {
               "type": "number",
@@ -229,6 +236,99 @@
           }
         },
         "serif": { "$ref": "#/$defs/serifStyle" },
+        "survival": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "生存時間と累積棒グラフ。survival の無いクリップは非表示。",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "format": {
+              "type": "string",
+              "default": "生存 {time}"
+            },
+            "clearFormat": {
+              "type": "string",
+              "default": "クリア {time}"
+            },
+            "font": {
+              "$ref": "#/$defs/font"
+            },
+            "size": {
+              "$ref": "#/$defs/size"
+            },
+            "outlines": {
+              "$ref": "#/$defs/outlines"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "graph": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "グラフ矩形。出力に対する比、左上基準。文字は上に配置。",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0.02,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0.18,
+                  "maximum": 1
+                },
+                "w": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0.28,
+                  "maximum": 1
+                },
+                "h": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0.09,
+                  "maximum": 1
+                }
+              }
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "過去・現在・クリア・背景板の色。",
+              "properties": {
+                "past": {
+                  "$ref": "#/$defs/color"
+                },
+                "current": {
+                  "$ref": "#/$defs/color"
+                },
+                "clear": {
+                  "$ref": "#/$defs/color"
+                },
+                "panel": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            },
+            "pastOpacity": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.55,
+              "maximum": 1
+            },
+            "panelOpacity": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.35,
+              "maximum": 1
+            }
+          }
+        },
         "progress": {
           "type": "object",
           "additionalProperties": false,
@@ -357,6 +457,70 @@
       "additionalProperties": false,
       "description": "OP（オープニング）と ED（エンディング）カード。",
       "properties": {
+        "survival": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "最後のクリップの後、ED の前に生存時間グラフを挿入。色は telops.survival.colors を共有。",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "duration": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 6
+            },
+            "title": {
+              "type": "string",
+              "default": "クリアまでの生存時間"
+            },
+            "subtitle": {
+              "type": "string",
+              "default": "やられ {deaths} 回 → {total} 回目でクリア（{clearTime}）"
+            },
+            "background": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "最終クリップの静止画、または cards.background。",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "lastClip",
+                    "cards"
+                  ],
+                  "default": "lastClip"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 40
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": -1,
+                  "default": -0.08,
+                  "maximum": 1
+                }
+              }
+            },
+            "movingAverage": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 10
+            },
+            "font": {
+              "$ref": "#/$defs/font"
+            },
+            "size": {
+              "$ref": "#/$defs/size"
+            },
+            "outlines": {
+              "$ref": "#/$defs/outlines"
+            }
+          }
+        },
         "opening": {
           "type": "object",
           "additionalProperties": false,
@@ -551,6 +715,12 @@
           "default": [],
           "description": "YouTube のタグ。.meta.json にのみ出力する。"
         },
+        "commentClips": {
+          "type": "string",
+          "enum": ["all", "serif"],
+          "default": "all",
+          "description": "固定コメントに載せるクリップ。all は全件、serif は強調記法を除いてセリフが空でないものだけ。"
+        },
         "sourcesOverflow": {
           "type": "string",
           "enum": ["comment", "keep"],
@@ -586,9 +756,20 @@
             },
             "by": {
               "type": "string",
-              "enum": ["clip", "stream", "quarter"],
+              "enum": ["clip", "stream", "quarter", "progress"],
               "default": "clip",
-              "description": "チャプターの切り方。quarter は配信日の連続する 3 か月ごと。clip はセリフごと（見出しはまとめたセリフを「 / 」でつなぎ、出典は元動画ごとに初登場のタイムスタンプ付き URL）、stream は直前のクリップと videoId が変わった位置（見出しは配信タイトル、出典は配信一覧）。"
+              "description": "チャプターの切り方。progress は進行番号を progressStep ごとに区切る（出典は clip と同じ）。quarter は配信日の連続する 3 か月ごと。clip はセリフごと（見出しはまとめたセリフを「 / 」でつなぎ、出典は元動画ごとに初登場のタイムスタンプ付き URL）、stream は直前のクリップと videoId が変わった位置（見出しは配信タイトル、出典は配信一覧）。"
+            },
+            "progressStep": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 50,
+              "description": "by=progress の番号の区切り幅。50 なら 1〜50、51〜100 ごとにまとめる。番号の無いクリップは直前のチャプターに含める。"
+            },
+            "progressLabel": {
+              "type": "string",
+              "default": "{from}〜{to}",
+              "description": "by=progress の見出し。{from} / {to} をチャプター内の番号の最小値 / 最大値に置き換える。"
             },
             "fallback": {
               "type": "string",
@@ -606,7 +787,7 @@
               "type": "object",
               "additionalProperties": { "type": "string" },
               "default": {},
-              "description": "チャプター名の上書き。by=clip はチャプター先頭のクリップ名（base）、by=stream は videoId（videoId#2 で 2 回目の登場）で指定する。"
+              "description": "チャプター名の上書き。by=clip / progress はチャプター先頭のクリップ名（base）、by=stream は videoId（videoId#2 で 2 回目の登場）で指定する。"
             }
           }
         }
@@ -618,6 +799,7 @@
       "description": "生成動画の自動品質レビュー設定。--qc で生成直後レビューを有効にする。manifest=false で render.json の出力だけを抑止できる。",
       "properties": {
         "enabled": { "type": "boolean", "default": false, "description": "createVideo の生成前 L0 / 生成後 L1 QC を実行するか。CLI の --qc / --no-qc で上書き可。" },
+        "allowEmptySerif": { "type": "boolean", "default": false, "description": "serif が空のクリップを許可し、個別の警告を件数付きの info 1 件にまとめる。" },
         "manifest": { "type": "boolean", "default": true, "description": "output/<name>.render.json を出力するか。false では manifest 出力を抑止する。" },
         "python": { "type": "string", "default": "python3", "description": "A/V 同期や pHash など Python 補助スクリプトを実行するコマンド。numpy/cv2 が無ければ該当検査だけ info skip。" },
         "signature": {

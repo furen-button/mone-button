@@ -6,7 +6,7 @@ import { loadConfig, outputSize, projectRoot } from './config.js';
 import { collectClips } from './select.js';
 import { formatDate, stripEmoji } from './ass.js';
 import { renderClip } from './clip.js';
-import { renderClipCard, renderEndingCard, renderOpeningCard } from './card.js';
+import { renderClipCard, renderEndingCard, renderOpeningCard, renderSurvivalCard } from './card.js';
 import { concatSegments, mixBgm, probeDuration, resolveFfmpeg } from './ffmpeg.js';
 import { buildSummaryEntry, writeSummary } from './summary.js';
 import { rewriteSummaries } from './summary-only.js';
@@ -123,6 +123,10 @@ async function renderVideo({ config, clips, outPath, tools, part, parts }) {
       pushSegment(clipSegment);
     }
 
+    const survival = await renderSurvivalCard({ tools, clips, config, workDir, size });
+    if (survival) {
+      pushSegment(survival);
+    }
     const ending = await renderEndingCard({ tools, clips, config, workDir, size });
     if (ending) pushSegment(ending);
 

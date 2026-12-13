@@ -518,6 +518,14 @@ export function buildAss(elements, { width, height, font }) {
   lines.push('Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text');
 
   for (const el of elements.filter((item) => item && item.text !== false)) {
+    for (const drawing of el.drawings || []) {
+      const alpha = Math.round((1 - drawing.opacity) * 255).toString(16).padStart(2, '0');
+      lines.push(dialogue({ layer: 2, start: el.start ?? 0, end: el.end ?? el.duration,
+        text: `{\\an7\\pos(0,0)\\bord0\\shad0\\1c${assOverrideColor(drawing.color)}\\1a&H${alpha}&\\p1}${drawing.path}{\\p0}` }));
+    }
+    if (el.drawings && !el.text) {
+      continue;
+    }
     // shapes は本文を持たない図形（エンドスクリーンの枠線など）。塗りの矩形を背面に描く。
     for (const shape of el.shapes || []) {
       lines.push(dialogue(shapeDialogue(el, shape.x, shape.y, shape.width, shape.height, shape.color, 0)));
@@ -733,6 +741,9 @@ export function elementRect(el, width, height) {
 }
 
 export function elementTextRect(el, width, height) {
+  if (el?.drawingRect) {
+    return { ...el.drawingRect };
+  }
   if (!el) {
     return null;
   }
@@ -775,6 +786,9 @@ export function elementTextRect(el, width, height) {
 // （3 行 serif の 2 行目が最も広く、time に近いのは短い 3 行目という実例があった）。
 // ASS の中央寄せ（\an5）は行ごとに中央へ寄せるため、行単位の矩形が実際の描画と一致する。
 export function elementTextLineRects(el, width, height) {
+  if (el?.drawingRect) {
+    return [{ ...el.drawingRect }];
+  }
   if (el?.lineSizes) {
     return variableLineLayout(el, width, height).map((line) => rectForOutput({
       ...line,

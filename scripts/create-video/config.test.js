@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 
 import { loadConfig } from './config.js';
+import { collectClips } from './select.js';
 
 function writeTempConfig(value) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'create-video-config-'));
@@ -130,7 +131,7 @@ describe('Shorts settings', () => {
   });
 
   it('不正な split/reframe を拒否する', () => {
-    for (const split of [false, {}, { by: 'clip', minSec: 10 }, { by: 'stream', minSec: -1 }, { by: 'stream', minSec: '10' }]) {
+    for (const split of [false, {}, { by: 'count', minSec: 10 }, { by: 'stream', minSec: -1 }, { by: 'stream', minSec: '10' }]) {
       assert.throws(() => loadConfig(['--config', writeTempConfig({ output: { split } }), '--videoId', 'abc123']), /output.split/);
     }
     for (const reframe of [{ zoom: 0.9 }, { zoom: 4 }, { frames: 0 }, { frames: 1.5 }, { x: 2 }, { enabled: 'true' }, { pick: 'left' }, { fill: 'white' }, { target: { y: 0.6 } }, { target: { x: -0.1 } }, { maxZoom: 0.9 }, { maxZoom: 4 }, { minFaceHeight: -1 }, { minFaceHeight: 2 }]) {
@@ -201,5 +202,28 @@ describe('概要欄テンプレート設定', () => {
     for (const summary of [{ chapters: { by: 'year' } }, { chapters: { fallback: 'year' } }, { sourcesOverflow: 'omit' }, { sourcesCommentNote: 1 }]) {
       assert.throws(() => load(summary), /summary\./);
     }
+  });
+
+  it('select.dataDir は既定 null で、リポジトリ外や絶対パスを拒む', () => {
+    const load = (value) => loadConfig(['--config', writeTempConfig(value), '--videoId', 'abc123']);
+    assert.equal(load({}).select.dataDir, null);
+    assert.equal(load({ select: { dataDir: 'output/yarare/x/clips' } }).select.dataDir, 'output/yarare/x/clips');
+    for (const dataDir of ['../elsewhere', '/abs/path', '', 3]) {
+      assert.throws(() => load({ select: { dataDir } }), /select\.dataDir/u);
+    }
+  });
+});
+
+describe('collectClips の select.dataDir', () => {
+  it('指定したフォルダのクリップ JSON を読む', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'create-video-data-'));
+    const clip = { videoId: 'abcdefghijk', categories: ['やられ'], trimming: { startTime: 10, endTime: 12, duration: 2 } };
+    fs.writeFileSync(path.join(dir, '2026-01-25-abcdefghijk-000010-000012.json'), JSON.stringify(clip));
+    const config = {
+      select: { mode: 'category', categories: ['やられ'], exclude: [], order: 'date', limit: null, dataDir: dir },
+    };
+    const clips = collectClips(config);
+    assert.deepEqual(clips.map((c) => [c.base, c.videoId, c.startTime]), [['2026-01-25-abcdefghijk-000010-000012', 'abcdefghijk', 10]]);
+    assert.equal(clips[0].filePath, path.join(dir, '2026-01-25-abcdefghijk-000010-000012.json'));
   });
 });

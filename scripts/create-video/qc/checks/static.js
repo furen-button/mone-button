@@ -9,6 +9,7 @@ import {
   elementTextRect,
   fontSize,
   lineBreakViolations,
+  stripEmphasis,
 } from '../../ass.js';
 import { buildCardElements } from '../../card.js';
 import { buildClipElements, clipSerifTiming } from '../../clip.js';
@@ -18,7 +19,7 @@ import { buildChapters, buildSummaryEntry, renderCommentList, renderYoutubeDescr
 export function runStaticChecks({ config, clips, size, titleOverride = null }) {
   const results = [];
   results.push(...checkAssets(config, clips));
-  results.push(...checkClipMetadata(clips));
+  results.push(...checkClipMetadata(clips, config));
   for (const clip of clips) {
     const timing = clipSerifTiming(clip, config);
     if (['missing', 'stale'].includes(timing.reason)) {
@@ -78,11 +79,15 @@ function checkAssets(config, clips) {
   return results;
 }
 
-function checkClipMetadata(clips) {
+function checkClipMetadata(clips, config) {
   const results = [];
+  let emptySerifCount = 0;
   for (const clip of clips) {
-    if (!String(clip.data?.serif || '').trim()) {
-      results.push(result('warn', 'static_serif_empty', `${clip.base} の serif が空です。`));
+    if (!stripEmphasis(String(clip.data?.serif || '')).trim()) {
+      emptySerifCount++;
+      if (config.qc?.allowEmptySerif !== true) {
+        results.push(result('warn', 'static_serif_empty', `${clip.base} の serif が空です。`));
+      }
     }
     if (!Array.isArray(clip.categories) || clip.categories.length === 0) {
       results.push(result('warn', 'static_categories_empty', `${clip.base} の categories が空です。`));
@@ -90,6 +95,9 @@ function checkClipMetadata(clips) {
     if (!clip.data?.clipUrl) {
       results.push(result('warn', 'static_clip_url_missing', `${clip.base} の clipUrl がありません。`));
     }
+  }
+  if (config.qc?.allowEmptySerif === true && emptySerifCount > 0) {
+    results.push(result('info', 'static_serif_empty_allowed', `serif が空のクリップが ${emptySerifCount} 本あります（qc.allowEmptySerif で許可）。`));
   }
   return results;
 }
@@ -235,6 +243,13 @@ function buildStaticElementSegments({ config, clips, size, titleOverride }) {
     });
   }
 
+  if (config.endcaps.survival?.enabled) {
+    segments.push({
+      label: 'survival',
+      elements: buildCardElements({ kind: 'survival', clips, config, size,
+        duration: config.endcaps.survival.duration }).map((element) => ({ element })),
+    });
+  }
   const endingDuration = Number(config.endcaps?.ending?.duration) || 4;
   if (config.endcaps?.ending?.enabled && !config.endcaps.ending.video) {
     segments.push({
@@ -397,7 +412,7 @@ function checkSummaryStatic(config, clips) {
     if (youtube.length > maxChars) {
       results.push(result('warn', 'static_youtube_description_length', `概要欄の固定文だけで ${youtube.length} 文字あります（上限 ${maxChars}）。`));
     }
-    for (const [index, chunk] of renderCommentList(entries, maxChars).entries()) {
+    for (const [index, chunk] of renderCommentList(entries, maxChars, config.summary?.commentClips).entries()) {
       if (chunk.length > maxChars) {
         results.push(result('warn', 'static_comment_length', `固定コメント ${index + 1} が ${chunk.length} 文字です（上限 ${maxChars}）。`));
       }

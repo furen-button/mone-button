@@ -30,6 +30,24 @@ describe('buildClipElements', () => {
     // 設定そのものは書き換えない。
     assert.equal(config.telops.serif.align, 'bottom-center');
   });
+
+  it('クリップ JSON の progress で進行表示の番号を上書きし、false なら出さない', () => {
+    const config = deepMerge(DEFAULTS, { telops: { progress: { enabled: true, format: 'やられ {i} 回目（{n}）' } } });
+    const progressOf = (progress) => {
+      const clip = { base: 'x', data: { serif: '', ...(progress === undefined ? {} : { progress }) }, startTime: 0, endTime: 2, meta: {} };
+      return buildClipElements({ clip, index: 4, total: 9, config, size, titleOverride: null })
+        .find((el) => el.name === 'progress');
+    };
+    assert.equal(progressOf(undefined).text, 'やられ 5 回目（9）');
+    assert.equal(progressOf({ index: 12, total: 433 }).text, 'やられ 12 回目（433）');
+    assert.equal(progressOf({ index: 12 }).text, 'やられ 12 回目（9）');
+    // 進行バーも同じ番号で塗る。
+    assert.equal(progressOf({ index: 12, total: 433 }).progress.index, 12);
+    assert.equal(progressOf({ index: 12, total: 433 }).progress.total, 433);
+    assert.equal(progressOf(false), undefined);
+    // 番号が不正なら並びの何本目かに戻す。
+    assert.equal(progressOf({ index: 0 }).text, 'やられ 5 回目（9）');
+  });
 });
 
 describe('serifTiming', () => {

@@ -183,3 +183,29 @@ describe('セリフの表示タイミング', () => {
     assert.equal(results.some((item) => item.code === 'static_serif_lines'), true);
   });
 });
+
+describe('セリフなしの許可', () => {
+  const clips = [clip({ base: 'empty1', data: { serif: '', clipUrl: 'https://example.test/1' } }),
+    clip({ base: 'empty2', data: { serif: '  ', clipUrl: 'https://example.test/2' } }), clip()];
+  for (const qc of [{}, { allowEmptySerif: false }]) {
+    it(`allowEmptySerif=${qc.allowEmptySerif ?? '未指定'} は空のクリップごとに warn を出す`, () => {
+      const results = runStaticChecks({ config: baseConfig({ qc }), clips, size });
+      const warnings = results.filter((item) => item.code === 'static_serif_empty');
+      assert.equal(warnings.length, 2);
+      assert.ok(warnings.every((item) => item.level === 'warn'));
+      assert.ok(!codes(results).includes('static_serif_empty_allowed'));
+    });
+  }
+  it('true は空の件数を info 1 件にまとめる', () => {
+    const results = runStaticChecks({ config: baseConfig({ qc: { allowEmptySerif: true } }), clips, size });
+    assert.ok(!codes(results).includes('static_serif_empty'));
+    const allowed = results.filter((item) => item.code === 'static_serif_empty_allowed');
+    assert.equal(allowed.length, 1);
+    assert.equal(allowed[0].level, 'info');
+    assert.equal(allowed[0].message, 'serif が空のクリップが 2 本あります（qc.allowEmptySerif で許可）。');
+  });
+  it('空が 0 本なら info も出さない', () => {
+    const results = runStaticChecks({ config: baseConfig({ qc: { allowEmptySerif: true } }), clips: [clip()], size });
+    assert.ok(!codes(results).includes('static_serif_empty_allowed'));
+  });
+});

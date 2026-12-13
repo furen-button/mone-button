@@ -51,6 +51,13 @@ describe('schema walk classification', () => {
     const schema = readSchema();
     const fields = new Map();
     walkFields(schema, (node, path) => fields.set(path.join('.'), classifySchema(node, path, schema)));
+    assert.equal(fields.get('telops.survival.enabled'), 'boolean');
+    assert.equal(fields.get('telops.survival.graph.x'), 'number');
+    assert.equal(fields.get('telops.survival.colors.current'), 'color');
+    assert.equal(fields.get('telops.survival.outlines'), 'outlines');
+    assert.equal(fields.get('endcaps.survival.enabled'), 'boolean');
+    assert.equal(fields.get('endcaps.survival.background.type'), 'enum');
+    assert.equal(fields.get('endcaps.survival.movingAverage'), 'number');
     assert.equal(fields.get('upload.title'), 'nullable');
     assert.equal(fields.get('upload.categoryId'), 'string');
     assert.equal(fields.get('upload.containsSyntheticMedia'), 'boolean');

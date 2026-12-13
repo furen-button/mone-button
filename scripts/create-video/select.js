@@ -1,21 +1,27 @@
 import fs from 'fs';
 import path from 'path';
 import { dataDir } from './assets.js';
+import { resolveProjectPath } from './config.js';
 
-// public/data の全クリップをファイル名順に読む。選択前の母集団で、エディタのカタログ表示にも使う。
-export function readAllClips() {
-  if (!fs.existsSync(dataDir)) {
-    throw new Error(`データディレクトリがありません: ${dataDir}`);
+// public/data（または dir）の全クリップをファイル名順に読む。選択前の母集団で、エディタのカタログ表示にも使う。
+export function readAllClips(dir = dataDir) {
+  if (!fs.existsSync(dir)) {
+    throw new Error(`データディレクトリがありません: ${dir}`);
   }
 
-  return fs.readdirSync(dataDir)
+  return fs.readdirSync(dir)
     .filter((file) => file.endsWith('.json'))
     .sort()
-    .map((file) => readClip(file));
+    .map((file) => readClip(dir, file));
+}
+
+// select.dataDir があればそのフォルダ（サイトのボタンにしないクリップ）、無ければ public/data。
+export function clipDataDir(config) {
+  return config.select?.dataDir ? resolveProjectPath(config.select.dataDir) : dataDir;
 }
 
 export function collectClips(config) {
-  const all = readAllClips();
+  const all = readAllClips(clipDataDir(config));
 
   let selected;
   switch (config.select.mode) {
@@ -39,13 +45,13 @@ export function collectClips(config) {
   }
 
   if (selected.length === 0) {
-    throw new Error('対象クリップが public/data に見つかりません。');
+    throw new Error(`対象クリップが ${config.select?.dataDir || 'public/data'} に見つかりません。`);
   }
   return selected;
 }
 
-function readClip(file) {
-  const filePath = path.join(dataDir, file);
+function readClip(dir, file) {
+  const filePath = path.join(dir, file);
   const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
   const meta = data.videoFile?.metadata || {};
   return {

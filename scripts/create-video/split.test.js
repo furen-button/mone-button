@@ -30,6 +30,13 @@ describe('stream split', () => {
     // 全体が minSec に届かなければ従来どおり 1 本。
     assert.deepEqual(splitClips([clip('a', 10), clip('b', 10)], { by: 'stream', minSec: 50, targetSec: 50 }).map((p) => p.length), [2]);
   });
+  it('by: clip は同じ配信の途中でも切り、targetSec に近づける', () => {
+    const clips = Array.from({ length: 10 }, () => clip('a', 12));
+    assert.equal(splitClips(clips, { by: 'stream', minSec: 20, targetSec: 50 }).length, 1);
+    const parts = splitClips(clips, { by: 'clip', minSec: 20, targetSec: 50 });
+    assert.deepEqual(parts.flat(), clips);
+    assert.deepEqual(parts.map(trimmed), [60, 60]);
+  });
   it('離れて再登場する同じ配信を合体させない', () => {
     assert.equal(splitClips([clip('a', 10), clip('b', 10), clip('a', 10)], split).length, 3);
   });
