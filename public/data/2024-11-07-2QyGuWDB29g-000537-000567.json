@@ -1,6 +1,6 @@
 {
   "videoId": "2QyGuWDB29g",
-  "serif": "来ないかなって ネバーランドに連れてってくれる 何者かが",
+  "serif": "来ないかなって \nネバーランドに\n連れてってくれる 何者かが",
   "ruby": "こないかなってねばーらんどにつれてってくれるなにものかが",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,27 @@
       "viewCount": 7766,
       "url": "https://www.youtube.com/watch?v=2QyGuWDB29g"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "来ないかなって",
+        "start": 1.311111,
+        "end": 2.64
+      },
+      {
+        "text": "ネバーランドに\n連れてってくれる",
+        "start": 2.64,
+        "end": 4.428462
+      },
+      {
+        "text": "何者かが",
+        "start": 4.428462,
+        "end": 5.143846
+      }
+    ]
   }
 }

@@ -286,3 +286,26 @@ it('Real-ESRGAN の実測と、補正適用済みの fallback も manifest / QC 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+describe('serifTiming manifest', () => {
+  it('適用判断と各かたまりの start/end を残す', async () => {
+    const dir = makeTempDir();
+    try {
+      const videoOutPath = path.join(dir, 'timing.mp4');
+      fs.writeFileSync(videoOutPath, SAMPLE_VIDEO_BYTES);
+      const size = { width: 1280, height: 720, fps: 30 };
+      const serifTiming = { applied: true, reason: null, cues: [{ text: 'あ', start: 0.4, end: 2 }] };
+      const element = makeTextElement({ name: 'serif', text: 'あ', style: DEFAULTS.telops.serif,
+        ...size, duration: 1.6, overrides: { start: 0.4, end: 2 } });
+      const manifest = await buildRenderManifest({ videoOutPath, config: config(), clips: [],
+        renderedSegments: [{ kind: 'clip', path: videoOutPath, clip: { base: 'test' },
+          atSec: 0, durationSec: 2, serifTiming, elements: [element] }],
+        concatMethod: 'test', totalSec: 2, size });
+      assert.deepEqual(manifest.segments[0].serifTiming, serifTiming);
+      assert.equal(manifest.segments[0].telops[0].start, 0.4);
+      assert.equal(manifest.segments[0].telops[0].end, 2);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

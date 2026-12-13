@@ -110,3 +110,22 @@ export async function fetchVideoStatus(signal?: AbortSignal): Promise<Set<string
     : []
   return new Set(videos)
 }
+
+export async function saveClipData(
+  fileBaseName: string,
+  patch: Pick<VoiceData, 'serif' | 'ruby' | 'memo' | 'categories' | 'review'> & {
+    autoEdit?: null
+    serifTiming?: VoiceData['serifTiming'] | null
+  },
+): Promise<VoiceData> {
+  const response = await fetch('/__data/save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fileBaseName, ...patch }),
+  })
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => null)) as { error?: string } | null
+    throw new Error(detail?.error ?? `保存に失敗しました (${response.status})`)
+  }
+  return response.json() as Promise<VoiceData>
+}

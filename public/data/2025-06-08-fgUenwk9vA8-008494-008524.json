@@ -33,5 +33,22 @@
       "viewCount": 16867,
       "url": "https://www.youtube.com/watch?v=fgUenwk9vA8"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9167,
+    "cues": [
+      {
+        "text": "やばい！",
+        "start": 2.52,
+        "end": 4.333333
+      },
+      {
+        "text": "連れて行かれちゃう！",
+        "start": 2.52,
+        "end": 4.333333
+      }
+    ]
   }
 }

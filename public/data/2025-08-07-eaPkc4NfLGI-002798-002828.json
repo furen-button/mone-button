@@ -33,5 +33,22 @@
       "viewCount": 12096,
       "url": "https://www.youtube.com/watch?v=eaPkc4NfLGI"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9474,
+    "cues": [
+      {
+        "text": "まずいってこれ",
+        "start": 5.298065,
+        "end": 6.255484
+      },
+      {
+        "text": "来るって然るべき機関",
+        "start": 6.255484,
+        "end": 8.066666
+      }
+    ]
   }
 }

@@ -33,5 +33,27 @@
       "viewCount": 33328,
       "url": "https://www.youtube.com/watch?v=QGuET7rwJjw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9667,
+    "cues": [
+      {
+        "text": "「バレたか」",
+        "start": 0,
+        "end": 0.8368
+      },
+      {
+        "text": "みんなスパイだったの？",
+        "start": 2.4304,
+        "end": 5.22
+      },
+      {
+        "text": "対もねち対策委員会とか？",
+        "start": 6.5,
+        "end": 9.69
+      }
+    ]
   }
 }

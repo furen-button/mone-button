@@ -1,6 +1,6 @@
 {
   "videoId": "PF632vAVhE4",
-  "serif": "「そこに気づくと消される」 消さないでやめて",
+  "serif": "「そこに気づくと消される」 \n消さないでやめて",
   "ruby": "そこにきづくとけされるけさないでやめて",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 14700,
       "url": "https://www.youtube.com/watch?v=PF632vAVhE4"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8947,
+    "cues": [
+      {
+        "text": "「そこに気づくと消される」",
+        "start": 0,
+        "end": 3.598182
+      },
+      {
+        "text": "消さないでやめて",
+        "start": 3.598182,
+        "end": 5.733333
+      }
+    ]
   }
 }

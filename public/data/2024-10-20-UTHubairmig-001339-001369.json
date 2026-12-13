@@ -33,5 +33,32 @@
       "viewCount": 18747,
       "url": "https://www.youtube.com/watch?v=UTHubairmig"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.88,
+    "cues": [
+      {
+        "text": "社会現象になって指名手配されて",
+        "start": 12.544,
+        "end": 15.22
+      },
+      {
+        "text": "然るべき機関に",
+        "start": 15.22,
+        "end": 16.24
+      },
+      {
+        "text": "「この世界をダンシングに",
+        "start": 18.197143,
+        "end": 19.798824
+      },
+      {
+        "text": "しましたね」って",
+        "start": 19.798824,
+        "end": 21.133333
+      }
+    ]
   }
 }

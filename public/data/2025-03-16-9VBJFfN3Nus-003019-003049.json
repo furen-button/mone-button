@@ -33,5 +33,27 @@
       "viewCount": 23567,
       "url": "https://www.youtube.com/watch?v=9VBJFfN3Nus"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "立派なあくびですね",
+        "start": 4.207143,
+        "end": 6.564286
+      },
+      {
+        "text": "あくび会に出ても",
+        "start": 15.747692,
+        "end": 17.076923
+      },
+      {
+        "text": "恥ずかしくはありませんね",
+        "start": 17.076923,
+        "end": 20.3
+      }
+    ]
   }
 }

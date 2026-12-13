@@ -7,6 +7,7 @@
 //   npm run shots -- --tab preview,build            # タブを絞る
 //   npm run shots -- --strict                       # コンソールに深刻な出力があれば exit 1
 //   npm run shots -- --out docs/screenshots         # 出力先を変える
+//   npm run shots -- --page clip-edit --clip <base>                 # セリフ時刻の編集モーダル
 //   npm run shots -- --page crop --clip <base> --at 1.5 --aspect 9:16   # 切り出しツール（crop.html）
 //
 // dev サーバが動いていなければ自分で `npm run dev` を起動し、撮り終えたら止める。
@@ -22,7 +23,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const EDITOR_PATH = '/mone-button/editor.html';
 const CROP_PATH = '/mone-button/crop.html';
 const THUMB_PATH = '/mone-button/thumb.html';
-const PAGES = ['editor', 'crop', 'thumb', 'battle'];
+const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit'];
 const TABS = ['clips', 'preview', 'settings', 'build', 'summary'];
 const CHROME_CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -111,6 +112,9 @@ function parseArgs(argv) {
   if (!PAGES.includes(options.page)) {
     throw new Error(`不明なページ: ${options.page}（${PAGES.join(' / ')}）`);
   }
+  if (options.page === 'clip-edit' && !/^[\w.-]+$/u.test(options.clip ?? '')) {
+    throw new Error('clip-edit は --clip <base> が必要です。');
+  }
   const unknown = options.tabs.filter((tab) => !TABS.includes(tab));
   if (unknown.length > 0) {
     throw new Error(`不明なタブ: ${unknown.join(', ')}（${TABS.join(' / ')}）`);
@@ -128,11 +132,11 @@ function usage() {
   --width/--height    ビューポート（既定 1600x1000。既定はページ全体を撮る）
   --viewport          ページ全体ではなくビューポートだけ撮る
   --kind <k>          プレビュー対象（clip / card / opening / ending）
-  --page <p>          editor（既定）/ crop（切り出し）/ thumb（サムネイル）/ battle（あいさつバトル）
+  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）
   --seed <number>     battle: 出題の種
   --base <name>       thumb: 動画の出力名
   --template <a,b,c>  thumb: テンプレートをまとめて撮る
-  --clip <base>       crop: public/data のクリップを開く
+  --clip <base>       crop / clip-edit: public/data のクリップを開く
   --at <sec>          crop: 開いたあとシークする秒
   --aspect <a>        crop: 9:16 / 16:9 / 1:1
   --settle <ms>       load 後に待つ時間（既定 2500）
@@ -205,6 +209,10 @@ function isSerious(message) {
 
 // 撮る画面の一覧。editor はタブごと、crop は 1 枚、thumb はテンプレートごと。
 function shotTargets(options, presetBase) {
+  if (options.page === 'clip-edit') {
+    return [{ tab: 'clip-edit', out: path.join(options.out, `clip-edit-${options.clip}.png`),
+      url: `${options.baseUrl}/mone-button/?edit=${encodeURIComponent(options.clip)}` }];
+  }
   if (options.page === 'battle') {
     const query = options.seed === null ? '' : `?seed=${encodeURIComponent(options.seed)}`;
     return [{ tab: 'battle', out: path.join(options.out, 'battle.png'), url: `${options.baseUrl}/mone-button/battle.html${query}` }];
@@ -241,6 +249,27 @@ function shotTargets(options, presetBase) {
   });
 }
 
+function pageReadyExpression(page) {
+  if (page === 'thumb') {
+    return "document.body.dataset.ready === '1'";
+  }
+  if (page === 'clip-edit') {
+    // タイミング欄の読み込みを待つ。広い画面（2 列）は全体が見えているのでそのまま、
+    // 狭い画面（タブ）はモーダル内をタイミング欄までスクロールして撮る。
+    return `(() => {
+      const editor = document.querySelector('.clip-edit-modal .serif-timing');
+      if (editor?.dataset.ready !== 'true') {
+        return false;
+      }
+      if (!document.querySelector('.clip-edit-modal.is-wide')) {
+        editor.scrollIntoView({ block: 'center' });
+      }
+      return true;
+    })()`;
+  }
+  return null;
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
@@ -275,7 +304,7 @@ async function main() {
           settleMs: options.settleMs,
           timeoutMs: options.timeoutMs,
           fullPage: options.fullPage,
-          readyExpression: options.page === 'thumb' ? 'document.body.dataset.ready === \'1\'' : null,
+          readyExpression: pageReadyExpression(options.page),
         });
         fs.writeFileSync(out, data);
         const serious = messages.filter(isSerious);

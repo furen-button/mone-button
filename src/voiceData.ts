@@ -1,3 +1,4 @@
+import type { SerifTiming } from '../scripts/create-video/serif-chunks.js'
 import type { ClipAutoEdit, ClipReview } from '../scripts/dev-server/lib/clip-review.js'
 
 export type { ClipReview }
@@ -21,6 +22,7 @@ export interface VoiceData {
   categories: string[]
   clipUrl: string
   memo: string
+  serifTiming?: SerifTiming
   effects?: ClipEffects
   // dev の編集モーダルで「このままで良い」と確認した記録（任意）。判定は scripts/dev-server/lib/clip-review.js。
   review?: ClipReview

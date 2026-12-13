@@ -33,5 +33,32 @@
       "viewCount": 15534,
       "url": "https://www.youtube.com/watch?v=auB9tDKAjB4"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9796,
+    "cues": [
+      {
+        "text": "「とある写真があるんですけど",
+        "start": 1.7,
+        "end": 4.068182
+      },
+      {
+        "text": "ばらまかれたくなかったら",
+        "start": 4.068182,
+        "end": 5.962727
+      },
+      {
+        "text": "言うことを聞くように",
+        "start": 5.962727,
+        "end": 7.383636
+      },
+      {
+        "text": "言ってもらっていいですか」",
+        "start": 7.383636,
+        "end": 9.278182
+      }
+    ]
   }
 }

@@ -84,7 +84,7 @@ node .claude/skills/category-video/scripts/thumb-draft.mjs \
 ## 5. アップロード（頼まれたときだけ）
 
 - 先に `npm run upload -- --video <mp4> --dry-run` で事前検査とタイトルを見せる。Shorts は glob（`'output/shorts/<name>-*.mp4'`）でまとめて渡せる
-- 概要欄が 5,000 バイトを超えたら、侍・異議ありと同じく `▼出典` の節をセリフの見出しなしの URL だけにする。元は `<name>.youtube.txt.bak` に残す
+- 概要欄が 5,000 バイトを超えたら、侍・異議ありと同じく `◆出典` の節をセリフの見出しなしの URL だけにする。元は `<name>.youtube.txt.bak` に残す
 - QC の error を目視で誤検知と確かめ、ユーザーが了承したら `--allow-qc-error` を付ける
 - 非公開の動画にはコメントできない（`commentThreads.insert` が HTTP 403 forbidden）。Shorts は `--no-comment` で上げる。横の固定コメントは、Studio で公開に切り替えてから同じコマンドを再実行して投稿する（upload は未完了の段から再開する）
 - 10 本前後を続けて上げると HTTP 400 で止まったことがある。止まったら翌日に同じコマンドで続きから上げる

@@ -33,5 +33,32 @@
       "viewCount": 15572,
       "url": "https://www.youtube.com/watch?v=upe1j6b5YGQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.975,
+    "cues": [
+      {
+        "text": "「あなたが成功するの",
+        "start": 0.18,
+        "end": 2.88
+      },
+      {
+        "text": "あなたが今いる場所じゃないね」",
+        "start": 2.88,
+        "end": 5.665263
+      },
+      {
+        "text": "って言われて",
+        "start": 5.665263,
+        "end": 7.612
+      },
+      {
+        "text": "ここにいさせて",
+        "start": 11.017333,
+        "end": 12.226
+      }
+    ]
   }
 }

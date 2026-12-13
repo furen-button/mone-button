@@ -1,6 +1,6 @@
 {
   "videoId": "kkFXnM4UoTg",
-  "serif": "人間たちを水槽に入れて眺めてる 第3の何かがいるはずなんだよ",
+  "serif": "人間たちを水槽に入れて\n眺めてる 第3の何かが\nいるはずなんだよ",
   "ruby": "にんげんたちをすいそうにいれてながめてるだい3のなにかがいるはずなんだよ",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 37580,
       "url": "https://www.youtube.com/watch?v=kkFXnM4UoTg"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "人間たちを水槽に入れて\n眺めてる",
+        "start": 0,
+        "end": 5.06
+      },
+      {
+        "text": "第3の何かが\nいるはずなんだよ",
+        "start": 5.06,
+        "end": 10.577778
+      }
+    ]
   }
 }

@@ -151,3 +151,61 @@ describe('L0 static checks', () => {
     assert.equal(lineResult?.level, 'warn');
   });
 });
+
+describe('セリフの表示タイミング', () => {
+  it('未設定と stale を warn にし、単一かたまりは除く', () => {
+    const config = baseConfig({ telops: { serif: { timing: { enabled: true } } } });
+    const check = (data) => runStaticChecks({ config, clips: [clip({ data })], size })
+      .filter((item) => item.code.startsWith('serif_timing_'));
+    assert.equal(check({ serif: 'あ い' })[0].code, 'serif_timing_missing');
+    assert.equal(check({ serif: 'あ い', serifTiming: { cues: [] } })[0].code, 'serif_timing_stale');
+    assert.equal(check({ serif: 'あ い' })[0].level, 'warn');
+    assert.deepEqual(check({ serif: 'あ' }), []);
+  });
+  it('minShowSec未満の表示単位をwarnにし、結合したcueは1件として測る', () => {
+    const config = baseConfig({ telops: { serif: { timing: { enabled: true, minShowSec: 0.7 } } } });
+    const data = { serif: 'あ い う', serifTiming: { cues: [
+      { text: 'あ', start: 0.2, end: 0.8 }, { text: 'い', start: 0.2, end: 0.8 },
+      { text: 'う', start: 1, end: 1.7 },
+    ] } };
+    const warnings = runStaticChecks({ config, clips: [clip({ data })], size })
+      .filter((item) => item.code === 'serif_timing_short');
+    assert.equal(warnings.length, 1);
+    assert.equal(warnings[0].level, 'warn');
+  });
+  it('同時に出ないかたまり同士は衝突させず、行数の検査は効く', () => {
+    const config = baseConfig({ telops: { serif: { timing: { enabled: true } } } });
+    const data = { serif: 'あ 1\n2\n3\n4\n5', serifTiming: { cues: [
+      { text: 'あ', start: 0, end: 0.5 }, { text: '1\n2\n3\n4\n5', start: 1, end: 2 },
+    ] } };
+    const results = runStaticChecks({ config, clips: [clip({ data })], size });
+    assert.equal(results.some((item) => item.code === 'static_telop_collision'), false);
+    assert.equal(results.some((item) => item.code === 'static_serif_lines'), true);
+  });
+});
+
+describe('セリフなしの許可', () => {
+  const clips = [clip({ base: 'empty1', data: { serif: '', clipUrl: 'https://example.test/1' } }),
+    clip({ base: 'empty2', data: { serif: '  ', clipUrl: 'https://example.test/2' } }), clip()];
+  for (const qc of [{}, { allowEmptySerif: false }]) {
+    it(`allowEmptySerif=${qc.allowEmptySerif ?? '未指定'} は空のクリップごとに warn を出す`, () => {
+      const results = runStaticChecks({ config: baseConfig({ qc }), clips, size });
+      const warnings = results.filter((item) => item.code === 'static_serif_empty');
+      assert.equal(warnings.length, 2);
+      assert.ok(warnings.every((item) => item.level === 'warn'));
+      assert.ok(!codes(results).includes('static_serif_empty_allowed'));
+    });
+  }
+  it('true は空の件数を info 1 件にまとめる', () => {
+    const results = runStaticChecks({ config: baseConfig({ qc: { allowEmptySerif: true } }), clips, size });
+    assert.ok(!codes(results).includes('static_serif_empty'));
+    const allowed = results.filter((item) => item.code === 'static_serif_empty_allowed');
+    assert.equal(allowed.length, 1);
+    assert.equal(allowed[0].level, 'info');
+    assert.equal(allowed[0].message, 'serif が空のクリップが 2 本あります（qc.allowEmptySerif で許可）。');
+  });
+  it('空が 0 本なら info も出さない', () => {
+    const results = runStaticChecks({ config: baseConfig({ qc: { allowEmptySerif: true } }), clips: [clip()], size });
+    assert.ok(!codes(results).includes('static_serif_empty_allowed'));
+  });
+});

@@ -33,5 +33,27 @@
       "viewCount": 26760,
       "url": "https://www.youtube.com/watch?v=BKl28uMqkAQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9286,
+    "cues": [
+      {
+        "text": "強すぎる能力が故に",
+        "start": 2.416056,
+        "end": 4.295211
+      },
+      {
+        "text": "封印されていたのかもしれない",
+        "start": 8.456197,
+        "end": 10.603803
+      },
+      {
+        "text": "私のエイム力って",
+        "start": 10.603803,
+        "end": 11.946056
+      }
+    ]
   }
 }

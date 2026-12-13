@@ -139,10 +139,10 @@ test('thumbnail frame: seek precedes input, RGB fallback and stamp invalidation'
 
 test('thumbnail assets: only cutouts, ratings matched by filename, preview cache reused', async (t) => {
   const { root, context, write } = fixture(t);
-  write('public/face-focus/mone/crop/a.png', 'png');
-  write('public/face-focus/mone/crop/b.png', 'png');
-  write('public/face-focus/mone/frames/c.png', 'png');
-  write('public/face-focus/index.json', {
+  write('assets/face-focus/mone/crop/a.png', 'png');
+  write('assets/face-focus/mone/crop/b.png', 'png');
+  write('assets/face-focus/mone/frames/c.png', 'png');
+  write('assets/face-focus/index.json', {
     items: [
       { video: 'mone', kind: 'crop', path: 'dist/mone/crop/a.png', rating: 3 },
       { video: 'mone', kind: 'crop', path: 'dist/mone/crop/b.png', rating: 5 },

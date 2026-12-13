@@ -33,5 +33,22 @@
       "viewCount": 12096,
       "url": "https://www.youtube.com/watch?v=eaPkc4NfLGI"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "「あなたたち",
+        "start": 0,
+        "end": 0.755758
+      },
+      {
+        "text": "気づいてしまいましたね」",
+        "start": 0.755758,
+        "end": 2.242424
+      }
+    ]
   }
 }

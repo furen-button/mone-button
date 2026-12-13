@@ -1,6 +1,6 @@
 {
   "videoId": "fx7xnJ3uV3Q",
-  "serif": "上手い人間だって勘違われて 然るべき機関に連れてかれるかも",
+  "serif": "上手い人間だって勘違われて \n然るべき機関に\n連れてかれるかも",
   "ruby": "うまいにんげんだってかんちがわれてしかるべききかんにつれてかれるかも",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 21445,
       "url": "https://www.youtube.com/watch?v=fx7xnJ3uV3Q"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "上手い人間だって勘違われて",
+        "start": 1.003636,
+        "end": 3.677273
+      },
+      {
+        "text": "然るべき機関に\n連れてかれるかも",
+        "start": 3.677273,
+        "end": 6.350909
+      }
+    ]
   }
 }

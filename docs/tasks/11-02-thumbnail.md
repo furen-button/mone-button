@@ -151,4 +151,4 @@
 - ホイールでの拡大は 1 ノッチごとに履歴が 1 件増える（⌘Z で 1 ノッチずつ戻る）
 - アップロード画像は一覧に入るだけで、配置には一覧の画像を押す必要がある
 - Shorts（縦）用のサムネイルは対象外
-- `public/face-focus/`（197MB）は `public/` 配下なので `vite build` で dist に入る（以前からの状態）
+- ~~`public/face-focus/`（197MB）は `public/` 配下なので `vite build` で dist に入る（以前からの状態）~~ 2026-12-04 に `assets/face-focus/` へ移して公開物から外した（[12-04-repo-adversarial-review-and-generalization.md](12-04-repo-adversarial-review-and-generalization.md) の指摘 1）

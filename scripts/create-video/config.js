@@ -31,6 +31,7 @@ export const DEFAULTS = {
     exclude: [],
     order: 'date',
     limit: null,
+    dataDir: null,
   },
   output: {
     dir: 'output',
@@ -79,6 +80,7 @@ export const DEFAULTS = {
       color: 'FFFFFF',
     },
     serif: {
+      timing: { enabled: false, minShowSec: 0.7 },
       enabled: true,
       align: 'bottom-center',
       size: 0.08,
@@ -116,6 +118,19 @@ export const DEFAULTS = {
         minWidth: 0.45,
         frames: 3,
       },
+    },
+    survival: {
+      enabled: false,
+      format: '生存 {time}',
+      clearFormat: 'クリア {time}',
+      size: 0.032,
+      font: null,
+      color: 'FFFFFF',
+      outlines: [{ width: 2, color: '000000' }],
+      graph: { x: 0.02, y: 0.18, w: 0.28, h: 0.09 },
+      colors: { past: 'FFFFFF', current: 'FF4FA0', clear: 'FFD800', panel: '000000' },
+      pastOpacity: 0.55,
+      panelOpacity: 0.35,
     },
     progress: {
       enabled: true,
@@ -174,6 +189,17 @@ export const DEFAULTS = {
     fade: [1.0, 2.0],
   },
   endcaps: {
+    survival: {
+      enabled: false,
+      duration: 6,
+      title: 'クリアまでの生存時間',
+      subtitle: 'やられ {deaths} 回 → {total} 回目でクリア（{clearTime}）',
+      background: { type: 'lastClip', blur: 40, brightness: -0.08 },
+      movingAverage: 10,
+      font: null,
+      size: 0.055,
+      outlines: [{ width: 2, color: '000000' }],
+    },
     opening: {
       enabled: true,
       duration: 3.0,
@@ -228,23 +254,30 @@ export const DEFAULTS = {
     enabled: true,
     intro: null,
     notice: null,
-    siteUrl: null,
-    officialChannelUrl: null,
-    footer: [],
+    siteUrl: 'https://furen-button.github.io/mone-button/',
+    officialChannelUrl: 'https://www.youtube.com/@KozueMone',
+    footer: ['#梢桃音 #にじさんじ #にじさんじ切り抜き'],
     titleCandidates: [],
     tags: [],
     maxChars: 5000,
     maxBytes: 5000,
+    sourcesOverflow: 'comment',
+    commentClips: 'all',
+    sourcesCommentNote: '元配信へのリンク（場面ごとの時刻付き）は固定コメントにまとめています。',
     chapters: {
       enabled: true,
-      // clip = セリフごと（10 秒未満はまとめる）/ stream = 配信が変わる位置。
+      // clip = セリフごと / stream = 配信が変わる位置 / quarter = 配信日の 3 か月ごと / progress = 進行番号ごと。
       by: 'clip',
+      progressStep: 50,
+      progressLabel: '{from}〜{to}',
+      fallback: 'quarter',
       minSec: 10,
       labels: {},
     },
   },
   qc: {
     enabled: false,
+    allowEmptySerif: false,
     manifest: true,
     python: 'python3',
     signature: {
@@ -595,6 +628,10 @@ function cliConfig(opts) {
 
   // --avoid-face / --no-avoid-face はセリフの顔回避のグローバル切り替え。
   // --no-serif などの telops フラグと同じ out.telops へ merge する（後勝ちで潰さない）。
+  const serifTiming = optBool(opts, 'serif-timing');
+  if (serifTiming !== undefined) {
+    out.telops = { ...out.telops, serif: { ...out.telops?.serif, timing: { enabled: serifTiming } } };
+  }
   const avoidFace = optBool(opts, 'avoid-face');
   if (avoidFace !== undefined) {
     out.telops = {
@@ -637,11 +674,16 @@ function validateConfig(config) {
   if (!Array.isArray(config.select.exclude)) {
     errors.push('select.exclude は配列で指定してください。');
   }
+  const dataDirValue = config.select.dataDir;
+  if (dataDirValue != null && (typeof dataDirValue !== 'string' || dataDirValue === '' || path.isAbsolute(dataDirValue)
+    || dataDirValue.split(/[\\/]/).includes('..'))) {
+    errors.push(`select.dataDir はリポジトリ内の相対パスか null で指定してください: ${dataDirValue}`);
+  }
 
   const split = config.output.split;
-  if (split != null && (typeof split !== 'object' || split.by !== 'stream' || !Number.isFinite(split.minSec) || split.minSec < 0
+  if (split != null && (typeof split !== 'object' || !['stream', 'clip'].includes(split.by) || !Number.isFinite(split.minSec) || split.minSec < 0
     || (split.targetSec != null && (!Number.isFinite(split.targetSec) || split.targetSec <= 0)))) {
-    errors.push('output.split は {by: "stream", minSec: 0以上の有限数, targetSec?: 正の有限数} または null で指定してください。');
+    errors.push('output.split は {by: "stream" | "clip", minSec: 0以上の有限数, targetSec?: 正の有限数} または null で指定してください。');
   }
   if (typeof config.effects?.camera?.enabled !== 'boolean') {
     errors.push('effects.camera.enabled は boolean で指定してください。');
@@ -678,6 +720,10 @@ function validateConfig(config) {
       errors.push(`telops.${name}.layout が不正です。`);
     }
   }
+  const timing = config.telops.serif.timing;
+  if (typeof timing?.enabled !== 'boolean' || !Number.isFinite(timing?.minShowSec) || timing.minShowSec <= 0) {
+    errors.push('telops.serif.timing は enabled（boolean）と minShowSec（正の秒数）で指定してください。');
+  }
   const faceRange = config.telops.serif.faceRange;
   if (!faceRange || typeof faceRange.enabled !== 'boolean') {
     errors.push('telops.serif.faceRange.enabled は boolean で指定してください。');
@@ -695,6 +741,7 @@ function validateConfig(config) {
   if (anchor !== undefined && !['top', 'bottom'].includes(anchor)) {
     errors.push('telops.title.box.anchor は top / bottom で指定してください。');
   }
+  validateSurvival(config, errors);
   validateAligns(config, errors);
   validateColors(config, errors);
   validateTitleOverrides(config, errors);
@@ -705,6 +752,37 @@ function validateConfig(config) {
 
   if (errors.length > 0) {
     throw new Error(errors.map((line) => `- ${line}`).join('\n'));
+  }
+}
+
+// 生存時間の設定は CLI と設定エディタで同じ制約を使う。
+function validateSurvival(config, errors) {
+  const telop = config.telops.survival;
+  const card = config.endcaps.survival;
+  for (const [name, spec] of [['telops.survival', telop], ['endcaps.survival', card]]) {
+    if (typeof spec?.enabled !== 'boolean') {
+      errors.push(`${name}.enabled は boolean で指定してください。`);
+    }
+  }
+  for (const key of ['pastOpacity', 'panelOpacity']) {
+    if (!Number.isFinite(telop?.[key]) || telop[key] < 0 || telop[key] > 1) {
+      errors.push(`telops.survival.${key} は 0〜1 で指定してください。`);
+    }
+  }
+  for (const key of ['x', 'y', 'w', 'h']) {
+    const value = telop?.graph?.[key];
+    if (!Number.isFinite(value) || value < 0 || value > 1 || (['w', 'h'].includes(key) && value === 0)) {
+      errors.push(`telops.survival.graph.${key} は出力に対する比率で指定してください（幅と高さは正数）。`);
+    }
+  }
+  if (!Number.isFinite(card?.duration) || card.duration <= 0) {
+    errors.push('endcaps.survival.duration は正の秒数で指定してください。');
+  }
+  if (!Number.isInteger(card?.movingAverage) || card.movingAverage < 0) {
+    errors.push('endcaps.survival.movingAverage は 0 以上の整数で指定してください。');
+  }
+  if (!['lastClip', 'cards'].includes(card?.background?.type)) {
+    errors.push('endcaps.survival.background.type は lastClip / cards で指定してください。');
   }
 }
 
@@ -726,10 +804,31 @@ function validateTransitions(config, errors) {
     errors.push(`endcaps.ending.layout が不正です: ${layout}`);
   }
   const chaptersBy = config.summary?.chapters?.by;
-  if (chaptersBy !== undefined && !['clip', 'stream'].includes(chaptersBy)) {
+  if (chaptersBy !== undefined && !['clip', 'stream', 'quarter', 'progress'].includes(chaptersBy)) {
     errors.push(`summary.chapters.by が不正です: ${chaptersBy}`);
   }
   // チャプターは YouTube の概要欄用で、YouTube は各 10 秒以上を要求する。短くすると概要欄のチャプターが無効になる。
+  for (const [key, value, allowed] of [
+    ['summary.chapters.fallback', config.summary?.chapters?.fallback, ['quarter', 'none']],
+    ['summary.sourcesOverflow', config.summary?.sourcesOverflow, ['comment', 'keep']],
+    ['summary.commentClips', config.summary?.commentClips, ['all', 'serif']],
+  ]) {
+    if (value !== undefined && !allowed.includes(value)) {
+      errors.push(`${key} が不正です: ${value}`);
+    }
+  }
+  if (typeof config.summary?.sourcesCommentNote !== 'string') {
+    errors.push('summary.sourcesCommentNote は文字列で指定してください。');
+  }
+  const progressStep = config.summary?.chapters?.progressStep;
+  if (progressStep !== undefined && (!Number.isInteger(progressStep) || progressStep < 1)) {
+    errors.push('summary.chapters.progressStep は 1 以上の整数で指定してください。');
+  }
+  const progressLabel = config.summary?.chapters?.progressLabel;
+  if (progressLabel !== undefined && typeof progressLabel !== 'string') {
+    errors.push('summary.chapters.progressLabel は文字列で指定してください。');
+  }
+
   const minSec = config.summary?.chapters?.minSec;
   if (minSec !== undefined && !(Number(minSec) >= YOUTUBE_MIN_CHAPTER_SEC)) {
     errors.push(`summary.chapters.minSec は ${YOUTUBE_MIN_CHAPTER_SEC} 以上で指定してください（YouTube のチャプターは各 ${YOUTUBE_MIN_CHAPTER_SEC} 秒以上）: ${minSec}`);
@@ -738,6 +837,9 @@ function validateTransitions(config, errors) {
 
 function validateQc(config, errors) {
   const qc = config.qc || {};
+  if (qc.allowEmptySerif !== undefined && typeof qc.allowEmptySerif !== 'boolean') {
+    errors.push('qc.allowEmptySerif は boolean で指定してください。');
+  }
   if (!Number.isFinite(Number(qc.signature?.sampleRate)) || Number(qc.signature?.sampleRate) <= 0) {
     errors.push(`qc.signature.sampleRate が不正です: ${qc.signature?.sampleRate}`);
   }
@@ -862,6 +964,8 @@ function validateColors(config, errors) {
     config.telops.serif.box?.fill,
     config.telops.serif.box?.border,
     config.telops.progress.color,
+    config.telops.survival?.color,
+    ...Object.values(config.telops.survival?.colors || {}),
     config.cards.background.color,
     config.cards.background.gradient?.c0,
     config.cards.background.gradient?.c1,
@@ -871,6 +975,8 @@ function validateColors(config, errors) {
     config.endcaps.ending?.endscreen?.label?.color,
     ...[
       config.telops.title.outlines,
+      config.telops.survival?.outlines,
+      config.endcaps.survival?.outlines,
       config.telops.serif.outlines,
       config.endcaps.ending?.endscreen?.label?.outlines,
     ].flatMap((outlines) => (Array.isArray(outlines) ? outlines.map((item) => item?.color) : [])),

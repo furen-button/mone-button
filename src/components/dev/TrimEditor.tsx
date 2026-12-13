@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react'
 import type { VoiceClip, VoiceData } from '../../voiceData'
 import { excerptClipData, extendClipData, trimClipData } from '../../lib/devDataEditor'
 import { withVideoCacheBust } from '../../lib/videoPath'
+import { buildWaveformPeaks } from '../../lib/waveform'
+import type { WaveformPeaks } from '../../lib/waveform'
 
 type TrimEditorProps = {
   clip: VoiceClip
@@ -14,14 +20,6 @@ type TrimEditorProps = {
 type LoadStatus = 'loading' | 'ready' | 'error'
 type TrimStatus = 'idle' | 'trimming' | 'trimmed' | 'excerpting' | 'excerpted' | 'extending' | 'extended' | 'error'
 type DragHandle = 'start' | 'end'
-
-type WaveformPeaks = {
-  width: number
-  mins: Float32Array
-  maxes: Float32Array
-  // 正規化済みで音量が小さいクリップでも形が読めるよう、最大振幅で縦方向を揃える。
-  peak: number
-}
 
 type AudioWindow = Window & typeof globalThis & {
   webkitAudioContext?: typeof AudioContext
@@ -37,6 +35,9 @@ const WAVEFORM_HEIGHT = 128
 // 範囲を広げるボタン 1 回分。手元の mp4 には切った範囲しか無いので、押すたびに YouTube から取り直す。
 const EXTEND_SECONDS = 20
 const EDGE_EPSILON_SECONDS = 0.01
+// シーク帯の矢印キー 1 回分（Shift で 1 秒）。
+const SEEK_STEP_SECONDS = 0.1
+const SEEK_FAST_STEP_SECONDS = 1
 
 export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
   const [audioBuffer, setAudioBuffer] = useState<AudioBuffer | null>(null)
@@ -52,6 +53,8 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
   const [keepEnd, setKeepEnd] = useState(Math.max(clip.trimming.duration, MIN_SELECTION_SECONDS))
   const [draggingHandle, setDraggingHandle] = useState<DragHandle | null>(null)
   const [playheadTime, setPlayheadTime] = useState<number | null>(null)
+  // 止めているときの再生位置。一時停止した所・シーク帯で選んだ所・再生が終わった所を残す。
+  const [cursorTime, setCursorTime] = useState(0)
   const [statusClip, setStatusClip] = useState(clip.fileBaseName)
 
   // 切り直し・拡張の後も mp4 が変わって波形を読み直すので、結果の表示はクリップが替わったときだけ消す。
@@ -71,6 +74,9 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
   const keepEndRef = useRef(keepEnd)
   const durationRef = useRef(keepEnd)
   const dragHandleRef = useRef<DragHandle | null>(null)
+  const seekRef = useRef<HTMLDivElement | null>(null)
+  // シーク帯をドラッグしている間は止め、離したときに再生中だったら続きから流す。
+  const seekDragRef = useRef<{ wasPlaying: boolean } | null>(null)
 
   const duration = audioBuffer?.duration ?? Math.max(clip.trimming.duration, MIN_SELECTION_SECONDS)
   const selectionDuration = Math.max(0, keepEnd - keepStart)
@@ -78,6 +84,8 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
   const startPercent = duration > 0 ? clamp(keepStart / duration * 100, 0, 100) : 0
   const endPercent = duration > 0 ? clamp(keepEnd / duration * 100, 0, 100) : 100
   const hasMeaningfulTrim = keepStart >= 0.01 || duration - keepEnd >= 0.01
+  const isPlaying = playheadTime !== null
+  const shownTime = clamp(playheadTime ?? cursorTime, 0, duration)
   const isBusy = trimStatus === 'trimming' || trimStatus === 'excerpting' || trimStatus === 'extending'
   const canTrim = loadStatus === 'ready'
     && !isBusy
@@ -172,6 +180,7 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
         setAudioBuffer(decoded)
         setKeepStart(0)
         setKeepEnd(decoded.duration)
+        setCursorTime(0)
         setLoadStatus('ready')
       } catch (error) {
         if (controller.signal.aborted) {
@@ -244,9 +253,9 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
       duration,
       keepStart,
       keepEnd,
-      playheadTime,
+      playheadTime: playheadTime ?? cursorTime,
     })
-  }, [duration, keepEnd, keepStart, playheadTime, waveform])
+  }, [cursorTime, duration, keepEnd, keepStart, playheadTime, waveform])
 
   const timeFromClientX = useCallback((clientX: number) => {
     const element = waveformWrapRef.current
@@ -369,6 +378,7 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
       }
 
       setPlayheadTime(null)
+      setCursorTime(playback.end)
       rafRef.current = null
       playbackRef.current = null
     }
@@ -378,6 +388,7 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
         sourceRef.current = null
         playbackRef.current = null
         setPlayheadTime(null)
+        setCursorTime(playback.end)
         if (rafRef.current !== null) {
           window.cancelAnimationFrame(rafRef.current)
           rafRef.current = null
@@ -388,6 +399,124 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
     source.start(0, start, Math.max(0.01, end - start))
     rafRef.current = window.requestAnimationFrame(tick)
   }, [audioBuffer, getAudioContext, stopPlayback])
+
+  // 再生中なら今の位置（秒）、止まっていれば null。
+  const currentPlaybackTime = useCallback(() => {
+    const playback = playbackRef.current
+    const context = audioContextRef.current
+    if (!playback || !context) {
+      return null
+    }
+    return clamp(playback.start + (context.currentTime - playback.startedAt), playback.start, playback.end)
+  }, [])
+
+  const pausePlayback = useCallback(() => {
+    const current = currentPlaybackTime()
+    stopPlayback()
+    if (current !== null) {
+      setCursorTime(current)
+    }
+  }, [currentPlaybackTime, stopPlayback])
+
+  // タブで隠される（display: none で幅が 0 になる）と、見えない所で鳴り続けないよう一時停止する。
+  useEffect(() => {
+    const element = waveformWrapRef.current
+    if (!element) {
+      return
+    }
+    const observer = new ResizeObserver(() => {
+      if (element.clientWidth === 0) {
+        pausePlayback()
+      }
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [pausePlayback])
+
+  // 再生位置から残す範囲の終わりまで流す。再生位置が残す範囲の外（終わりまで流し終えた所も含む）なら、残す範囲の頭から。
+  const playFrom = useCallback((time: number) => {
+    const from = time >= keepStartRef.current && time < keepEndRef.current - EDGE_EPSILON_SECONDS
+      ? time
+      : keepStartRef.current
+    setCursorTime(from)
+    void startPlayback(from, keepEndRef.current)
+  }, [startPlayback])
+
+  const togglePlayback = useCallback(() => {
+    if (playbackRef.current) {
+      pausePlayback()
+      return
+    }
+    playFrom(cursorTime)
+  }, [cursorTime, pausePlayback, playFrom])
+
+  const seekTimeFromClientX = useCallback((clientX: number) => {
+    const element = seekRef.current
+    const currentDuration = durationRef.current
+    if (!element || currentDuration <= 0) {
+      return 0
+    }
+    const rect = element.getBoundingClientRect()
+    return clamp((clientX - rect.left) / Math.max(rect.width, 1), 0, 1) * currentDuration
+  }, [])
+
+  const handleSeekPointerDown = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (loadStatus !== 'ready') {
+      return
+    }
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    event.currentTarget.focus()
+    const wasPlaying = playbackRef.current !== null
+    stopPlayback()
+    seekDragRef.current = { wasPlaying }
+    setCursorTime(seekTimeFromClientX(event.clientX))
+  }, [loadStatus, seekTimeFromClientX, stopPlayback])
+
+  const handleSeekPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (seekDragRef.current) {
+      setCursorTime(seekTimeFromClientX(event.clientX))
+    }
+  }, [seekTimeFromClientX])
+
+  const handleSeekPointerUp = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = seekDragRef.current
+    seekDragRef.current = null
+    if (!drag) {
+      return
+    }
+    const time = seekTimeFromClientX(event.clientX)
+    setCursorTime(time)
+    // 再生中にシークしたら、残す範囲の中ならそこから流し続ける（外なら止めたままにする）。
+    if (drag.wasPlaying && time >= keepStartRef.current && time < keepEndRef.current - EDGE_EPSILON_SECONDS) {
+      playFrom(time)
+    }
+  }, [playFrom, seekTimeFromClientX])
+
+  const handleSeekKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (loadStatus !== 'ready') {
+      return
+    }
+    const step = event.shiftKey ? SEEK_FAST_STEP_SECONDS : SEEK_STEP_SECONDS
+    const keys: Record<string, number> = { ArrowLeft: -step, ArrowRight: step }
+    if (event.key === ' ') {
+      event.preventDefault()
+      togglePlayback()
+      return
+    }
+    if (!(event.key in keys)) {
+      return
+    }
+    event.preventDefault()
+    const wasPlaying = playbackRef.current !== null
+    const base = currentPlaybackTime() ?? cursorTime
+    const time = clamp(base + keys[event.key], 0, durationRef.current)
+    stopPlayback()
+    setCursorTime(time)
+    if (wasPlaying && time >= keepStartRef.current && time < keepEndRef.current - EDGE_EPSILON_SECONDS) {
+      playFrom(time)
+    }
+  }, [currentPlaybackTime, cursorTime, loadStatus, playFrom, stopPlayback, togglePlayback])
 
   const handleTrim = useCallback(async () => {
     setTrimStatus('trimming')
@@ -456,6 +585,32 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
       </div>
 
       <div
+        className="clip-trim-seek"
+        ref={seekRef}
+        role="slider"
+        tabIndex={loadStatus === 'ready' ? 0 : -1}
+        aria-label="再生位置（押す・ドラッグで移動、← → で 0.1 秒、Shift で 1 秒、Space で再生・一時停止）"
+        aria-valuemin={0}
+        aria-valuemax={Number(duration.toFixed(2))}
+        aria-valuenow={Number(shownTime.toFixed(2))}
+        aria-valuetext={`${formatSeconds(shownTime)} 秒`}
+        aria-disabled={loadStatus !== 'ready'}
+        onPointerDown={handleSeekPointerDown}
+        onPointerMove={handleSeekPointerMove}
+        onPointerUp={handleSeekPointerUp}
+        onPointerCancel={() => { seekDragRef.current = null }}
+        onKeyDown={handleSeekKeyDown}
+      >
+        <div
+          className="clip-trim-seek-range"
+          style={{ left: `${startPercent}%`, width: `${Math.max(0, endPercent - startPercent)}%` }}
+        />
+        {loadStatus === 'ready' ? (
+          <div className="clip-trim-seek-thumb" style={{ left: `${duration > 0 ? shownTime / duration * 100 : 0}%` }} />
+        ) : null}
+      </div>
+
+      <div
         className={`clip-trim-waveform ${draggingHandle ? 'is-dragging' : ''}`}
         ref={waveformWrapRef}
         onPointerDown={handleWaveformPointerDown}
@@ -483,6 +638,21 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
             />
           </>
         ) : null}
+      </div>
+
+      <div className="clip-trim-transport">
+        <button
+          type="button"
+          className="clip-trim-secondary clip-trim-play"
+          onClick={togglePlayback}
+          disabled={loadStatus !== 'ready'}
+          aria-pressed={isPlaying}
+        >
+          {isPlaying ? '⏸ 一時停止' : '⏵ 再生'}
+        </button>
+        <span className="clip-trim-range">
+          再生位置 {formatSeconds(shownTime)} / {formatSeconds(duration)} 秒
+        </span>
       </div>
 
       {loadStatus === 'loading' ? <p className="clip-trim-status">波形を読み込み中…</p> : null}
@@ -577,40 +747,6 @@ export function TrimEditor({ clip, hasVideo, onSaved }: TrimEditorProps) {
       {trimStatus === 'error' ? <p className="clip-trim-status is-error">⚠ {trimError}</p> : null}
     </section>
   )
-}
-
-function buildWaveformPeaks(buffer: AudioBuffer, width: number): WaveformPeaks {
-  const channelData = Array.from({ length: buffer.numberOfChannels }, (_, index) => buffer.getChannelData(index))
-  const mins = new Float32Array(width)
-  const maxes = new Float32Array(width)
-  const samplesPerPixel = Math.max(1, Math.ceil(buffer.length / width))
-
-  for (let x = 0; x < width; x += 1) {
-    const start = x * samplesPerPixel
-    const end = Math.min(buffer.length, start + samplesPerPixel)
-    let min = 1
-    let max = -1
-
-    for (let sampleIndex = start; sampleIndex < end; sampleIndex += 1) {
-      let mixed = 0
-      for (const channel of channelData) {
-        mixed += channel[sampleIndex] ?? 0
-      }
-      mixed /= Math.max(channelData.length, 1)
-      min = Math.min(min, mixed)
-      max = Math.max(max, mixed)
-    }
-
-    mins[x] = min
-    maxes[x] = max
-  }
-
-  let peak = 0
-  for (let x = 0; x < width; x += 1) {
-    peak = Math.max(peak, Math.abs(mins[x]), Math.abs(maxes[x]))
-  }
-
-  return { width, mins, maxes, peak: Math.max(peak, 1e-4) }
 }
 
 function drawWaveform({

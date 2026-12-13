@@ -11,6 +11,8 @@ export function thumbnailDirs(context) {
     previews: path.join(context.projectRoot, 'cache/thumbnail/previews'),
     images: path.join(context.outputDir, 'thumbnail-assets'),
     templates: path.join(context.projectRoot, 'scripts/create-video/thumbnail-templates'),
+    // もねの透過切り抜き（face:<kind>/<file>）。公開サイトに載せないため public/ の外に置く。
+    faces: path.join(context.projectRoot, 'assets/face-focus'),
   };
 }
 // 親ディレクトリのシンボリックリンクも拒否する。書き込み先が未作成でも使用できる。
@@ -78,7 +80,7 @@ export function thumbnailAsset(context, ref) {
   }
   if (parsed.type === 'face') {
     const [kind, file] = parsed.id.split('/');
-    const baseDir = path.join(context.projectRoot, 'public/face-focus', kind, 'crop');
+    const baseDir = path.join(dirs.faces, kind, 'crop');
     return { file: path.join(baseDir, file), type: 'image/png', baseDir };
   }
   for (const [ext, type] of [

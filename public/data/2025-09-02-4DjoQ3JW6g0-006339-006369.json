@@ -1,6 +1,6 @@
 {
   "videoId": "4DjoQ3JW6g0",
-  "serif": "然るべき機関の人間が もねちのこと迎えに来ちゃうかも",
+  "serif": "然るべき機関の人間が \nもねちのこと\n迎えに来ちゃうかも",
   "ruby": "しかるべききかんのにんげんがもねちのことむかえにきちゃうかも",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 13562,
       "url": "https://www.youtube.com/watch?v=4DjoQ3JW6g0"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9667,
+    "cues": [
+      {
+        "text": "然るべき機関の人間が",
+        "start": 6.5,
+        "end": 8.18
+      },
+      {
+        "text": "もねちのこと\n迎えに来ちゃうかも",
+        "start": 8.18,
+        "end": 10.866666
+      }
+    ]
   }
 }

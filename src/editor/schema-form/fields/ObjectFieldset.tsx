@@ -27,6 +27,7 @@ const COLLAPSED_PATHS = new Set([
   'effects.enhance',
   'effects.reframe',
   'telops.serif.avoidFace',
+  'telops.serif.timing',
   'cards.background.gradient',
 ])
 

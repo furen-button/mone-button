@@ -33,5 +33,27 @@
       "viewCount": 18650,
       "url": "https://www.youtube.com/watch?v=fe5hezuNKA4"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "『どうぞよろしく",
+        "start": 8.4425,
+        "end": 10.856364
+      },
+      {
+        "text": "こちら側の世界へ』",
+        "start": 10.856364,
+        "end": 12.347273
+      },
+      {
+        "text": "されたら怖いな",
+        "start": 12.347273,
+        "end": 13.733333
+      }
+    ]
   }
 }

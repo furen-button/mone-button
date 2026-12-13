@@ -1,6 +1,6 @@
 {
   "videoId": "Ww5DHXpVHko",
-  "serif": "天才、もしかして？ 然るべき機関に送った方がいい？",
+  "serif": "天才、もしかして？ \n然るべき機関に\n送った方がいい？",
   "ruby": "てんさいもしかしてしかるべききかんにおくったほうがいい",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,20 @@
       "viewCount": 24754,
       "url": "https://www.youtube.com/watch?v=Ww5DHXpVHko"
     }
+  },
+  "serifTiming": {
+    "source": "manual",
+    "cues": [
+      {
+        "text": "天才、もしかして？",
+        "start": 2.56,
+        "end": 6.67
+      },
+      {
+        "text": "然るべき機関に\n送った方がいい？",
+        "start": 9.82,
+        "end": 14.65
+      }
+    ]
   }
 }

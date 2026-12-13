@@ -1,3 +1,4 @@
+import { shiftSerifTiming } from '../../create-video/serif-chunks.js';
 import { shiftCamera } from '../../create-video/camera.js';
 import { normalizeReview } from './clip-review.js';
 
@@ -137,6 +138,9 @@ function createRangeData(current, keepStart, keepEnd) {
     clipUrl: rewriteClipUrl(current.clipUrl, nextStartTime),
     trimming: nextTrimming,
   };
+  if (current.serifTiming) {
+    next.serifTiming = shiftSerifTiming(current.serifTiming, keepStart, nextDuration);
+  }
   if (current.effects?.camera) {
     next.effects = { ...current.effects, camera: Object.fromEntries(Object.entries(current.effects.camera)
       .map(([aspect, frames]) => [aspect, shiftCamera(frames, keepStart, nextDuration)])) };

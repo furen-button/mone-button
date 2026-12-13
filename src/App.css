@@ -846,9 +846,148 @@
 
 .clip-edit-header {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clip-edit-header-row {
+  display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+/* タブを替えてもモーダルの高さが変わらないようにし、タブの位置を動かさない。 */
+.clip-edit-modal.is-tabs {
+  height: 90vh;
+}
+
+/* 狭い画面（タブ）ではモーダルごとスクロールするので、保存などとタブを上端に留める。 */
+.clip-edit-modal.is-tabs .clip-edit-header {
+  position: sticky;
+  top: -18px;
+  z-index: 5;
+  margin: -18px -18px 0;
+  padding: 18px 18px 0;
+  background: #fffaf4;
+  border-bottom: 1px solid #e6d8c7;
+}
+
+.clip-edit-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.clip-edit-tab {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  color: #7a5a44;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.clip-edit-tab:hover {
+  background: #fdf0e2;
+}
+
+.clip-edit-tab.is-active {
+  border-color: #e6d8c7;
+  background: #fff7ed;
+  color: #402614;
+  margin-bottom: -1px;
+  padding-bottom: 9px;
+}
+
+.clip-edit-tab-issue {
+  margin-left: 4px;
+  color: #d0662f;
+  font-size: 10px;
+  vertical-align: 2px;
+}
+
+.clip-edit-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.clip-edit-column {
+  display: contents;
+}
+
+.clip-edit-modal.is-tabs .clip-edit-pane.is-timing {
+  /* 列は display: contents で消えるので、タブの中ではセリフの入力欄の後ろにタイミングを出す。 */
+  order: 1;
+}
+
+.clip-edit-review-slot,
+.clip-edit-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.clip-edit-review-slot:empty {
+  display: none;
+}
+
+.clip-edit-pane.is-tab-hidden,
+.clip-edit-field.is-tab-hidden,
+.clip-edit-pair.is-tab-hidden {
+  display: none;
+}
+
+/* 広い画面: ほぼ全画面に広げ、左に動画とタイミング、右にトリムと文字の欄を置いて列ごとにスクロールする。 */
+.clip-edit-modal.is-wide {
+  box-sizing: border-box;
+  width: calc(100vw - 40px);
+  max-width: 2400px;
+  height: calc(100vh - 40px);
+  max-height: none;
+  overflow: hidden;
+}
+
+.clip-edit-modal.is-wide .clip-edit-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.clip-edit-modal.is-wide .clip-edit-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.clip-edit-modal.is-wide .clip-edit-serif-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.clip-edit-modal.is-wide .clip-edit-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.clip-edit-modal.is-wide .serif-timing-video {
+  width: min(100%, calc(38vh * 16 / 9));
+}
+
+.clip-edit-modal.is-wide .serif-timing-video video {
+  max-height: 38vh;
 }
 
 .clip-edit-header-text {
@@ -961,6 +1100,60 @@
 .clip-trim-tail {
   white-space: nowrap;
   color: #6a3fb0;
+}
+
+.clip-trim-seek {
+  position: relative;
+  height: 18px;
+  border: 1px solid #d5c2ab;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.clip-trim-seek[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.clip-trim-seek:focus-visible {
+  outline: 3px solid rgba(116, 68, 211, 0.3);
+  outline-offset: 2px;
+}
+
+.clip-trim-seek-range {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  background: rgba(116, 68, 211, 0.18);
+  pointer-events: none;
+}
+
+.clip-trim-seek-thumb {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  border-radius: 999px;
+  background: #d33f49;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.clip-trim-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clip-trim-transport .clip-trim-range {
+  margin: 0;
+}
+
+.clip-trim-play {
+  min-width: 110px;
 }
 
 .clip-trim-waveform {
@@ -1326,6 +1519,12 @@
   background: #fdf0e2;
 }
 
+.clip-edit-add-button.is-toggle {
+  border-style: dashed;
+  color: #7a5a44;
+  font-size: 12px;
+}
+
 .clip-edit-status {
   margin: 0;
   font-size: 13px;
@@ -1342,12 +1541,6 @@
 .clip-edit-status.is-error {
   background: #fbe9e7;
   color: #b3402b;
-}
-
-.clip-edit-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
 }
 
 .clip-edit-cancel {
@@ -2030,4 +2223,45 @@
 .clip-edit-delete:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* dev のセリフ時刻編集。帯・発話・波形は同じ時間軸に重ねる。 */
+.serif-timing { display: grid; gap: 12px; }
+.serif-timing-video { position: relative; width: min(100%, 440px); margin: auto; container-type: inline-size; }
+.serif-timing-video video { display: block; width: 100%; max-height: 240px; background: #211b27; }
+.serif-timing-subtitle { position: absolute; bottom: 48px; left: 5%; right: 5%; text-align: center; white-space: pre-line; color: white; font-weight: 700; text-shadow: 0 1px 3px black, 1px 0 3px black; pointer-events: none; line-height: 1.4; font-size: clamp(13px, 3.4cqi, 30px); }
+.serif-timing-timeline { position: relative; background: #fff7ed; border: 1px solid #ead8c4; border-radius: 8px; touch-action: none; cursor: crosshair; }
+.serif-timing-bands { position: relative; height: 42px; margin: 8px 0; }
+.serif-timing-band { position: absolute; top: 0; height: 42px; border-radius: 5px; color: white; min-width: 2px; }
+.serif-timing-band > span { display: block; overflow: hidden; white-space: nowrap; padding: 10px 9px; font-size: 12px; }
+.serif-timing-edge { position: absolute; top: 0; bottom: 0; width: 10px; padding: 0; border: 0; background: #ffffff60; cursor: ew-resize; touch-action: none; }
+.serif-timing-edge.is-start { left: 0; }
+.serif-timing-edge.is-end { right: 0; }
+.serif-timing-regions { position: relative; height: 30px; margin-bottom: 8px; }
+.serif-timing-regions button { position: absolute; height: 28px; padding: 0; border: 1px solid white; border-radius: 3px; color: white; overflow: hidden; font-size: 11px; cursor: pointer; }
+.serif-timing-regions .is-selected { outline: 3px solid #342243; z-index: 1; }
+.serif-timing-waveform { display: block; width: 100%; height: 90px; }
+.serif-timing-playhead { position: absolute; top: 0; bottom: 0; border-left: 2px solid #d33f49; pointer-events: none; }
+.serif-timing-assignment { display: flex; flex-wrap: wrap; gap: 8px; border: 1px solid #d8c5e5; border-radius: 8px; }
+.serif-timing-assignment label { font-size: 12px; }
+.serif-timing-rows { display: grid; grid-template-columns: minmax(8em, 1fr) auto auto auto auto; gap: 4px 8px; }
+/* かたまり 1 つを 1 行にし、列（開始・終わり・▶・一緒に出す/分ける）を行どうしで揃える。 */
+.serif-timing-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 4px 6px; background: #ffffff80; border-radius: 6px; }
+.serif-timing-row > span { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; color: #3e2514; }
+.serif-timing-row label { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #7a5a44; }
+.serif-timing-row input { width: 78px; padding: 5px; border: 1px solid #d5c2ab; border-radius: 5px; background: #fff; color: #3e2514; font-variant-numeric: tabular-nums; }
+.serif-timing .clip-trim-secondary { min-height: 30px; padding: 0 12px; font-size: 12px; }
+.serif-timing-assignment { color: #3e2514; }
+@media (max-width: 550px) {
+  .serif-timing-rows { grid-template-columns: 1fr 1fr auto; }
+  .serif-timing-row > span,
+  .serif-timing-group-actions { grid-column: 1 / -1; }
+}
+
+.serif-timing-group-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }

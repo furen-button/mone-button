@@ -33,5 +33,32 @@
       "viewCount": 62497,
       "url": "https://www.youtube.com/watch?v=cwsix9nTx5g"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9492,
+    "cues": [
+      {
+        "text": "ただで生かしてはおけないと",
+        "start": 0,
+        "end": 1.872338
+      },
+      {
+        "text": "私は然るべき機関に連れてかれ",
+        "start": 2.736493,
+        "end": 5.472987
+      },
+      {
+        "text": "毎日そうめんをゆで続ける",
+        "start": 5.472987,
+        "end": 7.633376
+      },
+      {
+        "text": "もうそうめんゆでたくないよ",
+        "start": 7.633376,
+        "end": 9.366667
+      }
+    ]
   }
 }

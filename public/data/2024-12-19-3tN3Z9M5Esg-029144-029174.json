@@ -33,5 +33,37 @@
       "viewCount": 86634,
       "url": "https://www.youtube.com/watch?v=3tN3Z9M5Esg"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9048,
+    "cues": [
+      {
+        "text": "コダックは金コイキングを",
+        "start": 0,
+        "end": 1.911724
+      },
+      {
+        "text": "捕まえたい人に対する",
+        "start": 1.911724,
+        "end": 4.318966
+      },
+      {
+        "text": "そういう組織があるのかしら",
+        "start": 4.318966,
+        "end": 6.911379
+      },
+      {
+        "text": "「僕たちで金コイキング君を",
+        "start": 6.911379,
+        "end": 9.133448
+      },
+      {
+        "text": "守ろう」みたいな",
+        "start": 9.133448,
+        "end": 10.9
+      }
+    ]
   }
 }

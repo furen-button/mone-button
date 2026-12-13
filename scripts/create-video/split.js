@@ -6,6 +6,7 @@ const trimmedSec = (clips) => clips.reduce((sum, clip) => sum + (clip.endTime - 
 // 塊の合計尺（トリム尺）が minSec に届くまで次の塊とまとめ、末尾だけ短く残ったら直前へ寄せる。
 // targetSec があれば、塊を割らずに各パートの尺が targetSec に近くなる切り方を選ぶ（minSec 未満のパートは作らない）。
 // 同じ配信が離れた位置で再登場しても別の塊として扱う。
+// by: 'clip' はクリップ 1 本ずつを塊にする（1 配信の長尺から多数のクリップを取ったときに、配信の途中でも切る）。
 export function splitClips(clips, split = null) {
   if (!split) {
     return clips.length > 0 ? [clips] : [];
@@ -13,7 +14,7 @@ export function splitClips(clips, split = null) {
   const groups = [];
   for (const clip of clips) {
     const last = groups.at(-1);
-    if (last && last.at(-1).videoId === clip.videoId) {
+    if (split.by !== 'clip' && last && last.at(-1).videoId === clip.videoId) {
       last.push(clip);
     } else {
       groups.push([clip]);

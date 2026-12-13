@@ -33,5 +33,20 @@
       "viewCount": 14304,
       "url": "https://www.youtube.com/watch?v=RuTR0UBmbpY"
     }
+  },
+  "serifTiming": {
+    "source": "manual",
+    "cues": [
+      {
+        "text": "100人もいるの？",
+        "start": 0,
+        "end": 2.7
+      },
+      {
+        "text": "CIAが",
+        "start": 0,
+        "end": 2.7
+      }
+    ]
   }
 }

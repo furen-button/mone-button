@@ -33,5 +33,22 @@
       "viewCount": 13390,
       "url": "https://www.youtube.com/watch?v=stGRu2q0lJk"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "もねち分かっちゃったかも",
+        "start": 0.796,
+        "end": 2.092
+      },
+      {
+        "text": "宇宙が回ってるんじゃない？",
+        "start": 2.092,
+        "end": 7.14
+      }
+    ]
   }
 }

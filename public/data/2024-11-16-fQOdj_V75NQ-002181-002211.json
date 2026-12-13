@@ -33,5 +33,42 @@
       "viewCount": 64680,
       "url": "https://www.youtube.com/watch?v=fQOdj_V75NQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9855,
+    "cues": [
+      {
+        "text": "まさかうちのもねって",
+        "start": 2.178333,
+        "end": 4.432
+      },
+      {
+        "text": "ポケモンマイスターとして",
+        "start": 4.432,
+        "end": 6.7
+      },
+      {
+        "text": "才能がとても抜き出ていて",
+        "start": 8.318182,
+        "end": 10.337143
+      },
+      {
+        "text": "連れて行かれちゃうんですか",
+        "start": 11.018824,
+        "end": 12.227059
+      },
+      {
+        "text": "わかりました",
+        "start": 15.1,
+        "end": 18.22
+      },
+      {
+        "text": "大切にしてやってください",
+        "start": 15.1,
+        "end": 18.22
+      }
+    ]
   }
 }

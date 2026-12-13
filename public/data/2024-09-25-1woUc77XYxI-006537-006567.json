@@ -33,5 +33,25 @@
       "viewCount": 15727,
       "url": "https://www.youtube.com/watch?v=1woUc77XYxI"
     }
+  },
+  "serifTiming": {
+    "source": "manual",
+    "cues": [
+      {
+        "text": "世界かしこかしこ",
+        "start": 1.23,
+        "end": 3.56
+      },
+      {
+        "text": "なんちゃら機関の人が",
+        "start": 3.566,
+        "end": 5.042
+      },
+      {
+        "text": "明日の朝家に来てピンポーン",
+        "start": 5.042,
+        "end": 7.56
+      }
+    ]
   }
 }

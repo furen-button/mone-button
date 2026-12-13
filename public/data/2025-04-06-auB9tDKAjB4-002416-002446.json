@@ -1,6 +1,6 @@
 {
   "videoId": "auB9tDKAjB4",
-  "serif": "「​​もねち今までありがとう」 やだ なんでそんな 消されるみたいな",
+  "serif": "「もねち今までありがとう」 やだ なんでそんな 消されるみたいな",
   "ruby": "やだなんでそんなけされるみたいな",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,32 @@
       "viewCount": 15534,
       "url": "https://www.youtube.com/watch?v=auB9tDKAjB4"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.5714,
+    "cues": [
+      {
+        "text": "「もねち今までありがとう」",
+        "start": 0,
+        "end": 1.733333
+      },
+      {
+        "text": "やだ",
+        "start": 0,
+        "end": 1.733333
+      },
+      {
+        "text": "なんでそんな",
+        "start": 1.733333,
+        "end": 3.807692
+      },
+      {
+        "text": "消されるみたいな",
+        "start": 3.807692,
+        "end": 5.4
+      }
+    ]
   }
 }

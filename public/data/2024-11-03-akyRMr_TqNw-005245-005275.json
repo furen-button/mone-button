@@ -1,6 +1,6 @@
 {
   "videoId": "akyRMr_TqNw",
-  "serif": "私が立派すぎて 然るべき機関に連れてかれちゃう",
+  "serif": "私が立派すぎて \n然るべき機関に\n連れてかれちゃう",
   "ruby": "わたしがりっぱすぎてしかるべききかんにつれてかれちゃう",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 18378,
       "url": "https://www.youtube.com/watch?v=akyRMr_TqNw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.963,
+    "cues": [
+      {
+        "text": "私が立派すぎて",
+        "start": 1.81975,
+        "end": 3.35225
+      },
+      {
+        "text": "然るべき機関に\n連れてかれちゃう",
+        "start": 3.96525,
+        "end": 6.5705
+      }
+    ]
   }
 }

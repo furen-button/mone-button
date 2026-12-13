@@ -33,5 +33,27 @@
       "viewCount": 84191,
       "url": "https://www.youtube.com/watch?v=iPJsNeHB6dY"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.875,
+    "cues": [
+      {
+        "text": "隠された歴史を",
+        "start": 0,
+        "end": 1.005714
+      },
+      {
+        "text": "拡散しちゃいけない！",
+        "start": 1.005714,
+        "end": 2.137143
+      },
+      {
+        "text": "もねち明日消されるんだ",
+        "start": 2.137143,
+        "end": 4.566666
+      }
+    ]
   }
 }

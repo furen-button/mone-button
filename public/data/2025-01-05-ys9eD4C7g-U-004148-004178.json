@@ -1,6 +1,6 @@
 {
   "videoId": "ys9eD4C7g-U",
-  "serif": "ねえ本当に連れてかれるよ どっかに本当に",
+  "serif": "ねえ本当に連れてかれるよ \nどっかに本当に",
   "ruby": "ねえほんとうにつれてかれるよどっかにほんとうに",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 23947,
       "url": "https://www.youtube.com/watch?v=ys9eD4C7g-U"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "ねえ本当に連れてかれるよ",
+        "start": 0.24,
+        "end": 2.504348
+      },
+      {
+        "text": "どっかに本当に",
+        "start": 2.504348,
+        "end": 4.233333
+      }
+    ]
   }
 }

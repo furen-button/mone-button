@@ -33,5 +33,27 @@
       "viewCount": 98900,
       "url": "https://www.youtube.com/watch?v=b_NxPW-BieY"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9655,
+    "cues": [
+      {
+        "text": "撃つか処すか",
+        "start": 7.02,
+        "end": 9.614286
+      },
+      {
+        "text": "然るべき機関に差し出す",
+        "start": 9.614286,
+        "end": 11.974286
+      },
+      {
+        "text": "以外の択はないよ",
+        "start": 11.974286,
+        "end": 13.806825
+      }
+    ]
   }
 }

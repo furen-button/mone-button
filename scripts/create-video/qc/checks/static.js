@@ -9,16 +9,30 @@ import {
   elementTextRect,
   fontSize,
   lineBreakViolations,
+  stripEmphasis,
 } from '../../ass.js';
 import { buildCardElements } from '../../card.js';
-import { buildClipElements } from '../../clip.js';
+import { buildClipElements, clipSerifTiming } from '../../clip.js';
 import { resolveProjectPath } from '../../config.js';
 import { buildChapters, buildSummaryEntry, renderCommentList, renderYoutubeDescription } from '../../summary.js';
 
 export function runStaticChecks({ config, clips, size, titleOverride = null }) {
   const results = [];
   results.push(...checkAssets(config, clips));
-  results.push(...checkClipMetadata(clips));
+  results.push(...checkClipMetadata(clips, config));
+  for (const clip of clips) {
+    const timing = clipSerifTiming(clip, config);
+    if (['missing', 'stale'].includes(timing.reason)) {
+      results.push(result('warn', `serif_timing_${timing.reason}`, `${clip.base} の serifTiming が${timing.reason === 'missing' ? '未設定' : '古い状態'}です。`));
+    }
+    if (timing.applied && config.telops.serif.enabled) {
+      for (const cue of timing.cues) {
+        if (cue.end > cue.start && cue.end - cue.start < config.telops.serif.timing.minShowSec - 1e-9) {
+          results.push(result('warn', 'serif_timing_short', `${clip.base} の「${cue.text}」の表示が minShowSec 未満です。`));
+        }
+      }
+    }
+  }
   results.push(...checkDuplicates(clips));
   results.push(...checkOrder(config, clips));
   results.push(...checkTelops(config, clips, size, titleOverride));
@@ -65,11 +79,15 @@ function checkAssets(config, clips) {
   return results;
 }
 
-function checkClipMetadata(clips) {
+function checkClipMetadata(clips, config) {
   const results = [];
+  let emptySerifCount = 0;
   for (const clip of clips) {
-    if (!String(clip.data?.serif || '').trim()) {
-      results.push(result('warn', 'static_serif_empty', `${clip.base} の serif が空です。`));
+    if (!stripEmphasis(String(clip.data?.serif || '')).trim()) {
+      emptySerifCount++;
+      if (config.qc?.allowEmptySerif !== true) {
+        results.push(result('warn', 'static_serif_empty', `${clip.base} の serif が空です。`));
+      }
     }
     if (!Array.isArray(clip.categories) || clip.categories.length === 0) {
       results.push(result('warn', 'static_categories_empty', `${clip.base} の categories が空です。`));
@@ -77,6 +95,9 @@ function checkClipMetadata(clips) {
     if (!clip.data?.clipUrl) {
       results.push(result('warn', 'static_clip_url_missing', `${clip.base} の clipUrl がありません。`));
     }
+  }
+  if (config.qc?.allowEmptySerif === true && emptySerifCount > 0) {
+    results.push(result('info', 'static_serif_empty_allowed', `serif が空のクリップが ${emptySerifCount} 本あります（qc.allowEmptySerif で許可）。`));
   }
   return results;
 }
@@ -133,7 +154,7 @@ function checkTelops(config, clips, size, titleOverride) {
       }
       const occluders = occluderRects(entry.element, size);
       if (occluders.length > 0) {
-        rects.push({ name: entry.element.name, rects: occluders });
+        rects.push({ name: entry.element.name, rects: occluders, start: entry.element.start ?? 0, end: entry.element.end ?? Infinity });
       }
       results.push(...checkSerifFit(config, entry.element, size, segment.label));
       results.push(...checkKinsoku(entry.element, segment.label));
@@ -222,6 +243,13 @@ function buildStaticElementSegments({ config, clips, size, titleOverride }) {
     });
   }
 
+  if (config.endcaps.survival?.enabled) {
+    segments.push({
+      label: 'survival',
+      elements: buildCardElements({ kind: 'survival', clips, config, size,
+        duration: config.endcaps.survival.duration }).map((element) => ({ element })),
+    });
+  }
   const endingDuration = Number(config.endcaps?.ending?.duration) || 4;
   if (config.endcaps?.ending?.enabled && !config.endcaps.ending.video) {
     segments.push({
@@ -311,6 +339,9 @@ function checkCollisions(label, rects, minAreaRatio) {
     for (let j = i + 1; j < rects.length; j++) {
       const a = rects[i];
       const b = rects[j];
+      if (Math.max(a.start, b.start) >= Math.min(a.end, b.end)) {
+        continue;
+      }
       const worst = worstOverlap(a.rects, b.rects);
       if (worst.ratio >= minAreaRatio) {
         collisions.push({
@@ -381,7 +412,7 @@ function checkSummaryStatic(config, clips) {
     if (youtube.length > maxChars) {
       results.push(result('warn', 'static_youtube_description_length', `概要欄の固定文だけで ${youtube.length} 文字あります（上限 ${maxChars}）。`));
     }
-    for (const [index, chunk] of renderCommentList(entries, maxChars).entries()) {
+    for (const [index, chunk] of renderCommentList(entries, maxChars, config.summary?.commentClips).entries()) {
       if (chunk.length > maxChars) {
         results.push(result('warn', 'static_comment_length', `固定コメント ${index + 1} が ${chunk.length} 文字です（上限 ${maxChars}）。`));
       }

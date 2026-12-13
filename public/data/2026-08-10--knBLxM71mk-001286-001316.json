@@ -33,5 +33,22 @@
       "viewCount": 14842,
       "url": "https://www.youtube.com/watch?v=-knBLxM71mk"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "来た？",
+        "start": 0,
+        "end": 2.065714
+      },
+      {
+        "text": "もしかして然るべき機関",
+        "start": 2.065714,
+        "end": 3.9
+      }
+    ]
   }
 }

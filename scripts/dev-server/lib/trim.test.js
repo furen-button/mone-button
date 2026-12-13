@@ -363,3 +363,19 @@ describe('範囲の操作と autoEdit', () => {
     assert.deepEqual(current, before);
   });
 });
+
+describe('serifTiming の範囲変更', () => {
+  it('トリム・拡張・切り出しはコピーした cue の秒数をずらす', () => {
+    const current = clip({ serif: 'あ い う', serifTiming: { source: 'manual', cues: [
+      { text: 'あ', start: 0.1, end: 0.3 }, { text: 'い', start: 0.5, end: 1 }, { text: 'う', start: 2, end: 3.8 },
+    ] } });
+    const payload = { fileBaseName: '2024-01-01-abc_123-000100-000104', keepStart: 1, keepEnd: 3 };
+    const trimmed = createTrimPlan(payload, current, 4).updated;
+    assert.deepEqual(trimmed.serifTiming.cues.map(({ start, end }) => [start, end]), [[0, 0], [0, 0], [1, 2]]);
+    const excerpt = createExcerptPlan(payload, current, 4).created;
+    assert.deepEqual(excerpt.serifTiming, trimmed.serifTiming);
+    const extended = createExtendPlan({ fileBaseName: payload.fileBaseName, extendStart: 2, extendEnd: 1 }, current).updated;
+    assert.equal(extended.serifTiming.cues[0].start, 2.1);
+    assert.equal(current.serifTiming.cues[0].start, 0.1);
+  });
+});

@@ -1,0 +1,75 @@
+{
+  "title": "スーパーマリオワールド きれいな落下",
+  "source": "cache/mone-mario-world-01.mp4",
+  "videoId": "os5nL_EGbFg",
+  "uploadDate": "2026-12-12",
+  "streamTitle": "【スーパーマリオワールド】完全初見🔰お久しぶりのアクションゲーム！【にじさんじ/梢桃音】",
+  "outDir": "output/gag-short/mario-fall",
+  "se": {
+    "start": { "file": "assets/create-video/拍子木2.mp3", "volume": 0.5 },
+    "punch": { "file": "assets/create-video/鈴を鳴らす.mp3", "volume": 0.6 }
+  },
+  "upload": {
+    "intro": "にじさんじ所属・梢桃音さんのスーパーマリオワールド完全初見配信から、わずかな隙間をすり抜けて芸術的に落ちていく瞬間を切り抜きました。",
+    "titleSuffix": "【梢桃音/にじさんじ切り抜き】",
+    "siteUrl": "https://furen-button.github.io/mone-button/",
+    "officialChannelUrl": "https://www.youtube.com/@KozueMone",
+    "footer": ["#梢桃音 #にじさんじ #にじさんじ切り抜き"],
+    "tags": ["梢桃音", "にじさんじ", "切り抜き", "スーパーマリオワールド", "マリオ", "Shorts"]
+  },
+  "track": {
+    "area": { "x": 0, "y": 180, "w": 1402, "h": 900 },
+    "rgb": { "rMin": 170, "gMax": 90, "bMax": 110, "minPixels": 4 }
+  },
+  "shorts": [
+    {
+      "id": "01-ue-niwa-ue",
+      "start": 1138.3,
+      "end": 1149.6,
+      "title": "わずかな隙間から\n{芸術的}に落ちる①",
+      "zoom": { "from": 1143.5, "to": 1145.0, "scale": 1.6 },
+      "punch": { "at": 1145.05, "keepColor": [{ "x": 0, "y": 490, "w": 490, "h": 118 }, { "x": 736, "y": 486, "w": 344, "h": 72 }] },
+      "face": { "at": 1145.6, "x": 1400, "y": 400, "w": 520, "h": 293 },
+      "serifs": [
+        { "from": 1138.5, "to": 1140.05, "text": "なんかあんの？" },
+        { "from": 1140.1, "to": 1144.55, "text": "上には上のコースが\nあるみたいな" },
+        { "from": 1145.44, "to": 1146.7, "text": "ちょっと待って", "big": true },
+        { "from": 1146.72, "to": 1149.5, "text": "おいふざけるな！", "big": true }
+      ]
+    },
+    {
+      "id": "02-suikomareru",
+      "start": 1186.8,
+      "end": 1198.5,
+      "title": "わずかな隙間から\n{芸術的}に落ちる②",
+      "zoom": { "from": 1190.3, "to": 1191.8, "scale": 1.6 },
+      "punch": { "at": 1191.85, "keepColor": [{ "x": 0, "y": 480, "w": 498, "h": 128 }, { "x": 734, "y": 478, "w": 346, "h": 74 }] },
+      "face": { "at": 1192.45, "x": 1400, "y": 400, "w": 520, "h": 293 },
+      "serifs": [
+        { "from": 1187.6, "to": 1188.25, "text": "なるほどね" },
+        { "from": 1188.3, "to": 1190.05, "text": "オッケー" },
+        { "from": 1190.1, "to": 1192.05, "text": "あーちょっと\nそうじゃないじゃん" },
+        { "from": 1192.16, "to": 1192.9, "text": "ちょっと待って", "big": true },
+        { "from": 1192.9, "to": 1193.8, "text": "聞いてない聞いてない", "big": true },
+        { "from": 1193.82, "to": 1194.8, "text": "え？" },
+        { "from": 1196, "to": 1198.4, "text": "だって今\n右回りだったじゃん" }
+      ]
+    },
+    {
+      "id": "03-nori-to-ikioi",
+      "start": 1537.6,
+      "end": 1547.6,
+      "title": "わずかな隙間から\n{芸術的}に落ちる③",
+      "zoom": { "from": 1541.3, "to": 1542.4, "scale": 1.6 },
+      "punch": { "at": 1542.45, "keepColor": [{ "x": 412, "y": 28, "w": 668, "h": 72 }, { "x": 0, "y": 232, "w": 416, "h": 76 }] },
+      "face": { "at": 1543.35, "x": 1400, "y": 400, "w": 520, "h": 293 },
+      "serifs": [
+        { "from": 1538.5, "to": 1539.9, "text": "もうノリだー" },
+        { "from": 1539.9, "to": 1540.8, "text": "ノリと勢いで" },
+        { "from": 1540.8, "to": 1542.4, "text": "あーちょっと" },
+        { "from": 1543.3, "to": 1545.7, "text": "今行けそうだったのに" },
+        { "from": 1545.7, "to": 1547.4, "text": "あああああああ\n！！！！！", "big": true }
+      ]
+    }
+  ]
+}

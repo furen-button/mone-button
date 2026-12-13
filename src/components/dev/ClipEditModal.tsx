@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { generateRuby, transcribeClip } from '../../lib/devDataEditor'
+import { generateRuby, saveClipData, transcribeClip } from '../../lib/devDataEditor'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import type { KeyboardEvent } from 'react'
 import { normalizeSerifForDisplay } from '../../voiceData'
 import type { ClipReview, VoiceClip, VoiceData } from '../../voiceData'
@@ -7,6 +8,7 @@ import { normalizeAutoEdit, reviewClip, toFullwidthPunctuation } from '../../../
 import type { AcknowledgeableIssueKind } from '../../../scripts/dev-server/lib/clip-review.js'
 import { ClipReviewPanel } from './ClipReviewPanel'
 import { SerifSpacingPreview } from './SerifSpacingPreview'
+import { SerifTimingEditor } from './SerifTimingEditor'
 import { TrimEditor } from './TrimEditor'
 
 // dev 限定のクリップ編集モーダル。本番ビルドには含めない（App 側で import.meta.env.DEV でガード）。
@@ -24,6 +26,17 @@ type ClipEditModalProps = {
 }
 
 type SaveStatus = 'idle' | 'saving' | 'error'
+
+// これより広い画面では、モーダルをほぼ全画面に広げて 2 列で全部を並べる。狭いとタブで切り替える。
+const WIDE_QUERY = '(min-width: 1400px)'
+
+type EditTab = 'trim' | 'serif' | 'info'
+
+const EDIT_TABS: { id: EditTab; label: string }[] = [
+  { id: 'trim', label: '✂ トリム' },
+  { id: 'serif', label: '💬 セリフ・タイミング' },
+  { id: 'info', label: '🏷 読み・メモ・カテゴリ' },
+]
 
 // 元動画を今のトリム位置（秒は切り捨て）から開く URL。clipUrl は取り込み時の窓の先頭なので、トリム後はずれる。
 function sourceVideoUrl(clip: VoiceClip): string {
@@ -47,6 +60,13 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
   // 表示用に改行・強調記法を落とした serif ではなく JSON の値から始める。そのまま保存しても、
   // まとめ動画のテロップ用の改行と強調記法が消えないように。
   const [serif, setSerif] = useState(clip.rawSerif)
+  const [timingDraft, setTimingDraft] = useState<VoiceData['serifTiming'] | null | undefined>(undefined)
+  const [timingClip, setTimingClip] = useState(clip)
+  // トリム後はサーバがずらした時刻を正本にする。本文の入力は保持する。
+  if (timingClip !== clip) {
+    setTimingClip(clip)
+    setTimingDraft(undefined)
+  }
   const [ruby, setRuby] = useState(clip.ruby)
   const [memo, setMemo] = useState(clip.memo)
   const [categories, setCategories] = useState<string[]>(clip.categories)
@@ -55,6 +75,12 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
   // AI 修正の承認も保存までは保持するだけ。review ではなく autoEdit の削除として送る。
   const [autoEditApproved, setAutoEditApproved] = useState(false)
   const [newCategory, setNewCategory] = useState('')
+  // 既存カテゴリの候補は、文字を入れたとき（絞り込み）か「既存から選ぶ」を押したときだけ出す。
+  const [showAllSuggestions, setShowAllSuggestions] = useState(false)
+  const wide = useMediaQuery(WIDE_QUERY)
+  // 未カットならトリムから、それ以外はセリフから始める（狭い画面のタブ）。
+  const [tab, setTab] = useState<EditTab>(() =>
+    reviewClip(clip, { hasVideo }).issues.some((issue) => issue.kind === 'trim') ? 'trim' : 'serif')
   const [status, setStatus] = useState<SaveStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [generation, setGeneration] = useState<'transcribe' | 'ruby' | null>(null)
@@ -203,26 +229,11 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
     setErrorMessage('')
 
     try {
-      const response = await fetch('/__data/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fileBaseName: clip.fileBaseName,
-          serif,
-          ruby,
-          memo,
-          categories,
-          review,
-          ...(autoEditApproved ? { autoEdit: null } : {}),
-        }),
+      const updated = await saveClipData(clip.fileBaseName, {
+        serif, ruby, memo, categories, review,
+        ...(autoEditApproved ? { autoEdit: null } : {}),
+        ...(timingDraft !== undefined ? { serifTiming: timingDraft } : {}),
       })
-
-      if (!response.ok) {
-        const detail = (await response.json().catch(() => null)) as { error?: string } | null
-        throw new Error(detail?.error ?? `保存に失敗しました (${response.status})`)
-      }
-
-      const updated = (await response.json()) as VoiceData
       onSaved(clip.fileBaseName, updated)
       // 保存できたら閉じる。失敗したときは入力を残したまま開いておく。
       handleClose()
@@ -232,8 +243,7 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
     }
   }
 
-  // 波形の下までスクロールしなくても操作できるよう、削除・閉じる・保存は上部と下部の両方に置く。
-  // 削除の 2 回押しは状態を共有するので、上で 1 回押せば下も「もう一度押すと削除」になる。
+  // 削除・閉じる・保存は上部の見出しにだけ置き、見出しはスクロールしても見えるようにする。
   const deleteButton = onDelete ? (
     <button
       type="button"
@@ -246,197 +256,257 @@ export function ClipEditModal({ clip, categorySuggestions, hasVideo, onDelete, o
     </button>
   ) : null
 
-  const closeButton = (
-    <button type="button" className="clip-edit-cancel" onClick={handleClose}>
-      閉じる
-    </button>
-  )
+  // 広い画面では全部を 2 列に並べ、狭い画面ではタブで 1 つずつ出す。タブで隠した欄も
+  // マウントしたままにして、波形・未保存の入力・再生位置を失わないようにする。
+  const issueKinds = new Set(reviewResult.issues.map((issue) => issue.kind))
+  const tabHasIssue: Record<EditTab, boolean> = {
+    trim: issueKinds.has('trim') || issueKinds.has('video'),
+    serif: issueKinds.has('serif'),
+    info: issueKinds.has('ruby'),
+  }
+  const shown = (id: EditTab) => wide || tab === id
+  const paneClass = (id: EditTab, base: string) => (shown(id) ? base : `${base} is-tab-hidden`)
 
-  const saveButton = (
-    <button
-      type="button"
-      className="clip-edit-save"
-      onClick={() => void handleSave()}
-      disabled={busy}
-    >
-      {status === 'saving' ? '保存中…' : '保存'}
-    </button>
-  )
+  const query = newCategory.trim()
+  const shownSuggestions = query
+    ? remainingSuggestions.filter((option) => option.includes(query))
+    : showAllSuggestions ? remainingSuggestions : []
 
   return (
     // 外側を押しても閉じない。入力中の誤クリックや、波形のハンドルを外までドラッグして離したときの
     // click（押した要素と離した要素の共通の親 = 背景に飛ぶ）で編集が消えないようにする。
     <div className="clip-edit-backdrop" role="presentation">
       <section
-        className="clip-edit-modal"
+        className={`clip-edit-modal ${wide ? 'is-wide' : 'is-tabs'}`}
         role="dialog"
         aria-modal="true"
         aria-label="クリップ編集"
       >
         <header className="clip-edit-header">
-          <div className="clip-edit-header-text">
-            <h2 className="clip-edit-title">クリップ編集 <span className="clip-edit-badge">DEV</span></h2>
-            <p className="clip-edit-filename">{clip.fileBaseName}.json</p>
-            <div className="clip-edit-links">
-              <a
-                className="clip-edit-link"
-                href={sourceVideoUrl(clip)}
-                target="_blank"
-                rel="noreferrer"
-                title={`${clip.videoFile.metadata.title}（今のトリム位置から再生）`}
+          <div className="clip-edit-header-row">
+            <div className="clip-edit-header-text">
+              <h2 className="clip-edit-title">クリップ編集 <span className="clip-edit-badge">DEV</span></h2>
+              <p className="clip-edit-filename">{clip.fileBaseName}.json</p>
+              <div className="clip-edit-links">
+                <a
+                  className="clip-edit-link"
+                  href={sourceVideoUrl(clip)}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={`${clip.videoFile.metadata.title}（今のトリム位置から再生）`}
+                >
+                  ▶️ 元動画を開く（{formatSourceTime(clip.trimming.startTime)} から）
+                </a>
+                <a
+                  className="clip-edit-link"
+                  href={`${import.meta.env.BASE_URL}crop.html?clip=${encodeURIComponent(clip.fileBaseName)}`}
+                  target="_blank"
+                  rel="noopener"
+                  title="このクリップのキーフレーム切り出し（effects.camera）を別タブで編集する"
+                >
+                  🖼️ 切り出しツールで開く
+                </a>
+              </div>
+            </div>
+            <div className="clip-edit-header-actions">
+              {deleteButton}
+              <button type="button" className="clip-edit-cancel" onClick={handleClose}>
+                閉じる
+              </button>
+              <button
+                type="button"
+                className="clip-edit-save"
+                onClick={() => void handleSave()}
+                disabled={busy}
               >
-                ▶️ 元動画を開く（{formatSourceTime(clip.trimming.startTime)} から）
-              </a>
-              <a
-                className="clip-edit-link"
-                href={`${import.meta.env.BASE_URL}crop.html?clip=${encodeURIComponent(clip.fileBaseName)}`}
-                target="_blank"
-                rel="noopener"
-                title="このクリップのキーフレーム切り出し（effects.camera）を別タブで編集する"
-              >
-                🖼️ 切り出しツールで開く
-              </a>
+                {status === 'saving' ? '保存中…' : '保存'}
+              </button>
             </div>
           </div>
-          <div className="clip-edit-header-actions">
-            {status === 'error' ? <span className="clip-edit-header-status is-error">⚠ 保存に失敗しました</span> : null}
-            {deleteError ? <span className="clip-edit-header-status is-error">⚠ 削除に失敗しました</span> : null}
-            {deleteButton}
-            {closeButton}
-            {saveButton}
-          </div>
-        </header>
-
-        <ClipReviewPanel
-          result={reviewResult}
-          review={review}
-          savedReview={clip.review}
-          autoEdit={normalizeAutoEdit(clip.autoEdit)}
-          current={{ serif, ruby, categories, trimming: clip.trimming }}
-          autoEditApproved={autoEditApproved}
-          onAutoEditApprovalChange={setAutoEditApproved}
-          disabled={busy}
-          onAcknowledge={acknowledge}
-          onRevoke={revoke}
-        />
-
-        <TrimEditor clip={clip} hasVideo={hasVideo} onSaved={onSaved} />
-
-        <div className="clip-edit-field">
-          <div className="clip-edit-label-row">
-            <label className="clip-edit-label" htmlFor="clip-edit-serif">serif（セリフ）</label>
-            <button
-              type="button"
-              className="clip-edit-generate"
-              disabled={busy || hasVideo === false}
-              title={hasVideo === false ? '動画が未ダウンロードのため文字起こしできません' : undefined}
-              onClick={() => void handleGenerate('transcribe')}
-            >
-              {generation === 'transcribe' ? '文字起こし中…' : '🎤 文字起こし'}
-            </button>
-          </div>
-          <textarea
-            id="clip-edit-serif"
-            className="clip-edit-textarea"
-            disabled={generating}
-            rows={3}
-            value={serif}
-            onChange={(event) => setSerif(event.target.value)}
-          />
-          <SerifSpacingPreview
-            serif={serif}
-            disabled={busy}
-            onFullwidthPunctuation={() => setSerif((current) => toFullwidthPunctuation(current))}
-          />
-        </div>
-
-        <div className="clip-edit-field">
-          <div className="clip-edit-label-row">
-            <label className="clip-edit-label" htmlFor="clip-edit-ruby">ruby（読み・並び替えキー）</label>
-            <button type="button" className="clip-edit-generate" disabled={busy} onClick={() => void handleGenerate('ruby')}>
-              {generation === 'ruby' ? '読みを生成中…' : 'serif から読みを作る'}
-            </button>
-          </div>
-          <input
-            className="clip-edit-input"
-            type="text"
-            id="clip-edit-ruby"
-            disabled={generating}
-            value={ruby}
-            onChange={(event) => setRuby(event.target.value)}
-          />
-        </div>
-
-        {generationMessage ? <p className={`clip-edit-status ${generationError ? 'is-error' : 'is-saved'}`} role={generationError ? 'alert' : 'status'}>{generationMessage}</p> : null}
-
-        <label className="clip-edit-field">
-          <span className="clip-edit-label">memo（メモ）</span>
-          <input
-            className="clip-edit-input"
-            type="text"
-            value={memo}
-            onChange={(event) => setMemo(event.target.value)}
-          />
-        </label>
-
-        <div className="clip-edit-field">
-          <span className="clip-edit-label">categories（カテゴリ）</span>
-          <div className="clip-edit-chips">
-            {categories.length > 0 ? (
-              categories.map((category) => (
-                <span className="clip-edit-chip" key={category}>
-                  {category}
-                  <button
-                    type="button"
-                    className="clip-edit-chip-remove"
-                    aria-label={`${category} を削除`}
-                    onClick={() => removeCategory(category)}
-                  >
-                    ×
-                  </button>
-                </span>
-              ))
-            ) : (
-              <span className="clip-edit-chips-empty">カテゴリなし</span>
-            )}
-          </div>
-          <div className="clip-edit-category-add">
-            <input
-              className="clip-edit-input"
-              type="text"
-              value={newCategory}
-              placeholder="カテゴリを追加して Enter"
-              onChange={(event) => setNewCategory(event.target.value)}
-              onKeyDown={handleNewCategoryKeyDown}
-            />
-            <button type="button" className="clip-edit-add-button" onClick={() => addCategory(newCategory)}>
-              追加
-            </button>
-          </div>
-          {remainingSuggestions.length > 0 ? (
-            <div className="clip-edit-suggestions">
-              <span className="clip-edit-suggestions-label">既存:</span>
-              {remainingSuggestions.map((option) => (
+          {wide ? null : (
+            <div className="clip-edit-tabs" role="tablist" aria-label="編集する項目">
+              {EDIT_TABS.map(({ id, label }) => (
                 <button
+                  key={id}
                   type="button"
-                  className="clip-edit-suggestion"
-                  key={option}
-                  onClick={() => addCategory(option)}
+                  role="tab"
+                  id={`clip-edit-tab-${id}`}
+                  className={tab === id ? 'clip-edit-tab is-active' : 'clip-edit-tab'}
+                  aria-selected={tab === id}
+                  onClick={() => setTab(id)}
                 >
-                  ＋{option}
+                  {label}
+                  {tabHasIssue[id] ? <span className="clip-edit-tab-issue" aria-label="要対応あり">●</span> : null}
                 </button>
               ))}
             </div>
-          ) : null}
-        </div>
+          )}
+          {status === 'error' ? <p className="clip-edit-status is-error" role="alert">⚠ {errorMessage}</p> : null}
+          {deleteError ? <p className="clip-edit-status is-error" role="alert">⚠ 削除に失敗しました: {deleteError}</p> : null}
+        </header>
 
-        {status === 'error' ? <p className="clip-edit-status is-error">⚠ {errorMessage}</p> : null}
-        {deleteError ? <p className="clip-edit-status is-error">⚠ 削除に失敗しました: {deleteError}</p> : null}
+        <div className="clip-edit-body">
+          <div className="clip-edit-column is-media">
+            <div className={paneClass('serif', 'clip-edit-pane is-timing')}>
+              <SerifTimingEditor
+                key={`${clip.fileBaseName}:${clip.videoPath}:${JSON.stringify(clip.serifTiming)}`}
+                clip={clip}
+                serif={serif}
+                timing={timingDraft === undefined ? clip.serifTiming : timingDraft ?? undefined}
+                dirty={timingDraft !== undefined}
+                hasVideo={hasVideo}
+                disabled={busy}
+                onChange={setTimingDraft}
+              />
+            </div>
+          </div>
 
-        <div className="clip-edit-actions">
-          {deleteButton}
-          {closeButton}
-          {saveButton}
+          <div className="clip-edit-column is-text">
+            {/* 要対応はトリム・セリフ・読みについてなので、2 列では右列の先頭に置く（タブでは常に一番上）。 */}
+            <div className="clip-edit-review-slot">
+              <ClipReviewPanel
+                result={reviewResult}
+                review={review}
+                savedReview={clip.review}
+                autoEdit={normalizeAutoEdit(clip.autoEdit)}
+                current={{ serif, ruby, categories, trimming: clip.trimming }}
+                autoEditApproved={autoEditApproved}
+                onAutoEditApprovalChange={setAutoEditApproved}
+                disabled={busy}
+                onAcknowledge={acknowledge}
+                onRevoke={revoke}
+              />
+              {generationMessage ? <p className={`clip-edit-status ${generationError ? 'is-error' : 'is-saved'}`} role={generationError ? 'alert' : 'status'}>{generationMessage}</p> : null}
+            </div>
+
+            <div className={paneClass('trim', 'clip-edit-pane is-trim')}>
+              <TrimEditor clip={clip} hasVideo={hasVideo} onSaved={onSaved} />
+            </div>
+
+            <div className={paneClass('serif', 'clip-edit-field is-serif')}>
+              <div className="clip-edit-label-row">
+                <label className="clip-edit-label" htmlFor="clip-edit-serif">serif（セリフ）</label>
+                <button
+                  type="button"
+                  className="clip-edit-generate"
+                  disabled={busy || hasVideo === false}
+                  title={hasVideo === false ? '動画が未ダウンロードのため文字起こしできません' : undefined}
+                  onClick={() => void handleGenerate('transcribe')}
+                >
+                  {generation === 'transcribe' ? '文字起こし中…' : '🎤 文字起こし'}
+                </button>
+              </div>
+              <div className="clip-edit-serif-body">
+                <textarea
+                  id="clip-edit-serif"
+                  className="clip-edit-textarea"
+                  disabled={generating}
+                  rows={3}
+                  value={serif}
+                  onChange={(event) => setSerif(event.target.value)}
+                />
+                <SerifSpacingPreview
+                  serif={serif}
+                  disabled={busy}
+                  onFullwidthPunctuation={() => setSerif((current) => toFullwidthPunctuation(current))}
+                />
+              </div>
+            </div>
+
+            {/* 2 列では ruby と memo を横に並べる。 */}
+            <div className={paneClass('info', 'clip-edit-pair')}>
+              <div className="clip-edit-field is-ruby">
+                <div className="clip-edit-label-row">
+                  <label className="clip-edit-label" htmlFor="clip-edit-ruby">ruby（読み・並び替えキー）</label>
+                  <button type="button" className="clip-edit-generate" disabled={busy} onClick={() => void handleGenerate('ruby')}>
+                    {generation === 'ruby' ? '読みを生成中…' : 'serif から読みを作る'}
+                  </button>
+                </div>
+                <input
+                  className="clip-edit-input"
+                  type="text"
+                  id="clip-edit-ruby"
+                  disabled={generating}
+                  value={ruby}
+                  onChange={(event) => setRuby(event.target.value)}
+                />
+              </div>
+
+              <label className="clip-edit-field is-memo">
+                <span className="clip-edit-label">memo（メモ）</span>
+                <input
+                  className="clip-edit-input"
+                  type="text"
+                  value={memo}
+                  onChange={(event) => setMemo(event.target.value)}
+                />
+              </label>
+            </div>
+
+            <div className={paneClass('info', 'clip-edit-field')}>
+              <span className="clip-edit-label">categories（カテゴリ）</span>
+              <div className="clip-edit-chips">
+                {categories.length > 0 ? (
+                  categories.map((category) => (
+                    <span className="clip-edit-chip" key={category}>
+                      {category}
+                      <button
+                        type="button"
+                        className="clip-edit-chip-remove"
+                        aria-label={`${category} を削除`}
+                        onClick={() => removeCategory(category)}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))
+                ) : (
+                  <span className="clip-edit-chips-empty">カテゴリなし</span>
+                )}
+              </div>
+              <div className="clip-edit-category-add">
+                <input
+                  className="clip-edit-input"
+                  type="text"
+                  value={newCategory}
+                  placeholder="カテゴリを追加して Enter（文字を入れると既存の候補を出す）"
+                  onChange={(event) => setNewCategory(event.target.value)}
+                  onKeyDown={handleNewCategoryKeyDown}
+                />
+                <button type="button" className="clip-edit-add-button" onClick={() => addCategory(newCategory)}>
+                  追加
+                </button>
+                {!query && remainingSuggestions.length > 0 ? (
+                  <button
+                    type="button"
+                    className="clip-edit-add-button is-toggle"
+                    aria-expanded={showAllSuggestions}
+                    onClick={() => setShowAllSuggestions((current) => !current)}
+                  >
+                    {showAllSuggestions ? '候補をたたむ' : `既存から選ぶ（${remainingSuggestions.length}）`}
+                  </button>
+                ) : null}
+              </div>
+              {shownSuggestions.length > 0 || query ? (
+                <div className="clip-edit-suggestions">
+                  <span className="clip-edit-suggestions-label">既存:</span>
+                  {shownSuggestions.map((option) => (
+                    <button
+                      type="button"
+                      className="clip-edit-suggestion"
+                      key={option}
+                      onClick={() => addCategory(option)}
+                    >
+                      ＋{option}
+                    </button>
+                  ))}
+                  {query && shownSuggestions.length === 0 ? (
+                    <span className="clip-edit-suggestions-label">一致する既存カテゴリはありません（Enter で新しく追加）</span>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          </div>
         </div>
       </section>
     </div>

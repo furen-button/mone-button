@@ -33,5 +33,27 @@
       "viewCount": 11193,
       "url": "https://www.youtube.com/watch?v=_phBA7c0m7Q"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8571,
+    "cues": [
+      {
+        "text": "「（人間は）作れるけど",
+        "start": 0,
+        "end": 0.828
+      },
+      {
+        "text": "倫理的にダメってなってる」",
+        "start": 0.828,
+        "end": 2.82
+      },
+      {
+        "text": "え？なんで？やってみたい",
+        "start": 3.56,
+        "end": 8.9
+      }
+    ]
   }
 }

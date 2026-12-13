@@ -33,5 +33,32 @@
       "viewCount": 11834,
       "url": "https://www.youtube.com/watch?v=vwurV8muODE"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9697,
+    "cues": [
+      {
+        "text": "もねゴンが",
+        "start": 0.1,
+        "end": 2.442222
+      },
+      {
+        "text": "闇落ちしたらどうしよう",
+        "start": 0.1,
+        "end": 2.442222
+      },
+      {
+        "text": "然るべき機関に",
+        "start": 2.442222,
+        "end": 4.16
+      },
+      {
+        "text": "電話しないと",
+        "start": 4.16,
+        "end": 5.0875
+      }
+    ]
   }
 }

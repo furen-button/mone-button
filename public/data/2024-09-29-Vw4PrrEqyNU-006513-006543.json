@@ -1,7 +1,7 @@
 {
   "videoId": "Vw4PrrEqyNU",
-  "serif": "あまりの賢さに 然るべき機関が迎えに来る予想",
-  "ruby": "あまりのかしこさにしかるべききかんがむかえにくるよそう",
+  "serif": "あまりの賢さに 然るべき機関が 迎えに来るなって予想を",
+  "ruby": "あまりのかしこさにしかるべききかんがむかえにくるなってよそうを",
   "categories": [
     "然るべき機関"
   ],
@@ -33,5 +33,25 @@
       "viewCount": 14089,
       "url": "https://www.youtube.com/watch?v=Vw4PrrEqyNU"
     }
+  },
+  "serifTiming": {
+    "source": "manual",
+    "cues": [
+      {
+        "text": "あまりの賢さに",
+        "start": 3.5,
+        "end": 5.66
+      },
+      {
+        "text": "然るべき機関が",
+        "start": 5.66,
+        "end": 7.15
+      },
+      {
+        "text": "迎えに来るなって予想を",
+        "start": 7.15,
+        "end": 11.91
+      }
+    ]
   }
 }

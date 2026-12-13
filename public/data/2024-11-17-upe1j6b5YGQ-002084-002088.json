@@ -33,5 +33,27 @@
       "viewCount": 15572,
       "url": "https://www.youtube.com/watch?v=upe1j6b5YGQ"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9,
+    "cues": [
+      {
+        "text": "やだ",
+        "start": 0,
+        "end": 2.042
+      },
+      {
+        "text": "やだやだ",
+        "start": 0,
+        "end": 2.042
+      },
+      {
+        "text": "やーだー",
+        "start": 2.042,
+        "end": 3
+      }
+    ]
   }
 }

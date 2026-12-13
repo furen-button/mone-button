@@ -33,5 +33,22 @@
       "viewCount": 8335,
       "url": "https://www.youtube.com/watch?v=ZIgDJAjDxQA"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "天才いるぞコメント欄に",
+        "start": 1.125263,
+        "end": 3.733684
+      },
+      {
+        "text": "これこそ然るべき機関だよ",
+        "start": 13.053333,
+        "end": 15.633333
+      }
+    ]
   }
 }

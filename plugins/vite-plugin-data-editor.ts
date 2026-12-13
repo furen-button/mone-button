@@ -18,6 +18,7 @@ import { autoEditValidationError, normalizeAutoEdit, normalizeReview } from '../
 import { loudnessGain, measureLoudness, volumeFilter } from '../scripts/dev-server/lib/loudness.js'
 import type { LoudnessGain, LoudnessMeasurement } from '../scripts/dev-server/lib/loudness.js'
 import { applyCameraPatch } from '../scripts/create-video/camera.js'
+import { normalizeManualSerifTiming } from '../scripts/create-video/serif-timing-edit.js'
 
 // dev サーバ専用: public/data/*.json の serif/ruby/memo/categories を書き戻すミドルウェアと、
 // クリップ（json + mp4）の削除・トリム・切り出し・範囲拡張（YouTube から取り直し）と、ローカル音声の文字起こし・読み生成、
@@ -47,6 +48,7 @@ type TrimPayload = {
 }
 
 type SavePayload = {
+  serifTiming?: unknown
   fileBaseName?: unknown
   serif?: unknown
   ruby?: unknown
@@ -282,6 +284,20 @@ async function handleSave(req: IncomingMessage, res: ServerResponse): Promise<vo
       const value = payload[field]
       if (typeof value === 'string') {
         current[field] = value
+      }
+    }
+
+    if (Object.hasOwn(payload, 'serifTiming')) {
+      if (payload.serifTiming === null) {
+        delete current.serifTiming
+      } else {
+        const duration = (current.trimming as { duration?: number } | undefined)?.duration
+        const timing = normalizeManualSerifTiming(payload.serifTiming, String(current.serif ?? ''), duration ?? NaN)
+        if (!timing) {
+          sendJson(res, 400, { error: 'セリフのタイミングが不正です。本文・時刻・クリップの長さを確認してください。' })
+          return
+        }
+        current.serifTiming = timing
       }
     }
 

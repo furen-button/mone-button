@@ -1,6 +1,6 @@
 {
   "videoId": "7KQgjgupmwc",
-  "serif": "こんなところで言っちゃダメだよ 新人類すぎるよ",
+  "serif": "こんなところで\n言っちゃダメだよ \n新人類すぎるよ",
   "ruby": "こんなところでいっちゃだめだよしんじんるいすぎるよ",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 12158,
       "url": "https://www.youtube.com/watch?v=7KQgjgupmwc"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "こんなところで\n言っちゃダメだよ",
+        "start": 2.716923,
+        "end": 4.463077
+      },
+      {
+        "text": "新人類すぎるよ",
+        "start": 4.463077,
+        "end": 6.166667
+      }
+    ]
   }
 }

@@ -33,5 +33,32 @@
       "viewCount": 26873,
       "url": "https://www.youtube.com/watch?v=EmThnI-1qgs"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "よくわからない扉に通されて",
+        "start": 0,
+        "end": 2.42
+      },
+      {
+        "text": "よくわからない検査されて",
+        "start": 2.72,
+        "end": 5.922857
+      },
+      {
+        "text": "あなたはなんとかという能力を",
+        "start": 7.98,
+        "end": 10.894286
+      },
+      {
+        "text": "持っていますって",
+        "start": 10.894286,
+        "end": 12.265714
+      }
+    ]
   }
 }

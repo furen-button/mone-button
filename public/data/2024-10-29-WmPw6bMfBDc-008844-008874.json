@@ -33,5 +33,32 @@
       "viewCount": 11915,
       "url": "https://www.youtube.com/watch?v=WmPw6bMfBDc"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "あの中に入ってる間",
+        "start": 0.16,
+        "end": 1.498333
+      },
+      {
+        "text": "宇宙人にさらわれて",
+        "start": 2.366667,
+        "end": 3.526667
+      },
+      {
+        "text": "脳みそに変なチップを",
+        "start": 3.526667,
+        "end": 4.985455
+      },
+      {
+        "text": "入れられてしまいました",
+        "start": 4.985455,
+        "end": 6.025455
+      }
+    ]
   }
 }

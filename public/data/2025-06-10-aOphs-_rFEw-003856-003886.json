@@ -33,5 +33,27 @@
       "viewCount": 17652,
       "url": "https://www.youtube.com/watch?v=aOphs-_rFEw"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "上位的存在に",
+        "start": 0.14,
+        "end": 1.835294
+      },
+      {
+        "text": "調教された生き物だったら",
+        "start": 3.5,
+        "end": 5.26
+      },
+      {
+        "text": "どうしよう",
+        "start": 3.5,
+        "end": 5.26
+      }
+    ]
   }
 }

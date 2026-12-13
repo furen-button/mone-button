@@ -33,5 +33,22 @@
       "viewCount": 15315,
       "url": "https://www.youtube.com/watch?v=u96Q3raITek"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "然るべき機関に",
+        "start": 2.299658,
+        "end": 4.024401
+      },
+      {
+        "text": "連れて行かれてしまいます",
+        "start": 5.557507,
+        "end": 7.857164
+      }
+    ]
   }
 }

@@ -33,5 +33,32 @@
       "viewCount": 31640,
       "url": "https://www.youtube.com/watch?v=jBT30HwdZWY"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "マリオなんちゃら委員会が",
+        "start": 0.665263,
+        "end": 2.56
+      },
+      {
+        "text": "うちにやってきて",
+        "start": 3.331429,
+        "end": 4.4
+      },
+      {
+        "text": "キノコの国に",
+        "start": 9.034211,
+        "end": 9.929474
+      },
+      {
+        "text": "連れてかれちゃうのかな",
+        "start": 9.929474,
+        "end": 11.933333
+      }
+    ]
   }
 }

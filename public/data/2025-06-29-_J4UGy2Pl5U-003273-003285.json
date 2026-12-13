@@ -33,5 +33,22 @@
       "viewCount": 31550,
       "url": "https://www.youtube.com/watch?v=_J4UGy2Pl5U"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8077,
+    "cues": [
+      {
+        "text": "梢桃音は",
+        "start": 0,
+        "end": 9.013333
+      },
+      {
+        "text": "我々の機関が開発したからだ",
+        "start": 9.013333,
+        "end": 11.366666
+      }
+    ]
   }
 }

@@ -1,0 +1,92 @@
+// 挑戦ごとの生存時間（キャプテンクルール戦など、同じ場面に何度も挑むボス戦向け）。
+//
+// 1 回の挑戦 = 前のやられの後に場面へ入り直してから、次のやられ（または倒した瞬間）まで。
+//   開始 … 前のやられの暗転が明けた後、次のやられの直前までで最後の暗転（ゲーム画面の平均輝度 ≤ blackLuma）が明けた所。
+//          クルール戦では やられ → マップ（「けっせん！キャプテンクルール」）→ 暗転 → アリーナ と進むので、
+//          マップで止まっていた時間・休憩は数えない。
+//   終わり … やられの暗転の頭（death.start）。倒した回はプロジェクトの survival.clearAt（コマで決めた最後の一撃の秒）。
+// 入力の yavg は scan.js の readMetadataSeries の形（t: 秒、v: 平均輝度、等間隔）。
+
+import { round } from './signals.js';
+
+export const SURVIVAL_DEFAULTS = {
+  blackLuma: 20,
+  // やられの暗転に入りかけたサンプルを「最後の暗転」と取り違えないよう、やられの頭の少し前までを探す。
+  guardSec: 0.3,
+  // 暗転の長さが分からないやられ（手で足したもの）の黒の長さ。
+  defaultBlackSec: 1.2,
+};
+
+/**
+ * やられの列（時刻順）と倒した秒から、挑戦ごとの生存時間を求める。
+ * deaths: [{ id, start, sec }]（sec = 暗転の長さ）。戻り値は
+ *   [{ n, deathId, start, end, sec, clear, fallback }]（fallback = 暗転が見つからず、前のやられの暗転明けを開始にした）
+ */
+export function measureSurvival(yavg, deaths, { clearAt = null, ...options } = {}) {
+  const o = { ...SURVIVAL_DEFAULTS, ...options };
+  const { t, v } = yavg;
+  if (t.length < 2) {
+    throw new Error('映像の信号が短すぎます');
+  }
+  const dt = t[1] - t[0];
+  const index = (sec) => Math.max(0, Math.min(t.length - 1, Math.round((sec - t[0]) / dt)));
+  const lastBlackEnd = (from, to) => {
+    for (let i = index(to); i >= index(from); i--) {
+      if (v[i] <= o.blackLuma) {
+        return t[i] + dt;
+      }
+    }
+    return null;
+  };
+
+  const ends = deaths.map((d) => ({ end: d.start, deathId: d.id, blackSec: d.sec ?? o.defaultBlackSec, clear: false }));
+  if (clearAt !== null) {
+    const last = deaths.at(-1);
+    if (last && clearAt <= last.start) {
+      throw new Error(`倒した秒（${clearAt}）が最後のやられ（${last.start}）より前です`);
+    }
+    ends.push({ end: clearAt, deathId: null, blackSec: 0, clear: true });
+  }
+  const attempts = [];
+  let prevEnd = 0;
+  for (const [i, e] of ends.entries()) {
+    const found = lastBlackEnd(prevEnd, e.end - o.guardSec);
+    const start = found ?? prevEnd;
+    attempts.push({
+      n: i + 1,
+      deathId: e.deathId,
+      start: round(start),
+      end: round(e.end),
+      sec: round(e.end - start),
+      clear: e.clear,
+      fallback: found === null,
+    });
+    prevEnd = e.end + e.blackSec;
+  }
+  return attempts;
+}
+
+/** グラフの縦軸の上限（全挑戦の最長を 60 秒単位に切り上げる）。 */
+export function survivalMaxSec(attempts) {
+  const longest = Math.max(0, ...attempts.map((a) => a.sec));
+  return Math.max(60, Math.ceil(longest / 60) * 60);
+}
+
+/**
+ * n 本目の挑戦について、クリップ JSON の survival を作る（createVideo の telops.survival / endcaps.survival が読む）。
+ *   { index, total, sec, clear, history: 1〜index 本目の生存秒, maxSec }
+ */
+export function survivalFor(attempts, n, maxSec = survivalMaxSec(attempts)) {
+  const a = attempts[n - 1];
+  if (!a) {
+    throw new Error(`${n} 本目の挑戦がありません（全 ${attempts.length} 本）`);
+  }
+  return {
+    index: n,
+    total: attempts.length,
+    sec: a.sec,
+    clear: a.clear,
+    history: attempts.slice(0, n).map((x) => x.sec),
+    maxSec,
+  };
+}

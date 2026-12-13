@@ -26,11 +26,13 @@ import {
   endcapVideoPath,
   planCardRender,
 } from './card.js';
+import { survivalData } from './survival.js';
 import { cacheThumbnail } from './assets.js';
 import { cameraRectAt } from './camera.js';
 import { zoomCropRect } from './effects.js';
 import { loadConfig, outputSize, parseArgs, projectRoot } from './config.js';
 import { collectClips } from './select.js';
+import { elementVisibleAt } from './serif-chunks.js';
 import { selectParts } from './split.js';
 import { planTransitions } from './transition.js';
 import { displayVideoSize, resolveFfmpeg } from './ffmpeg.js';
@@ -205,10 +207,10 @@ export async function renderStill(request) {
       reframe: plan.reframe,
       camera: plan.camera,
       serifRange: plan.serifRange,
-      elements: elementRects(plan.elements, size),
+      elements: elementRects(plan.elements.filter((element) => elementVisibleAt(element, at)), size),
       overlays: {
-        face: plan.avoid?.face,
-        crop: plan.zoom && !plan.zoom.skip ? zoomCropRect({ zoom: plan.zoom, size }) : undefined,
+        face: plan.elements.some((element) => element.name === 'serif' && elementVisibleAt(element, at)) ? plan.avoid?.face : undefined,
+        crop: plan.zoom && !plan.zoom.skip && at >= (plan.zoom.at ?? 0) ? zoomCropRect({ zoom: plan.zoom, size }) : undefined,
       },
       warnings,
       key: stillKey({ ass: plan.ass, args, source: { ...source, enhance: plan.enhance } }),
@@ -389,6 +391,9 @@ export function parseStillTarget(value) {
   }
   if (raw === 'opening') {
     return { kind: 'opening' };
+  }
+  if (raw === 'survival') {
+    return { kind: 'survival' };
   }
   if (raw === 'ending') {
     return { kind: 'ending' };
@@ -785,7 +790,7 @@ async function renderCardStill(request, target) {
       zoom: null,
       avoidFace: null,
       enhance: null,
-      elements: plan ? elementRects(plan.elements, size) : [],
+      elements: plan ? elementRects(plan.elements.filter((element) => elementVisibleAt(element, at)), size) : [],
       overlays: {},
       warnings: collectCardWarnings({ context, plan, at, requestedAt }),
       key: stillKey({ ass: plan?.ass || '', args, source }),
@@ -867,6 +872,9 @@ async function loadCardContext(request, target) {
     };
   }
 
+  if (target.kind === 'survival' && !survivalData(clips)) {
+    throw new Error('生存時間データが無いためグラフ画面はありません。');
+  }
   const spec = config.endcaps[target.kind] || {};
   if (!spec.enabled) {
     throw new Error(`endcaps.${target.kind}.enabled が false です。`);
@@ -1221,11 +1229,11 @@ function printWarnings(warnings) {
 function helpText() {
   return [
     '使い方:',
-    '  npm run still -- --still <base|#N|card:<base>|opening|ending> [--at 2.05|50%] [--out out.png]',
+    '  npm run still -- --still <base|#N|card:<base>|opening|ending|survival> [--at 2.05|50%] [--out out.png]',
     '',
     'オプション:',
     '  --still <target>      クリップ base / base.json / base.mp4 / #N /',
-    '                        card:<base> / card:#N（区切りカード）/ opening / ending',
+    '                        card:<base> / card:#N（区切りカード）/ opening / ending / survival',
     '  --at <time>           秒または N%。省略時はクリップ中央付近',
     '  --out <path>          PNG の出力先',
     '  --json                結果を 1 行 JSON で出力',

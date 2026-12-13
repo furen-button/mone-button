@@ -33,5 +33,27 @@
       "viewCount": 31640,
       "url": "https://www.youtube.com/watch?v=jBT30HwdZWY"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.8261,
+    "cues": [
+      {
+        "text": "天才かも",
+        "start": 3.53,
+        "end": 5.873913
+      },
+      {
+        "text": "然るべき機関が",
+        "start": 5.873913,
+        "end": 9.129565
+      },
+      {
+        "text": "来るかもしれない",
+        "start": 9.129565,
+        "end": 11.333333
+      }
+    ]
   }
 }

@@ -71,7 +71,9 @@ npm run import   # sync → extract → download を一括実行
 注意:
 - serif / ruby / categories の入力は **youtube-clip-tool 側で行う**（取込後に上書きされない）。既存クリップの内容を直したい場合は `public/data` を直接編集するか、当該ファイルを削除して再取込する。
 - dev サイトのクリップ編集モーダルの「🎤 文字起こし」は、ローカルの `whisper-cli` と Whisper モデルで現在の mp4 全体を文字起こしする。`WHISPER_CLI` / `WHISPER_MODEL_PATH` / `WHISPER_LANGUAGE` は `.env`・`.env.local` またはプロセス環境変数で設定できる（プロセス環境変数を優先）。`WHISPER_MODEL_PATH`（モデルの絶対パス）は必須で既定値は無く、マシン固有の値なので git 管理外の `.env.local` に書く。ruby は kuromoji で生成し（半角カナは NFKC で全角に揃えてからひらがなにする）、手修正後は「serif から読みを作る」で再生成できる。結果は入力欄に入り、**「保存」を押すまで JSON に書き込まない**。設定エディタ `editor.html` は対象外。
-- dev サイトのクリップ編集モーダルの serif 区切りプレビューは、半角の `!` `?` を赤く囲って示し、「！？ 全角にする」で serif の半角 `!` `?` を全角 `！` `？` に置き換える（保存まで JSON には書かない）。モーダルは外側を押しても閉じず、「保存」は成功すると閉じる（失敗したら開いたまま）。「🗑 削除」（上部の保存の隣とフッター左。「閉じる」も上下にある）は 2 回押し（1 回目で「もう一度押すと削除」に変わり 4 秒で戻る。上下で状態を共有する）で、情報モーダルの削除と同じく json と mp4 を `trash/` へ退避してモーダルを閉じる。高画質キャッシュは退避しない。
+- dev サイトのクリップ編集モーダルの「⏱ セリフのタイミング」で `serifTiming` を手で直せる（`src/components/dev/SerifTimingEditor.tsx`。計算はブラウザと Node で共有する `scripts/create-video/serif-timing-edit.js`）。動画にかたまりの文字を重ねて再生し、波形の上の表示の帯の端をドラッグ、表示ごとの開始・終わりを秒で入力（Enter か欄を離れたときに確定、Esc で戻す）、「↑ 前と一緒に出す」「分ける（n｜n+1）」で一緒に出すかを切り替える。発話区間（推定と同じ `speechRegions`）を押してかたまりとの対応を選び、「対応から作り直す」で推定と同じ表示規則で作り直す（対応を変えていない所は今の時刻を保つ）。「保存」で `source: manual` になり、`npm run serifTiming` で上書きされない。serif だけを変えて保存すると古いタイミングが残り、createVideo は全文表示に戻る。保存の検査はサーバ側のプラグインなので、取り込んだ後は dev サーバを再起動する。詳細は docs/tasks/12-04-serif-timing.md の 2 段階目。
+- dev サイトのクリップ編集モーダルは、画面幅 1400px 以上ではほぼ全画面に広げて 2 列（左に動画とセリフのタイミング、右に要対応・波形トリム・serif・ruby と memo・カテゴリ。列ごとにスクロール）で全部を並べ、それより狭いと「✂ トリム」「💬 セリフ・タイミング」「🏷 読み・メモ・カテゴリ」のタブで切り替える（要対応のあるタブに ● を付ける。未カットならトリムのタブから開く）。タブで隠した欄もマウントしたままなので、波形・未保存の入力・再生位置は消えず、隠れたときに再生は止まる（幅が 0 になったのを ResizeObserver で見る）。既存カテゴリの候補は、入力欄に文字を入れたとき（部分一致で絞り込み）か「既存から選ぶ」を押したときだけ出す。
+- dev サイトのクリップ編集モーダルの serif 区切りプレビューは、半角の `!` `?` を赤く囲って示し、「！？ 全角にする」で serif の半角 `!` `?` を全角 `！` `？` に置き換える（保存まで JSON には書かない）。モーダルは外側を押しても閉じず、「保存」は成功すると閉じる（失敗したら開いたまま）。「🗑 削除」（上部の見出しの保存の隣。見出しはスクロールしても上端に残る）は 2 回押し（1 回目で「もう一度押すと削除」に変わり 4 秒で戻る）で、情報モーダルの削除と同じく json と mp4 を `trash/` へ退避してモーダルを閉じる。高画質キャッシュは退避しない。
 - dev サイトのクリップ編集モーダルでは、波形を見ながら先頭・末尾を **短縮のみ** でトリムできる。ファイル名は変えず、旧 `public/videos` は `trash/videos`、高画質キャッシュは `trash/cache` へ退避して次回 createVideo で再 DL させる。
 - 波形トリムと「この範囲を別クリップに切り出す」は、切る区間の音量を ebur128 で測って `volume` で -23 LUFS に揃える（取り込みの ffmpeg-normalize と同じ基準。上げるときは true peak -2 dBTP で止め、無音などで測れなければ触らない。`scripts/dev-server/lib/loudness.js`）。元の mp4 は取り込み時の範囲全体で揃えてあるので、そのまま切ると短い叫びほど大きく外れる（揃える前に作った 718 件のうち 131 件が ±2 LU 外、最大 +10 / -18 LU）。区間は `atrim` で -af の先頭で切って測る（出力側の `-ss/-to` は -af の後ろで効くので区間が測れない）。
 - `npm run fixClipLoudness [-- --dry-run] [--only <base,...>] [--tolerance <LU>]` … `public/videos` の mp4 を測り、-23 LUFS から許容（既定 ±2 LU、QC と同じ）を超えて外れたものを、映像 copy のまま音声だけ作り直して揃える。元の mp4 は `trash/loudness/` に複製する（聞き比べ・差し戻し用）。高画質キャッシュは触らない。全 1012 件の計測は約 16 秒。詳細は docs/tasks/11-03-clip-loudness.md。
@@ -80,6 +82,7 @@ npm run import   # sync → extract → download を一括実行
 - トリムすると `public/data` 全体を見ている ASS golden が変わる。意図したトリム後は `npm run golden:ass` で `scripts/create-video/__fixtures__/ass-golden.json` を更新する。
 - dev サイトでは各カードに要対応バッジ（📥 未DL / ✂️ 未カット / 🔤 ルビ / ␣ 区切り）を出し、並び替えの下の DEV ツールバーで件数の確認と種類ごとの絞り込み（絞り込み中はカテゴリの選択を無視）ができる。判定は `scripts/dev-server/lib/clip-review.js` に 1 か所で持つ。未DL は `public/videos` に mp4 が無い（`GET /__data/status` の一覧。タブに戻ると取り直す）、未カットは `trimming.original` が無く長さが 30 秒（youtube-clip-tool の ±15 秒窓）のまま、ルビは toRuby の字種（ひらがな・長音・数字・英字）以外を含むか空、区切りは半角スペース無しで 15 字超。編集モーダルの要対応パネルの「このままで良い」で JSON に `review`（`trim: true` / `ruby` / `serif` は確認したときの値）を記録でき、値が変わる・波形で切ると確認は自動で外れる。🤖 AI 修正は `autoEdit` がある未レビューのクリップで、DEV ツールバーで件数の確認・絞り込みができる。編集モーダルで変更前後・AI のメモ・文字起こしを確認し、「確認した」→「保存」で `autoEdit` を削除して承認する（保存までは取り消し可能）。未カットのクリップを AI が文字起こしと波形で切って serif を直し、`autoEdit` を付ける手順は `.claude/skills/clip-auto-trim`（道具は同所の `scripts/auto.mjs`。書き換えはすべて dev サーバの API 経由）。詳細は docs/tasks/10-30-clip-review-status.md と docs/tasks/11-28-auto-edit-review.md。
 - データは build 時に glob 取込されるため、取り込み後の表示反映には `npm run dev` または `npm run build` が必要。
+- サイトの build では、クリップ JSON の `memo` と `autoEdit`（作業メモ・AI のメモ・文字起こし）を公開物から落とす（`plugins/vite-plugin-public-data.ts`。バンドルに入る JSON と、public/ から写る `dist/data` の両方）。dev サーバと `public/data` の元ファイルはそのまま。落とす項目は `scripts/public-data.js` の `PRIVATE_CLIP_FIELDS` で決める。サイトで使う項目をここに入れると本番だけ消えるので注意。
 
 詳細は docs/tasks/06-19-clip-import.md を参照。
 
@@ -103,14 +106,19 @@ npm run createVideo -- --videoId gr9WJDYS_u0
 
 - 実装は `scripts/create-video/`（index/config/select/ass/clip/card/ffmpeg/assets）。
 - `--mode videoId` / `--mode category` / `--mode files` に対応。既定は `videoId`。
+- 進行表示（`telops.progress`）の番号は並びの何本目か。クリップ JSON の `progress` で上書きでき、`false` はそのクリップに出さない、`{ "index": 12, "total": 433 }` はその番号（`total` を省けば並びの本数）。`clip.js` の `clipProgress`。
+- 生存時間は `telops.survival.enabled`（既定 false）で、クリップ JSON の `survival` から文字と累積棒グラフを描く。`graph` は左上基準の出力比率、横軸は `total`、縦軸は `maxSec` で固定する。`endcaps.survival.enabled`（既定 false）は最後のクリップの後・ED の前に全挑戦グラフを挿入する（`duration: 6`、`movingAverage: 10`、背景は lastClip / cards）。データ無しなら省略する。
+- クリップは既定で `public/data` から読む。プリセットの `select.dataDir`（リポジトリ内の相対パス）で別のフォルダを読める。サイトのボタンにしないクリップ（`npm run yarare` の書き出し）に使う。設定エディタの still のキャッシュキーは public/data を見るので、このフォルダの JSON を直したときはプレビューが古いことがある。
 - 既定出力は `output/<YYYY-MM-DD>-<videoId>-combined.mp4`。`--out` または config の `output.name` で上書き可。
 - 併せて YouTube 公開用のメタデータを 3 系統書き出す（実装は `summary.js`、設定は `summary.*`）。時刻は各クリップのブロック先頭（区切りカードがあればその開始）を実尺の積み上げから算出する。
-  - `output/<name>.youtube.txt` … 概要欄本文。チャプター + 動画ごとの出典（タイムスタンプ付き URL）+ 導入文 + 非公式表記。`summary.siteUrl` などが未設定の節は見出しごと省く
+  - `output/<name>.youtube.txt` … 概要欄本文。導入文 + 非公式表記 → もねボタンのサイト → 公式チャンネル → チャプター → 出典 → 末尾（ハッシュタグ）の順。サイト（`summary.siteUrl`）・公式チャンネル（`summary.officialChannelUrl`）・末尾（`summary.footer` = `#梢桃音 #にじさんじ #にじさんじ切り抜き`）は全プリセットの既定に入っていて、null・空にした節は見出しごと省く
   - `output/<name>.comment.txt` … 固定コメント用のクリップ単位一覧。1 クリップ = `[動画内での時間] [serif]` / `[元動画タイトル]` / `[clipUrl]` の 2〜3 行で、タイトルは直前と同じなら省略する。`summary.maxChars`（既定 5000）を超えると `.comment-1.txt` … へ分割し、各塊の先頭では必ずタイトルを出す
   - `output/<name>.meta.json` … タイトル案 / タグ / チャプター配列 / 出典。将来の Data API 自動化用
 - チャプターは既定（`summary.chapters.by: clip`）でセリフ（クリップ）ごとに切る。YouTube の要件（先頭 0:00 必須 / 3 つ以上 / 各 10 秒以上）に合わせ、先頭は 0:00 から測り、`summary.chapters.minSec`（10 以上。YouTube の要件より短くはできない）に届くまで後続のクリップを前から順にまとめ、末尾だけ短く残ったら直前へ寄せる。見出しはまとめたセリフを「 / 」でつなぐ（セリフが無ければ配信タイトル）。出典はチャプターとは別に、元動画（videoId）ごとに 1 つにまとめて初登場の順に並べる。離れた位置で再登場したクリップも同じまとまりに入れ、見出し（時刻なし。行頭の時刻は YouTube がチャプターと読み取るため）はその動画のセリフを「 / 」でつなぎ、URL は初登場のクリップのタイムスタンプ付き URL を 1 本だけ出す。チャプターが 3 個未満で省かれても出典は残す。`summary.chapters.labels` はチャプター先頭のクリップ名（base）でチャプターの見出しだけを上書きする（出典の見出しには効かない）。meta.json のチャプターには `bases` と `urls` が入り、QC の `probe_chapter_time` は先頭クリップのブロック先頭と突き合わせる。
+- `summary.chapters.by: progress` は進行番号を `progressStep`（既定 50）ごとに区切り、`progressLabel`（既定 `{from}〜{to}`）に各区間の番号の最小・最大を入れる（番号なしは直前へ、短い区間は既存と同じ規則でまとめる）。`summary.commentClips: serif` は固定コメントをセリフのあるクリップだけに絞る（既定 `all` は全件）。
 - `summary.chapters.by: stream` は従来の配信単位。直前のクリップと videoId が変わった位置で切り、`minSec` 未満の区間は隣へ吸収し、3 個未満になったら警告して概要欄から省く。ラベルは配信タイトルの `【】` `『』` を整形して使い、`summary.chapters.labels` で `videoId` または `videoId#2`（同じ配信の 2 回目の登場）を指定して上書きできる。出典は配信一覧。
-- `by: clip` のチャプターはクリップ数に、出典は元動画の本数に比例して長くなる（やられ 25 クリップ・7 本で概要欄 約 1400 文字、侍 73 クリップ・55 本で約 4300 文字。名場面集 #1 の 99 クリップ・14 本は出典だけで約 2900 文字）。概要欄が `summary.maxChars`（既定 5000 = YouTube の上限）を超えると警告だけ出る。
+- `by: clip` のチャプターはクリップ数に、出典は元動画の本数に比例して長くなる（やられ 25 クリップ・7 本で概要欄 約 1400 文字、侍 73 クリップ・55 本で約 4300 文字。名場面集 #1 の 99 クリップ・14 本は出典だけで約 2900 文字）。そのため概要欄は次の順に作ってみて、`summary.maxBytes` と `summary.maxChars`（どちらも既定 5000。YouTube の上限は 5,000 バイト）に収まる最初のものを使う: ① 設定どおりのチャプター + 見出し付きの出典 → ② 同じチャプター + 出典は固定コメントへの案内文（`summary.sourcesCommentNote`）だけ → ③ 配信日の 3 か月ごとのチャプター + 見出し付きの出典 → ④ 3 か月ごと + 固定コメントへの案内。出典を先に外すのはチャプターを細かいまま残すため（ユーザー判断）。どれも入らなければ ④ を書いて警告し、①以外を選んだときも理由を警告に 1 行出す。採った形は meta.json の `description`（chapters / sources / bytes / chars）に残る。`summary.chapters.fallback: none` で ③④ を、`summary.sourcesOverflow: keep` で ②④ を試さない。3 か月ごと（`by: quarter` で最初から指定もできる）は、配信日（`uploadDate`、無ければファイル名の日付）が同じ四半期で並びが続くクリップをまとめ、10 秒未満は後ろへ・短い末尾は直前へ寄せる。見出しは `2024年7〜9月` / `2025年10月〜2026年3月`。2026-12-05 時点の選択: やられ ①、侍・異議あり・へんたい・あいさつ ②、ガハハ・然るべき機関・名場面集 #1 ④、Shorts は ①。
+- `npm run createVideo -- --config <preset> --summary-only` は、動画を作らずに既存の `render.json` の時刻と総尺から youtube.txt・comment*.txt・meta.json だけを書き直す（ffmpeg 不要。分割は各パートの render.json、`--part N` も効く）。選んだクリップの名前・順序が render.json と違えば何も書かずに止まる。
 - クリップ、カード、OP/ED はすべて h264/yuv420p/30fps + aac/44100/stereo に正規化してから concat する。署名が揃えば映像は `concat` デムクサで copy、音声は AAC プライミングの累積音ズレを避けるため各セグメントから直接 concat フィルタで再エンコードする（`concat-vcopy`）。署名不一致なら全再エンコードの concat filter に fallback。
 - 音声は常に `AUDIO_RESAMPLE`（`aresample=44100:async=1:min_hard_comp=0.001:first_pts=0`、`ffmpeg.js`）で通す。yt-dlp の区間切り出しで作った **96kHz 音声のソースには数十 ms の pts の穴**（タイムスタンプだけ飛んでサンプルが無い）が混ざり、`async` 無しだと穴が AAC パケット 1 個の長い duration として残る。プレイヤーは pts を尊重するので穴以降の音声が遅れ、連結でクリップごとに積み上がる（2026-09 の 109 クリップ動画で 599ms）。`min_hard_comp` を 1ms に下げるのは、`async=1` だけだと既定 0.1 秒未満の穴が埋まらず、穴を捨てて音声が早まるため。44.1kHz のソースには穴は無い。
 - `execClip` の音声に `apad` + `-shortest` を足してはいけない。`encodeArgs` の `-r`（CFR）と組み合わさると `-shortest` が効かず、無限長になった音声に映像フレームが追従してセグメントが際限なく伸びる（映像 11 秒に対し音声 79 秒、完成動画 147 秒→876 秒を実測）。
@@ -120,6 +128,7 @@ npm run createVideo -- --videoId gr9WJDYS_u0
 - `wrapText` は行頭禁則（句読点、終わり括弧、小書き仮名など）と行末禁則（始め括弧）を分割位置の後退で避ける。ぶら下げは使わない。`maxUnits < 4` では禁則と泣き別れ回避を無効化し、行数が増える場合も禁則より行数維持を優先する。折り返し後は各行の行頭・行末の空白を落とす（`\an5` の中央寄せでは行端の空白がその行だけ中心をずらすため）。`serif` の半角空白は折り返し位置の指定として扱い、空白で折った最終行が短いときの泣き別れ回避は、1 文字ずつではなく空白区切りの語ごと前の行から送る（語の途中では割らない。送ると前の行のほうが短くなる場合や、収まらない場合は送らない）。
 - `autoShrink` は実際に折り返した行数から `boxHeightFor(lines, fs, pad, border)` を測り、二分探索で高さ上限に収まる最大の整数フォントサイズを選ぶ。`minSize` が `size` より大きい場合でも拡大しない。ボックスが無いときは `pad`・`border` を 0 として行数×行送りだけで測る。`serif` に手動改行があるときは、先に「改行した所以外では折れない（各行が 1 行に収まる）」最大の大きさを探し、`minSize` でも行の中で折れるときだけ従来どおり大きさ優先で折る（大きさ優先だけだと、2 行で小さく出すより行の中の空白で折った 3 行のほうが大きく出せて選ばれる。へんたいまとめで確認）。タイトルなど他のテロップの手動改行は従来どおり。
 - `telops.*.outlines`（`[{ width, color }, ...]` 内側→外側）で二重縁取りにできる。外側ほど太い `\bord` の同じ本文を外側から同じ Layer に重ね（同 Layer は記述順に描かれる）、影は最外層だけに付ける。未指定なら従来どおり 1 行。
+- `telops.serif.timing`（既定 `{ enabled: false, minShowSec: 0.7 }`）で、クリップ JSON の `serifTiming` に保存した表示区間で半角空白区切りのセリフを言っている間だけ出す。`--serif-timing` / `--no-serif-timing` で上書き可。欠落・古いデータは全文表示に戻り QC が warn、`space-lines` は対象外。`npm run serifTiming -- --category <name> [--only <base,...>] [--dry-run] [--force]` で推定する（manual は上書きしない）。推定の本体は `serif-timing.js` の `estimateTimingFromWav`（yarare の timing と共有）。
 - `telops.serif.alignOverrides`（`{ "<base>": "center" }`）で、セリフが画面の要素（コラボ相手の立ち絵など）と被るクリップだけ align を変えられる。プリセットに書くので、同じクリップでも Shorts など見た目の違うプリセットには効かない（public/data と ASS golden も変わらない）。描画・矩形（manifest・QC）・still は同じ要素を共有する。
 - `serif` の強調記法: `{語}` は `telops.serif.emphasis.color`（既定 `FFD800`）、`{語|RRGGBB}` はその色で描く。閉じていない括弧・空の括弧は従来どおり文字（全角 ｛｝）。折り返し・autoShrink・QC の矩形は記号を除いた本文で測り、`wrapText` 自体は変えない（`wrap-golden.json` を守るため、記号除去 → 折り返し → 色の再適用の順）。強調は `serif` という名前のテロップ（クリップのセリフ・区切りカードの nextSerif）だけで解く。概要欄・固定コメント・ED の一覧・Web サイト（`src/voiceData.ts`）では記号だけを落とす。
 - `telops.title.format` に `{date}`（YYYY/MM/DD）と `{title}` を書くと日付と配信タイトルを 1 本の文言にする（`telops.date.enabled: false` と併用）。`singleLine: true` で `marginH` の内側に 1 行で収まるまで `size` から `minSize` へ縮め、それでも入らなければタイトル末尾を「…」で省く。`--title` / `overrides` はタイトル部分だけを置き換える。帯の最低高さは `box.minHeight`（既定 0.07）で下げられる。
@@ -193,7 +202,7 @@ PATH=/opt/homebrew/bin:$PATH npm run createVideo -- --config scripts/create-vide
 - 公開用の前景拡大は `--enhance-backend realesrgan` で選ぶ。下書き・プレビュー向けのプリセット既定は Anime4K のまま。ESR は遅く、M3 Pro の事前実験で約2.4〜4.2fps。PNG は最大48枚の可変チャンクで処理し、前景サイズの可逆 H.264 中間動画にして直ちに削除する。2 GiB の一時ディスク予算から PNG と蓄積動画を見積もり、収まらなければフォールバックする。最終合成後は ESR 一時ディレクトリを消す（KEEP_WORKDIR 時も同じ）。PNG（RGB）から中間動画へ戻すときは `out_color_matrix=bt709:out_range=tv` で変換し、ESR の PNG に無い primaries / transfer は `setparams` でフレームに付ける（省くと BT.601 で変換されて紫・ピンクが明るくなり、タグの無いクリップと Anime4K のクリップの継ぎ目で QC のスキャンがフィルタを作り直して ebur128 が途中から測り直す）。龍のクリップ（14 秒・2.81 倍）で Anime4K 12 秒に対して 129 秒、still は 4.7 秒（2026-11-22 実測）。
 - 縦長のプリセット（`config-shorts*.json` と `config-sake.json`）の補正は `Restore_CNN_Soft_M` + `Upscale_Denoise_CNN_x2_M`（Anime4K 公式の Mode B の復元 + 拡大時のノイズ除去）。横の既定の `Restore_CNN_M` は、2〜3 倍に拡大する縦の前景では YouTube 圧縮のブロックや線まわりのノイズまで強調して輪郭がギザギザになるため。O3kaWzTJW_s のショート（83 秒）で作成時間は 111 → 105 秒と変わらず、同じ crf でファイルが 7% 小さくなった（2026-11-22）。
 - クリップJSONの `effects.reframe: false` で個別OFF、`{"x":0.8,"y":0.7,"zoom":1.2}` で手動焦点と倍率の下限を指定（全体OFFでも有効）。zoomのみなら検出を継承。reframe中は `effects.zoom` と `effects.avoidFace` / `telops.serif.avoidFace` を警告してスキップする。個別OFFのクリップは従来のscale+padへ戻る。
-- `output.split` は既定null。`{"by":"stream","minSec":10}` で、選択・除外・並び替え・limit 後のクリップ列を**連続する**同じ videoId の塊へ分け、合計尺が minSec 未満なら次の塊を足し、短い末尾だけ直前へ寄せる。尺は各 `endTime - startTime` の和で、OP/カード/ED は含まない。離れた位置で再登場する配信は別の塊。全体が短ければ1本になる。`targetSec` を足すと、塊を割らずに各パートの尺が targetSec に近くなる切り方（(尺 - targetSec)² の和が最小）を選び、minSec 未満のパートは作らない（前から詰める方式は余りが末尾の 1 本に溜まり、ガハハの 11 以降を 50 秒で分けると最後が 113 秒になった）。`config-shorts-gahaha-50s.json` はアップロード済みの 01〜10 のクリップを `select.exclude` で除き、残りを targetSec 50 で 25 本（44〜55 秒、末尾だけ 60 秒の塊を含むので 78 秒）にする。
+- `output.split` は既定null。`{"by":"stream","minSec":10}` で、選択・除外・並び替え・limit 後のクリップ列を**連続する**同じ videoId の塊へ分け、合計尺が minSec 未満なら次の塊を足し、短い末尾だけ直前へ寄せる。尺は各 `endTime - startTime` の和で、OP/カード/ED は含まない。離れた位置で再登場する配信は別の塊。全体が短ければ1本になる。`targetSec` を足すと、塊を割らずに各パートの尺が targetSec に近くなる切り方（(尺 - targetSec)² の和が最小）を選び、minSec 未満のパートは作らない（前から詰める方式は余りが末尾の 1 本に溜まり、ガハハの 11 以降を 50 秒で分けると最後が 113 秒になった）。`config-shorts-gahaha-50s.json` はアップロード済みの 01〜10 のクリップを `select.exclude` で除き、残りを targetSec 50 で 25 本（44〜55 秒、末尾だけ 60 秒の塊を含むので 78 秒）にする。`by: "clip"` はクリップ 1 本ずつを塊にして配信の途中でも切る（1 配信の長尺から多数のクリップを取った `config-shorts-yarare-kong2.json` 用。by stream だと配信の数より多くは分かれない）。
 - `<name>-01.mp4`, `-02.mp4` …（1本だけでも `-01`）とし、render.json / youtube.txt / comment.txt / meta.json / QC も同じ連番名で各パートへ出す。自動名の基準日は選択全体の先頭で固定。`--out` のファイル名にも連番を挿入する。`--part N` は分割後の1始まり番号を選び、他パートを描画しない（split 無効・範囲外はエラー）。ffmpeg の解決は全パートを通じて1回。
 - `telops.title.layout` は既定 `default`（従来のformat/singleLine）、Shortsは `date-title`。末尾の【…】/『…』をchapterLabelForの最初の置換と同じ規則で取り、タイトル最大2行＋最下行に日付YYYY/MM/DDの1行にする（帯を最下部に置くので、日付が動画の最下部に来る。ユーザー指定）。【の直前・】の直後で改行し、それぞれを幅20（`charWidth`。全角1・半角0.5）ごとに折る。英数字の語の途中や行頭禁則の文字（】など）の前に当たったら行内の最後の空白で折り、空白が無ければ当たらない位置まで戻す（「【Detroit: Become Hum / an】」のような割れ方を避ける）。2行を超えたら2行目を幅19以内＋…にする。このモードはsize/minSize/autoShrink/format/singleLineを使わず、20全角文字が内幅へ収まる最大サイズを算出する（1080幅・左右3.5%=38pxずつで48px）。`box.anchor` は既定 `top`、Shortsは **bottom**。`box.offsetY:0` はユーザー指定のまま保ち、`minHeight:0.11 / pad:8` で帯の下端を出力下端に付ける（高さ211px、上端1709px）。offsetYは指定した端からの距離で、anchor未指定の上端配置は変えない。日付を帯の1行目に置くので独立したdateは非表示。元動画時刻・進行表示も非表示。
 - `telops.serif.layout` は既定 `wrap`（既存のwrapText/autoShrink）、Shortsは `space-lines`。半角スペースと手動改行のみで分け（連続区切りの空行は捨てる）、全角空白を区切りへ変換しない。同じ画面のセリフは全行を同じ大きさにする（ユーザー指定）。最も長い行が内幅に収まる大きさ（上限size）に揃え、合計行送りがmaxHeightを超えたら全行を同じだけ縮める。行の幅はlibassで描くHiraginoの実測（全角1字≈fs×0.66、`GLYPH_RATIO`）で見積もる（「1字=fs」の推定だと実際は約2/3の幅にしかならない）。minSize・自動折り返し・禁則での送り・karaokeは使わない。行ごとのDialogueでも強調記法・outlines・fadeを維持し、行サイズと位置は描画・矩形・QCで共有する。意図した行数や禁則はL0で警告せず、画面外・衝突は検査する。
@@ -229,6 +238,7 @@ npm run -s still -- --videoId gr9WJDYS_u0 --limit 3 --still 'card:#2'   # 区切
 npm run -s still -- --videoId gr9WJDYS_u0 --limit 3 --still opening     # OP（ED は ending）
 ```
 
+- `--still survival` は ED 前の生存時間グラフを本番と同じ `planCardRender` で描く（`endcaps.survival.enabled: true` が必要）。
 - 本番と同じ `planClipRender → buildAss → subtitles` を通し、1 フレームだけ PNG に焼く。reframe は既定で設定どおり適用し、顔検出・crop・Anime4K 拡大も共有する。`--part N --still '#1'` はそのパートの先頭。part 指定無しの `#N` は選択全体の順番で、番号表示・トランジションは所属パート内の条件に揃える。`--print-ass` は従来どおり検出・動画フィルタを実行しない。
 - Real-ESRGAN の still も本番と同じ fps 列の後で対象の1枚だけを選び、同じ ESR・lanczos・可逆中間動画を通す。backend は設定と still のキャッシュキーに含める。start_time が0.0167秒のソースでは fps の初期 PTS を保持し、外部前景を `settb/setpts` で同じ時刻に置く。時刻・色の検証値は `docs/tasks/11-22-enhance-realesrgan.md` を参照。
 - 区切りカード（`card:<base>` / `card:#N`）と OP / ED（`opening` / `ending`）も同じ考え方で、`planCardRender` と `buildCardVideoGraph` を本番（`card.js`）と共有する。背景・サムネイル・ASS の入力は本番と同一で、音声グラフだけ外す。`endcaps.*.video` に完成動画が指定されていればその動画から抜く。サムネイルはキャッシュ済みのものだけを使い、未取得なら `thumbnail_missing` を出して背景だけで描く。
@@ -258,6 +268,7 @@ npm run createVideo -- --videoId xxx --qc   # 生成前 L0 + 生成後 L1
 - 実装は `scripts/create-video/qc/`（index/manifest/report/checks/*）。しきい値は `config.qc.*`。
 - `--qc` を付けると生成時に `output/<name>.render.json`（レンダーマニフェスト）を書き出す。セグメントの実尺・テロップ矩形・zoom・concat 経路を残し、QC の期待値にする。`config.qc.manifest: false` で抑止可。manifest は `--qc` なしの通常実行でも書き出す（出力が 1 ファイル増えるだけで mp4 は変わらない）。
 - **L0（生成前・ffmpeg 不要）**… 素材存在、テロップのはみ出し・重なり、autoShrink の張り付き、行数、禁則残存、クリップ重複、`--order` の単調性、チャプター要件。error があればエンコードを始めずに止める。`npm test` でも回る。
+- `qc.allowEmptySerif: true` はセリフなしのクリップを許可し、個別の `static_serif_empty` 警告を件数付きの `static_serif_empty_allowed`（info）1 件にまとめる（0 本なら出さない、既定 false）。
 - **L1（生成後）**… 署名と総尺、クリップ実尺とトリム期待尺の差（`clip_duration_mismatch`、`qc.thresholds.clipDurationMs` 既定 250ms。`expectedSec` の無い旧 manifest は対象外）、A/V 尺差（`probe_av_duration_gap`、`qc.thresholds.avGapMs` 既定 50ms）、音声 pts の穴（`probe_audio_pts_hole`、`qc.thresholds.audioHoleMs` 既定 10ms）、concat 経路、A/V 同期（音声相互相関）、クリップ同一性（pHash）、音量（ebur128）、無音、黒、フリーズ、テロップ焼き込み（矩形内の塗り色一致率）、概要欄の時刻。A/V 尺差と pts の穴は ffprobe だけで測れるので python 不在でも必ず効く。
 - `sync_audio_drift` は出力を `-ss` で切り出して相互相関を取るため **pts を尊重した位置**を測る。サンプル列を連結し直す測り方（wav に落として numpy で切る等）では pts の穴が消えて 0 に見えるので、検証には使わない。
 - 出力は `output/<name>.qc.json` と `output/<name>.qc.md`。**終了コードは error が 1 件以上で 1、warn / info のみなら 0。**
@@ -337,6 +348,7 @@ npm run shots -- --preset config-mone.json --tab preview,build
 npm run shots -- --tab preview --kind card       # 区切りカードのプレビュー
 npm run shots -- --strict                    # コンソールに深刻な出力があれば exit 1
 npm run shots -- --page crop --clip <base> --at 1.5   # 切り出しツール（crop.html）
+npm run shots -- --page clip-edit --clip <base> --viewport   # クリップ編集モーダル（dev の ?edit=<base>）
 ```
 
 - 実装は `scripts/ui/shots.mjs` と `scripts/ui/cdp.mjs`（Node 組み込みの WebSocket だけで CDP を話す。依存は増やさない）。
@@ -376,7 +388,7 @@ http://localhost:5173/mone-button/crop.html?clip=<base>&at=1.5&aspect=9:16
 - `thumb.html?base=<出力名>&template=<name>`。output直下と0_reviewed直下のmp4を選び、meta・renderを両方から探す。クリップ一覧の構築ではffprobeを呼ばない。Shortsは対象外。
 - 切り抜き風3テンプレート（左タイトル / 帯とコマ / 中央と左右の顔）から始め、レイヤーを移動・拡大・回転・並べ替え・複製・非表示・ロックできる。文字・図形の追加、画像差し替え、テンプレート保存に対応。矢印1px（Shiftで10px）、Delete、⌘Z / ⌘⇧Z。右下の再生時間領域は表示切替できる。
 - コマは高画質キャッシュのみ。Anime4Kを要求し、Vulkanや描画が失敗したらLanczosへ戻して画面で知らせる。最大2560×1440のRGB PNG。recipeをプロジェクトに保存するのでキャッシュ削除後も再生成できる。
-- もねの透過切り抜きは94枚。rating順・種類フィルタ付き、一覧は256pxプレビュー。アップロード画像はPNG / JPEG / WebP（20MiBまで）をoutput/thumbnail-assetsに保持。
+- もねの透過切り抜きは94枚（`assets/face-focus/`。公開サイトに載せないため public/ の外に置く。置き場所は `thumbnail-paths.js` の `thumbnailDirs().faces`）。rating順・種類フィルタ付き、一覧は256pxプレビュー。アップロード画像はPNG / JPEG / WebP（20MiBまで）をoutput/thumbnail-assetsに保持。
 - Google Fontsの日本語OFLフォント26種を使用（2026-11-16 に汎用のゴシック体 8 種とバラエティ向き 8 種を追加。太さと公式metadataの根拠はタスク文書）。Darumadrop One・Rock 3D はかなと英数字だけ、Chokokutai も漢字 1 字だけで、漢字は代替フォントで描かれる（かなや数字の見出し向き）。Google Fonts 以外は入れない（ユーザー判断）。各familyのCSSと実文字列のfontロードを待って描く。フォントはプロパティ欄の見本付きの一覧（`src/thumb/FontPicker.tsx`。種類と注記は `fonts.ts`）で選ぶ。各項目は選んでいる文字の層の本文をそのフォントで描き、乗せる（フォーカスする）とキャンバスに即反映、クリックで確定（履歴 1 回）、一覧から外れる・Esc で元に戻す。編集の start / move / end（ドラッグと同じ）を使う。フォントを替えたときの太さは、今の太さが無ければ一番近いもの。文字の強調はASSと同じ `{語}` / `{語|RRGGBB}`。多重縁取り、画像の白フチ・影・反転・ぼかし・明るさ、矩形と文字色（行ごと / 全体）のグラデーションに対応。
 - 保存はmp4の隣の `<base>.thumbnail.jpg` / `.png` と `.thumbnail.json`。出力なしはoutput/thumbnailsへ。JPEGは0.92から品質を下げて2MiB以内に収め、PNGの超過はエラーにする。表示と保存は同じrenderProjectを使う。
 - 実装はsrc/thumbとscripts/dev-server/handlers/thumb.js。共有形式の検証はscripts/create-video/thumbnail.js、強調解析はemphasis.js。サムネイルのAPI・kind・キャッシュはthumbnail名に統一し、従来の配信サムネイルkind=thumbとは区別する。
@@ -416,6 +428,57 @@ npm run otomad -- --import-boundaries output/otomad/assets-01    # 手で直し�
 - テストは `scripts/otomad/*.test.js`（`npm test` に含まれる）。Premiere Pro 本体での XML の読み込みは未確認。
 
 詳細・判断・検証結果は docs/tasks/11-11-otomad-assets.md を参照。
+
+## 長尺配信のやられ・叫び集（yarare）
+
+手元にある長尺配信の mp4 から、ゲームでやられた所と叫んだ所を自動で探し、まとめ動画（全部版・厳選版・Shorts）にする。最初のプロジェクトはスーパードンキーコング2 の #19（FRDMvO4-PIs、`cache/mone-kong-19.mp4`）と最終回のクルール戦（r9nast8PwPA、`cache/mone-kong.mp4`）。手元のファイルは YouTube と同じ時刻（既存の高画質キャッシュとの音声の相互相関でずれ約 0.03 秒）。
+
+```
+LIVE_CHAT_PARQUET=<yt-comment-archiver の live_chats.parquet> npm run yarare -- scan --project kong2-krool
+npm run yarare -- candidates --project kong2-krool
+npm run yarare -- transcribe --project kong2-krool [--kinds death+scream,death] [--min-score 1.2]
+npm run yarare -- draft --project kong2-krool [--best 40] [--force]
+npm run yarare -- review --project kong2-krool      # output/yarare/kong2-krool/review/index.html
+npm run yarare -- short --project kong2-krool [--force]   # 短くつないだ版の 1〜3 秒の範囲
+npm run yarare -- survival --project kong2-krool          # 挑戦ごとの生存時間（output/yarare/<name>/survival.json）
+npm run yarare -- timing --project kong2-krool [--video <videoId>] [--only <id,...>] [--force]   # セリフの表示区間
+npm run yarare -- export --project kong2-krool [--lists all,best,mix,mix-krool] [--promote] [--recut]
+PATH=/opt/homebrew/bin:$PATH npm run createVideo -- --config scripts/create-video/config-yarare-kong2-best.json --qc
+```
+
+- 設定は `scripts/yarare/projects/<name>.json`（配信・ゲーム画面の範囲・やられ／叫びのしきい値・チャットの反応語）。何を使うかは `<name>.selection.json`（AI の選択とユーザーの手直し。範囲と serif を自分で持つのでコミットする）。
+- scan は配信を 1 回だけ通して `cache/yarare/<videoId>/` に、ゲーム画面（左 70%）の平均・最大輝度（10fps）、ebur128 の momentary loudness（10Hz）、ライブチャット（`LIVE_CHAT_PARQUET` を duckdb CLI で読む。`.env.local` でも可）を書く。映像は 13 倍速で、10.5 時間と 4 時間の 2 本を並行して約 50 分。音声とチャットは 1 分ほど。
+- やられ = ゲーム画面の平均輝度が 20 以下の暗転で、長さ 1.05〜1.4 秒・直前 4 秒に別の暗転が無い・暗転に入る途中の明るさが 1〜3 サンプル（約 0.3 秒で暗くなる）のもの。ステージを抜ける（#19 の残機稼ぎ）・マップの場面切り替えも 1.2 秒暗転するが、一時停止からの瞬時の暗転か 1 秒かけたゆっくりの暗転なので入り方で外す。リセット（タイトル → Select Game）は暗転が数秒おきに続くので直前の暗転で外す。最大輝度で見ると暗転中の 1 画素で黒が途切れて取りこぼすので平均を使う。残機 0 のやられ（ゲームオーバー）は黒が約 2.5 秒と長く、明けると黒地に GAME OVER の文字だけなので、`death.gameOver`（黒 2.2〜2.7 秒・明けた後 1 秒の平均輝度 35 以下）で拾う（ステージへ入り直す暗転も 2〜3 秒だが、明けるとステージなので明るい）。穴に落ちる・スクリーチに競走で負ける・K.ルールの掃除機に吸い込まれるやられはゆっくり暗くなり、お店やステージを抜ける暗転と見分けられないので、コマ（右上の残機が 1 つ減る）で確かめた暗転の頭の秒を配信ごとの `extraDeaths` に書いて足す。誤検出はコマで見て selection の `rejected` に理由付きで書く（`draft --force` でも引き継ぐ）。
+- 叫び = momentary loudness が周囲 60 秒の中央値より 10 LU 以上大きく -16 LUFS を超える山。やられの 7 秒前〜1 秒後に -12 LUFS 以上の山があれば「やられ＋叫び」、無ければ「静かなやられ」、やられと無関係で -12 LUFS 以上なら「叫びだけ」。点数 = 叫びの大きさ（-16 LUFS で 0、-8 で 1）＋チャットで反応語を書いた人数 / 10 ＋やられなら 0.3。音声はほぼモノラルで M/S では声とゲーム音を分けられない。
+- 範囲はやられの暗転の 4.5 秒前（叫びの立ち上がりが早ければその 1.5 秒前）〜暗転の頭（暗転中も叫んでいれば明けるまで）。最長 10 秒。
+- transcribe は候補の範囲だけを Whisper（`WHISPER_MODEL_PATH`）に掛け、`cache/yarare/<videoId>/transcripts.json` に範囲をキーにして残す。Whisper は 1 ファイルを 30 秒の窓で処理するので数秒の候補でも 1 件 10 秒前後かかる。候補を無音でつないで 1 本にすると、叫びの「来た来た…」の繰り返しが後ろの候補まで続いて壊れたので、1 候補 1 ファイルのまま 20 件ずつ 1 回の whisper-cli に渡す。20 件ずつ渡せば 1 件 3 秒ほど。温度フォールバック（既定）は止めない（`-nf` にしても速さは変わらず、「来た来た…」の繰り返しが崩れたまま残った）。長く走らせるときは `caffeinate -is` を付ける（操作が無いと Mac がスリープとダークウェイクを繰り返し、その間は止まって 1 件 15 分・50 秒のように見えた）。
+- 短くつないだ版（mix）は、厳選のクリップは選択の範囲・セリフのまま、ほかのやられは「やられの瞬間」の 1〜3 秒（セリフ無し、左上のカウンターだけ）にして 2 配信を時系列に全部つなぐ（ユーザー指定）。短い範囲は `short` で selection の `clips[id].short` に付ける（手で直したものは `--force` のときだけ作り直す）。叫びがあれば叫びの立ち上がりの 0.2 秒前から、無ければ暗くなり始める前の 1.5 秒から、暗転の頭 +0.1 秒まで（叫びの山が暗転の後なら山の 0.5 秒後まで、黒は 1.3 秒まで）。厳選のクリップが短いやられの瞬間を含むときは短い方を流さず、厳選の方をその回として数える。やられではない厳選の叫びはカウンターを出さず数えない。kong2-krool は 440 本（やられ 433 回）・約 21 分。カウンターはクリップ JSON の `progress`（`{ index, total }` / `false`）で createVideo の進行表示を上書きする。短い所もクリップごとに -23 LUFS に揃えるが、上げる幅は +3 dB まで（`export.js` の `clipGain`）。そのまま揃えると静かなやられが最大 +7 dB 上がり、一瞬の物音まで大きくなったため（配信全体で 1 つのゲインにする案は、短い叫びが厳選より約 10 dB 大きく残って不採用）。プリセットはチャプターを「やられ 1〜50 回目」ごと（`summary.chapters.by: progress`）、固定コメントを厳選だけ（`summary.commentClips: serif`）、空のセリフを QC で許す（`qc.allowEmptySerif`）。
+- export は `output/yarare/<name>/all`（全部版）・`best`（厳選版）・`mix`（短くつないだ版。short を付けたときだけ既定に入る）にクリップ JSON（public/data と同じ形、カテゴリ「やられ」）を書き、高画質キャッシュ `cache/createVideo/<videoId>/<base>.mp4` を手元の長尺から切り出す（crf 14、-23 LUFS、音声を映像の長さに合わせる。YouTube から取り直さない）。`--promote` で selection の promote を public/data と public/videos（256x144）にも置き、サイトのボタンにする。高画質キャッシュは既にあれば切らないので、音量の揃え方などを変えたときは `--recut` で書き出す一覧の分を切り直す。
+- プリセットは `config-yarare-kong2-all.json`（全部版。左上に「やられ N 回目」）・`config-yarare-kong2-mix.json`（短くつないだ版）・`config-yarare-kong2-best.json`（厳選版）・`config-shorts-yarare-kong2.json`（厳選版の Shorts、`split.by: clip` で 50 秒前後に分ける）。見た目は侍まとめと同じ切り抜き風。
+- 設定の `mixes`（`[{ name: "mix-<名前>", videos: [videoId...], survival: true }]`）で、配信を絞った短くつないだ版を別の一覧として書き出す（`export --lists mix-krool`）。kong2-krool の `mix-krool` は最終回のキャプテンクルール戦だけ（やられ 229 回 + クリア、232 本）。プリセットは `config-yarare-kong2-krool-mix.json`。
+- survival は設定の `survival: { videoId, clearAt }` の配信で、挑戦ごとの生存時間を測る。挑戦の始まりは、前のやられの暗転が明けてから次のやられの 0.3 秒前までの最後の黒（平均輝度 20 以下。マップ → 暗転 → ボス戦の入り）が明けた時刻、終わりはやられの暗転の頭。最後の挑戦は `clearAt`（クルールに最後の砲弾を当てた秒）まで測り、クリアとして数える。黒が見つからない挑戦は前のやられの暗転の明けから測る（fallback）。`mixes` の `survival: true` の一覧は各やられのクリップ JSON に `survival`（`{ index, total, sec, clear, history, maxSec }`）を入れ、createVideo の `telops.survival`（左上の生存時間と伸びる棒グラフ）と `endcaps.survival`（ED 前の全挑戦グラフ）が描く。クルール戦は 230 回の挑戦で 22.4〜232.5 秒（中央値 98.9 秒）、クリアの回は 224.3 秒。
+- timing は厳選のセリフ（半角空白で 2 かたまり以上）に、言っている間だけ出す表示区間（createVideo の `serifTiming`）を `npm run serifTiming` と同じ推定（`estimateTimingFromWav`）で付け、選択の `clips[id].serifTiming` に推定した範囲 `range` と一緒に残す（クリップ JSON は export で作り直すため）。export は範囲・セリフが今の選択と合うものだけをクリップ JSON に入れ、mix で頭を詰めたクリップはその分ずらす。合わなければ付けずに一覧を出す。`source: manual` は推定し直さない。推定は叫びや短い声で 1〜3 秒ずれることがあり（声だけにした音で推定しても同じようにずれた）、クルール戦の 26 本は Demucs で声だけにした音の区間と Whisper の句から手で決めた（manual）。プリセットの `telops.serif.timing.enabled` で効く（`config-yarare-kong2-krool-mix.json` だけ有効）。
+- テストは `scripts/yarare/yarare.test.js`（`npm test` に含まれる）。
+
+詳細・判断・検証結果は docs/tasks/12-10-yarare-finder.md を参照。
+
+## 1 ネタの縦 Shorts（gag-short）
+
+長尺配信の 1 場面だけを、1 本 10 秒前後の縦の Shorts にする。最初のプロジェクトはスーパーマリオワールド完全初見配信（os5nL_EGbFg）の「きれいな落下」3 本（`scripts/gag-short/projects/mario-fall.json`）。手順は `.claude/skills/gag-short`。
+
+```
+npm run gagShort -- --project mario-fall [--only 01-ue-niwa-ue,...] [--sheet]
+npm run upload -- --video output/gag-short/mario-fall/01-ue-niwa-ue.mp4 --dry-run
+```
+
+- 流れ: 頭で効果音 → 配信画面の全体 → キャラを色で追って寄る → 隙間を抜けた瞬間に白い光・効果音・白黒の止め絵（`punch.keepColor` の枠だけ色を残す）→ 反応した所で顔へ寄る（縦 760px の枠、Anime4K）→ 暗くせずに頭へつなぐ。音声は止め絵の間も流し続ける。
+- 実装は `scripts/gag-short/`（index / ass / track）。寄りは createVideo の camera.js（libplacebo の時刻の式）、顔の拡大は `exportEnhance`、音量は loudness.js を共有する。時刻は手元の元動画（`cache/mone-mario-world-01.mp4`）の秒。
+- テロップは動画の上に重ねず、その時の枠の下の黒地に出す。叫び（`big: true`）は `SHAKE_STYLES` の echo で揺らす（1/30 秒ごとに位置と角度を替え、前 4 回分の位置にピンクの縁の残像を重ねる）。普通のセリフは動かさない。
+- 音量は、素材を -23 LUFS に揃えて dynaudnorm で小さい話し声を持ち上げ、acompressor で叫びを抑え、効果音を足した全体を -14 LUFS（YouTube の基準）に合わせて alimiter -2.5 dB で止める。一律の倍率だけだと、後半で叫ぶクリップほど前半の話し声が効果音より 15 dB 以上小さくなった。
+- `npm run upload` が読む `.youtube.txt`・`.meta.json`・`.render.json`（version 2、mp4 の SHA-256）も書き出す。QC は対象外なので upload は警告だけ出す。描き直すと SHA が変わるので、差し替えは Studio で古い動画を削除してから `.upload.json` を消して送り直す。
+- 候補探し（やられの検出・チャット・確認用の一覧）はスクリプトにしていない。テストも無い。
+
+詳細・判断・検証結果は docs/tasks/12-13-gag-short.md を参照。
 
 ## ドキュメント管理
 

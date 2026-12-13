@@ -1,6 +1,6 @@
 {
   "videoId": "LmYhkghDtU4",
-  "serif": "私真実を知りすぎた？ 消された？",
+  "serif": "私真実を知りすぎた？ \n消された？",
   "ruby": "わたししんじつをしりすぎたけされた",
   "categories": [
     "然るべき機関"
@@ -33,5 +33,22 @@
       "viewCount": 14710,
       "url": "https://www.youtube.com/watch?v=LmYhkghDtU4"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 0.9412,
+    "cues": [
+      {
+        "text": "私真実を知りすぎた？",
+        "start": 0,
+        "end": 4.333333
+      },
+      {
+        "text": "消された？",
+        "start": 0,
+        "end": 4.333333
+      }
+    ]
   }
 }

@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { buildSurvivalElements } from './survival.js';
 import { cacheRoot, downloadHighQuality, videosDir } from './assets.js';
+import { planSerifTiming } from './serif-chunks.js';
 import {
   buildAss,
   fitSingleLineTitle,
@@ -92,6 +94,7 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
     reframe: plan.reframe,
     camera: plan.camera,
     serifRange: plan.serifRange,
+    serifTiming: plan.serifTiming,
     avoid: plan.avoid,
     enhance: plan.enhance,
     transition: describeTransition(plan.transition),
@@ -165,6 +168,10 @@ export async function planClipRender({
   const serifOverrides = avoid?.applied ? { marginL: avoid.marginL, marginR: avoid.marginR } : null;
   const serifRange = planSerifRange({ config, reframe, size });
   const elements = buildClipElements({ clip, index, total, config, size, titleOverride, serifOverrides, serifRange });
+  const serifTiming = clipSerifTiming(clip, config);
+  if (serifTiming.reason === 'layout') {
+    log(`⚠️ serifTiming: ${clip.base} の space-lines は対象外です。`);
+  }
   const ass = buildAss(elements, { width: size.width, height: size.height, font: config.font });
 
   const upscale = enhance?.applied && enhance.upscalePreset ? upscaleFilter(enhance, size) : null;
@@ -206,6 +213,7 @@ export async function planClipRender({
       avoid,
       serifOverrides,
       serifRange,
+      serifTiming,
       elements,
       ass,
       transition: transitionPlan,
@@ -232,6 +240,7 @@ export async function planClipRender({
     avoid,
     serifOverrides,
     serifRange,
+    serifTiming,
     elements,
     ass,
     transition: transitionPlan,
@@ -406,7 +415,7 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
   }));
   const serifAlign = config.telops.serif.alignOverrides?.[clip.base];
-  elements.push(makeTextElement({
+  const serifArgs = {
     name: 'serif',
     text: clip.data.serif || '',
     // クリップごとの align 上書き（telops.serif.alignOverrides）。描画・矩形・QC はこの要素を共有する。
@@ -416,22 +425,69 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     duration,
     // 顔回避で左右非対称にする場合は marginL / marginR がここから入る。
     overrides: { layer: 6, ...(serifOverrides || {}), ...serifRangeOverrides(range, size, serifOverrides || {}) },
-  }));
+  };
+  const timing = clipSerifTiming(clip, config);
+  if (timing.applied && config.telops.serif.enabled) {
+    // 一緒に出すかたまりは planSerifTiming で改行結合済み。その本文を手動改行以外では折らずに測り、最小値に揃える。
+    // 折り返しを許す autoShrink の大きさで揃えると、大きいまま「やっぱ然/るべき機関か」のように割れる。
+    const visibleCues = timing.cues.filter((cue) => cue.end > cue.start);
+    const fitted = visibleCues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text, keepLines: true }));
+    const commonSize = Math.min(...fitted.filter(Boolean).map((element) => element.size));
+    for (const [cueIndex, cue] of visibleCues.entries()) {
+      const fade = serifArgs.style.fade;
+      const style = {
+        ...serifArgs.style, size: commonSize, autoShrink: false,
+        fade: Array.isArray(fade) ? [cueIndex === 0 ? fade[0] : 0, cueIndex === visibleCues.length - 1 ? fade[1] : 0] : undefined,
+      };
+      elements.push(makeTextElement({
+        ...serifArgs, text: cue.text, style, duration: cue.end - cue.start,
+        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end },
+      }));
+    }
+  } else {
+    elements.push(makeTextElement(serifArgs));
+  }
 
-  const progressText = (config.telops.progress.format || '{i} / {n}')
-    .replaceAll('{i}', String(index + 1))
-    .replaceAll('{n}', String(total));
-  elements.push(makeTextElement({
-    name: 'progress',
-    text: progressText,
-    style: config.telops.progress,
-    width: size.width,
-    height: size.height,
-    duration,
-    index: index + 1,
-    total,
-    overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
-  }));
+  const progress = clipProgress({ clip, index, total });
+  if (progress) {
+    const progressText = (config.telops.progress.format || '{i} / {n}')
+      .replaceAll('{i}', String(progress.index))
+      .replaceAll('{n}', String(progress.total));
+    elements.push(makeTextElement({
+      name: 'progress',
+      text: progressText,
+      style: config.telops.progress,
+      width: size.width,
+      height: size.height,
+      duration,
+      index: progress.index,
+      total: progress.total,
+      overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
+    }));
+  }
 
+  elements.push(...buildSurvivalElements({ clip, config, size, duration }));
   return elements.filter(Boolean);
+}
+
+/**
+ * 進行表示の番号（1 始まり）。既定は並びの何本目か。クリップ JSON の progress で上書きできる:
+ * false はそのクリップに出さない、{ index, total } はその番号（total を省けば並びの本数）。
+ * npm run yarare の短くつないだ版が、やられだけを数えるのに使う。
+ */
+export function clipProgress({ clip, index, total }) {
+  const p = clip.data?.progress;
+  if (p === false) {
+    return null;
+  }
+  if (p && typeof p === 'object' && Number.isInteger(p.index) && p.index > 0) {
+    return { index: p.index, total: Number.isInteger(p.total) && p.total > 0 ? p.total : total };
+  }
+  return { index: index + 1, total };
+}
+
+export function clipSerifTiming(clip, config) {
+  return planSerifTiming(clip.data?.serif, clip.data?.serifTiming,
+    clip.duration || Math.max(0.1, clip.endTime - clip.startTime),
+    config.telops?.serif?.timing, config.telops?.serif?.layout);
 }

@@ -33,5 +33,22 @@
       "viewCount": 31550,
       "url": "https://www.youtube.com/watch?v=_J4UGy2Pl5U"
     }
+  },
+  "serifTiming": {
+    "source": "auto",
+    "method": "speech",
+    "confidence": 1,
+    "cues": [
+      {
+        "text": "もねちが考えていることは",
+        "start": 0.1,
+        "end": 2.13875
+      },
+      {
+        "text": "すべて機関に操作されている",
+        "start": 2.13875,
+        "end": 4.217143
+      }
+    ]
   }
 }
