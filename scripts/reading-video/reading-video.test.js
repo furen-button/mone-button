@@ -18,7 +18,7 @@ function evalExpr(expr, t) {
 
 test('kfExpr はキーフレームの折れ線と同じ値になる', () => {
   const kf = [[1, 0], [3, 1], [3, 0.5], [7, 0.5], [9, 2]];
-  const js = kfExpr(kf).replaceAll('if(', 'iff(').replaceAll('lt(', 'lt(');
+  const js = kfExpr(kf).replaceAll('if(', 'iff(');
   const f = Function('t', 'const iff=(c,a,b)=>c?a:b; const lt=(a,b)=>a<b; return ' + js);
   const ref = (t) => {
     if (t < 1) return 0;
