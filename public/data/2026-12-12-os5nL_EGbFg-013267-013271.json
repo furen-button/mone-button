@@ -1,0 +1,36 @@
+{
+  "videoId": "os5nL_EGbFg",
+  "serif": "なーーっ",
+  "serifTiming": {
+    "source": "manual",
+    "cues": [
+      {
+        "text": "なーーっ",
+        "start": 2.7,
+        "end": 3.8
+      }
+    ]
+  },
+  "ruby": "なーーっ",
+  "categories": [
+    "やられ"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=13267s",
+  "memo": "npm run yarare（mario-morton）: os5nL_EGbFg-13273.5 モートン城のやられ 15/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+  "trimming": {
+    "startTime": 13267.91,
+    "endTime": 13271.71,
+    "duration": 3.8
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "os5nL_EGbFg",
+      "title": "【スーパーマリオワールド】完全初見🔰お久しぶりのアクションゲーム！【にじさんじ/梢桃音】",
+      "duration": 18405,
+      "thumbnail": "https://i.ytimg.com/vi/os5nL_EGbFg/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261212",
+      "url": "https://www.youtube.com/watch?v=os5nL_EGbFg"
+    }
+  }
+}
