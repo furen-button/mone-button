@@ -2,11 +2,17 @@
 //
 // コマは fx-page.js を読む fx.html を headless Chrome で描く。1 枚の画像に 1920x1080 のコマを
 // TILE x TILE 枚並べ（7680x4320）、ffmpeg の untile でコマに戻す。Chrome は 1 枚 2〜3 秒なので、
-// CONCURRENCY 個を並べて走らせる。描いたコマは設定のハッシュごとに cache に残して使い回す。
-import { execFileSync, spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
+// CONCURRENCY 個を並べて走らせる（scripts/lib/chrome-render.js の renderFrameSheets）。
+// 他の動画でも使える演出は parts/<名前>/draw.js の Canvas パーツにある。
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderFrameSheets, sheetKey } from '../lib/chrome-render.js';
+
+const PARTS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../parts');
+// fx.html が fx-page.js より先に読み込む Canvas パーツ（parts/<名前>/draw.js）
+export const FX_PARTS = ['lens-flare', 'sparkle', 'falling-leaves', 'bokeh', 'typewriter-title', 'glitch-text'];
+export const PART_SCRIPTS = [path.join(PARTS_DIR, '_canvas/util.js'), ...FX_PARTS.map((n) => path.join(PARTS_DIR, n, 'draw.js'))];
 
 export const FX_FPS = 30;
 export const TILE = 4;
@@ -77,7 +83,7 @@ export function eraseColumnsHtml({ columns, colCss, at, scrollAt, layout, lefts 
   }).join('\n');
 }
 
-export function fxHtml({ faces, config, colCss, eraseHtml, panelUrl, pageUrl, layout }) {
+export function fxHtml({ faces, config, colCss, eraseHtml, panelUrl, pageUrl, partUrls = [], layout }) {
   const tiles = [];
   for (let k = 0; k < TILE * TILE; k += 1) {
     tiles.push(`<div class="tile" style="left:${(k % TILE) * W}px;top:${Math.floor(k / TILE) * H}px">
@@ -95,63 +101,17 @@ ${colCss}
 .col span{display:inline-block}
 </style></head><body>${tiles.join('\n')}
 <script>window.FX=${JSON.stringify(config)};</script>
+${partUrls.map((u) => `<script src="${u}"></script>`).join('\n')}
 <script src="${pageUrl}"></script></body></html>`;
 }
 
-// コマを描く。戻り値は ffmpeg の入力に渡す連番のパターン。
-export async function renderFx({ chrome, hostPath, fileUrl, work, html, pageSource, duration }) {
-  const key = createHash('sha256').update(html).update(pageSource).update(String(duration)).digest('hex').slice(0, 12);
-  const dir = path.join(work, `fx-${key}`);
-  const frames = Math.ceil(duration * FX_FPS);
-  const sheets = Math.ceil(frames / (TILE * TILE));
-  const sheetPath = (i) => path.join(dir, `fx-${String(i).padStart(5, '0')}.png`);
-  fs.mkdirSync(dir, { recursive: true });
-  const htmlPath = path.join(dir, 'fx.html');
-  fs.writeFileSync(htmlPath, html);
-  const todo = [];
-  for (let i = 0; i < sheets; i += 1) if (!fs.existsSync(sheetPath(i))) todo.push(i);
-  if (todo.length) console.log(`✨ 演出のコマを描画: ${todo.length}/${sheets} 枚（1 枚 ${TILE * TILE} コマ）`);
-  else console.log(`✨ 演出のコマは描画済み（${path.basename(dir)}）`);
-  const url = fileUrl(htmlPath);
-  let done = 0;
-  const one = (i) => new Promise((resolve, reject) => {
-    const png = sheetPath(i);
-    const tmp = path.join(dir, `tmp-${i}.png`);
-    fs.rmSync(tmp, { force: true });
-    const child = spawn(chrome, [
-      '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-      '--default-background-color=00000000', '--virtual-time-budget=15000',
-      `--window-size=${W * TILE},${H * TILE}`, `--screenshot=${hostPath(tmp)}`, `${url}?first=${i * TILE * TILE}`,
-    ], { stdio: 'ignore' });
-    const timer = setTimeout(() => child.kill('SIGKILL'), 180000);
-    child.on('exit', () => {
-      clearTimeout(timer);
-      if (!fs.existsSync(tmp)) {
-        reject(new Error(`演出のコマの描画に失敗: ${i}`));
-        return;
-      }
-      fs.renameSync(tmp, png);
-      done += 1;
-      if (done % 20 === 0 || done === todo.length) process.stdout.write(`  ${done}/${todo.length}\n`);
-      resolve();
-    });
+// コマを描いて透過の中間動画にする（下回りは scripts/lib/chrome-render.js）。
+// 描く内容（HTML・ページと parts のスクリプト・尺）のハッシュごとに cache に残して使い回す。
+export async function renderFx({ chrome, work, html, pageSource, duration }) {
+  const scripts = PART_SCRIPTS.map((p) => fs.readFileSync(p, 'utf8')).join('\n');
+  const key = sheetKey(html, pageSource, scripts, duration);
+  return renderFrameSheets({
+    chrome, dir: path.join(work, `fx-${key}`), html, frames: Math.ceil(duration * FX_FPS), fps: FX_FPS,
+    tile: TILE, width: W, height: H, concurrency: CONCURRENCY, label: '演出のコマ',
   });
-  const queue = [...todo];
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
-    while (queue.length) await one(queue.shift());
-  }));
-  // 重ねるときに速いよう、コマを透過つき yuv の中間動画にまとめる（PNG のまま重ねると数倍遅い）
-  const video = path.join(dir, 'fx.mkv');
-  if (todo.length || !fs.existsSync(video)) {
-    console.log('✨ 演出のコマを中間動画にまとめる');
-    execFileSync(process.env.FFMPEG_BIN || 'ffmpeg', [
-      // Chrome は透明な所の無いコマを rgb24 で書くので、途中で形式が変わってもフィルタを作り直さない
-      // （作り直すと N が 0 に戻って、そこから先のコマが捨てられる）
-      '-y', '-v', 'error', '-reinit_filter', '0', '-framerate', `${FX_FPS}/${TILE * TILE}`, '-i', path.join(dir, 'fx-%05d.png'),
-      '-vf', `format=rgba,untile=${TILE}x${TILE},setpts=N/${FX_FPS}/TB,format=yuva420p`,
-      '-c:v', 'ffv1', '-threads', '8', '-slices', '16', `${video}.tmp.mkv`,
-    ], { stdio: 'inherit' });
-    fs.renameSync(`${video}.tmp.mkv`, video);
-  }
-  return { video, sheets, dir };
 }

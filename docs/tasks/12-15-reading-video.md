@@ -65,6 +65,16 @@ npm run readingVideo -- --project anka-rojo-yakiniku --from 30 --limit 20 --out 
 - 砂嵐は 480x270 の `noise` に geq で時刻ごとの透明度を付けて 4 倍に拡大する（PNG のコマにすると重い）。
 - 左端を薄くする傾斜の geq は 1 コマだけ計算して繰り返す（毎コマ計算すると全体が倍近く遅かった）。
 
+### 部品に分けたもの（2026-12-15）
+
+ユーザーの依頼で、他の動画でも使えるものを分けた（動きは変えない）。
+
+- `scripts/lib/chrome-render.js`: Chrome を探す（`resolveChrome`）、WSL から Windows の Chrome に渡すパス（`chromePaths`）、HTML を 1 枚撮る（`makeShooter`）、4x4 コマずつ並列に撮って ffv1 の透過動画にする（`renderFrameSheets`。`-reinit_filter 0` の対処込み）。
+- `scripts/lib/ffmpeg-expr.js`: キーフレームの折れ線の式（`kfExpr`）と、同じ値を JS で求める `kfValue`。
+- `parts/<名前>/`（Canvas パーツ）: `lens-flare`・`sparkle`・`falling-leaves`・`bokeh`・`typewriter-title`・`glitch-text`。`draw.js` は `<script src>` でも Node の `import` でも読める即時関数で、見本サイト `index.html` を付けた。fx.html が fx-page.js の前に読み込む。
+- 朗読動画だけの演出（重ねる色・心音・ト書きの帯・記憶を消す所・白地の結び）と、台本の帯・パネルは reading-video に残した。効果音のミックスは theater の `seMixAudioGraph` と似ているが、音量の折れ線・ループ・砂嵐との連動があるので、まとめずに残した。
+- 分ける前と後で演出のコマを全部描き直して比べ、同じ絵になることを確かめた。
+
 ## 未確認・残件
 
 - 題名は「【安価】名無したぬきと蘭阜の梢」（ユーザー指定）。台本の「蘭阜」は最初「蘭皐」と読み違えていた。
