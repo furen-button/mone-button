@@ -6,8 +6,8 @@
     "cues": [
       {
         "text": "なーーっ",
-        "start": 2.7,
-        "end": 3.8
+        "start": 0.0867725732021074,
+        "end": 1.186772573202107
       }
     ]
   },
@@ -15,12 +15,17 @@
   "categories": [
     "やられ"
   ],
-  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=13267s",
+  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=13270s",
   "memo": "npm run yarare（mario-morton）: os5nL_EGbFg-13273.5 モートン城のやられ 15/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
   "trimming": {
-    "startTime": 13267.91,
+    "startTime": 13270.523227426798,
     "endTime": 13271.71,
-    "duration": 3.8
+    "duration": 1.186772573202107,
+    "original": {
+      "startTime": 13267.91,
+      "endTime": 13271.71,
+      "duration": 3.8
+    }
   },
   "videoFile": {
     "metadata": {

@@ -1,31 +1,36 @@
 {
   "videoId": "os5nL_EGbFg",
-  "serif": "どうしようどうしようどうしよう ずっと一生ここに閉じ込められて",
+  "serif": "どうしようどうしようどうしよう",
   "serifTiming": {
     "source": "manual",
     "cues": [
       {
         "text": "どうしようどうしようどうしよう",
-        "start": 3.96,
-        "end": 6.48
+        "start": 1.0923046922857025,
+        "end": 2.864788663372402
       },
       {
         "text": "ずっと一生ここに閉じ込められて",
-        "start": 6.48,
-        "end": 9.49
+        "start": 2.864788663372402,
+        "end": 2.864788663372402
       }
     ]
   },
-  "ruby": "どうしようどうしようどうしようずっといっしょうここにとじこめられて",
+  "ruby": "どうしようどうしようどうしよう",
   "categories": [
     "やられ"
   ],
-  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=13925s",
+  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=13928s",
   "memo": "npm run yarare（mario-morton）: os5nL_EGbFg-13931.0 モートン城のやられ 18/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
   "trimming": {
-    "startTime": 13925.15,
-    "endTime": 13934.64,
-    "duration": 9.49
+    "startTime": 13928.017695307713,
+    "endTime": 13930.882483971087,
+    "duration": 2.864788663372402,
+    "original": {
+      "startTime": 13925.15,
+      "endTime": 13934.64,
+      "duration": 9.49
+    }
   },
   "videoFile": {
     "metadata": {

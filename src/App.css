@@ -1927,6 +1927,12 @@
   color: #8f2d1d;
 }
 
+.review-chip.is-generated {
+  background: #e6f6dc;
+  border-color: #b5dd9c;
+  color: #2f5d14;
+}
+
 .review-chip.is-auto {
   background: #d9f2f7;
   border-color: #9fd4df;
@@ -2040,6 +2046,12 @@
   background: #fde2dc;
   border-color: #fde2dc;
   color: #8f2d1d;
+}
+
+.dev-review-chip.is-active.is-generated {
+  background: #e6f6dc;
+  border-color: #e6f6dc;
+  color: #2f5d14;
 }
 
 .dev-review-chip.is-active.is-auto {

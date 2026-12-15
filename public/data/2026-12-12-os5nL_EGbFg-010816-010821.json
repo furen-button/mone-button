@@ -6,8 +6,8 @@
     "cues": [
       {
         "text": "やっちゃったー",
-        "start": 3.07,
-        "end": 5.82
+        "start": 0,
+        "end": 2.7379217544002943
       }
     ]
   },
@@ -15,12 +15,17 @@
   "categories": [
     "やられ"
   ],
-  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=10816s",
+  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=10819s",
   "memo": "npm run yarare（mario-morton）: os5nL_EGbFg-10823.1 モートン城のやられ 2/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
   "trimming": {
-    "startTime": 10816.1,
+    "startTime": 10819.1820782456,
     "endTime": 10821.92,
-    "duration": 5.82
+    "duration": 2.7379217544002943,
+    "original": {
+      "startTime": 10816.1,
+      "endTime": 10821.92,
+      "duration": 5.82
+    }
   },
   "videoFile": {
     "metadata": {

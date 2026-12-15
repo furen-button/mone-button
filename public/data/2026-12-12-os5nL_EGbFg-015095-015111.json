@@ -1,36 +1,41 @@
 {
   "videoId": "os5nL_EGbFg",
-  "serif": "もうほんとそうやって 全部に引っかかるの ふざけるなよ梢桃音",
+  "serif": "ふざけるなよ梢桃音",
   "serifTiming": {
     "source": "manual",
     "cues": [
       {
         "text": "もうほんとそうやって",
-        "start": 6.02,
-        "end": 8.02
+        "start": 0,
+        "end": 0
       },
       {
         "text": "全部に引っかかるの",
-        "start": 8.02,
-        "end": 11.95
+        "start": 0,
+        "end": 0.16842814554661523
       },
       {
         "text": "ふざけるなよ梢桃音",
-        "start": 11.95,
-        "end": 15.7
+        "start": 0.16842814554661523,
+        "end": 3.9184281455466152
       }
     ]
   },
-  "ruby": "もうほんとそうやってぜんぶにひっかかるのふざけるなよこずえももおん",
+  "ruby": "ふざけるなよこずえももおん",
   "categories": [
     "やられ"
   ],
-  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=15095s",
+  "clipUrl": "https://youtube.com/watch?v=os5nL_EGbFg&t=15107s",
   "memo": "npm run yarare（mario-morton）: os5nL_EGbFg-15102.6 モートン城のやられ 22/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
   "trimming": {
-    "startTime": 15095.6,
-    "endTime": 15111.3,
-    "duration": 15.7
+    "startTime": 15107.381571854454,
+    "endTime": 15111.300000000001,
+    "duration": 3.9184281455466152,
+    "original": {
+      "startTime": 15095.6,
+      "endTime": 15111.3,
+      "duration": 15.7
+    }
   },
   "videoFile": {
     "metadata": {
