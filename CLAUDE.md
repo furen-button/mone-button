@@ -482,7 +482,7 @@ npm run upload -- --video output/gag-short/mario-fall/01-ue-niwa-ue.mp4 --dry-ru
 
 ## 朗読・台本読み上げの動画（reading-video）
 
-配信で台本や物語を読み上げた所を、外郎売まとめ（FqXl6EicxFA）と同じレイアウトの横動画にする。左に立ち絵の切り出し、右に紫の見出しと紺の市松の上の縦書きの台本（ルビ無し）で、読んでいる所に合わせて列が右へ流れる。最初のプロジェクトは安価ボイスの「路上焼肉」（Xi228lNS0gU、`scripts/reading-video/projects/anka-rojo-yakiniku.json`）。
+配信で台本や物語を読み上げた所を、外郎売まとめ（FqXl6EicxFA）と同じレイアウトの横動画にする。左に立ち絵の切り出し、右に紫の見出しと紺の市松の上の縦書きの台本（ルビ無し）で、読んでいる所に合わせて列が右へ流れる。最初のプロジェクトは安価ボイスの「路上焼肉」（Xi228lNS0gU、`scripts/reading-video/projects/anka-rojo-yakiniku.json`）。手順は `.claude/skills/reading-video`。
 
 ```
 npm run readingVideo -- --project anka-rojo-yakiniku [--from <秒>] [--limit <秒>] [--out <mp4>] [--title <text>] [--meta-only]
