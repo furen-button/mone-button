@@ -342,7 +342,36 @@
             "marginH": { "type": "number", "description": "左右マージン（幅に対する割合、既定0.035）。配置に使用。" },
             "marginV": { "type": "number", "description": "上下マージン（高さに対する割合、既定0.045）。配置に使用。同じ隅に複数のテロップを縦に並べるときに使う。" },
             "format": { "type": "string", "default": "{i} / {n}", "description": "表示書式。{i}=現在番号 / {n}=総数。" },
-            "bar": { "type": "boolean", "default": true, "description": "進行バーを表示するか。" }
+            "bar": { "type": "boolean", "default": true, "description": "進行バーを表示するか。" },
+            "pop": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "やられスタンプ。クリップ JSON の deathAt（先頭からの秒）で進行表示を弾ませて戻す。",
+              "properties": {
+                "enabled": { "type": "boolean", "default": false },
+                "scale": { "type": "number", "minimum": 1, "default": 1.6, "description": "弾んだときの倍率。" },
+                "upMs": { "type": "number", "minimum": 0, "default": 90, "description": "大きくなるまでの ms。" },
+                "downMs": { "type": "number", "minimum": 0, "default": 260, "description": "戻るまでの ms。" },
+                "color": { "type": ["string", "null"], "default": null, "description": "弾んでいる間の文字色（RRGGBB）。null なら変えない。" }
+              }
+            }
+          }
+        },
+        "announce": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "クリップ JSON の announce の文言を、クリップの頭に画面中央へ大きく出す（最後の回の予告など）。",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "align": { "$ref": "#/$defs/align" },
+            "size": { "$ref": "#/$defs/size" },
+            "font": { "$ref": "#/$defs/font" },
+            "color": { "$ref": "#/$defs/color" },
+            "outlines": { "$ref": "#/$defs/outlines" },
+            "sec": { "type": "number", "exclusiveMinimum": 0, "default": 1.8, "description": "出している秒。" },
+            "popIn": { "type": "number", "minimum": 1, "default": 1.8, "description": "出た瞬間の倍率（等倍へ縮んで止まる）。" },
+            "popMs": { "type": "number", "minimum": 0, "default": 220, "description": "等倍へ縮むまでの ms。" },
+            "fade": { "$ref": "#/$defs/fadeMs" }
           }
         }
       }
@@ -479,6 +508,44 @@
               "type": "string",
               "default": "やられ {deaths} 回 → {total} 回目でクリア（{clearTime}）"
             },
+            "titleSize": {
+              "type": ["number", "null"],
+              "default": null,
+              "description": "見出しの文字の大きさ（出力の高さ比）。null なら size。"
+            },
+            "subtitleSize": {
+              "type": ["number", "null"],
+              "default": null,
+              "description": "副題と集計の文字の大きさ（出力の高さ比）。null なら size の 0.52 倍。"
+            },
+            "se": { "$ref": "#/$defs/seList" },
+            "audioFadeOut": { "type": "number", "minimum": 0, "default": 0.8, "description": "SE を最後に絞る秒。" },
+            "axisFont": { "type": ["string", "null"], "default": null, "description": "グラフの目盛りの文字のフォント（fontconfig 名）。null なら font。" },
+            "layout": { "type": "string", "enum": ["default", "deluxe"], "default": "default", "description": "default = 従来のグラフ。deluxe = 金の立体の見出し・リボン・王冠・紙吹雪、時計付きのプレート、金の枠のパネルに光る棒とクリアの王冠。" },
+            "yAxisLabel": { "type": ["string", "null"], "default": null, "description": "deluxe の縦軸の見出し（縦書き）。null なら「生存時間」、空文字で出さない。" },
+            "sparkles": { "type": "integer", "minimum": 0, "maximum": 8, "default": 6, "description": "deluxe の見出しのまわりの星の数。" },
+            "chart": {
+              "type": "object",
+              "description": "グラフをパーツ作成サイト（parts/survival-chart）と同じ描画で重ねる。フレームごとの SVG を ffmpeg の librsvg で描く。",
+              "properties": {
+                "enabled": { "type": "boolean", "default": false, "description": "パーツのグラフを使う。false なら ASS のグラフ。" },
+                "theme": { "type": "string", "enum": ["cyber", "gold", "emerald"], "default": "cyber", "description": "サイトの配色。" },
+                "animSec": { "type": "number", "minimum": 0.1, "default": 2.5, "description": "棒が左から伸びるアニメーションの秒。" },
+                "delaySec": { "type": "number", "minimum": 0, "default": 0.3, "description": "アニメーションを始めるまでの秒。" },
+                "confetti": { "type": "boolean", "default": true, "description": "降ってくる紙吹雪。" },
+                "xAxisLabel": { "type": "string", "default": "挑戦回数", "description": "横軸の中央の見出し。空文字で出さない。" },
+                "panel": {
+                  "type": ["object", "null"], "default": null,
+                  "description": "パネルの位置（1920×1080 基準の px）。null なら deluxe は見出しの下、default はサイトと同じ。",
+                  "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } }
+                }
+              }
+            },
+            "stats": {
+              "type": ["string", "null"],
+              "default": null,
+              "description": "2 行目の集計。{elapsed} 最初の挑戦からクリアまで（寄り道・休憩込み）/ {playTime} 全挑戦の生存時間の合計 / {average} 平均 / {deaths} / {total} / {clearTime}。null で出さない。"
+            },
             "background": {
               "type": "object",
               "additionalProperties": false,
@@ -535,6 +602,42 @@
               "type": ["string", "null"],
               "default": null,
               "description": "完成済み OP 動画のパス。指定するとその動画をそのまま OP に使用（テロップ/SE/duration は無視、音声は動画のもの）。解像度/fps は出力に正規化。null で生成カード。"
+            },
+            "layout": {
+              "type": "string",
+              "enum": ["default", "theater"],
+              "default": "default",
+              "description": "default = カード背景に題名。theater = 閉じた幕に題名が浮かび、開演ブザーの後に幕が左右に開いて最初のクリップの 1 枚目が現れる。"
+            },
+            "theater": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "layout: theater の見た目と音。",
+              "properties": {
+                "openAt": { "type": "number", "exclusiveMinimum": 0, "default": 2.6, "description": "幕が開き始める秒（OP の頭から）。" },
+                "openSec": { "type": "number", "exclusiveMinimum": 0, "default": 1.4, "description": "幕が開ききるまでの秒。" },
+                "folds": { "type": "integer", "minimum": 2, "default": 7, "description": "片側の幕のひだの数。" },
+                "scallops": { "type": "integer", "minimum": 2, "default": 9, "description": "上の飾り幕の波の数。" },
+                "titleSize": { "type": "number", "exclusiveMinimum": 0, "default": 0.075, "description": "題名の文字の大きさ（出力の高さ比）。" },
+                "lineSizes": { "type": ["array", "null"], "items": { "type": "number", "exclusiveMinimum": 0 }, "default": null, "description": "題名の行ごとの大きさ（出力の高さ比、上の行から）。null なら全行 titleSize。足りない行は最後の値。" },
+                "lineColors": { "type": ["array", "null"], "items": { "$ref": "#/$defs/color" }, "default": null, "description": "題名の行ごとの色（RGB hex）。null なら colors.title。足りない行は最後の値。" },
+                "lineStyles": { "type": ["array", "null"], "items": { "type": "string", "enum": ["plain", "gold", "silver", "plate"] }, "default": null, "description": "題名の行ごとの見た目。gold = 金のグラデーション・立体・光（主役）、silver = 白系のグラデーション（副題）、plate = 金縁のプレート（名前）、plain = 従来。足りない行は最後の値。" },
+                "sparkles": { "type": "integer", "minimum": 0, "maximum": 8, "default": 0, "description": "主役（gold）の行のまわりにまたたかせる星の数。" },
+                "glyphRatio": { "type": "number", "exclusiveMinimum": 0, "default": 0.74, "description": "プレートの幅・星の位置の見積もりに使う全角 1 字の幅（文字サイズ比）。" },
+                "valanceFadeOut": { "type": "number", "minimum": 0, "default": 0.4, "description": "幕が開いた後、上の飾り幕が消えるまでの秒（OP の最後）。" },
+                "audioFadeOut": { "type": "number", "minimum": 0, "default": 0.6, "description": "OP の最後に音を絞る秒。" },
+                "colors": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "幕（base / shade / light）・飾り幕（valance / trim）・スポットライト（spot）・題名（title / titleOutline）の色。",
+                  "properties": {
+                    "base": { "type": "string" }, "shade": { "type": "string" }, "light": { "type": "string" },
+                    "valance": { "type": "string" }, "trim": { "type": "string" }, "spot": { "type": "string" },
+                    "title": { "type": "string" }, "titleOutline": { "type": "string" }
+                  }
+                },
+                "se": { "$ref": "#/$defs/seList" }
+              }
             }
           }
         },
@@ -631,6 +734,8 @@
         },
         "type": { "type": "string", "enum": ["whip"], "default": "whip", "description": "whip=横モーションブラーのホイップパン。出る側が左へ加速して流れ、ブラー最大で切り替わり、入る側が右から減速して止まる。" },
         "duration": { "type": "number", "minimum": 0, "default": 0.5, "description": "出る側と入る側を合わせた長さ（秒）。半分ずつ各クリップの末尾と先頭に入る。片側はクリップ尺の 1/3 まで。" },
+        "audioFade": { "type": "number", "minimum": 0, "default": 0, "description": "継ぎ目の音切れを和らげるフェード（秒）。出る側の末尾をフェードアウト、入る側の先頭をフェードインする（切り替え SE には掛けない）。0 で素のカット。片側はクリップ尺の 1/3 まで。" },
+        "audioFadeIn": { "type": ["number", "null"], "minimum": 0, "default": null, "description": "入る側の先頭のフェードイン（秒）。null なら audioFade と同じ。頭の叫びを欠かさないよう短くするときに使う。" },
         "shift": { "type": "number", "minimum": 0, "default": 1.0, "description": "片側で流れる距離（画面幅比）。" },
         "blur": { "type": "number", "minimum": 0, "default": 0.03, "description": "切り替わりの瞬間の横ブラーの強さ（gblur の sigma、画面幅比）。" },
         "se": {
@@ -1032,6 +1137,32 @@
     }
   },
   "$defs": {
+    "seList": {
+      "type": "array",
+      "description": "SE の一覧（開演の OP・生存時間のエンドカード）。at はその場面の頭からの秒。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1
+          }
+        }
+      }
+    },
     "color": {
       "type": "string",
       "pattern": "^#?[0-9A-Fa-f]{6}$",
@@ -1082,6 +1213,9 @@
         "borderWidth": { "type": "number", "minimum": 0, "description": "枠の太さ(px)。0 で枠なし。" },
         "pad": { "type": "number", "minimum": 0, "description": "テキスト周りの内側余白(px)。ボックス高さに加算される。" },
         "radius": { "type": "number", "minimum": 0, "description": "角丸半径(px)。0 で直角。塗りは max(0, radius-borderWidth) で同心に丸まる。" },
+        "fit": { "type": "boolean", "default": false, "description": "文字の幅に合わせた小さな箱にする（やられ回数など）。弾ませる文字なら箱も中心から一緒に膨らむ。" },
+        "padX": { "type": "number", "minimum": 0, "description": "fit の箱の左右の余白(px)。既定は pad の 2 倍。" },
+        "glyphRatio": { "type": "number", "exclusiveMinimum": 0, "description": "fit の箱の幅を見積もる全角 1 字の幅（文字サイズ比）。既定 0.66（Hiragino の実測）。Dela Gothic One は約 0.72。" },
         "opacity": {
           "type": "number",
           "minimum": 0,
@@ -1113,6 +1247,16 @@
       "additionalProperties": false,
       "description": "セリフ（メインの発話ボックス）のスタイル。telops.serif と cards.serif が共有。",
       "properties": {
+        "shake": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "叫びのセリフ（クリップ JSON の serifBig）を残像付きで揺らす。",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "style": { "type": "string", "enum": ["jitter", "quake", "horizontal", "impact", "echo", "echoH"], "default": "echo", "description": "揺らし方（shake.js の SHAKE_STYLES）。" },
+            "ghostColor": { "$ref": "#/$defs/color" }
+          }
+        },
         "timing": {
           "type": "object",
           "title": "セリフの表示タイミング",

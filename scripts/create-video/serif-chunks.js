@@ -47,7 +47,8 @@ export function planSerifTiming(serif, timing, duration, setting = {}, layout) {
   let reason = null;
   if (!setting.enabled) {
     reason = 'disabled';
-  } else if (chunks.length < 2) {
+  } else if (chunks.length < 2 && !timing) {
+    // 1 かたまりは推定しないので、手で表示区間を付けたときだけ効かせる（無ければ全文をずっと出す）。
     reason = 'single-chunk';
   } else if (layout === 'space-lines') {
     reason = 'layout';

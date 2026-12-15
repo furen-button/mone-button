@@ -203,6 +203,7 @@ function segmentManifest(segment, size) {
       in: transition.in ? { start: roundSec(transition.in.start), end: roundSec(transition.in.end) } : null,
       out: transition.out ? { start: roundSec(transition.out.start), end: roundSec(transition.out.end) } : null,
       se: transition.se ? { file: relativePath(transition.se.file), volume: transition.se.volume } : null,
+      ...(transition.audioFade ? { audioFade: transition.audioFade } : {}),
     };
   }
   // 補正（Anime4K）の判断を残す。見送り（fallback）は QC が warn で拾う。

@@ -2,10 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { buildSurvivalElements } from './survival.js';
+import { assOverrideColor } from './config.js';
 import { cacheRoot, downloadHighQuality, videosDir } from './assets.js';
 import { planSerifTiming } from './serif-chunks.js';
 import {
   buildAss,
+  elementTextRect,
   fitSingleLineTitle,
   fitShortsTitle,
   formatDate,
@@ -430,22 +432,30 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
   if (timing.applied && config.telops.serif.enabled) {
     // 一緒に出すかたまりは planSerifTiming で改行結合済み。その本文を手動改行以外では折らずに測り、最小値に揃える。
     // 折り返しを許す autoShrink の大きさで揃えると、大きいまま「やっぱ然/るべき機関か」のように割れる。
-    const visibleCues = timing.cues.filter((cue) => cue.end > cue.start);
+    const groups = cueChunkGroups(clip.data.serifTiming);
+    const bigCue = timing.cues.map((cue, cueIndex) => groups[cueIndex]?.some((chunk) => serifBigChunk(clip, chunk)) ?? false);
+    const visibleIndexes = timing.cues.map((cue, cueIndex) => (cue.end > cue.start ? cueIndex : -1)).filter((cueIndex) => cueIndex >= 0);
+    const visibleCues = visibleIndexes.map((cueIndex) => timing.cues[cueIndex]);
     const fitted = visibleCues.map((cue) => makeTextElement({ ...serifArgs, text: cue.text, keepLines: true }));
     const commonSize = Math.min(...fitted.filter(Boolean).map((element) => element.size));
+    // クリップ JSON の serifFit: 'each' は、そろえずに表示区間ごとに大きさを決める（短いかたまりは大きく、長いものは
+    // 折り返しも許して大きく）。長いかたまりが 1 つだけあって全体が小さくなるクリップ用。
+    const each = clip.data?.serifFit === 'each';
     for (const [cueIndex, cue] of visibleCues.entries()) {
       const fade = serifArgs.style.fade;
       const style = {
-        ...serifArgs.style, size: commonSize, autoShrink: false,
+        ...serifArgs.style, ...(each ? {} : { size: commonSize, autoShrink: false }),
         fade: Array.isArray(fade) ? [cueIndex === 0 ? fade[0] : 0, cueIndex === visibleCues.length - 1 ? fade[1] : 0] : undefined,
       };
+      const shake = bigCue[visibleIndexes[cueIndex]] ? serifShake(config) : null;
       elements.push(makeTextElement({
         ...serifArgs, text: cue.text, style, duration: cue.end - cue.start,
-        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end },
+        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end, ...(shake ? { shake } : {}) },
       }));
     }
   } else {
-    elements.push(makeTextElement(serifArgs));
+    const shake = serifBigChunk(clip, 0) && clip.data?.serifBig === true ? serifShake(config) : null;
+    elements.push(makeTextElement(shake ? { ...serifArgs, overrides: { ...serifArgs.overrides, shake } } : serifArgs));
   }
 
   const progress = clipProgress({ clip, index, total });
@@ -453,7 +463,7 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     const progressText = (config.telops.progress.format || '{i} / {n}')
       .replaceAll('{i}', String(progress.index))
       .replaceAll('{n}', String(progress.total));
-    elements.push(makeTextElement({
+    elements.push(centerForPop(makeTextElement({
       name: 'progress',
       text: progressText,
       style: config.telops.progress,
@@ -462,12 +472,99 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
       duration,
       index: progress.index,
       total: progress.total,
-      overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
-    }));
+      overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000', ...progressPop({ clip, config, duration }) },
+    }), size));
   }
 
+  const announce = buildAnnounceElement({ clip, config, size, duration });
+  if (announce) {
+    elements.push(announce);
+  }
   elements.push(...buildSurvivalElements({ clip, config, size, duration }));
   return elements.filter(Boolean);
+}
+
+/**
+ * やられスタンプ（telops.progress.pop）。クリップ JSON の deathAt（クリップ先頭からの秒）で進行表示を
+ * scale 倍に弾ませて戻す（色を変えるなら color）。出入りのホイップに掛からないよう 0.3 秒〜終わりの 0.55 秒前に収める。
+ */
+export function progressPop({ clip, config, duration }) {
+  const pop = config.telops.progress.pop;
+  const at = Number(clip.data?.deathAt);
+  if (!pop?.enabled || !Number.isFinite(at)) {
+    return {};
+  }
+  const t0 = Math.round(Math.max(0.3, Math.min(at, duration - 0.55)) * 1000);
+  const up = Number(pop.upMs ?? 90);
+  const down = Number(pop.downMs ?? 260);
+  const scale = Math.round(Number(pop.scale ?? 1.6) * 100);
+  const color = pop.color ? `\\1c${assOverrideColor(pop.color)}` : '';
+  const back = pop.color ? `\\1c${assOverrideColor(config.telops.progress.color || 'FFFFFF')}` : '';
+  const grow = (extra, extraBack) => `\\t(${t0},${t0 + up},\\fscx${scale}\\fscy${scale}${extra})\\t(${t0 + up},${t0 + up + down},\\fscx100\\fscy100${extraBack})`;
+  return {
+    tags: grow(color, back),
+    // 箱（box.fit）は色を変えずに一緒に膨らむだけ。
+    boxTags: grow('', ''),
+    popAt: t0 / 1000,
+  };
+}
+
+// ASS の \\fscx は揃えの基準点を中心に拡大するので、右上揃えのままだと右上の角から膨らむ。
+// 弾ませる要素だけ、今の文字の矩形の中心に中央揃え（\\an5）で置き直し、同じ位置のまま中心で弾ませる。
+function centerForPop(element, size) {
+  if (!element?.popAt) {
+    return element;
+  }
+  const rect = elementTextRect(element, size.width, size.height);
+  return { ...element, align: 'center', textPos: { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 } };
+}
+
+/**
+ * 叫びのセリフ（クリップ JSON の serifBig）。true は全部、配列は半角空白区切りのかたまりの番号（0 始まり）。
+ */
+export function serifBigChunk(clip, chunk) {
+  const big = clip.data?.serifBig;
+  return big === true || (Array.isArray(big) && big.includes(chunk));
+}
+
+function serifShake(config) {
+  const shake = config.telops.serif.shake;
+  return shake?.enabled ? { style: shake.style, ...(shake.ghostColor ? { ghostColor: shake.ghostColor } : {}) } : null;
+}
+
+// serifTiming の表示区間を、一緒に出すかたまり（開始・終わりが前と同じ）ごとにまとめた番号の並び。planSerifTiming の cues と同じ順。
+function cueChunkGroups(timing) {
+  const groups = [];
+  (timing?.cues || []).forEach((cue, index, cues) => {
+    const previous = cues[index - 1];
+    if (previous && previous.start === cue.start && previous.end === cue.end) {
+      groups.at(-1).push(index);
+    } else {
+      groups.push([index]);
+    }
+  });
+  return groups;
+}
+
+/**
+ * 最後の回の予告（telops.announce）。クリップ JSON の announce の文言を、クリップの頭に画面の中央へ大きく出す。
+ * popIn 倍から等倍へ縮んで止まり、sec 秒で消える。
+ */
+export function buildAnnounceElement({ clip, config, size, duration }) {
+  const style = config.telops.announce;
+  const text = clip.data?.announce;
+  if (!style?.enabled || typeof text !== 'string' || !text) {
+    return null;
+  }
+  const end = Math.min(duration, Number(style.sec ?? 1.8));
+  const popIn = Math.round(Number(style.popIn ?? 1.8) * 100);
+  return makeTextElement({
+    name: 'announce', text, style, width: size.width, height: size.height, duration: end,
+    overrides: {
+      start: 0, end, layer: 8,
+      tags: `\\fscx${popIn}\\fscy${popIn}\\t(0,${Number(style.popMs ?? 220)},\\fscx100\\fscy100)`,
+    },
+  });
 }
 
 /**

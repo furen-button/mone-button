@@ -3,9 +3,28 @@
 動画に重ねるパーツ（グラフ・カードなど）を作る、単体の HTML サイトを置く場所。
 サイトはブラウザで直接開いて見た目を決める道具で、`vite build` には入らない。
 
+## 置き方
+
+1 パーツ 1 フォルダ。
+
+```
+parts/<名前>/
+  index.html   … パーツ作成サイト（受け取ったものを手を加えずに置く。新しい版が来たら差し替えて差分を見る）
+  render.js    … index.html の描画を SVG の文字列に移したもの。DOM・fs を使わず、ブラウザと Node の両方で動く
+```
+
+createVideo は `render.js` を import してフレームごとの SVG を作り、ffmpeg（librsvg の SVG デコーダ）で描いて動画に重ねる。
+Canvas の描画（`index.html`）をそのまま Node で動かす道具（canvas・ヘッドレスのブラウザ）はリポジトリに入れていないので、
+描画は SVG に移す。移すときは、1920×1080 基準の座標・色・アニメーションの進み方（progress / 経過秒）をサイトと同じ数値にする。
+
+- 光（Canvas の `shadowBlur`）を SVG のフィルタで描くと librsvg が 1 フレーム約 1 秒かかる。`layer: 'main' | 'glow'` で
+  本体と光る物の形を別々に書き、光の形は ffmpeg の `gblur` でぼかして本体の下に敷く（1 フレーム約 0.15 秒）。
+- フォントは fontconfig にあるものが使われる。サイトの Montserrat は入っていないので Noto Sans JP で描かれる。
+- テストは `scripts/create-video/*.test.js` から import して書く（`npm test` に入る）。
+
 ## Canvas パーツ（Chrome でそのまま描く）
 
-Canvas の描画を SVG に移さず、headless Chrome でそのまま描いて重ねる。光・粒・グリッチの文字など、
+もう 1 つの置き方。Canvas の描画を SVG に移さず、headless Chrome でそのまま描いて重ねる。光・粒・グリッチの文字など、
 SVG や ASS では描きにくい演出向け。最初は朗読動画（reading-video）の演出から分けた。
 
 ```
@@ -31,6 +50,7 @@ parts/_canvas/
 
 | パーツ | 使う所 | 設定 |
 |---|---|---|
+| `survival-chart` クリア実績グラフ | 生存時間のエンドカード（ED 前）のグラフ。棒が左から伸びる・移動平均の線・クリアの棒の王冠と CLEAR!・紙吹雪 | `endcaps.survival.chart`（docs/tasks/12-14-survival-deluxe.md） |
 | `lens-flare` 赤いレンズフレア | 朗読動画の「今日は天気もいいから」。光源のにじみ・放射の筋・中心を挟んだ光の輪 | reading-video の `scenes.flares` |
 | `sparkle` きらめき | 朗読動画の「うま！」「天才」。中心の閃きと 12 個の星が散る | `scenes.sparkles` |
 | `falling-leaves` 枯れ葉 | 朗読動画の失われた森の話 | `scenes.leaves` |

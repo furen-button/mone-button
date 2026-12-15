@@ -90,6 +90,31 @@ describe('トランジションの音声', () => {
     assert.equal(transitionAudioGraph({ se: null }), null);
   });
 
+  it('audioFade はクリップ音声の入りと出にだけフェードを掛け、SE には掛けない', () => {
+    const plan = { duration: 6, se: { file: 'se.mp3', volume: 0.5 }, fade: { in: 0.25, out: 0.25 } };
+    const graph = transitionAudioGraph(plan);
+    const [clipPart, sePart] = graph.split(';');
+    assert.match(clipPart, /afade=t=in:st=0:d=0\.25:curve=qsin,afade=t=out:st=5\.75:d=0\.25:curve=qsin\[tca\]$/);
+    assert.doesNotMatch(sePart, /afade/);
+    // SE が無くてもフェードだけのグラフを作る。
+    assert.equal(transitionAudioGraph({ duration: 6, se: null, fade: { in: 0, out: 0.25 } }),
+      `[0:a]${AUDIO_RESAMPLE},aformat=sample_fmts=fltp:channel_layouts=stereo,afade=t=out:st=5.75:d=0.25:curve=qsin[a]`);
+  });
+
+  it('audioFade は既定 0 で、片側はクリップ尺の 1/3 まで', () => {
+    const size = { width: 1920, height: 1080, fps: 30 };
+    const base = { ...DEFAULTS, transitions: { ...DEFAULTS.transitions, mode: 'all', se: { enabled: false } } };
+    assert.equal(planClipTransition({ side: { in: true, out: true }, config: base, duration: 6, size }).fade, null);
+    const faded = { ...base, transitions: { ...base.transitions, audioFade: 0.3 } };
+    assert.deepEqual(planClipTransition({ side: { in: false, out: true }, config: faded, duration: 6, size }).fade, { in: 0, out: 0.3 });
+    assert.deepEqual(planClipTransition({ side: { in: true, out: true }, config: faded, duration: 0.6, size }).fade, { in: 0.2, out: 0.2 });
+    // 入りだけ短く（頭の叫びを欠かさない）。
+    const split = { ...base, transitions: { ...base.transitions, audioFade: 0.3, audioFadeIn: 0.05 } };
+    assert.deepEqual(planClipTransition({ side: { in: true, out: true }, config: split, duration: 6, size }).fade, { in: 0.05, out: 0.3 });
+    const outOnly = { ...base, transitions: { ...base.transitions, audioFade: 0.3, audioFadeIn: 0 } };
+    assert.deepEqual(planClipTransition({ side: { in: true, out: false }, config: outOnly, duration: 6, size }).fade, null);
+  });
+
   it('SE があるときは -vf の映像列も filter_complex に包んで [v] と [a] を出す', () => {
     const args = clipFfmpegArgs('src.mp4', {
       vf: 'scale=1920:1080,split=3[x0][x1][x2];[x0][x1]overlay[x3];[x3][x2]overlay',

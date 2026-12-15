@@ -134,6 +134,10 @@ function checkTelops(config, clips, size, titleOverride) {
   for (const segment of segments) {
     const rects = [];
     for (const entry of segment.elements) {
+      // decoration は同じ文字を重ねた飾りの写し（開演の題名の光・影・縁・グラデーションの帯）。本体の 1 枚だけを見る。
+      if (entry.element.decoration) {
+        continue;
+      }
       const boxRect = elementRect(entry.element, size.width, size.height);
       const textRect = elementTextRect(entry.element, size.width, size.height);
       if (boxRect && outside(boxRect, size)) {

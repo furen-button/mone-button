@@ -753,6 +753,7 @@ async function renderCardStill(request, target) {
         size,
         duration,
         thumbnail: context.thumbnail,
+        stillAt: at,
       });
       args = cardStillFfmpegArgs({
         inputs: graph.inputs,

@@ -11,6 +11,7 @@ import { FontField } from './fields/FontField'
 import { NullableField } from './fields/NullableField'
 import { NumberField } from './fields/NumberField'
 import { OutlinesField } from './fields/OutlinesField'
+import { SeListField } from './fields/SeListField'
 import { ObjectFieldset, type FormExpansion } from './fields/ObjectFieldset'
 import { SizeField } from './fields/SizeField'
 import { StringField } from './fields/StringField'
@@ -159,6 +160,8 @@ function renderScalarControl(kind: FieldKind, schema: SchemaNode, path: string[]
       return <FadeField path={path} schema={schema} />
     case 'outlines':
       return <OutlinesField path={path} />
+    case 'seList':
+      return <SeListField path={path} />
     case 'enum':
       return <EnumField path={path} schema={schema} />
     case 'boolean':

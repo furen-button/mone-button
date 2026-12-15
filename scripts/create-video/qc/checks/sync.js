@@ -41,8 +41,15 @@ function runAudioSyncChecks({ tools, videoPath, segments, config, workDir, pytho
     }
     const sourceWav = path.join(dir, `${safeName(segment.base)}-source.wav`);
     const targetWav = path.join(dir, `${safeName(segment.base)}-target.wav`);
-    const sourceOk = extractAudio({ ffmpeg: tools.ffmpeg, inputPath: resolvePath(segment.sourcePath), outPath: sourceWav, start: 0, duration: 2 });
-    const windowStart = Math.max(0, Number(segment.atSec) - 1);
+    // 入りのトランジション（ホイップ・音のフェード・SE）の間は音が元と違うので、その後ろの 2 秒で合わせる。
+    const skip = audioSyncSkip(segment, tools);
+    if (skip + 2 > Number(segment.durationSec)) {
+      results.push(result('info', 'sync_audio_transition_skip', `${segment.base} はトランジションの後に比べる長さが無いため A/V 同期検査をスキップします。`));
+      continue;
+    }
+    const sourceOk = extractAudio({ ffmpeg: tools.ffmpeg, inputPath: resolvePath(segment.sourcePath), outPath: sourceWav, start: skip, duration: 2 });
+    const expectedAt = Number(segment.atSec) + skip;
+    const windowStart = Math.max(0, expectedAt - 1);
     const targetOk = extractAudio({ ffmpeg: tools.ffmpeg, inputPath: videoPath, outPath: targetWav, start: windowStart, duration: 4 });
     if (!sourceOk || !targetOk) {
       results.push(result('info', 'sync_audio_extract_skip', `${segment.base} の音声抽出に失敗したため A/V 同期検査をスキップします。`));
@@ -64,13 +71,13 @@ function runAudioSyncChecks({ tools, videoPath, segments, config, workDir, pytho
       continue;
     }
     const actualAt = windowStart + measured.targetOffsetSec;
-    const drift = actualAt - Number(segment.atSec);
+    const drift = actualAt - expectedAt;
     if (Math.abs(drift) > driftThreshold) {
       results.push(result(
         'error',
         'sync_audio_drift',
         `${segment.base} の音声位置が ${Math.round(drift * 1000)}ms ずれています。`,
-        `実測 ${actualAt.toFixed(3)}s / 期待 ${Number(segment.atSec).toFixed(3)}s`,
+        `実測 ${actualAt.toFixed(3)}s / 期待 ${expectedAt.toFixed(3)}s`,
       ));
     }
   }
@@ -102,7 +109,11 @@ function runPhashChecks({ tools, videoPath, segments, manifest, config, workDir,
       results.push(result('info', 'sync_phash_telop_skip', `${segment.base} はテロップ外の比較範囲が狭いためpHash検査をスキップします。`));
       continue;
     }
-    const offset = afterTransitionIn(segment, Math.min(0.2, Math.max(0.05, Number(segment.durationSec) / 2)));
+    const offset = afterAnnounce(segment, afterTransitionIn(segment, Math.min(0.2, Math.max(0.05, Number(segment.durationSec) / 2))));
+    if (offset >= Number(segment.durationSec)) {
+      results.push(result('info', 'sync_phash_telop_skip', `${segment.base} は中央の予告が終わった後に比べる長さが無いためpHash検査をスキップします。`));
+      continue;
+    }
     const at = Number(segment.atSec) + offset;
     const sourceFrame = path.join(dir, `${safeName(segment.base)}-source.png`);
     const targetFrame = path.join(dir, `${safeName(segment.base)}-target.png`);
@@ -263,6 +274,41 @@ function hasPythonModule(python, moduleName) {
 
 function resolvePath(filePath) {
   return path.isAbsolute(filePath) ? filePath : path.resolve(process.cwd(), filePath);
+}
+
+// 中央に大きく出す予告（telops.announce）は比較範囲を覆うので、消えた 50ms 後まで送る。
+export function afterAnnounce(segment, offset) {
+  const end = Math.max(0, ...(segment.telops || []).filter((el) => el.name === 'announce').map((el) => Number(el.end) || 0));
+  return end > 0 ? Math.max(offset, end + 0.05) : offset;
+}
+
+// 音声の同期検査を始める秒（セグメント先頭から）。入りのトランジションと、その頭に重ねた SE が鳴り終わる所まで送る。
+// SE が台詞より大きいと、相互相関が SE の所に合って数百 ms のずれに見えるため。
+const seDurations = new Map();
+export function audioSyncSkip(segment, tools = {}) {
+  const transition = segment.transition;
+  if (!transition?.in) {
+    return 0;
+  }
+  let end = Number(transition.in.end) || 0;
+  const file = transition.se?.file;
+  if (file) {
+    if (!seDurations.has(file)) {
+      seDurations.set(file, probeSeconds(tools.ffprobe, resolvePath(file)));
+    }
+    end = Math.max(end, Number(transition.in.start || 0) + (seDurations.get(file) ?? 1));
+  }
+  return end > 0 ? end + 0.05 : 0;
+}
+
+function probeSeconds(ffprobe, filePath) {
+  try {
+    const out = execFileSync(ffprobe || 'ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', filePath], { encoding: 'utf8' });
+    const value = Number(out.trim());
+    return Number.isFinite(value) && value > 0 ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 // セグメント先頭からの検査位置。入りのトランジションがあれば、その区間の 50ms 後まで送る。

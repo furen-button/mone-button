@@ -7,6 +7,7 @@ const SPECIAL_DEFS = new Map([
   ['fadeMs', 'fade'],
   ['fadeSec', 'fade'],
   ['outlines', 'outlines'],
+  ['seList', 'seList'],
 ]);
 
 export function derefSchema(node, root) {
