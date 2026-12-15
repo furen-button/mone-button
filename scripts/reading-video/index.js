@@ -19,19 +19,15 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { eraseColumnsHtml, FX_FPS, fxConfig, fxHtml, renderFx } from './fx.js';
+import { kfExpr } from '../lib/ffmpeg-expr.js';
+import { makeShooter, resolveChrome } from '../lib/chrome-render.js';
+import { eraseColumnsHtml, FX_FPS, fxConfig, fxHtml, PART_SCRIPTS, renderFx } from './fx.js';
+
+export { kfExpr };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FONT_DIR = path.join(ROOT, 'assets/create-video/fonts');
 const FONTS = { 800: 'ShipporiMinchoB1-ExtraBold.ttf', 700: 'ShipporiMinchoB1-Bold.ttf' };
-const CHROME_CANDIDATES = [
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/mnt/c/Program Files/Google/Chrome/Application/chrome.exe',
-  '/mnt/c/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-];
-
 // 画面の割り付け（1920x1080）
 const FPS = 60;
 const LEFT_W = 1080;
@@ -81,35 +77,7 @@ function parseArgs(argv) {
   return opts;
 }
 
-function resolveChrome() {
-  if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
-  const found = CHROME_CANDIDATES.find((c) => fs.existsSync(c));
-  if (!found) throw new Error('Chrome が見つからない。CHROME_BIN で実行ファイルを指定する。');
-  return found;
-}
-
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-
-function makeShooter(chrome) {
-  // WSL から Windows の Chrome を使うときはパスを Windows の形にする。
-  const windows = chrome.endsWith('.exe');
-  const hostPath = (p) => (windows ? execFileSync('wslpath', ['-w', p]).toString().trim() : p);
-  const fileUrl = (p) => (windows ? `file:///${hostPath(p).replaceAll('\\', '/')}` : `file://${p}`);
-  const shot = (dir, name, html, w, h) => {
-    const htmlPath = path.join(dir, `${name}.html`);
-    const png = path.join(dir, `${name}.png`);
-    fs.writeFileSync(htmlPath, html);
-    fs.rmSync(png, { force: true });
-    execFileSync(chrome, [
-      '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-      '--default-background-color=00000000', '--virtual-time-budget=8000',
-      `--window-size=${w},${h}`, `--screenshot=${hostPath(png)}`, fileUrl(htmlPath),
-    ], { stdio: 'ignore', timeout: 120000 });
-    if (!fs.existsSync(png)) throw new Error(`Chrome の描画に失敗: ${name}`);
-    return png;
-  };
-  return { shot, fileUrl, hostPath };
-}
 
 function fontFace(fileUrl) {
   return Object.entries(FONTS).map(([weight, file]) => {
@@ -250,19 +218,6 @@ export function scrollX(columns, offset, t, breaks = []) {
     p += d * s * s * (3 - 2 * s);
   });
   return MARGIN + last + PITCH / 2 - CX - p;
-}
-
-// 時刻 v のキーフレーム [[秒, 値], ...] の折れ線を ffmpeg の式にする。
-export function kfExpr(list, v = 't') {
-  if (!list.length) return '0';
-  let expr = String(list[list.length - 1][1]);
-  for (let i = list.length - 1; i >= 1; i -= 1) {
-    const [t0, v0] = list[i - 1];
-    const [t1, v1] = list[i];
-    const seg = t1 > t0 ? `${v0}+(${v1 - v0})*(${v}-${t0.toFixed(3)})/${(t1 - t0).toFixed(3)}` : String(v1);
-    expr = `if(lt(${v},${t1.toFixed(3)}),${seg},${expr})`;
-  }
-  return `if(lt(${v},${list[0][0].toFixed(3)}),${list[0][1]},${expr})`;
 }
 
 // 暗転中の砂嵐の濃さ（出力の秒）。キーフレームに、台詞の出だしとバーストの山を足す。
@@ -453,7 +408,7 @@ async function main() {
     return;
   }
   const chrome = resolveChrome();
-  const { shot, fileUrl, hostPath } = makeShooter(chrome);
+  const { shot, fileUrl } = makeShooter(chrome);
   const faces = fontFace(fileUrl);
   const title = opts.title || project.title;
   // 暗転の中で読む列（dark）と結びで読む列（off）は右の台本に出さない
@@ -482,9 +437,9 @@ async function main() {
     const pagePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fx-page.js');
     const html = fxHtml({
       faces, config: fx, colCss: COL_CSS, eraseHtml, layout,
-      panelUrl: fileUrl(panelPngs[paletteAt(eraseAt ?? 0)]), pageUrl: fileUrl(pagePath),
+      panelUrl: fileUrl(panelPngs[paletteAt(eraseAt ?? 0)]), pageUrl: fileUrl(pagePath), partUrls: PART_SCRIPTS.map(fileUrl),
     });
-    fxRender = await renderFx({ chrome, hostPath, fileUrl, work, html, pageSource: fs.readFileSync(pagePath, 'utf8') + fs.readFileSync(panelPngs[paletteAt(eraseAt ?? 0)]).length, duration: dur });
+    fxRender = await renderFx({ chrome, work, html, pageSource: fs.readFileSync(pagePath, 'utf8') + fs.readFileSync(panelPngs[paletteAt(eraseAt ?? 0)]).length, duration: dur });
   }
 
   // 入力: 0 元動画 / 1 台本の帯 / パネル / 止め絵 / 演出のコマ / 効果音
