@@ -8,9 +8,9 @@ import { findFades, findDeaths, findScreams, chatReaction, rollingMedian } from 
 import { buildStreamCandidates, scoreOf } from './candidates.js';
 import { collapseRepeats } from './transcribe.js';
 import { parseElapsed, gameAreaCrop, readMetadataSeries } from './scan.js';
-import { validateSelection, draftSerif, draftSelection } from './selection.js';
+import { applyReviewChanges, validateSelection, draftSerif, draftSelection } from './selection.js';
 import { clipBase, clipGain, MIX_SHORT_MAX_BOOST_DB, planMix } from './export.js';
-import { measureSurvival, survivalFor, survivalMaxSec } from './survival.js';
+import { measureSurvival, restartRuns, survivalFor, survivalMaxSec } from './survival.js';
 import { buildMix, shortRange } from './mix.js';
 import { exportSerifTiming, selectedTimingValid, timingTargets } from './serif-timing.js';
 
@@ -398,6 +398,19 @@ describe('生存時間（measureSurvival・survivalFor）', () => {
     assert.deepEqual(attempts.map((a) => [a.start, a.sec, a.fallback]), [[0, 30, true], [31.2, 18.8, true]]);
   });
 
+  it('入り直す画面（マップ）が終わった時刻があれば、暗転より優先して挑戦の開始にする', () => {
+    // 城の中の扉の暗転（40 秒）があっても、マップが終わった 32 秒から測る。
+    const doors = series(130, (t) => ((t >= 30 && t < 31.2) || (t >= 40 && t < 40.5) ? 5 : 60));
+    const attempts = measureSurvival(doors, [{ id: 'd1', start: 30, sec: 1.2 }, { id: 'd2', start: 60, sec: null }],
+      { restartEnds: [10, 32] });
+    assert.deepEqual(attempts.map((a) => [a.start, a.sec, a.fallback]), [[10, 20, false], [32, 28, false]]);
+  });
+
+  it('入り直す画面は目印の色が minSec 以上続いた区間', () => {
+    const pts = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map((t, i) => ({ t, y: [180, 180, 180, 50, 180, 50, 50, 50][i], v: 134 }));
+    assert.deepEqual(restartRuns(pts, { y: [175, 192], v: [130, 138], minSec: 0.5 }), [{ start: 0, end: 0.75 }]);
+  });
+
   it('倒した秒が最後のやられより前なら止まる', () => {
     assert.throws(() => measureSurvival(yavg, deaths, { clearAt: 70 }), /最後のやられ/);
   });
@@ -405,8 +418,8 @@ describe('生存時間（measureSurvival・survivalFor）', () => {
   it('クリップ JSON の survival はその回までの履歴と、全体で共通の縦軸の上限を持つ', () => {
     const attempts = measureSurvival(yavg, deaths, { clearAt: 120 });
     assert.equal(survivalMaxSec(attempts), 60);
-    assert.deepEqual(survivalFor(attempts, 2), { index: 2, total: 3, sec: 44, clear: false, history: [29, 44], maxSec: 60 });
-    assert.deepEqual(survivalFor(attempts, 3), { index: 3, total: 3, sec: 34, clear: true, history: [29, 44, 34], maxSec: 60 });
+    assert.deepEqual(survivalFor(attempts, 2), { index: 2, total: 3, sec: 44, clear: false, elapsedSec: 79, history: [29, 44], maxSec: 60 });
+    assert.deepEqual(survivalFor(attempts, 3), { index: 3, total: 3, sec: 34, clear: true, elapsedSec: 119, history: [29, 44, 34], maxSec: 60 });
     assert.equal(survivalMaxSec([{ sec: 232.5 }]), 240);
   });
 });
@@ -444,7 +457,7 @@ describe('生存時間付きの mix（planMix）', () => {
       ['d2', { index: 2, total: 2 }, 2, false],
       ['win', false, 3, true],
     ]);
-    assert.deepEqual(segments[1].survival, { index: 2, total: 3, sec: 27, clear: false, history: [17, 27], maxSec: 120 });
+    assert.deepEqual(segments[1].survival, { index: 2, total: 3, sec: 27, clear: false, elapsedSec: 46, history: [17, 27], maxSec: 120 });
     assert.deepEqual(warnings, []);
   });
 
@@ -529,5 +542,94 @@ describe('セリフの表示区間（serifTiming）', () => {
     assert.equal(exportSerifTiming({ ...c, start: 98 }, { ...c, start: 98 }), null);
     // mix の短い所はセリフ無し。
     assert.equal(exportSerifTiming(c, { ...c, start: 108, serif: '' }), null);
+  });
+});
+
+describe('applyReviewChanges', () => {
+  const base = () => ({
+    clips: {
+      a: { videoId: 'v', start: 10, end: 14, serif: 'あ' },
+      b: { videoId: 'v', start: 5, end: 9, serif: '' },
+    },
+    all: ['a'], best: [], promote: [], rejected: {},
+  });
+
+  it('印・セリフ・出る時刻を当て、時刻は新しいセリフと照らす', () => {
+    const text = [
+      'timing a {"cues":[{"text":"え","start":0.5,"end":1.5},{"text":"お","start":1.5,"end":4}]}',
+      'serif a "え お"',
+      '+all b',
+      '+best a',
+      '# コメント',
+    ].join('\n');
+    const { selection, errors } = applyReviewChanges(base(), text);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(selection.all, ['b', 'a']);
+    assert.deepEqual(selection.best, ['a']);
+    assert.equal(selection.clips.a.serif, 'え お');
+    assert.deepEqual(selection.clips.a.serifTiming, { range: { start: 10, end: 14 }, source: 'manual', cues: [
+      { text: 'え', start: 0.5, end: 1.5 }, { text: 'お', start: 1.5, end: 4 }] });
+  });
+
+  it('確認した（ok）と、直したクリップに checked を付ける。一覧の出し入れだけでは付けない', () => {
+    const { selection, errors, applied } = applyReviewChanges(base(), 'ok b\nserif a "い"\n+best a');
+    assert.deepEqual(errors, []);
+    assert.equal(selection.clips.a.checked, true);
+    assert.equal(selection.clips.b.checked, true);
+    assert.ok(applied.includes('ok b'));
+    const listOnly = applyReviewChanges(base(), '+best a').selection;
+    assert.equal(listOnly.clips.a.checked, undefined);
+  });
+
+  it('範囲を先に当て、時刻は新しい範囲の長さと照らす', () => {
+    const text = [
+      'timing a {"cues":[{"text":"あ","start":0,"end":5.5}]}',
+      'range a {"start":9,"end":15}',
+    ].join('\n');
+    const { selection, errors } = applyReviewChanges(base(), text);
+    assert.deepEqual(errors, []);
+    assert.deepEqual([selection.clips.a.start, selection.clips.a.end], [9, 15]);
+    assert.deepEqual(selection.clips.a.serifTiming.range, { start: 9, end: 15 });
+    assert.equal(applyReviewChanges(base(), 'range a {"start":10,"end":10.2}').errors.length, 1);
+  });
+
+  it('合わない時刻・読めない行は誤りにして、元の選択は変えない', () => {
+    const original = base();
+    const { errors } = applyReviewChanges(original, 'timing a {"cues":[{"text":"い","start":0,"end":1}]}\nhello\n-all z');
+    assert.equal(errors.length, 3);
+    assert.equal(original.clips.a.serifTiming, undefined);
+  });
+});
+
+
+describe('テロップの演出（telopEffects）', () => {
+  it('やられの秒は暗転の頭から deathLeadSec 戻し、叫びは表示区間の音量で決め、手書きを優先する', async () => {
+    const { telopEffects } = await import('./export.js');
+    const loudness = { t: Float64Array.from([100, 100.5, 101, 101.5, 102]), v: Float32Array.from([-30, -10, -30, -30, -20]) };
+    const timing = { cues: [{ start: 0, end: 0.8 }, { start: 1.2, end: 2 }] };
+    const clip = { start: 100, end: 102, serif: 'うわー！ そっか' };
+    assert.deepEqual(telopEffects({ id: 'v-104.0', clip, timing, loudness, deathLeadSec: 3 }), { deathAt: 1, serifBig: [0] });
+    assert.deepEqual(telopEffects({ id: 'v-104.0', clip: { ...clip, serif: '「ゲーム」 そっか' }, timing, loudness }), { deathAt: 4 });
+    assert.deepEqual(telopEffects({ id: 'v-104.0', clip: { ...clip, serif: 'うわー' }, loudness }), { deathAt: 4, serifBig: true });
+    assert.deepEqual(telopEffects({ id: 'v-104.0', clip: { ...clip, deathAt: 101.5, serifBig: false }, timing, loudness }), { deathAt: 1.5 });
+    assert.deepEqual(telopEffects({ id: 'v-200.0', clip: { ...clip, kind: 'clear', announce: '39 回目' }, timing, loudness, bigLufs: -5 }),
+      { announce: '39 回目' });
+  });
+});
+
+describe('区間の音量・やられ以外の場面', () => {
+  it('audioGain は区間だけを持ち上げ、端をなめらかにつなぐ volume の式になる', async () => {
+    const { sectionGainFilter } = await import('./export.js');
+    assert.equal(sectionGainFilter(undefined), null);
+    assert.equal(sectionGainFilter([{ start: 0, end: 6.2, db: 0 }]), null);
+    assert.equal(sectionGainFilter([{ start: 0, end: 6.2, db: 6 }]),
+      "volume='(1+0.995*clip(min((t-(-0.15))/0.15,(6.35-t)/0.15),0,1))':eval=frame");
+  });
+
+  it('場面（kind: scene）にはやられスタンプを付けず、予告とセリフの揺れは付ける', async () => {
+    const { telopEffects } = await import('./export.js');
+    const loudness = { t: Float64Array.from([100.5]), v: Float32Array.from([-10]) };
+    assert.deepEqual(telopEffects({ id: 'v-101.0', clip: { start: 100, end: 102, kind: 'scene', serif: '行くぞー！', announce: 'ボス戦' }, loudness }),
+      { serifBig: true, announce: 'ボス戦' });
   });
 });

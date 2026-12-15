@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import {
   ISSUE_ICONS,
   ISSUE_KINDS,
@@ -25,6 +26,26 @@ const DEV_PAGES = [
   { href: `${import.meta.env.BASE_URL}editor.html`, icon: '🎬', label: '設定エディタ', title: 'createVideo のプリセットを編集・プレビュー・ビルドする（editor.html）' },
 ]
 
+// やられ集（yarare）の確認ページ。プロジェクトは dev サーバに聞く（設定と選択のあるもの）。
+function useYarareProjects(): string[] {
+  const [projects, setProjects] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    fetch('/__cv/yarare/projects')
+      .then((res) => (res.ok ? res.json() : { projects: [] }))
+      .then((data: { projects?: unknown }) => {
+        if (alive && Array.isArray(data.projects)) {
+          setProjects(data.projects.filter((name): name is string => typeof name === 'string'))
+        }
+      })
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [])
+  return projects
+}
+
 type DevReviewToolbarProps = {
   summary: ReviewSummary
   totalClips: number
@@ -35,6 +56,16 @@ type DevReviewToolbarProps = {
 }
 
 export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, onToggleKind, onToggleAll }: DevReviewToolbarProps) {
+  const yarareProjects = useYarareProjects()
+  const pages = [
+    ...DEV_PAGES,
+    ...yarareProjects.map((name) => ({
+      href: `/__cv/yarare/${encodeURIComponent(name)}/review`,
+      icon: '💀',
+      label: `やられ確認: ${name}`,
+      title: `やられ集 ${name} の確認ページ（範囲・セリフ・出る時刻を直して保存）`,
+    })),
+  ]
   const allActive = filter !== null && ISSUE_KINDS.every((kind) => filter.has(kind))
 
   let note = 'バッジの付いたカードが要対応です。種類を押すとその種類だけに絞り込みます。'
@@ -77,7 +108,7 @@ export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, on
         })}
       </div>
       <nav className="dev-review-links" aria-label="dev 専用のページ">
-        {DEV_PAGES.map((page) => (
+        {pages.map((page) => (
           <a
             key={page.href}
             className="dev-review-chip dev-review-link"

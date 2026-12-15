@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -9,11 +10,11 @@ import { loadProject, readJson, writeJson, root } from './project.js';
 import { scanVideo, scanAudio, exportChat, probeDuration, readMetadataSeries } from './scan.js';
 import { buildStreamCandidates } from './candidates.js';
 import { transcribeCandidates, readTranscripts, rangeKey } from './transcribe.js';
-import { draftSelection, readSelection, selectionPath, validateSelection, writeSelection } from './selection.js';
+import { NON_DEATH_KINDS, applyAndSaveReviewChanges, draftSelection, readSelection, selectionPath, validateSelection, writeSelection } from './selection.js';
 import { buildMix, shortRange, shortTargets } from './mix.js';
-import { buildReviewRows, makePreviews, renderReviewHtml } from './review.js';
+import { buildReviewPage } from './review.js';
 import { exportSelection } from './export.js';
-import { measureSurvival, survivalMaxSec } from './survival.js';
+import { measureSurvival, restartRuns, survivalMaxSec } from './survival.js';
 import { describeTiming, estimateClipTiming, timingTargets } from './serif-timing.js';
 
 const USAGE = `使い方: npm run yarare -- <command> --project <name>
@@ -23,6 +24,9 @@ const USAGE = `使い方: npm run yarare -- <command> --project <name>
   transcribe  候補の範囲だけ Whisper に掛ける [--kinds death+scream,death,scream] [--min-score <n>]
   draft       候補から選択の下書き（全部版＝やられ全部、厳選版＝点数上位）を作る [--best <n>] [--force]
   review      候補と選択（projects/<name>.selection.json）を確認用の HTML にする
+              （ふだんは dev サーバの /__cv/yarare/<name>/review で開き、ページの「保存」で直接書く）
+              [--picked]（全部版・厳選版・サイトに入れたものだけ載せる。外した候補のプレビューを作らない）
+  apply       確認ページの「変更をコピー」の文字を選択に当てる [--file <path>]（省くと標準入力から読む）
   short       全部版のうち厳選以外のやられに、やられの瞬間の 1〜3 秒の範囲（clips[id].short）を付ける [--force]
   timing      厳選のセリフを言っている間だけ出す表示区間（serifTiming）を推定して選択に残す
               [--only <id,...>] [--video <videoId>] [--force]（手で直した source: manual は推定し直さない）
@@ -115,25 +119,9 @@ function draft(ctx, options) {
 }
 
 /** 候補と選択を HTML にする（output/yarare/<project>/review/index.html）。 */
-async function review(ctx) {
+async function review(ctx, options = {}) {
   const { ffmpeg } = resolveFfmpeg();
-  const { candidates: list } = readJson(path.join(ctx.outDir, 'candidates.json'));
-  const selection = readSelection(ctx.name);
-  const rows = buildReviewRows({ ctx, candidates: list, selection });
-  const dir = path.join(ctx.outDir, 'review');
-  const items = [...rows.best, ...rows.deaths, ...rows.screams];
-  const made = await makePreviews({ ctx, items, ffmpeg, mediaDir: path.join(dir, 'media') });
-  const counts = {
-    deaths: list.filter((c) => c.death).length,
-    deathScream: list.filter((c) => c.kind === 'death+scream').length,
-    screams: list.filter((c) => c.kind === 'scream').length,
-    rejected: list.filter((c) => c.death && selection.rejected[c.id]).length,
-    all: selection.all.length,
-    allMin: selection.all.reduce((sum, id) => sum + selection.clips[id].end - selection.clips[id].start, 0) / 60,
-    best: selection.best.length,
-    bestMin: selection.best.reduce((sum, id) => sum + selection.clips[id].end - selection.clips[id].start, 0) / 60,
-  };
-  const html = renderReviewHtml({ title: ctx.project.title, rows, counts });
+  const { html, made, dir } = await buildReviewPage({ ctx, ffmpeg, picked: !!options.picked });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   console.log(`✅ 確認用ページ（プレビュー新規 ${made} 件）: ${path.relative(root, path.join(dir, 'index.html'))}`);
 }
@@ -168,6 +156,41 @@ function short(ctx, options) {
 }
 
 /**
+ * 入り直す画面（マップなど）の目印の色の列。プロジェクトの survival.restart:
+ *   { crop: [x, y, w, h]（元動画の px）, y: [lo, hi], v: [lo, hi], fps（既定 4）, from（既定 最初のやられの 15 分前）, minSec }
+ * 配信の from〜clearAt を ffmpeg で読み、cache/yarare/<videoId>/restart-<from>-<to>.tsv に残す（2 時間で 5 分ほど）。
+ */
+function restartSeries(ctx, spec, deaths) {
+  const r = spec.restart;
+  const from = Math.max(0, Math.floor(r.from ?? deaths[0].start - 900));
+  const to = Math.ceil((spec.clearAt ?? deaths.at(-1).start) + 5);
+  const fps = r.fps ?? 4;
+  const [x, y, w, h] = r.crop;
+  const file = path.join(ctx.signalDir(spec.videoId), `restart-${from}-${to}-${x}-${y}-${w}-${h}-${fps}.tsv`);
+  if (!fs.existsSync(file)) {
+    const stream = ctx.project.streams.find((st) => st.videoId === spec.videoId);
+    const { ffmpeg } = resolveFfmpeg();
+    const tmp = `${file}.y.txt`;
+    const tmpV = `${file}.v.txt`;
+    console.log(`  入り直す画面の目印を読みます（${from}〜${to} 秒）`);
+    execFileSync(ffmpeg, ['-v', 'error', '-ss', String(from), '-to', String(to), '-i', ctx.sourcePath(stream), '-an',
+      '-vf', `fps=${fps},crop=${w}:${h}:${x}:${y},signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=${tmp},`
+        + `metadata=print:key=lavfi.signalstats.VAVG:file=${tmpV}`,
+      '-f', 'null', '-'], { stdio: 'inherit' });
+    const ys = readMetadataSeries(tmp, 'lavfi.signalstats.YAVG');
+    const vs = readMetadataSeries(tmpV, 'lavfi.signalstats.VAVG');
+    const rows = Array.from(ys.t, (t, i) => `${(t + from).toFixed(3)}\t${ys.v[i]}\t${vs.v[i]}`);
+    fs.writeFileSync(file, `${rows.join('\n')}\n`);
+    fs.rmSync(tmp, { force: true });
+    fs.rmSync(tmpV, { force: true });
+  }
+  return fs.readFileSync(file, 'utf8').trim().split('\n').map((line) => {
+    const [t, yv, vv] = line.split('\t').map(Number);
+    return { t, y: yv, v: vv };
+  });
+}
+
+/**
  * 挑戦ごとの生存時間を測る。対象はプロジェクトの survival: { videoId, clearAt } の配信で、やられは全部版（selection.all）の
  * その配信のもの。倒した回（clearAt）も最後の 1 本として測る。
  */
@@ -184,17 +207,30 @@ function survival(ctx) {
   const { candidates: list } = readJson(path.join(ctx.outDir, 'candidates.json'));
   const byId = new Map(list.map((c) => [c.id, c]));
   const deaths = selection.all
-    .filter((id) => selection.clips[id].videoId === spec.videoId)
+    .filter((id) => selection.clips[id].videoId === spec.videoId && !NON_DEATH_KINDS.has(selection.clips[id].kind))
     .map((id) => {
       const c = byId.get(id);
-      if (!c?.death) {
-        throw new Error(`${id}: 候補にやられがありません（candidates を作り直した後なら draft からやり直してください）`);
+      if (c?.death) {
+        return { id, start: c.death.start, sec: c.death.sec };
       }
-      return { id, start: c.death.start, sec: c.death.sec };
+      // 検出の候補に無い、手で足したやられ。id の秒（暗転の頭）を使う。
+      const at = Number(id.slice(spec.videoId.length + 1));
+      if (!Number.isFinite(at)) {
+        throw new Error(`${id}: 候補にやられが無く、id から暗転の秒も読めません`);
+      }
+      return { id, start: at, sec: null };
     })
     .sort((a, b) => a.start - b.start);
   const yavg = readMetadataSeries(yavgFile, 'lavfi.signalstats.YAVG');
-  const attempts = measureSurvival(yavg, deaths, { clearAt: spec.clearAt ?? null, blackLuma: ctx.project.death?.blackLuma });
+  let restartEnds = null;
+  if (spec.restart) {
+    const runs = restartRuns(restartSeries(ctx, spec, deaths), spec.restart);
+    restartEnds = runs.map((r) => r.end);
+    console.log(`  入り直す画面 ${runs.length} 回`);
+  }
+  const attempts = measureSurvival(yavg, deaths, {
+    clearAt: spec.clearAt ?? null, blackLuma: ctx.project.death?.blackLuma, restartEnds,
+  });
   const file = path.join(ctx.outDir, 'survival.json');
   writeJson(file, { project: ctx.name, videoId: spec.videoId, clearAt: spec.clearAt ?? null, createdAt: new Date().toISOString(), attempts });
 
@@ -272,7 +308,25 @@ async function timing(ctx, options) {
   console.log(`✅ ${rows.length} 件の serifTiming を選択に残しました（export で書き出す）`);
 }
 
-const COMMANDS = { scan, candidates, transcribe, draft, review, short, timing, survival, export: exportCommand };
+/** 確認ページの変更（印・セリフ・出る時刻）を選択に当てる。読めない行があれば何も書かない。 */
+function apply(ctx, options) {
+  const text = fs.readFileSync(options.file ?? 0, 'utf8');
+  const { ok, applied, errors } = applyAndSaveReviewChanges(ctx.name, text);
+  for (const line of applied) {
+    console.log(`  ${line}`);
+  }
+  if (!ok) {
+    for (const e of errors) {
+      console.error(`❌ ${e}`);
+    }
+    console.error('選択は書き換えていません。');
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`✅ ${applied.length} 件を当てた（${path.relative(root, selectionPath(ctx.name))}）`);
+}
+
+const COMMANDS = { scan, candidates, transcribe, draft, review, apply, short, timing, survival, export: exportCommand };
 
 /** コマンドライン引数を読んで各段を実行する。 */
 export async function cli(argv = process.argv.slice(2)) {
@@ -290,6 +344,8 @@ export async function cli(argv = process.argv.slice(2)) {
       only: { type: 'string' },
       video: { type: 'string' },
       force: { type: 'boolean' },
+      picked: { type: 'boolean' },
+      file: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
