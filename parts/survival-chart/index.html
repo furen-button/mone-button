@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クリア実績グラフ ジェネレーター (SVG / 動画書き出し対応)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Montserrat (数字用) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #0f111a;
+            color: #e2e8f0;
+        }
+        .font-num {
+            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+        }
+        /* チェッカーボード（透過確認用背景） */
+        .checkerboard {
+            background-color: #1a1d2d;
+            background-image: 
+                linear-gradient(45deg, #25293d 25%, transparent 25%), 
+                linear-gradient(-45deg, #25293d 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #25293d 75%), 
+                linear-gradient(-45deg, transparent 75%, #25293d 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161925;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="bg-[#161925] border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-gradient-to-br from-amber-400 to-orange-600 rounded-xl text-slate-950 shadow-lg shadow-amber-500/20">
+                <i data-lucide="bar-chart-2" class="w-6 h-6 stroke-[2.5]"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-black tracking-wide text-white flex items-center gap-2">
+                    クリア実績グラフ ジェネレーター
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">動画素材作成</span>
+                </h1>
+                <p class="text-xs text-slate-400">配信・実況動画に載せるクリア回数＆タイム推移グラフをSVG・動画で出力</p>
+            </div>
+        </div>
+
+        <!-- 書き出しアクションボタン -->
+        <div class="flex flex-wrap items-center gap-3">
+            <button id="btnPlayAnim" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition border border-slate-700">
+                <i data-lucide="play" class="w-4 h-4 text-emerald-400"></i>
+                アニメーション再生
+            </button>
+            <button id="btnExportSVG" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow-lg shadow-indigo-600/20">
+                <i data-lucide="file-code" class="w-4 h-4"></i>
+                SVG出力 (静止画)
+            </button>
+            <button id="btnExportVideo" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-sm transition shadow-lg shadow-orange-500/25">
+                <i data-lucide="video" class="w-4 h-4"></i>
+                <span id="videoBtnText">動画出力 (MP4 / WebM)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- 左側：設定コントロールパネル -->
+        <aside class="w-full lg:w-96 bg-[#131620] border-r border-slate-800 p-5 overflow-y-auto flex flex-col gap-6 shrink-0 max-h-[calc(100vh-76px)]">
+            
+            <!-- 1. テキスト＆タイトル設定 -->
+            <section class="space-y-3">
+                <h2 class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                    <i data-lucide="type" class="w-4 h-4"></i> テキスト・実績情報
+                </h2>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">クリア回数</label>
+                        <input type="text" id="inputClearCount" value="39" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-num font-bold text-amber-300 focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">見出し語尾</label>
+                        <input type="text" id="inputMainSuffix" value="回目でクリア！" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">サブ見出し</label>
+                        <input type="text" id="inputSubLabel" value="かかった時間" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">合計タイム</label>
+                        <input type="text" id="inputTotalTime" value="2:07:10" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-num font-bold text-yellow-300 focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">左軸（Y軸）ラベル</label>
+                        <input type="text" id="inputYAxisLabel" value="生存時間" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">下軸（X軸）ラベル</label>
+                        <input type="text" id="inputXAxisLabel" value="挑戦回数" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">タイトル文字の太さ・フチドリ</label>
+                    <select id="selectTitleWeight" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                        <option value="slim">スッキリ（細め・シャープ）</option>
+                        <option value="normal" selected>標準（バランス重視）</option>
+                        <option value="bold">極太（インパクト重視）</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <label class="text-xs text-slate-300 flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="checkShowHeader" checked class="rounded bg-slate-800 border-slate-600 text-amber-500 focus:ring-0">
+                        上部タイトル＆王冠を表示する
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label class="text-xs text-slate-300 flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="checkShowConfetti" checked class="rounded bg-slate-800 border-slate-600 text-amber-500 focus:ring-0">
+                        紙吹雪＆キラキラ演出を表示する
+                    </label>
+                </div>
+            </section>
+
+            <hr class="border-slate-800">
+
+            <!-- 2. グラフデータ設定 -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                        <i data-lucide="database" class="w-4 h-4"></i> 各回のタイムデータ
+                    </h2>
+                    <button type="button" id="btnRandomData" class="text-[11px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold border border-slate-700 transition">
+                        サンプル再生成
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">挑戦ごとのタイム（秒 または 分:秒、カンマ区切り）</label>
+                    <textarea id="inputData" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs font-num text-slate-200 focus:outline-none focus:border-cyan-500 leading-relaxed">3:35, 3:08, 3:28, 3:27, 3:02, 0:18, 3:12, 3:00, 2:34, 3:06, 0:58, 2:48, 2:45, 0:18, 2:59, 2:56, 2:52, 0:18, 0:22, 2:51, 0:34, 3:10, 3:40, 3:12, 3:40, 3:29, 3:04, 3:32, 2:40, 3:52, 3:25, 3:09, 2:48, 3:10, 2:55, 0:18, 2:46, 3:01, 3:24</textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">移動平均 (直近N回)</label>
+                        <input type="number" id="inputMovingAvg" value="5" min="1" max="20" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-num text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">縦軸(Y)の上限</label>
+                        <select id="selectMaxY" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                            <option value="0">自動調整</option>
+                            <option value="240" selected>4:00 (240秒)</option>
+                            <option value="300">5:00 (300秒)</option>
+                            <option value="600">10:00 (600秒)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-800">
+
+            <!-- 3. デザイン＆動画背景設定 -->
+            <section class="space-y-3">
+                <h2 class="text-xs font-black uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+                    <i data-lucide="palette" class="w-4 h-4"></i> デザイン・動画合成設定
+                </h2>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">カラーテーマ</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-theme="cyber" class="theme-btn active px-2 py-2 rounded-lg border-2 border-amber-400 bg-slate-900 text-xs font-bold text-center text-white">
+                            ネオン紫×水色
+                        </button>
+                        <button type="button" data-theme="gold" class="theme-btn px-2 py-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-center text-slate-300">
+                            王道ゴールド
+                        </button>
+                        <button type="button" data-theme="emerald" class="theme-btn px-2 py-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-center text-slate-300">
+                            エメラルド
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">動画書き出し時の背景モード</label>
+                    <select id="selectBgMode" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500">
+                        <option value="transparent">透過背景 (WebMアルファ / プレビュー確認用)</option>
+                        <option value="greenscreen" selected>グリーンバック (#00FF00 クロマキー用)</option>
+                        <option value="bluescreen">ブルーバック (#0000FF クロマキー用)</option>
+                        <option value="dark">ダーク背景 (そのまま単体で使用)</option>
+                    </select>
+                    <p class="text-[11px] text-slate-400 mt-1">
+                        ※動画編集ソフトに載せる場合は「グリーンバック」にしてクロマキー合成するのが最も確実で綺麗です。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">表示アニメ時間 (秒)</label>
+                        <input type="number" id="inputAnimDuration" value="2.5" step="0.5" min="0.5" max="30" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-num text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">動画の総時間 (秒)</label>
+                        <input type="number" id="inputTotalDuration" value="10" step="0.5" min="1" max="60" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-num text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <label class="block text-xs text-slate-400 mb-1">書き出し解像度</label>
+                    <select id="selectResolution" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                        <option value="1920x1080" selected>Full HD (1920×1080)</option>
+                        <option value="1280x720">HD (1280×720)</option>
+                    </select>
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- 右側：リアルタイムプレビュー領域 -->
+        <section class="flex-1 flex flex-col bg-[#0b0d14] p-4 lg:p-8 overflow-y-auto items-center justify-center relative">
+            
+            <!-- ステータス・通知バナー -->
+            <div id="toastBox" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 border border-amber-500/50 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 animate-pulse"></i>
+                <span id="toastMessage" class="text-sm font-bold">処理中...</span>
+            </div>
+
+            <!-- プレビュー枠 -->
+            <div class="w-full max-w-5xl flex flex-col gap-3">
+                <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>リアルタイムプレビュー (16:9 動画フレーム)</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+                            <input type="checkbox" id="checkPreviewBg" checked class="rounded bg-slate-800 border-slate-600 text-indigo-500">
+                            プレビュー時は背景色を反映する
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Canvasコンテナ (アスペクト比16:9維持) -->
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-slate-800 shadow-2xl checkerboard flex items-center justify-center">
+                    <canvas id="previewCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- 録画中オーバーレイ表示 -->
+                    <div id="recordingOverlay" class="hidden absolute top-4 right-4 bg-red-600/90 backdrop-blur text-white px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-2 shadow-lg">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+                        動画エンコード中... <span id="recordProgress">0%</span>
+                    </div>
+                </div>
+
+                <!-- 使い方ヒント -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                    <div class="bg-[#131620] border border-slate-800/80 rounded-xl p-3.5 flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 shrink-0">
+                            <i data-lucide="file-code" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-white mb-0.5">SVG出力（ベクター静止画）</h3>
+                            <p class="text-[11px] text-slate-400">拡大しても劣化しないSVG形式で保存。IllustratorやPhotoshopでの再編集にも最適です。</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#131620] border border-slate-800/80 rounded-xl p-3.5 flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-white mb-0.5">アニメーション動画出力</h3>
+                            <p class="text-[11px] text-slate-400">グラフが下から伸び、移動平均線が引かれ、最後に「CLEAR!」王冠が輝く動画を書き出します。</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#131620] border border-slate-800/80 rounded-xl p-3.5 flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-white mb-0.5">動画編集ソフトへの乗せ方</h3>
+                            <p class="text-[11px] text-slate-400">「グリーンバック」で書き出し、編集ソフトのクロマキーで緑を抜くと綺麗に重ねられます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // アイコン初期化
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // 状態管理・カラーテーマ定義
+        // ---------------------------------------------------------
+        const THEMES = {
+            cyber: {
+                panelBg: 'rgba(18, 22, 42, 0.90)',
+                panelBorder: '#f59e0b',
+                panelGlow: 'rgba(245, 158, 11, 0.35)',
+                barTop: '#38bdf8',      // 水色
+                barBottom: '#818cf8',   // 紫
+                barGlow: 'rgba(56, 189, 248, 0.45)',
+                goalTop: '#fde047',     // 明るい黄色
+                goalBottom: '#f59e0b',  // オレンジゴールド
+                goalGlow: 'rgba(250, 204, 21, 0.8)',
+                lineColor: '#fb7185',   // ピンク系移動平均線
+                lineGlow: 'rgba(251, 113, 133, 0.6)',
+                ribbonStart: '#ec4899',
+                ribbonEnd: '#8b5cf6',
+                titleGradTop: '#ffffff',
+                titleGradMid: '#fde047',
+                titleGradBot: '#f59e0b'
+            },
+            gold: {
+                panelBg: 'rgba(28, 20, 16, 0.92)',
+                panelBorder: '#fbbf24',
+                panelGlow: 'rgba(251, 191, 36, 0.4)',
+                barTop: '#fcd34d',
+                barBottom: '#b45309',
+                barGlow: 'rgba(251, 191, 36, 0.35)',
+                goalTop: '#ffffff',
+                goalBottom: '#ef4444',
+                goalGlow: 'rgba(239, 68, 68, 0.85)',
+                lineColor: '#38bdf8',
+                lineGlow: 'rgba(56, 189, 248, 0.65)',
+                ribbonStart: '#dc2626',
+                ribbonEnd: '#991b1b',
+                titleGradTop: '#ffffff',
+                titleGradMid: '#fef08a',
+                titleGradBot: '#d97706'
+            },
+            emerald: {
+                panelBg: 'rgba(12, 28, 26, 0.92)',
+                panelBorder: '#34d399',
+                panelGlow: 'rgba(52, 211, 153, 0.35)',
+                barTop: '#6ee7b7',
+                barBottom: '#059669',
+                barGlow: 'rgba(52, 211, 153, 0.4)',
+                goalTop: '#fef08a',
+                goalBottom: '#eab308',
+                goalGlow: 'rgba(234, 179, 8, 0.85)',
+                lineColor: '#f472b6',
+                lineGlow: 'rgba(244, 114, 182, 0.6)',
+                ribbonStart: '#0d9488',
+                ribbonEnd: '#065f46',
+                titleGradTop: '#ffffff',
+                titleGradMid: '#a7f3d0',
+                titleGradBot: '#10b981'
+            }
+        };
+
+        let currentThemeKey = 'cyber';
+        let animProgress = 1.0; // 0.0 ~ 1.0 (1.0は完了状態)
+        let animElapsedSec = 3.0; // 経過秒数（紙吹雪・光沢アニメーション用）
+        let isAnimating = false;
+        let isRecording = false;
+        let animFrameId = null;
+
+        // 紙吹雪パーティクル配列（再現性のある配置＋アニメーション）
+        const CONFETTI_COLORS = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#fb923c', '#ffffff'];
+        const confettiParticles = Array.from({ length: 85 }, (_, idx) => {
+            const seed1 = Math.sin(idx * 12.9898) * 43758.5453;
+            const r1 = seed1 - Math.floor(seed1);
+            const seed2 = Math.sin(idx * 78.233) * 43758.5453;
+            const r2 = seed2 - Math.floor(seed2);
+            const seed3 = Math.sin(idx * 39.425) * 43758.5453;
+            const r3 = seed3 - Math.floor(seed3);
+
+            return {
+                baseX: r1 * 1920,
+                startY: -40 - r2 * 600,
+                speedY: 160 + r3 * 220,
+                swayAmp: 25 + r1 * 45,
+                swayFreq: 2.0 + r2 * 2.5,
+                phase: r3 * Math.PI * 2,
+                rotSpeed: (r1 - 0.5) * 8,
+                flipSpeed: 3 + r2 * 5,
+                w: 10 + r3 * 10,
+                h: 6 + r1 * 6,
+                color: CONFETTI_COLORS[idx % CONFETTI_COLORS.length],
+                isStar: idx % 7 === 0
+            };
+        });
+
+        // DOM要素取得
+        const canvas = document.getElementById('previewCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const inputs = {
+            clearCount: document.getElementById('inputClearCount'),
+            mainSuffix: document.getElementById('inputMainSuffix'),
+            subLabel: document.getElementById('inputSubLabel'),
+            totalTime: document.getElementById('inputTotalTime'),
+            titleWeight: document.getElementById('selectTitleWeight'),
+            yAxisLabel: document.getElementById('inputYAxisLabel'),
+            xAxisLabel: document.getElementById('inputXAxisLabel'),
+            showHeader: document.getElementById('checkShowHeader'),
+            showConfetti: document.getElementById('checkShowConfetti'),
+            data: document.getElementById('inputData'),
+            movingAvg: document.getElementById('inputMovingAvg'),
+            maxY: document.getElementById('selectMaxY'),
+            bgMode: document.getElementById('selectBgMode'),
+            animDuration: document.getElementById('inputAnimDuration'),
+            totalDuration: document.getElementById('inputTotalDuration'),
+            resolution: document.getElementById('selectResolution'),
+            previewBg: document.getElementById('checkPreviewBg')
+        };
+
+        // ---------------------------------------------------------
+        // ユーティリティ関数
+        // ---------------------------------------------------------
+        function showToast(msg, duration = 3500) {
+            const box = document.getElementById('toastBox');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, duration);
+        }
+
+        // 文字列タイム ("3:35" や "215") を秒数に変換
+        function parseTimeData(rawStr) {
+            return rawStr.split(',')
+                .map(s => s.trim())
+                .filter(s => s.length > 0)
+                .map(s => {
+                    if (s.includes(':')) {
+                        const parts = s.split(':').map(Number);
+                        if (parts.length === 2) return (parts[0] || 0) * 60 + (parts[1] || 0);
+                        if (parts.length === 3) return (parts[0] || 0) * 3600 + (parts[1] || 0) * 60 + (parts[2] || 0);
+                    }
+                    const num = parseFloat(s);
+                    return isNaN(num) ? 0 : num;
+                });
+        }
+
+        // 秒数を "M:SS" フォーマットに変換
+        function formatSeconds(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        // 移動平均を計算
+        function calcMovingAverage(values, windowSize) {
+            const n = Math.max(1, windowSize);
+            return values.map((_, idx) => {
+                const start = Math.max(0, idx - n + 1);
+                const slice = values.slice(start, idx + 1);
+                const sum = slice.reduce((a, b) => a + b, 0);
+                return sum / slice.length;
+            });
+        }
+
+        // イージング関数
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+        function easeOutBack(t) {
+            const c1 = 1.70158;
+            const c3 = c1 + 1;
+            return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+        }
+
+        // 角丸矩形パス
+        function roundRectPath(c, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            c.beginPath();
+            c.moveTo(x + radius, y);
+            c.arcTo(x + w, y, x + w, y + h, radius);
+            c.arcTo(x + w, y + h, x, y + h, radius);
+            c.arcTo(x, y + h, x, y, radius);
+            c.arcTo(x, y, x + w, y, radius);
+            c.closePath();
+        }
+
+        // 4芒星（キラキラ星）のパス描画
+        function drawFourPointStar(c, x, y, outerR, innerR) {
+            c.beginPath();
+            for (let i = 0; i < 8; i++) {
+                const r = i % 2 === 0 ? outerR : innerR;
+                const angle = (i * Math.PI) / 4;
+                const px = x + Math.cos(angle) * r;
+                const py = y + Math.sin(angle) * r;
+                if (i === 0) c.moveTo(px, py);
+                else c.lineTo(px, py);
+            }
+            c.closePath();
+        }
+
+        // ---------------------------------------------------------
+        // 紙吹雪（コンフェッティ）描画
+        // ---------------------------------------------------------
+        function drawConfetti(c, W, H, timeSec, alphaMultiplier = 1.0, layer = 'all') {
+            if (alphaMultiplier <= 0.01) return;
+            c.save();
+
+            confettiParticles.forEach((p, idx) => {
+                // 背面と前面のレイヤー振り分け
+                if (layer === 'back' && idx % 3 === 0) return;
+                if (layer === 'front' && idx % 3 !== 0) return;
+
+                const totalTravel = H + 250;
+                const rawY = p.startY + timeSec * p.speedY;
+                const y = ((rawY % totalTravel) + totalTravel) % totalTravel - 120;
+                const x = p.baseX + Math.sin(timeSec * p.swayFreq + p.phase) * p.swayAmp;
+
+                // 画面端でのフェード
+                const edgeFade = y < 0 ? Math.max(0, 1 + y / 120) : (y > H - 100 ? Math.max(0, (H - y) / 100) : 1);
+                c.globalAlpha = 0.88 * alphaMultiplier * edgeFade;
+
+                c.save();
+                c.translate(x, y);
+                c.rotate(timeSec * p.rotSpeed + p.phase);
+
+                if (p.isStar) {
+                    const pulse = 0.7 + 0.4 * Math.sin(timeSec * 6 + p.phase);
+                    c.scale(pulse, pulse);
+                    c.fillStyle = '#ffffff';
+                    c.shadowColor = p.color;
+                    c.shadowBlur = 12;
+                    drawFourPointStar(c, 0, 0, p.w * 0.9, p.w * 0.25);
+                    c.fill();
+                } else {
+                    const flipScale = Math.cos(timeSec * p.flipSpeed + p.phase);
+                    c.scale(1, Math.max(0.2, Math.abs(flipScale)));
+                    c.fillStyle = p.color;
+                    c.shadowColor = 'rgba(0,0,0,0.25)';
+                    c.shadowBlur = 4;
+                    c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                }
+                c.restore();
+            });
+
+            c.restore();
+        }
+
+        // ---------------------------------------------------------
+        // 王冠描画（シマー光沢＋スパークル輝きアニメーション対応）
+        // ---------------------------------------------------------
+        function drawCrown(c, cx, cy, scale = 1, timeSec = 0) {
+            c.save();
+            c.translate(cx, cy);
+            c.scale(scale, scale);
+
+            // 脈動する後光（グロウ）
+            const glowPulse = 14 + Math.sin(timeSec * 5) * 6;
+            c.shadowColor = 'rgba(250, 204, 21, 0.95)';
+            c.shadowBlur = glowPulse;
+
+            // 王冠ベースパス構築関数
+            function traceCrownPath() {
+                c.beginPath();
+                c.moveTo(-28, 14);
+                c.lineTo(-34, -12);
+                c.lineTo(-14, 0);
+                c.lineTo(0, -20);
+                c.lineTo(14, 0);
+                c.lineTo(34, -12);
+                c.lineTo(28, 14);
+                c.closePath();
+            }
+
+            // 王冠グラデーション
+            const grad = c.createLinearGradient(0, -22, 0, 16);
+            grad.addColorStop(0, '#fef9c3');
+            grad.addColorStop(0.45, '#facc15');
+            grad.addColorStop(1, '#d97706');
+
+            traceCrownPath();
+            c.fillStyle = grad;
+            c.fill();
+
+            c.lineWidth = 2.5;
+            c.strokeStyle = '#78350f';
+            c.stroke();
+
+            // 光が斜めに走るシマー（反射光）アニメーション
+            c.save();
+            traceCrownPath();
+            c.clip();
+            c.shadowBlur = 0;
+
+            const shimmerCycle = (timeSec * 0.75) % 1.6; // 1.6秒周期
+            const shimmerX = -70 + shimmerCycle * 140;
+            const shimmerGrad = c.createLinearGradient(shimmerX - 18, -25, shimmerX + 18, 20);
+            shimmerGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+            shimmerGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.85)');
+            shimmerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            c.fillStyle = shimmerGrad;
+            c.fillRect(-45, -25, 90, 45);
+            c.restore();
+
+            // 宝石（ルビー・エメラルド）
+            c.shadowBlur = 0;
+            const jewels = [
+                { x: 0, y: 4, color: '#ef4444' },
+                { x: -16, y: 6, color: '#38bdf8' },
+                { x: 16, y: 6, color: '#10b981' }
+            ];
+            jewels.forEach(j => {
+                c.beginPath();
+                c.arc(j.x, j.y, 3.2, 0, Math.PI * 2);
+                c.fillStyle = j.color;
+                c.fill();
+                c.strokeStyle = '#ffffff';
+                c.lineWidth = 1;
+                c.stroke();
+            });
+
+            // 頂点のキラキラ星（スパークル）
+            const sparkles = [
+                { x: 0, y: -22, phase: 0, maxR: 12 },
+                { x: -34, y: -13, phase: 2.1, maxR: 8 },
+                { x: 34, y: -13, phase: 4.2, maxR: 8 }
+            ];
+            sparkles.forEach(sp => {
+                const wave = Math.sin(timeSec * 4.5 + sp.phase);
+                if (wave > 0.1) {
+                    const r = sp.maxR * wave;
+                    c.save();
+                    c.translate(sp.x, sp.y);
+                    c.rotate(timeSec * 1.5 + sp.phase);
+                    c.fillStyle = '#ffffff';
+                    c.shadowColor = '#fef08a';
+                    c.shadowBlur = 10;
+                    drawFourPointStar(c, 0, 0, r, r * 0.22);
+                    c.fill();
+                    c.restore();
+                }
+            });
+
+            c.restore();
+        }
+
+        // ---------------------------------------------------------
+        // リッチ文字描画（グラデーション＋多層フチドリ）
+        // ---------------------------------------------------------
+        function drawRichText(c, text, x, y, font, fillStyle, strokeWidth = 6) {
+            c.save();
+            c.font = font;
+            c.textBaseline = 'middle';
+            c.lineJoin = 'round';
+            c.miterLimit = 2;
+
+            // 1. 外側のドロップシャドウ＆黒フチ
+            c.shadowColor = 'rgba(0, 0, 0, 0.75)';
+            c.shadowBlur = 12;
+            c.shadowOffsetY = 5;
+            c.lineWidth = strokeWidth;
+            c.strokeStyle = '#1e1b4b';
+            c.strokeText(text, x, y);
+
+            // 2. 内側の白ハイライトフチ
+            c.shadowColor = 'transparent';
+            c.lineWidth = Math.max(1.5, strokeWidth * 0.35);
+            c.strokeStyle = '#ffffff';
+            c.strokeText(text, x, y);
+
+            // 3. 本体グラデーション塗り
+            c.fillStyle = fillStyle;
+            c.fillText(text, x, y);
+            c.restore();
+        }
+
+        // ---------------------------------------------------------
+        // メインCanvas描画関数 (1920x1080基準座標系で描画)
+        // ---------------------------------------------------------
+        function renderFrame(progress = 1.0, forceExportBg = false, timeSec = 3.0) {
+            const [resW, resH] = inputs.resolution.value.split('x').map(Number);
+            if (canvas.width !== resW || canvas.height !== resH) {
+                canvas.width = resW;
+                canvas.height = resH;
+            }
+
+            const scale = resW / 1920;
+            const W = 1920;
+            const H = 1080;
+
+            ctx.save();
+            ctx.clearRect(0, 0, resW, resH);
+            ctx.scale(scale, scale);
+
+            const theme = THEMES[currentThemeKey];
+            const bgMode = inputs.bgMode.value;
+            const applyBg = forceExportBg || inputs.previewBg.checked;
+
+            // 1. 背景描画
+            if (applyBg) {
+                if (bgMode === 'greenscreen') {
+                    ctx.fillStyle = '#00FF00';
+                    ctx.fillRect(0, 0, W, H);
+                } else if (bgMode === 'bluescreen') {
+                    ctx.fillStyle = '#0000FF';
+                    ctx.fillRect(0, 0, W, H);
+                } else if (bgMode === 'dark') {
+                    const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, W * 0.7);
+                    bgGrad.addColorStop(0, '#1e1b4b');
+                    bgGrad.addColorStop(1, '#090a10');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, W, H);
+                }
+            }
+
+            // データ解析
+            const rawValues = parseTimeData(inputs.data.value);
+            const values = rawValues.length > 0 ? rawValues : [60];
+            const movingAvgWindow = parseInt(inputs.movingAvg.value, 10) || 5;
+            const maValues = calcMovingAverage(values, movingAvgWindow);
+
+            const maxVal = Math.max(...values, 10);
+            const selectedMaxY = parseInt(inputs.maxY.value, 10);
+            const yMax = selectedMaxY > 0 ? Math.max(selectedMaxY, maxVal) : Math.ceil(maxVal / 60) * 60;
+
+            const showHeader = inputs.showHeader.checked;
+            const showConfetti = inputs.showConfetti.checked;
+
+            // 紙吹雪の出現フェード（アニメーション終盤または完了時に華やかに出現）
+            const confettiAlpha = showConfetti ? Math.min(1, Math.max(0, (progress - 0.35) / 0.45)) : 0;
+
+            // 背面レイヤーの紙吹雪
+            if (confettiAlpha > 0) {
+                drawConfetti(ctx, W, H, timeSec, confettiAlpha, 'back');
+            }
+
+            // レイアウト座標計算
+            const panelX = 110;
+            const panelY = showHeader ? 290 : 80;
+            const panelW = W - 220;
+            const panelH = showHeader ? 720 : 920;
+
+            // 2. 上部ヘッダー（タイトルリボン＆合計時間バッジ）
+            if (showHeader) {
+                const headerProgress = easeOutCubic(Math.min(1, progress * 2.5));
+                ctx.save();
+                ctx.globalAlpha = headerProgress;
+                ctx.translate(0, (1 - headerProgress) * -25);
+
+                // タイトル太さプリセット設定
+                const weightMode = inputs.titleWeight.value;
+                const weightSettings = {
+                    slim:   { numFont: '700 84px', textFont: '500 66px', stroke: 4.5 },
+                    normal: { numFont: '800 92px', textFont: '700 72px', stroke: 6.5 },
+                    bold:   { numFont: '800 104px', textFont: '900 82px', stroke: 11 }
+                }[weightMode] || { numFont: '800 92px', textFont: '700 72px', stroke: 6.5 };
+
+                // 背景リボン帯
+                const ribbonW = 920;
+                const ribbonH = 92;
+                const ribbonX = (W - ribbonW) / 2;
+                const ribbonY = 74;
+
+                const ribGrad = ctx.createLinearGradient(ribbonX, ribbonY, ribbonX + ribbonW, ribbonY);
+                ribGrad.addColorStop(0, 'rgba(0,0,0,0)');
+                ribGrad.addColorStop(0.15, theme.ribbonStart);
+                ribGrad.addColorStop(0.5, theme.ribbonEnd);
+                ribGrad.addColorStop(0.85, theme.ribbonStart);
+                ribGrad.addColorStop(1, 'rgba(0,0,0,0)');
+
+                ctx.fillStyle = ribGrad;
+                ctx.fillRect(ribbonX, ribbonY, ribbonW, ribbonH);
+
+                // メイン見出しテキスト計測
+                const countStr = inputs.clearCount.value || '39';
+                const suffixStr = inputs.mainSuffix.value || '回目でクリア！';
+
+                ctx.font = `${weightSettings.numFont} "Montserrat", "Noto Sans JP", sans-serif`;
+                const countW = ctx.measureText(countStr).width;
+                ctx.font = `${weightSettings.textFont} "Noto Sans JP", sans-serif`;
+                const suffixW = ctx.measureText(suffixStr).width;
+
+                const totalTextW = countW + 14 + suffixW;
+                const startX = (W - totalTextW) / 2;
+                const mainTextY = 114;
+
+                // 王冠アイコン（キラキラ光沢付き）
+                drawCrown(ctx, startX - 44, mainTextY - 12, 1.05, timeSec);
+
+                // クリア回数（ゴールドグラデ）
+                const numGrad = ctx.createLinearGradient(0, mainTextY - 45, 0, mainTextY + 40);
+                numGrad.addColorStop(0, theme.titleGradTop);
+                numGrad.addColorStop(0.5, theme.titleGradMid);
+                numGrad.addColorStop(1, theme.titleGradBot);
+                drawRichText(
+                    ctx,
+                    countStr,
+                    startX,
+                    mainTextY,
+                    `${weightSettings.numFont} "Montserrat", "Noto Sans JP", sans-serif`,
+                    numGrad,
+                    weightSettings.stroke
+                );
+
+                // 見出し語尾（「回目でクリア！」）
+                const sufGrad = ctx.createLinearGradient(0, mainTextY - 40, 0, mainTextY + 35);
+                sufGrad.addColorStop(0, '#ffffff');
+                sufGrad.addColorStop(1, '#e2e8f0');
+                drawRichText(
+                    ctx,
+                    suffixStr,
+                    startX + countW + 14,
+                    mainTextY + 3,
+                    `${weightSettings.textFont} "Noto Sans JP", sans-serif`,
+                    sufGrad,
+                    weightSettings.stroke * 0.9
+                );
+
+                // サブ見出しプレート（「かかった時間 2:07:10」）
+                const badgeW = 540;
+                const badgeH = 58;
+                const badgeX = (W - badgeW) / 2;
+                const badgeY = 192;
+
+                roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 29);
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = theme.panelBorder;
+                ctx.stroke();
+
+                // 時計アイコン描画
+                const clockX = badgeX + 48;
+                const clockY = badgeY + badgeH / 2;
+                ctx.beginPath();
+                ctx.arc(clockX, clockY, 15, 0, Math.PI * 2);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(clockX, clockY - 8);
+                ctx.lineTo(clockX, clockY);
+                ctx.lineTo(clockX + 6, clockY + 3);
+                ctx.stroke();
+
+                // サブテキスト描画
+                const subLabel = inputs.subLabel.value || 'かかった時間';
+                const totalTime = inputs.totalTime.value || '2:07:10';
+                ctx.font = '700 28px "Noto Sans JP", sans-serif';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(subLabel, clockX + 28, clockY + 1);
+                const subLabelW = ctx.measureText(subLabel).width;
+
+                ctx.font = '800 34px "Montserrat", "Noto Sans JP", sans-serif';
+                ctx.fillStyle = '#fde047';
+                ctx.fillText(totalTime, clockX + 28 + subLabelW + 18, clockY + 1);
+
+                ctx.restore();
+            }
+
+            // 3. グラフメインパネル枠
+            ctx.save();
+            roundRectPath(ctx, panelX, panelY, panelW, panelH, 26);
+            ctx.fillStyle = theme.panelBg;
+            ctx.shadowColor = theme.panelGlow;
+            ctx.shadowBlur = 28;
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = theme.panelBorder;
+            ctx.stroke();
+            ctx.restore();
+
+            // グラフ内部のプロットエリア座標
+            const chartLeft = panelX + 165;
+            const chartRight = panelX + panelW - 70;
+            const chartTop = panelY + 65;
+            const chartBottom = panelY + panelH - 85;
+            const chartW = chartRight - chartLeft;
+            const chartH = chartBottom - chartTop;
+
+            // 4. Y軸目盛り＆水平グリッド線
+            const gridCount = 4;
+            ctx.save();
+            ctx.font = '700 24px "Montserrat", sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+
+            for (let i = 0; i <= gridCount; i++) {
+                const ratio = i / gridCount;
+                const y = chartBottom - ratio * chartH;
+                const valSec = Math.round(yMax * ratio);
+
+                // 水平グリッド線
+                ctx.beginPath();
+                ctx.moveTo(chartLeft, y);
+                ctx.lineTo(chartRight, y);
+                ctx.strokeStyle = i === 0 ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)';
+                ctx.lineWidth = i === 0 ? 2 : 1.5;
+                ctx.stroke();
+
+                // 時間ラベル
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillText(formatSeconds(valSec), chartLeft - 18, y);
+            }
+            ctx.restore();
+
+            // 左軸（Y軸）ラベル：「生存時間」を縦書きで中央配置
+            const yAxisLabelText = inputs.yAxisLabel.value.trim();
+            if (yAxisLabelText) {
+                ctx.save();
+                const labelX = panelX + 46;
+                const labelCenterY = chartTop + chartH / 2;
+                ctx.font = '700 25px "Noto Sans JP", sans-serif';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                const chars = Array.from(yAxisLabelText);
+                const charSpacing = 30;
+                const startCharY = labelCenterY - ((chars.length - 1) * charSpacing) / 2;
+                chars.forEach((ch, idx) => {
+                    ctx.fillText(ch, labelX, startCharY + idx * charSpacing);
+                });
+                ctx.restore();
+            }
+
+            // 5. 棒グラフ描画
+            const count = values.length;
+            const slotW = chartW / count;
+            const barW = Math.max(4, Math.min(42, slotW * 0.68));
+            const linePoints = [];
+
+            values.forEach((val, idx) => {
+                const isLast = idx === count - 1;
+                // 左から順番に波のように伸びるアニメーション進行度
+                const staggerDelay = (idx / count) * 0.45;
+                const localT = Math.max(0, Math.min(1, (progress - staggerDelay) / 0.45));
+                const easedT = easeOutCubic(localT);
+
+                const barH = (Math.min(val, yMax) / yMax) * chartH * easedT;
+                const x = chartLeft + idx * slotW + (slotW - barW) / 2;
+                const y = chartBottom - barH;
+
+                // 移動平均線の座標も計算
+                const maVal = maValues[idx];
+                const maY = chartBottom - (Math.min(maVal, yMax) / yMax) * chartH;
+                linePoints.push({ x: x + barW / 2, y: maY });
+
+                if (barH > 0.5) {
+                    ctx.save();
+                    const grad = ctx.createLinearGradient(0, y, 0, chartBottom);
+                    if (isLast) {
+                        grad.addColorStop(0, theme.goalTop);
+                        grad.addColorStop(1, theme.goalBottom);
+                        ctx.shadowColor = theme.goalGlow;
+                        ctx.shadowBlur = 22;
+                    } else {
+                        grad.addColorStop(0, theme.barTop);
+                        grad.addColorStop(1, theme.barBottom);
+                        ctx.shadowColor = theme.barGlow;
+                        ctx.shadowBlur = 10;
+                    }
+
+                    // 上端だけ少し丸めたバー
+                    const r = Math.min(6, barW / 2, barH);
+                    ctx.beginPath();
+                    ctx.moveTo(x, chartBottom);
+                    ctx.lineTo(x, y + r);
+                    ctx.arcTo(x, y, x + r, y, r);
+                    ctx.arcTo(x + barW, y, x + barW, y + r, r);
+                    ctx.lineTo(x + barW, chartBottom);
+                    ctx.closePath();
+
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // 最後のクリア棒の上に「CLEAR!」＆王冠バッジ表示
+                if (isLast && progress > 0.72) {
+                    const popT = easeOutBack(Math.min(1, (progress - 0.72) / 0.28));
+                    const badgeCenterX = x + barW / 2;
+                    const badgeCenterY = Math.max(chartTop + 26, y - 38);
+
+                    ctx.save();
+                    ctx.translate(badgeCenterX, badgeCenterY);
+                    ctx.scale(popT, popT);
+
+                    // 王冠アイコン（シマー光沢＋キラキラ付き）
+                    drawCrown(ctx, 0, -24, 0.72, timeSec);
+
+                    // CLEAR! ピルバッジ
+                    roundRectPath(ctx, -46, -6, 92, 26, 13);
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.shadowColor = 'rgba(245, 158, 11, 0.8)';
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = '#fef08a';
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+                    ctx.font = '800 15px "Montserrat", sans-serif';
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('CLEAR!', 0, 8);
+                    ctx.restore();
+                }
+            });
+
+            // 6. 移動平均線（折れ線グラフ）
+            if (linePoints.length > 1 && progress > 0.15) {
+                const lineProgress = Math.min(1, (progress - 0.15) / 0.65);
+                const drawCount = Math.max(2, Math.ceil(linePoints.length * lineProgress));
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(linePoints[0].x, linePoints[0].y);
+                for (let i = 1; i < drawCount; i++) {
+                    ctx.lineTo(linePoints[i].x, linePoints[i].y);
+                }
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = theme.lineColor;
+                ctx.shadowColor = theme.lineGlow;
+                ctx.shadowBlur = 14;
+                ctx.stroke();
+
+                // 折れ線上のハイライト白芯
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 7. X軸ラベル（開始「1」、中央「挑戦回数」、終了「39」）
+            ctx.save();
+            ctx.font = '700 24px "Montserrat", sans-serif';
+            ctx.textBaseline = 'top';
+            const xAxisY = chartBottom + 16;
+
+            // 1回目
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText('1', chartLeft + slotW / 2, xAxisY);
+
+            // 中央のX軸ラベル（「挑戦回数」）
+            const xAxisLabelText = inputs.xAxisLabel.value.trim();
+            if (xAxisLabelText) {
+                ctx.font = '700 24px "Noto Sans JP", sans-serif';
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillText(xAxisLabelText, chartLeft + chartW / 2, xAxisY);
+            }
+
+            // クリア回（最後の棒の下）
+            if (count > 1) {
+                ctx.font = '800 26px "Montserrat", sans-serif';
+                ctx.fillStyle = '#fde047';
+                const lastLabel = inputs.clearCount.value || String(count);
+                ctx.fillText(lastLabel, chartLeft + (count - 0.5) * slotW, xAxisY - 1);
+            }
+            ctx.restore();
+
+            // 前面レイヤーの紙吹雪
+            if (confettiAlpha > 0) {
+                drawConfetti(ctx, W, H, timeSec, confettiAlpha, 'front');
+            }
+
+            ctx.restore();
+        }
+
+        // ---------------------------------------------------------
+        // アニメーション再生制御
+        // ---------------------------------------------------------
+        function playAnimation(onComplete = null) {
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+            isAnimating = true;
+            const durationMs = Math.max(200, (parseFloat(inputs.animDuration.value) || 2.5) * 1000);
+            const rawTotalMs = (parseFloat(inputs.totalDuration.value) || 10) * 1000;
+            // 動画の総時間は少なくとも表示アニメ時間以上になるよう保証
+            const totalMs = Math.max(durationMs, rawTotalMs);
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsedMs = now - startTime;
+                animElapsedSec = elapsedMs / 1000;
+                animProgress = Math.min(1, elapsedMs / durationMs);
+                renderFrame(animProgress, isRecording, animElapsedSec);
+
+                if (isRecording) {
+                    const pct = Math.min(100, Math.round((elapsedMs / totalMs) * 100));
+                    document.getElementById('recordProgress').textContent = `${pct}%`;
+                }
+
+                if (elapsedMs < totalMs) {
+                    animFrameId = requestAnimationFrame(step);
+                } else {
+                    isAnimating = false;
+                    if (onComplete) {
+                        onComplete();
+                    }
+                }
+            }
+            animFrameId = requestAnimationFrame(step);
+        }
+
+        // ---------------------------------------------------------
+        // SVGベクター生成＆ダウンロード
+        // ---------------------------------------------------------
+        function escapeXml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function exportSVG() {
+            const theme = THEMES[currentThemeKey];
+            const W = 1920;
+            const H = 1080;
+            const rawValues = parseTimeData(inputs.data.value);
+            const values = rawValues.length > 0 ? rawValues : [60];
+            const movingAvgWindow = parseInt(inputs.movingAvg.value, 10) || 5;
+            const maValues = calcMovingAverage(values, movingAvgWindow);
+
+            const maxVal = Math.max(...values, 10);
+            const selectedMaxY = parseInt(inputs.maxY.value, 10);
+            const yMax = selectedMaxY > 0 ? Math.max(selectedMaxY, maxVal) : Math.ceil(maxVal / 60) * 60;
+
+            const showHeader = inputs.showHeader.checked;
+            const showConfetti = inputs.showConfetti.checked;
+            const bgMode = inputs.bgMode.value;
+
+            const panelX = 110;
+            const panelY = showHeader ? 290 : 80;
+            const panelW = W - 220;
+            const panelH = showHeader ? 720 : 920;
+
+            const chartLeft = panelX + 165;
+            const chartRight = panelX + panelW - 70;
+            const chartTop = panelY + 65;
+            const chartBottom = panelY + panelH - 85;
+            const chartW = chartRight - chartLeft;
+            const chartH = chartBottom - chartTop;
+
+            let svg = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+            svg += `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n`;
+            svg += `  <defs>\n`;
+            svg += `    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">\n`;
+            svg += `      <stop offset="0%" stop-color="${theme.barTop}"/>\n`;
+            svg += `      <stop offset="100%" stop-color="${theme.barBottom}"/>\n`;
+            svg += `    </linearGradient>\n`;
+            svg += `    <linearGradient id="goalGrad" x1="0" y1="0" x2="0" y2="1">\n`;
+            svg += `      <stop offset="0%" stop-color="${theme.goalTop}"/>\n`;
+            svg += `      <stop offset="100%" stop-color="${theme.goalBottom}"/>\n`;
+            svg += `    </linearGradient>\n`;
+            svg += `    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">\n`;
+            svg += `      <stop offset="0%" stop-color="${theme.ribbonStart}" stop-opacity="0"/>\n`;
+            svg += `      <stop offset="15%" stop-color="${theme.ribbonStart}" stop-opacity="1"/>\n`;
+            svg += `      <stop offset="50%" stop-color="${theme.ribbonEnd}" stop-opacity="1"/>\n`;
+            svg += `      <stop offset="85%" stop-color="${theme.ribbonStart}" stop-opacity="1"/>\n`;
+            svg += `      <stop offset="100%" stop-color="${theme.ribbonStart}" stop-opacity="0"/>\n`;
+            svg += `    </linearGradient>\n`;
+            svg += `    <linearGradient id="numGrad" x1="0" y1="0" x2="0" y2="1">\n`;
+            svg += `      <stop offset="0%" stop-color="${theme.titleGradTop}"/>\n`;
+            svg += `      <stop offset="50%" stop-color="${theme.titleGradMid}"/>\n`;
+            svg += `      <stop offset="100%" stop-color="${theme.titleGradBot}"/>\n`;
+            svg += `    </linearGradient>\n`;
+            svg += `  </defs>\n`;
+
+            // 背景（透過以外）
+            if (bgMode === 'greenscreen') {
+                svg += `  <rect width="${W}" height="${H}" fill="#00FF00"/>\n`;
+            } else if (bgMode === 'bluescreen') {
+                svg += `  <rect width="${W}" height="${H}" fill="#0000FF"/>\n`;
+            } else if (bgMode === 'dark') {
+                svg += `  <rect width="${W}" height="${H}" fill="#111322"/>\n`;
+            }
+
+            // 紙吹雪（静止スナップショット）
+            if (showConfetti) {
+                svg += `  <g opacity="0.85">\n`;
+                confettiParticles.forEach(p => {
+                    const y = ((p.startY + 3.0 * p.speedY) % (H + 250) + (H + 250)) % (H + 250) - 120;
+                    const x = p.baseX + Math.sin(3.0 * p.swayFreq + p.phase) * p.swayAmp;
+                    const deg = ((3.0 * p.rotSpeed + p.phase) * 180) / Math.PI;
+                    svg += `    <rect x="${(-p.w / 2).toFixed(1)}" y="${(-p.h / 2).toFixed(1)}" width="${p.w.toFixed(1)}" height="${p.h.toFixed(1)}" fill="${p.color}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${deg.toFixed(1)})"/>\n`;
+                });
+                svg += `  </g>\n`;
+            }
+
+            // ヘッダー
+            if (showHeader) {
+                const countStr = escapeXml(inputs.clearCount.value || '39');
+                const suffixStr = escapeXml(inputs.mainSuffix.value || '回目でクリア！');
+                const subLabel = escapeXml(inputs.subLabel.value || 'かかった時間');
+                const totalTime = escapeXml(inputs.totalTime.value || '2:07:10');
+
+                const weightMode = inputs.titleWeight.value;
+                const fontSize = weightMode === 'slim' ? 76 : (weightMode === 'bold' ? 94 : 84);
+                const strokeW = weightMode === 'slim' ? 5 : (weightMode === 'bold' ? 11 : 7);
+
+                svg += `  <rect x="${(W - 920) / 2}" y="74" width="920" height="92" fill="url(#ribbonGrad)"/>\n`;
+                svg += `  <text x="${W / 2}" y="138" text-anchor="middle" font-family="'Noto Sans JP', 'Montserrat', sans-serif" font-weight="800" font-size="${fontSize}" stroke="#1e1b4b" stroke-width="${strokeW}" stroke-linejoin="round" paint-order="stroke fill">\n`;
+                svg += `    <tspan fill="url(#numGrad)">${countStr}</tspan><tspan fill="#ffffff" dx="12">${suffixStr}</tspan>\n`;
+                svg += `  </text>\n`;
+
+                // サブ見出しバッジ
+                const badgeW = 540;
+                const badgeX = (W - badgeW) / 2;
+                svg += `  <rect x="${badgeX}" y="192" width="${badgeW}" height="58" rx="29" fill="#0f172a" stroke="${theme.panelBorder}" stroke-width="2.5"/>\n`;
+                svg += `  <text x="${W / 2}" y="231" text-anchor="middle" font-family="'Noto Sans JP', 'Montserrat', sans-serif" font-weight="700" font-size="30">\n`;
+                svg += `    <tspan fill="#e2e8f0">${subLabel} </tspan><tspan fill="#fde047" font-weight="800">${totalTime}</tspan>\n`;
+                svg += `  </text>\n`;
+            }
+
+            // パネル枠
+            svg += `  <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="26" fill="#12162a" fill-opacity="0.92" stroke="${theme.panelBorder}" stroke-width="3.5"/>\n`;
+
+            // グリッド＆Y軸目盛り
+            const gridCount = 4;
+            for (let i = 0; i <= gridCount; i++) {
+                const ratio = i / gridCount;
+                const y = chartBottom - ratio * chartH;
+                const valSec = Math.round(yMax * ratio);
+                const strokeOp = i === 0 ? '0.35' : '0.12';
+                svg += `  <line x1="${chartLeft}" y1="${y.toFixed(1)}" x2="${chartRight}" y2="${y.toFixed(1)}" stroke="#ffffff" stroke-opacity="${strokeOp}" stroke-width="1.5"/>\n`;
+                svg += `  <text x="${chartLeft - 18}" y="${(y + 8).toFixed(1)}" text-anchor="end" fill="#cbd5e1" font-family="'Montserrat', sans-serif" font-weight="700" font-size="24">${formatSeconds(valSec)}</text>\n`;
+            }
+
+            // Y軸縦書きラベル
+            const yAxisLabelText = inputs.yAxisLabel.value.trim();
+            if (yAxisLabelText) {
+                const labelX = panelX + 46;
+                const labelCenterY = chartTop + chartH / 2;
+                const chars = Array.from(yAxisLabelText);
+                const charSpacing = 30;
+                const startCharY = labelCenterY - ((chars.length - 1) * charSpacing) / 2;
+                chars.forEach((ch, idx) => {
+                    svg += `  <text x="${labelX}" y="${(startCharY + idx * charSpacing + 8).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="25">${escapeXml(ch)}</text>\n`;
+                });
+            }
+
+            // 棒グラフ＆移動平均座標
+            const count = values.length;
+            const slotW = chartW / count;
+            const barW = Math.max(4, Math.min(42, slotW * 0.68));
+            const polyPoints = [];
+
+            values.forEach((val, idx) => {
+                const isLast = idx === count - 1;
+                const barH = (Math.min(val, yMax) / yMax) * chartH;
+                const x = chartLeft + idx * slotW + (slotW - barW) / 2;
+                const y = chartBottom - barH;
+
+                const maVal = maValues[idx];
+                const maY = chartBottom - (Math.min(maVal, yMax) / yMax) * chartH;
+                polyPoints.push(`${(x + barW / 2).toFixed(1)},${maY.toFixed(1)}`);
+
+                const fillRef = isLast ? 'url(#goalGrad)' : 'url(#barGrad)';
+                svg += `  <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" fill="${fillRef}"/>\n`;
+
+                if (isLast) {
+                    const badgeCenterX = x + barW / 2;
+                    const badgeCenterY = Math.max(chartTop + 26, y - 38);
+                    svg += `  <rect x="${(badgeCenterX - 46).toFixed(1)}" y="${(badgeCenterY - 6).toFixed(1)}" width="92" height="26" rx="13" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>\n`;
+                    svg += `  <text x="${badgeCenterX.toFixed(1)}" y="${(badgeCenterY + 12).toFixed(1)}" text-anchor="middle" fill="#1e1b4b" font-family="'Montserrat', sans-serif" font-weight="800" font-size="15">CLEAR!</text>\n`;
+                }
+            });
+
+            // 移動平均線
+            if (polyPoints.length > 1) {
+                svg += `  <polyline points="${polyPoints.join(' ')}" fill="none" stroke="${theme.lineColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>\n`;
+            }
+
+            // X軸ラベル
+            const xAxisY = chartBottom + 38;
+            svg += `  <text x="${(chartLeft + slotW / 2).toFixed(1)}" y="${xAxisY}" text-anchor="middle" fill="#cbd5e1" font-family="'Montserrat', sans-serif" font-weight="700" font-size="24">1</text>\n`;
+            const xAxisLabelText = inputs.xAxisLabel.value.trim();
+            if (xAxisLabelText) {
+                svg += `  <text x="${(chartLeft + chartW / 2).toFixed(1)}" y="${xAxisY}" text-anchor="middle" fill="#cbd5e1" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="24">${escapeXml(xAxisLabelText)}</text>\n`;
+            }
+            if (count > 1) {
+                const lastLabel = escapeXml(inputs.clearCount.value || String(count));
+                svg += `  <text x="${(chartLeft + (count - 0.5) * slotW).toFixed(1)}" y="${xAxisY}" text-anchor="middle" fill="#fde047" font-family="'Montserrat', sans-serif" font-weight="800" font-size="26">${lastLabel}</text>\n`;
+            }
+
+            svg += `</svg>`;
+
+            const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `clear_graph_${inputs.clearCount.value || 'result'}.svg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('SVGファイルをダウンロードしました！');
+        }
+
+        // ---------------------------------------------------------
+        // 動画書き出し (MediaRecorder)
+        // ---------------------------------------------------------
+        function exportVideo() {
+            if (isRecording) return;
+
+            if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+                showToast('お使いのブラウザは動画録画機能に対応していません。');
+                return;
+            }
+
+            isRecording = true;
+            const overlay = document.getElementById('recordingOverlay');
+            const btnText = document.getElementById('videoBtnText');
+            overlay.classList.remove('hidden');
+            btnText.textContent = '録画中...';
+
+            // コーデック選択（MP4優先、非対応ならWebM）
+            const mimeCandidates = [
+                'video/mp4;codecs=avc1',
+                'video/mp4',
+                'video/webm;codecs=vp9',
+                'video/webm;codecs=vp8',
+                'video/webm'
+            ];
+            let selectedMime = '';
+            for (const m of mimeCandidates) {
+                if (MediaRecorder.isTypeSupported(m)) {
+                    selectedMime = m;
+                    break;
+                }
+            }
+
+            const stream = canvas.captureStream(60);
+            const options = selectedMime
+                ? { mimeType: selectedMime, videoBitsPerSecond: 12000000 }
+                : { videoBitsPerSecond: 12000000 };
+
+            let recorder;
+            try {
+                recorder = new MediaRecorder(stream, options);
+            } catch (e) {
+                recorder = new MediaRecorder(stream);
+            }
+
+            const chunks = [];
+            recorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+                isRecording = false;
+                overlay.classList.add('hidden');
+                btnText.textContent = '動画出力 (MP4 / WebM)';
+
+                const ext = (recorder.mimeType || selectedMime).includes('mp4') ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: recorder.mimeType || 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `clear_graph_${inputs.clearCount.value || 'result'}.${ext}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast(`動画ファイル (.${ext}) の書き出しが完了しました！`);
+            };
+
+            recorder.start();
+            playAnimation(() => {
+                setTimeout(() => {
+                    if (recorder.state !== 'inactive') {
+                        recorder.stop();
+                    }
+                }, 150);
+            });
+        }
+
+        // ---------------------------------------------------------
+        // イベントリスナー登録
+        // ---------------------------------------------------------
+        function updatePreview() {
+            if (!isAnimating && !isRecording) {
+                renderFrame(1.0, false, 3.0);
+            }
+        }
+
+        Object.values(inputs).forEach(el => {
+            if (el) {
+                el.addEventListener('input', updatePreview);
+                el.addEventListener('change', updatePreview);
+            }
+        });
+
+        // テーマ切り替えボタン
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.theme-btn').forEach(b => {
+                    b.classList.remove('active', 'border-2', 'border-amber-400', 'text-white');
+                    b.classList.add('border', 'border-slate-700', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-2', 'border-amber-400', 'text-white');
+                btn.classList.remove('border', 'border-slate-700', 'text-slate-300');
+                currentThemeKey = btn.dataset.theme;
+                updatePreview();
+            });
+        });
+
+        // サンプル再生成
+        document.getElementById('btnRandomData').addEventListener('click', () => {
+            const count = 25 + Math.floor(Math.random() * 20);
+            const arr = [];
+            let totalSec = 0;
+            for (let i = 0; i < count; i++) {
+                const isFailEarly = Math.random() < 0.2;
+                const sec = isFailEarly
+                    ? 15 + Math.floor(Math.random() * 35)
+                    : 140 + Math.floor(Math.random() * 95);
+                totalSec += sec;
+                arr.push(formatSeconds(sec));
+            }
+            inputs.clearCount.value = String(count);
+            inputs.data.value = arr.join(', ');
+
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            inputs.totalTime.value = `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+            playAnimation();
+        });
+
+        // ボタン操作
+        document.getElementById('btnPlayAnim').addEventListener('click', () => playAnimation());
+        document.getElementById('btnExportSVG').addEventListener('click', exportSVG);
+        document.getElementById('btnExportVideo').addEventListener('click', exportVideo);
+
+        // 初期描画（フォント読み込み完了後にも再描画）
+        window.addEventListener('load', () => {
+            renderFrame(1.0, false, 3.0);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => renderFrame(1.0, false, 3.0));
+            }
+        });
+        renderFrame(1.0, false, 3.0);
+    </script>
+</body>
+</html>

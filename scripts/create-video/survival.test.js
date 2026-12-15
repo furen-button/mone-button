@@ -12,7 +12,7 @@ import { buildRenderManifest } from './qc/manifest.js';
 import { runStaticChecks } from './qc/checks/static.js';
 import { runFrameLogChecks } from './qc/checks/frames.js';
 import { runLoudnessChecks } from './qc/checks/loudness.js';
-import { buildSurvivalElements, survivalAverages, survivalBars, survivalData, survivalTime } from './survival.js';
+import { buildSurvivalCardElements, buildSurvivalElements, survivalAverages, survivalBars, survivalClock, survivalData, survivalFill, survivalTime } from './survival.js';
 
 const size = { width: 1920, height: 1080, fps: 30 };
 const data = { index: 3, total: 230, sec: 84.3, clear: false, history: [22.4, 61, 84.3], maxSec: 240 };
@@ -56,6 +56,14 @@ describe('生存時間', () => {
     assert.equal(survivalTime(225.9), '3:45');
     assert.equal(survivalTime(60), '1:00');
     assert.equal(survivalTime(0), '0:00');
+  });
+
+  it('集計の文言に、かかった時間・生存時間の合計・平均を差し込む（1 時間を超えたら h:mm:ss）', () => {
+    const data = { index: 3, total: 3, sec: 200, clear: true, elapsedSec: 7630.2, history: [100, 160, 200], maxSec: 240 };
+    assert.equal(survivalFill('やられ {deaths} 回 → {total} 回目（{clearTime}）', data), 'やられ 2 回 → 3 回目（3:20）');
+    assert.equal(survivalFill('{elapsed} / {playTime} / {average}', data), '2:07:10 / 7:40 / 2:33');
+    assert.equal(survivalClock(59.9), '0:59');
+    assert.equal(survivalClock(3600), '1:00:00');
   });
 
   it('total で横位置を固定し、index まで描き、maxSec で頭打ちにする', () => {
@@ -163,5 +171,73 @@ describe('生存時間', () => {
     assert.deepEqual(errors(cfg), []);
     assert.ok(errors(deepMerge(cfg, { telops: { survival: { graph: { y: 0.06 } } } })).some((r) => r.code === 'static_telop_collision'));
     assert.ok(errors(deepMerge(cfg, { telops: { survival: { graph: { x: 0.9 } } } })).some((r) => r.code === 'static_telop_outside'));
+  });
+});
+
+describe('生存時間のエンドカードの飾った見た目（layout: deluxe）', () => {
+  const size = { width: 1920, height: 1080, fps: 30 };
+  const clearData = { index: 4, total: 4, sec: 200, clear: true, maxSec: 240, elapsedSec: 7630, history: [215, 180, 20, 200] };
+  const deluxe = (extra = {}) => deepMerge(config, { endcaps: { survival: {
+    layout: 'deluxe', title: '{total} 回目でクリア！', subtitle: 'かかった時間 {elapsed}', ...extra } } });
+  const build = (cfg) => buildSurvivalCardElements({ clips: [{ ...clip, data: { survival: clearData } }], config: cfg, size, duration: 10 });
+
+  it('見出しは金の立体、時間はプレートに分けて置き、縦軸に「生存時間」を出す。クリアの棒には王冠と CLEAR!', () => {
+    const elements = build(deluxe());
+    const names = new Set(elements.map((el) => el.name));
+    for (const name of ['survival-ribbon', 'survival-crown', 'survival-plate', 'survival-panel', 'survival-bars', 'survival-clear', 'survival-clear-label', 'survival-average']) {
+      assert.ok(names.has(name), name);
+    }
+    assert.ok(elements.filter((el) => el.name === 'survival-title').some((el) => /\\clip/.test(el.tags || '')), '金のグラデーションの帯');
+    assert.equal(elements.find((el) => el.name === 'survival-subtitle').text, 'かかった時間');
+    assert.ok(elements.some((el) => el.name === 'survival-time' && el.text === '2:07:10'));
+    assert.equal(elements.find((el) => el.name === 'survival-y-label').text, '生\n存\n時\n間');
+    const bars = elements.find((el) => el.name === 'survival-bars').drawings;
+    assert.ok(new Set(bars.map((d) => d.color)).size > 5, '棒は上下で色が変わる');
+    assert.match(buildAss(elements, size), /CLEAR!/);
+  });
+
+  it('yAxisLabel を空にすると縦軸の見出しを出さない。default のままなら従来の見た目', () => {
+    assert.equal(build(deluxe({ yAxisLabel: '' })).find((el) => el.name === 'survival-y-label'), undefined);
+    assert.equal(build(config).find((el) => el.name === 'survival-ribbon'), undefined);
+  });
+
+  it('QC の生成前の検査は、重ねた飾りの写しどうしを衝突にしない', () => {
+    const cfg = deluxe();
+    const results = runStaticChecks({ config: cfg, clips: [{ ...clip, data: { survival: clearData } }], size });
+    assert.equal(results.filter((r) => r.level === 'error' && /survival/.test(r.message)).length, 0);
+  });
+});
+
+describe('生存時間のグラフをパーツ（parts/survival-chart）で重ねる（chart.enabled）', () => {
+  const size = { width: 1920, height: 1080, fps: 30 };
+  const clearData = { index: 4, total: 4, sec: 200, clear: true, maxSec: 240, elapsedSec: 7630, history: [215, 180, 20, 200] };
+  const clips = [{ ...clip, data: { survival: clearData } }];
+  const chartConfig = deepMerge(config, { endcaps: { survival: { layout: 'deluxe', title: '{total} 回目でクリア！', subtitle: 'かかった時間 {elapsed}', chart: { enabled: true } } } });
+
+  it('本体は SVG のフィルタを使わず、光の層は文字を持たない。アニメーションの頭では棒が無い', async () => {
+    const { renderChartSvg } = await import('../../parts/survival-chart/render.js');
+    const args = { values: [215, 180, 20, 200], yMax: 240, clearLabel: '4', progress: 1, timeSec: 3 };
+    const main = renderChartSvg({ ...args, layer: 'main' });
+    const glow = renderChartSvg({ ...args, layer: 'glow' });
+    assert.doesNotMatch(main, /filter=/);
+    assert.match(main, /生<\/text>/);
+    assert.match(main, /CLEAR!/);
+    assert.doesNotMatch(glow, /<text/);
+    assert.match(renderChartSvg(args), /filter="url\(#barGlow\)"/);
+    assert.equal((renderChartSvg({ ...args, progress: 0, layer: 'main' }).match(/url\(#bar\d+\)/g) || []).length, 0);
+    assert.equal((main.match(/url\(#bar\d+\)/g) || []).length, 4);
+  });
+
+  it('ASS は見出しとプレートだけにし、カードの映像に本体と光の SVG を重ねる', () => {
+    const names = buildSurvivalCardElements({ clips, config: chartConfig, size, duration: 10 }).map((el) => el.name);
+    assert.ok(names.includes('survival-title') && names.includes('survival-plate'));
+    assert.ok(!names.includes('survival-bars') && !names.includes('survival-panel') && !names.includes('survival-confetti'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'survival-chart-'));
+    const command = buildCardCommand({ kind: 'survival', clips, assPath: path.join(dir, 'survival.ass'), outPath: path.join(dir, 'out.mp4'),
+      config: chartConfig, size, duration: 2 });
+    assert.ok(command.includes(path.join(dir, 'survival-chart', 'main-%04d.svg')));
+    assert.match(command.join(' '), /gblur=sigma=7/);
+    assert.equal(fs.readdirSync(path.join(dir, 'survival-chart')).length, 2 * 60);
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 });

@@ -85,7 +85,9 @@ export async function scanVideo({ ffmpeg, input, dir, fps, gameArea, durationSec
     `metadata=print:key=lavfi.signalstats.YMAX:file='${escapeFilterPath(ymaxTmp)}'`,
   ].join(',');
   const started = Date.now();
-  await runFfmpeg(ffmpeg, ['-hwaccel', 'videotoolbox', '-i', input, '-an', '-sn', '-vf', vf, '-f', 'null', '-'], {
+  // videotoolbox は macOS だけ。ほかの OS で指定するとデコーダの作成に失敗する（WSL で確認）。
+  const hwaccel = process.platform === 'darwin' ? ['-hwaccel', 'videotoolbox'] : [];
+  await runFfmpeg(ffmpeg, [...hwaccel, '-i', input, '-an', '-sn', '-vf', vf, '-f', 'null', '-'], {
     label: `${label} 映像`,
     durationSec,
   });

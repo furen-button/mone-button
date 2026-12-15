@@ -19,6 +19,9 @@ test('時刻の一致・順序・範囲を検証し、表示はendで終わる',
   assert.equal(validateSerifTiming('あ う', timing, 2), false);
   assert.equal(planSerifTiming('あ い', timing, 2).reason, 'disabled');
   assert.equal(planSerifTiming('あ', null, 2, { enabled: true }).reason, 'single-chunk');
+  // 1 かたまりでも手で表示区間を付ければ効く。
+  const single = planSerifTiming('あ', { cues: [{ text: 'あ', start: 0.5, end: 1.5 }] }, 2, { enabled: true });
+  assert.deepEqual([single.applied, single.cues], [true, [{ text: 'あ', start: 0.5, end: 1.5 }]]);
   assert.equal(planSerifTiming('あ い', null, 2, { enabled: true }).reason, 'missing');
   assert.equal(planSerifTiming('あ う', timing, 2, { enabled: true }).reason, 'stale');
   assert.equal(planSerifTiming('あ い', timing, 2, { enabled: true }, 'space-lines').reason, 'layout');

@@ -1,4 +1,5 @@
 import { ALIGN, assOverrideColor, rgbToAssBgr } from './config.js';
+import { SHAKE_STYLES, shakeSteps } from './shake.js';
 import { parseEmphasis } from './emphasis.js';
 
 // 強調記法はブラウザ（サムネイル）でも使うので import の無い emphasis.js に置き、ここから再 export する。
@@ -269,7 +270,7 @@ function rebalanceShortTailByWord(lines, maxUnits, minTail) {
   return lines;
 }
 
-function measureWidth(text) {
+export function measureWidth(text) {
   return [...String(text)].reduce((sum, ch) => sum + charWidth(ch), 0);
 }
 
@@ -520,8 +521,13 @@ export function buildAss(elements, { width, height, font }) {
   for (const el of elements.filter((item) => item && item.text !== false)) {
     for (const drawing of el.drawings || []) {
       const alpha = Math.round((1 - drawing.opacity) * 255).toString(16).padStart(2, '0');
-      lines.push(dialogue({ layer: 2, start: el.start ?? 0, end: el.end ?? el.duration,
-        text: `{\\an7\\pos(0,0)\\bord0\\shad0\\1c${assOverrideColor(drawing.color)}\\1a&H${alpha}&\\p1}${drawing.path}{\\p0}` }));
+      // move: [x1, y1, x2, y2, t1(ms), t2(ms)]（パスを平行移動するアニメーション）、fade: [in(ms), out(ms)]。無ければ従来どおり。
+      const place = drawing.move ? `\\move(${drawing.move.join(',')})` : '\\pos(0,0)';
+      const fade = drawing.fade ? `\\fad(${Number(drawing.fade[0] || 0)},${Number(drawing.fade[1] || 0)})` : '';
+      const blur = drawing.blur ? `\\blur${Number(drawing.blur)}` : '';
+      // tags は追加の上書きタグ（開演の星のまたたきの \\t など）。無ければ従来どおり。
+      lines.push(dialogue({ layer: drawing.layer ?? 2, start: drawing.start ?? el.start ?? 0, end: drawing.end ?? el.end ?? el.duration,
+        text: `{\\an7${place}${fade}${blur}\\bord0\\shad0\\1c${assOverrideColor(drawing.color)}\\1a&H${alpha}&${drawing.tags || ''}\\p1}${drawing.path}{\\p0}` }));
     }
     if (el.drawings && !el.text) {
       continue;
@@ -569,6 +575,9 @@ function assEventTime(value) {
 // 同じ Layer の Dialogue は記述順に描かれるので、内側（本文の塗りが最後に乗る）を最後に出す。
 // 影は最外層だけに付ける。outlines が無ければ従来どおり 1 行だけ出す。
 function textDialogues(el, width, height) {
+  if (el.shake && !el.shakeStep) {
+    return shakeDialogues(el, width, height);
+  }
   if (el.lineSizes) {
     return variableLineLayout(el, width, height).flatMap((line, index) => textDialogues({
       ...el,
@@ -600,6 +609,42 @@ function textDialogues(el, width, height) {
   return out;
 }
 
+// 叫びのセリフの揺れ（el.shake = { style, ghostColor, ... }。SHAKE_STYLES）。stepSec ごとに位置と角度を替えた
+// 同じ本文を並べ、前の位置に残像（縁を ghostColor にした半透明の本文）を重ねる。gag-short と同じ揺れ。
+// 回転の中心は揺らす前の文字の位置。フェードは最初と最後のコマだけに残す。
+function shakeDialogues(el, width, height) {
+  const from = el.start ?? 0;
+  const to = el.end ?? el.duration;
+  const steps = shakeSteps(from, to, el.shake);
+  const shake = { ...SHAKE_STYLES[el.shake.style ?? 'jitter'], ...el.shake };
+  const base = el.textPos || alignedPosition(el.align, width, height, el.marginH, el.marginV);
+  const org = `\\org(${Math.round(base.x)},${Math.round(base.y)})`;
+  const firstAlpha = shake.ghostAlpha ?? 0x50;
+  const out = [];
+  steps.forEach((step, i) => {
+    const fade = Array.isArray(el.fade) ? [i === 0 ? el.fade[0] : 0, i === steps.length - 1 ? el.fade[1] : 0] : undefined;
+    const common = { ...el, shakeStep: true, start: step.from, end: step.to, fade, box: { enabled: false } };
+    const ghosts = step.ghosts ?? [];
+    for (let j = ghosts.length - 1; j >= 0; j--) {
+      const g = ghosts[j];
+      const alpha = Math.min(0xE0, firstAlpha + j * 0x28).toString(16).toUpperCase().padStart(2, '0');
+      out.push(textDialogue({
+        ...common,
+        layer: (el.layer ?? 5) - 1,
+        outline: normalizeOutlines(el.outlines).reduce((sum, item) => sum + item.width, 0) || el.outline,
+        outlineColor: shake.ghostColor || el.outlineColor,
+        shadow: 0,
+        shadowColor: undefined,
+        posOffset: { dx: g.dx, dy: g.dy },
+        tags: `${org}\\frz${g.deg}\\blur${Math.round((1 + j * 0.8) * 10) / 10}\\alpha&H${alpha}&${el.tags || ''}`,
+      }, width, height));
+    }
+    const blur = step.blur ? `\\blur${step.blur}` : '';
+    out.push(...textDialogues({ ...common, posOffset: { dx: step.dx, dy: step.dy }, tags: `${org}\\frz${step.deg}${blur}${el.tags || ''}` }, width, height));
+  });
+  return out;
+}
+
 function normalizeOutlines(outlines) {
   if (!Array.isArray(outlines)) {
     return [];
@@ -616,9 +661,13 @@ function textDialogue(el, width, height) {
   // 中央アンカー(\an5)にしてボックス内で水平・垂直とも中央寄せする。
   // それ以外は要素の align どおりに配置する。
   const anchor = el.box?.enabled ? ALIGN.center : alignCode(el.align);
+  // posOffset は揺れのずれ（px、小数 1 桁まで）。無ければ従来どおり整数の位置。
+  const at = el.posOffset
+    ? { x: Math.round((pos.x + el.posOffset.dx) * 10) / 10, y: Math.round((pos.y + el.posOffset.dy) * 10) / 10 }
+    : { x: Math.round(pos.x), y: Math.round(pos.y) };
   const overrides = [
     `\\an${anchor}`,
-    `\\pos(${Math.round(pos.x)},${Math.round(pos.y)})`,
+    `\\pos(${at.x},${at.y})`,
     `\\fs${fs}`,
     `\\1c${assOverrideColor(el.color || 'FFFFFF')}`,
   ];
@@ -635,6 +684,8 @@ function textDialogue(el, width, height) {
   if (el.shadow !== undefined) overrides.push(`\\shad${Number(el.shadow)}`);
   if (el.shadowColor) overrides.push(`\\4c${assOverrideColor(el.shadowColor, shadowAlpha(el.shadowColor))}`);
   if (el.fade) overrides.push(`\\fad(${Number(el.fade[0] || 0)},${Number(el.fade[1] || 0)})`);
+  // tags は追加の上書きタグ（やられの瞬間に弾ませる \\t、揺れの \\org / \\frz など）。
+  if (el.tags) overrides.push(el.tags);
 
   let escaped;
   if (el.karaoke) {
@@ -664,6 +715,9 @@ function boxDialogues(el, width, height) {
   const borderWidth = Number(el.box.borderWidth || 0);
   const radius = Number(el.box.radius || 0);
   const alpha = boxAlpha(el.box);
+  if (el.box.fit && el.tags) {
+    return centeredBoxDialogues(el, rect, borderWidth, radius, alpha);
+  }
   const boxes = [];
   if (el.box.border && borderWidth > 0) {
     boxes.push(shapeDialogue(el, rect.x, rect.y, rect.width, rect.height, el.box.border, 0, radius, alpha));
@@ -680,6 +734,26 @@ function boxDialogues(el, width, height) {
     alpha
   ));
   return boxes;
+}
+
+// 弾む文字（tags に \\t の拡大）と一緒に膨らむ箱。\\an5 で箱の中心に置くので、拡大も中心から。
+function centeredBoxDialogues(el, rect, borderWidth, radius, alpha) {
+  const cx = Math.round(rect.x + rect.width / 2);
+  const cy = Math.round(rect.y + rect.height / 2);
+  const alphaTag = alpha ? `\\1a&H${alpha}&` : '';
+  const shape = (w, h, fill, r, layer) => ({
+    layer: el.boxLayer ?? layer,
+    start: el.start,
+    end: el.end,
+    text: `{\\an5\\pos(${cx},${cy})\\p1\\1c${assOverrideColor(fill)}${alphaTag}\\bord0\\shad0${el.boxTags ?? el.tags}}${roundedRectShape(Math.round(w), Math.round(h), r)}{\\p0}`,
+  });
+  const out = [];
+  if (el.box.border && borderWidth > 0) {
+    out.push(shape(rect.width, rect.height, el.box.border, radius, 0));
+  }
+  out.push(shape(Math.max(1, rect.width - borderWidth * 2), Math.max(1, rect.height - borderWidth * 2), el.box.fill || 'FFFFFF',
+    Math.max(0, radius - borderWidth), 1));
+  return out;
 }
 
 function titleBar(el, width, height) {
@@ -710,7 +784,12 @@ export function textBoxRect(el, width, height) {
   // 顔を避けて左右非対称にした場合はマージンがそのままボックスの左右端になる。
   const asymmetric = el.marginL !== undefined && el.marginR !== undefined
     && (el.marginL !== marginH || el.marginR !== marginH);
-  const boxWidth = el.box.width
+  // fit は文字の幅に合わせた小さな箱（やられ回数など）。左右の余白は padX（既定 pad の 2 倍）。
+  const fitWidth = el.box.fit
+    ? Math.round(Math.max(...String(el.text || '').split(/\r?\n|\\N/).map((line) => measureWidth(line))) * fs * (el.box.glyphRatio ?? GLYPH_RATIO)
+      + 2 * (Number(el.box.padX ?? pad * 2) + border))
+    : null;
+  const boxWidth = el.box.width || fitWidth
     || (asymmetric ? Math.round(width - el.marginL - el.marginR) : Math.round(width - marginH * 2));
   const textHeight = el.lineSizes ? el.lineSizes.reduce((sum, size) => sum + size * LINE_HEIGHT, 0) : lines * fs * LINE_HEIGHT;
   const boxHeight = el.box.height || (el.lineSizes ? textHeight + 2 * (pad + border) : boxHeightFor(lines, fs, pad, border));
@@ -724,6 +803,10 @@ export function textBoxRect(el, width, height) {
   if (align.endsWith('right')) x = width - marginH - boxWidth;
   if (align.endsWith('center') || align === 'center') x = Math.round((width - boxWidth) / 2);
   if (asymmetric) x = el.marginL;
+  // 弾ませるため中心に置き直した要素（textPos あり）は、その中心に箱を置く。
+  if (el.box.fit && el.textPos) {
+    return { x: el.textPos.x - boxWidth / 2, y: el.textPos.y - boxHeight / 2, width: boxWidth, height: boxHeight };
+  }
 
   el.textPos = {
     x: x + boxWidth / 2,

@@ -55,6 +55,7 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('telops.survival.graph.x'), 'number');
     assert.equal(fields.get('telops.survival.colors.current'), 'color');
     assert.equal(fields.get('telops.survival.outlines'), 'outlines');
+    assert.equal(fields.get('endcaps.opening.theater.se'), 'seList');
     assert.equal(fields.get('endcaps.survival.enabled'), 'boolean');
     assert.equal(fields.get('endcaps.survival.background.type'), 'enum');
     assert.equal(fields.get('endcaps.survival.movingAverage'), 'number');

@@ -5,6 +5,9 @@
 //          クルール戦では やられ → マップ（「けっせん！キャプテンクルール」）→ 暗転 → アリーナ と進むので、
 //          マップで止まっていた時間・休憩は数えない。
 //   終わり … やられの暗転の頭（death.start）。倒した回はプロジェクトの survival.clearAt（コマで決めた最後の一撃の秒）。
+//   マリオワールドの城のように、やられ → マップ → 入り直す場面では、城の中の扉の暗転を開始と取り違えるので、
+//   プロジェクトの survival.restart（マップ画面の目印）で「入り直す画面が終わった時刻」の列（restartEnds）を渡す。
+//   そのときの開始は、前のやられの暗転明け〜次のやられの間で最後に入り直す画面が終わった時刻（無ければ暗転で探す）。
 // 入力の yavg は scan.js の readMetadataSeries の形（t: 秒、v: 平均輝度、等間隔）。
 
 import { round } from './signals.js';
@@ -22,7 +25,7 @@ export const SURVIVAL_DEFAULTS = {
  * deaths: [{ id, start, sec }]（sec = 暗転の長さ）。戻り値は
  *   [{ n, deathId, start, end, sec, clear, fallback }]（fallback = 暗転が見つからず、前のやられの暗転明けを開始にした）
  */
-export function measureSurvival(yavg, deaths, { clearAt = null, ...options } = {}) {
+export function measureSurvival(yavg, deaths, { clearAt = null, restartEnds = null, ...options } = {}) {
   const o = { ...SURVIVAL_DEFAULTS, ...options };
   const { t, v } = yavg;
   if (t.length < 2) {
@@ -50,7 +53,8 @@ export function measureSurvival(yavg, deaths, { clearAt = null, ...options } = {
   const attempts = [];
   let prevEnd = 0;
   for (const [i, e] of ends.entries()) {
-    const found = lastBlackEnd(prevEnd, e.end - o.guardSec);
+    const restart = restartEnds ? restartEnds.filter((x) => x >= prevEnd && x <= e.end - o.guardSec).at(-1) : undefined;
+    const found = restart ?? lastBlackEnd(prevEnd, e.end - o.guardSec);
     const start = found ?? prevEnd;
     attempts.push({
       n: i + 1,
@@ -64,6 +68,28 @@ export function measureSurvival(yavg, deaths, { clearAt = null, ...options } = {
     prevEnd = e.end + e.blackSec;
   }
   return attempts;
+}
+
+/**
+ * 入り直す画面（マップなど）が出ていた区間を、画面の一部の色（YAVG と VAVG）の列から求める。
+ * series: [{ t, y, v }]（等間隔・時刻順）、spec: { y: [lo, hi], v: [lo, hi], minSec }。戻り値は [{ start, end }]。
+ */
+export function restartRuns(series, spec) {
+  const inRange = (x, [lo, hi]) => x >= lo && x <= hi;
+  const runs = [];
+  let start = null;
+  for (const p of series) {
+    const hit = inRange(p.y, spec.y) && inRange(p.v, spec.v);
+    if (hit && start === null) {
+      start = p.t;
+    } else if (!hit && start !== null) {
+      if (p.t - start >= (spec.minSec ?? 0.5)) {
+        runs.push({ start: round(start), end: round(p.t) });
+      }
+      start = null;
+    }
+  }
+  return runs;
 }
 
 /** グラフの縦軸の上限（全挑戦の最長を 60 秒単位に切り上げる）。 */
@@ -86,6 +112,8 @@ export function survivalFor(attempts, n, maxSec = survivalMaxSec(attempts)) {
     total: attempts.length,
     sec: a.sec,
     clear: a.clear,
+    // 最初の挑戦の開始からこの挑戦の終わりまで（休憩・寄り道も含む、かかった時間）。
+    elapsedSec: round(a.end - attempts[0].start),
     history: attempts.slice(0, n).map((x) => x.sec),
     maxSec,
   };

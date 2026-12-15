@@ -10,7 +10,8 @@ import {
   stripEmoji,
   stripEmphasis,
 } from './ass.js';
-import { buildSurvivalCardElements, survivalData } from './survival.js';
+import { buildSurvivalCardElements, survivalChartEnabled, survivalData, writeSurvivalChartFrames } from './survival.js';
+import { buildTheaterElements, firstFrameBackgroundFilter, isTheater, seMixAudioGraph, theaterAudioGraph } from './theater.js';
 import { clipSourcePathFor } from './clip.js';
 import { deepMerge, resolveProjectPath } from './config.js';
 import { cacheThumbnail, optionalAsset } from './assets.js';
@@ -120,8 +121,28 @@ export async function renderSurvivalCard({ tools, clips, config, workDir, size }
     console.warn('⚠️ 生存時間データが無いためグラフ画面を省略します。');
     return null;
   }
-  return renderCard({ tools, kind: 'survival', clips, config, workDir, size,
+  let cardConfig = config;
+  if (survivalChartEnabled(config) && !svgDecoderAvailable(tools.ffmpeg)) {
+    // パーツのグラフは SVG を librsvg で描く。使えない ffmpeg では ASS のグラフに戻す。
+    console.warn('⚠️ ffmpeg に librsvg（SVG のデコーダ）が無いため、生存時間のグラフはパーツではなく ASS で描きます。');
+    cardConfig = deepMerge(config, { endcaps: { survival: { chart: { enabled: false } } } });
+  }
+  return renderCard({ tools, kind: 'survival', clips, config: cardConfig, workDir, size,
     duration: config.endcaps.survival.duration });
+}
+
+const svgDecoderCache = new Map();
+function svgDecoderAvailable(ffmpeg) {
+  if (!svgDecoderCache.has(ffmpeg)) {
+    let ok = false;
+    try {
+      ok = /\blibrsvg\b/.test(execFileSync(ffmpeg, ['-hide_banner', '-decoders'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch {
+      ok = false;
+    }
+    svgDecoderCache.set(ffmpeg, ok);
+  }
+  return svgDecoderCache.get(ffmpeg);
 }
 
 async function renderCard({ tools, kind, clip, clips, index, total, config, workDir, size, thumbnail, title, duration }) {
@@ -166,6 +187,12 @@ export function isEndscreen(config) {
 export function buildCardElements({ kind, clip, clips, index, total, config, size, title, duration }) {
   if (kind === 'survival') {
     return buildSurvivalCardElements({ clips, config, size, duration });
+  }
+  if (kind === 'opening' && isTheater(config)) {
+    const first = clips?.[0];
+    const mainTitle = title || config.endcaps.opening.title || makeMatomeTitle(config, first);
+    const subtitle = config.endcaps.opening.subtitle ? config.endcaps.opening.subtitle.replaceAll('{n}', String(total)) : null;
+    return buildTheaterElements({ config, size, duration, title: mainTitle, subtitle });
   }
   if (kind === 'opening') {
     const first = clips[0];
@@ -374,7 +401,7 @@ function makeMatomeTitle(config, firstClip) {
 
 // カードの映像グラフ。[v] を作るところまでで、音声には触らない。
 // 静止画プレビューはこれだけを使い、本番は音声グラフを足して 1 本の filter_complex にする。
-export function buildCardVideoGraph({ kind, clips, assPath, config, size, duration, thumbnail }) {
+export function buildCardVideoGraph({ kind, clips, assPath, config, size, duration, thumbnail, stillAt = null }) {
   const background = cardBackground({ kind, clips, config, size, duration });
   const inputs = [...background.args];
 
@@ -394,6 +421,25 @@ export function buildCardVideoGraph({ kind, clips, assPath, config, size, durati
     filters.push(`[bg0][thumb]overlay=(W-w)/2:${thumbY}[bg1]`);
     videoLabel = 'bg1';
   }
+  // 生存時間のグラフをパーツ（parts/survival-chart）で描くときは、フレームごとの SVG を ASS の後に重ねる。
+  // 見出し（ASS）とグラフは場所が分かれているので、ASS の紫の下地の上にグラフが乗る。
+  if (kind === 'survival' && survivalChartEnabled(config)) {
+    // 光は SVG のフィルタだと 1 フレーム約 1 秒かかるので、光る物の形（glow）を gblur でぼかして本体（main）の下に敷く。
+    // still は時刻の 1 枚だけを書く（overlay の eof_action=repeat で最後の 1 枚を出し続ける）。
+    // Canvas の影は形の外へ濃く広がるので、ぼかした後の不透明度を 2 倍にして近づける。
+    const dir = path.join(path.dirname(assPath), 'survival-chart');
+    writeSurvivalChartFrames({ dir, clips, config, size, duration, stillAt });
+    const seq = (name) => (stillAt === null
+      ? ['-framerate', String(size.fps), '-i', path.join(dir, `${name}-%04d.svg`)]
+      : ['-i', path.join(dir, `${name}-0001.svg`)]);
+    inputs.push(...seq('main'), ...seq('glow'));
+    const sigma = Math.max(1, Math.round(7 * size.height / 1080));
+    filters.push(`[${videoLabel}]${subtitlesFilter(assPath, config.fontsDir)}[sub]`);
+    filters.push(`[${inputIndex + 1}:v]format=rgba,gblur=sigma=${sigma},colorchannelmixer=aa=2[glow]`, `[${inputIndex}:v]format=rgba[chart]`,
+      '[sub][glow]overlay=0:0:eof_action=repeat[lit]', '[lit][chart]overlay=0:0:eof_action=repeat,scale=out_range=tv,format=yuv420p[v]');
+    inputIndex += 2;
+    return { inputs, filters, inputCount: inputIndex, hasThumb, background };
+  }
   // JPEG サムネ overlay 由来の full-range(yuvj420p) を limited-range(yuv420p) に正規化し、
   // クリップ側の pix_fmt と揃えて concat -c copy の高速経路を維持する。
   filters.push(`[${videoLabel}]${subtitlesFilter(assPath, config.fontsDir)},scale=out_range=tv,format=yuv420p[v]`);
@@ -403,6 +449,14 @@ export function buildCardVideoGraph({ kind, clips, assPath, config, size, durati
 
 // カードの音声グラフ。SE が無ければ無音を敷いて concat の署名を揃える。エンドスクリーンは常に無音。
 function buildCardAudioGraph({ kind, config, duration, audioIndex }) {
+  if (kind === 'opening' && isTheater(config)) {
+    return theaterAudioGraph({ config, duration, audioIndex });
+  }
+  // 生存時間のエンドカードの SE（endcaps.survival.se）。無ければ従来どおり無音。
+  if (kind === 'survival' && config.endcaps.survival?.se?.length) {
+    return seMixAudioGraph({ se: config.endcaps.survival.se, fadeOut: config.endcaps.survival.audioFadeOut ?? 0.8,
+      duration, audioIndex, label: 'エンドカードの SE' });
+  }
   const silent = kind === 'survival' || (kind === 'ending' && isEndscreen(config));
   const sePath = !silent && config.cards.se?.enabled ? optionalAsset(config.cards.se.file, 'カードSE') : null;
   const inputs = sePath
@@ -439,6 +493,16 @@ export function buildCardCommand({ kind, clips, assPath, outPath, config, size, 
 // カードの背景。エンドスクリーンで background.type が lastClip なら、最後のクリップの最終フレームを
 // ぼかして暗くした静止画にする。ソースが無ければ通常のカード背景へ戻す（requested で元の指定を残す）。
 function cardBackground({ kind, clips, config, size, duration }) {
+  // 開演の幕の向こうは最初のクリップの 1 枚目。ソースが無ければ通常のカード背景。
+  if (kind === 'opening' && isTheater(config)) {
+    const first = clips?.[0];
+    const source = first ? clipSourcePathFor(first, config) : null;
+    if (!source || !fs.existsSync(source)) {
+      return { ...backgroundInput(config, size, duration), requested: 'firstClip' };
+    }
+    return { kind: 'firstClip', requested: 'firstClip', path: source, args: ['-i', source],
+      videoFilter: firstFrameBackgroundFilter({ size, duration }) };
+  }
   if (kind !== 'survival' && (kind !== 'ending' || !isEndscreen(config))) {
     return backgroundInput(config, size, duration);
   }

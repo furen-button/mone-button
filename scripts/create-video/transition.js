@@ -53,7 +53,17 @@ export function planClipTransition({ side, config, duration, size }) {
     blur: size.width * Number(spec.blur ?? 0.03),
     fps: size.fps,
     se: side.in ? transitionSe(config) : null,
+    // 継ぎ目の音切れを和らげる、クリップ音声のフェード（秒）。入りは先頭から、出は末尾まで。SE には掛けない。
+    fade: audioFade(spec, side, duration),
   };
+}
+
+// transitions.audioFade（既定 0 = 従来どおり素のカット）。片側はクリップ尺の 1/3 まで。
+function audioFade(spec, side, duration) {
+  const cap = (value) => Number(Math.min(Math.max(0, Number(value) || 0), Math.max(0, Number(duration) || 0) / 3).toFixed(4));
+  const out = side.out ? cap(spec.audioFade) : 0;
+  const fadeIn = side.in ? cap(spec.audioFadeIn ?? spec.audioFade) : 0;
+  return out > 0 || fadeIn > 0 ? { in: fadeIn, out } : null;
 }
 
 function transitionSe(config) {
@@ -131,14 +141,27 @@ function blurStages({ window, plan, entering }) {
   return stages;
 }
 
-// 入る側の先頭（切り替わりの瞬間）に SE を重ねる音声グラフ。SE が無ければ null（従来の -af を使う）。
+// 入る側の先頭（切り替わりの瞬間）に SE を重ね、クリップ音声に継ぎ目のフェードを掛ける音声グラフ。
+// SE もフェードも無ければ null（従来の -af を使う）。
 // クリップ音声は従来どおり AUDIO_RESAMPLE を通してから混ぜ、長さはクリップ音声に揃える（amix duration=first）。
+// フェードはクリップ音声だけに掛け、SE の立ち上がりは削らない。
 export function transitionAudioGraph(plan, { audioIndex = 0, seIndex = 1 } = {}) {
-  if (!plan?.se) {
+  const fades = [];
+  if (plan?.fade?.in > 0) {
+    fades.push(`afade=t=in:st=0:d=${fmt(plan.fade.in)}:curve=qsin`);
+  }
+  if (plan?.fade?.out > 0) {
+    fades.push(`afade=t=out:st=${fmt(Math.max(0, plan.duration - plan.fade.out))}:d=${fmt(plan.fade.out)}:curve=qsin`);
+  }
+  if (!plan?.se && fades.length === 0) {
     return null;
   }
+  const clipAudio = [`[${audioIndex}:a]${AUDIO_RESAMPLE}`, 'aformat=sample_fmts=fltp:channel_layouts=stereo', ...fades].join(',');
+  if (!plan.se) {
+    return `${clipAudio}[a]`;
+  }
   return [
-    `[${audioIndex}:a]${AUDIO_RESAMPLE},aformat=sample_fmts=fltp:channel_layouts=stereo[tca]`,
+    `${clipAudio}[tca]`,
     `[${seIndex}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${fmt(plan.se.volume, 3)}[tse]`,
     '[tca][tse]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]',
   ].join(';');
@@ -154,6 +177,7 @@ export function describeTransition(plan) {
     in: plan.in,
     out: plan.out,
     se: plan.se ? { file: plan.se.file, volume: plan.se.volume } : null,
+    ...(plan.fade ? { audioFade: plan.fade } : {}),
   };
 }
 

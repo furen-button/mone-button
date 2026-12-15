@@ -1,9 +1,37 @@
 import { fontSize, makeTextElement } from './ass.js';
+import fs from 'fs';
+import path from 'path';
+import { buildSurvivalDeluxeElements } from './survival-deluxe.js';
+import { renderChartSvg } from '../../parts/survival-chart/render.js';
 
 // 秒は切り捨て、分は桁数を制限しない。
 export function survivalTime(sec) {
   const seconds = Math.max(0, Math.floor(Number(sec) || 0));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+// 時間がかかった集計用（1 時間を超えたら h:mm:ss）。
+export function survivalClock(sec) {
+  const seconds = Math.max(0, Math.floor(Number(sec) || 0));
+  if (seconds < 3600) {
+    return survivalTime(seconds);
+  }
+  const m = Math.floor((seconds % 3600) / 60);
+  return `${Math.floor(seconds / 3600)}:${String(m).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+// 集計画面の文言の差し込み。{deaths} やられの回数 / {total} 挑戦の回数 / {clearTime} クリアした回の生存時間 /
+// {elapsed} 最初の挑戦からクリアまで（寄り道・休憩を含む） / {playTime} 全挑戦の生存時間の合計 / {average} その平均。
+export function survivalFill(text, data) {
+  const history = data.history.slice(0, data.index);
+  const play = history.reduce((sum, sec) => sum + sec, 0);
+  return String(text ?? '')
+    .replaceAll('{deaths}', String(data.history.length - (data.clear ? 1 : 0)))
+    .replaceAll('{total}', String(data.total))
+    .replaceAll('{clearTime}', survivalTime(data.sec))
+    .replaceAll('{elapsed}', survivalClock(data.elapsedSec ?? play))
+    .replaceAll('{playTime}', survivalClock(play))
+    .replaceAll('{average}', survivalTime(history.length ? play / history.length : 0));
 }
 
 export function survivalData(clips) {
@@ -77,18 +105,36 @@ export function buildSurvivalCardElements({ clips, config, size, duration }) {
     return [];
   }
   const spec = config.endcaps.survival;
+  if (spec.layout === 'deluxe') {
+    // 飾った見た目（survival-deluxe.js）。見出し・副題の差し込みと移動平均はここと同じ。
+    return buildSurvivalDeluxeElements({ data, spec, size, duration, formatTime: survivalTime,
+      texts: { title: survivalFill(spec.title, data), subtitle: survivalFill(data.clear ? spec.subtitle : 'やられ {deaths} 回', data) },
+      averages: spec.movingAverage > 0 ? survivalAverages(data.history.slice(0, data.index), spec.movingAverage) : null });
+  }
   const colors = config.telops.survival.colors;
   const { width, height } = size;
   const rect = { x: width * 0.12, y: height * 0.31, w: width * 0.82, h: height * 0.53 };
   const style = { ...spec, color: 'FFFFFF' };
-  const small = { ...style, size: fontSize(spec.size, height) * 0.52 };
-  const subtitle = (data.clear ? spec.subtitle : 'やられ {deaths} 回')
-    .replaceAll('{deaths}', String(data.history.length - (data.clear ? 1 : 0)))
-    .replaceAll('{total}', String(data.total)).replaceAll('{clearTime}', survivalTime(data.sec));
+  // 目盛りの文字。見出し・副題の大きさ（titleSize / subtitleSize）を変えても、目盛りは size の 0.52 倍のまま。
+  // axisFont で目盛りだけ別のフォントにできる（見出しは飾りの太字、目盛りは普通のゴシックなど）。
+  const small = { ...style, size: fontSize(spec.size, height) * 0.52, ...(spec.axisFont ? { font: spec.axisFont } : {}) };
+  const titleStyle = { ...style, size: spec.titleSize ?? spec.size };
+  const subStyle = { ...style, size: spec.subtitleSize ?? fontSize(spec.size, height) * 0.52 };
+  const subtitle = survivalFill(data.clear ? spec.subtitle : 'やられ {deaths} 回', data);
+  // 見出し・副題・集計は上から行の高さ（文字の 1.3 倍）ずつ下へ並べる。見出しにも {total} などを書ける。
+  const lineHeight = (s) => fontSize(s.size, height) * 1.3;
+  const titleY = height * 0.07;
+  const subY = titleY + lineHeight(titleStyle);
   const elements = [
-    label('survival-title', spec.title, style, size, duration, width * 0.12, height * 0.07),
-    label('survival-subtitle', subtitle, small, size, duration, width * 0.12, height * 0.18),
+    label('survival-title', survivalFill(spec.title, data), titleStyle, size, duration, width * 0.12, titleY),
+    subtitle ? label('survival-subtitle', subtitle, subStyle, size, duration, width * 0.12, subY) : null,
+    // 2 行目の集計（かかった時間など）。未指定なら出さない。
+    spec.stats ? label('survival-stats', survivalFill(spec.stats, data), subStyle, size, duration, width * 0.12, subY + lineHeight(subStyle)) : null,
   ];
+  if (survivalChartEnabled(config)) {
+    // グラフはパーツ（parts/survival-chart）が描いて重ねるので、ASS は見出しだけ。
+    return elements.filter(Boolean);
+  }
   const drawings = [{ color: colors.panel, opacity: 0.65, path: rectangle(rect.x, rect.y, rect.w, rect.h) }];
   for (let sec = 0; sec <= data.maxSec; sec += 60) {
     const y = rect.y + rect.h * (1 - sec / data.maxSec);
@@ -121,4 +167,42 @@ export function buildSurvivalCardElements({ clips, config, size, duration }) {
   }
   elements.push(drawing('survival-chart', rect, drawings, duration));
   return elements.filter(Boolean);
+}
+
+// グラフをパーツ（parts/survival-chart の render.js）で描くか（endcaps.survival.chart.enabled）。
+export function survivalChartEnabled(config) {
+  return Boolean(config.endcaps.survival?.chart?.enabled);
+}
+
+// パーツのグラフのパネルの位置（1920×1080 基準）。deluxe は見出しとプレートの下、default は元のサイトと同じ。
+export function survivalChartPanel(spec) {
+  if (spec.chart?.panel) return spec.chart.panel;
+  return spec.layout === 'deluxe' ? { x: 110, y: 430, w: 1700, h: 620 } : { x: 110, y: 290, w: 1700, h: 720 };
+}
+
+// パーツのグラフを 1 フレーム 2 枚の SVG（本体 main-0001.svg・光の形 glow-0001.svg 〜）に書く。
+// 棒が左から伸びるアニメーションは chart.delaySec 秒後から chart.animSec 秒かけて進み、紙吹雪と王冠の光は時間で動き続ける。
+// still（stillAt）はその時刻の 1 枚だけを書く。
+export function writeSurvivalChartFrames({ dir, clips, config, size, duration, stillAt = null }) {
+  const data = survivalData(clips);
+  const spec = config.endcaps.survival;
+  const chart = spec.chart || {};
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const count = stillAt === null ? Math.max(1, Math.ceil(duration * size.fps)) : 1;
+  const values = data ? data.history.slice(0, data.index) : [];
+  const options = {
+    theme: chart.theme, panel: survivalChartPanel(spec), movingAverage: spec.movingAverage > 0 ? spec.movingAverage : 1,
+    yAxisLabel: spec.yAxisLabel ?? '生存時間', xAxisLabel: chart.xAxisLabel, confetti: chart.confetti,
+  };
+  for (let i = 0; i < count; i++) {
+    const t = stillAt === null ? i / size.fps : stillAt;
+    const progress = Math.max(0, Math.min(1, (t - (chart.delaySec ?? 0)) / Math.max(0.01, chart.animSec ?? 2.5)));
+    const args = { values, clear: Boolean(data?.clear), yMax: data?.maxSec, clearLabel: data ? String(data.total) : undefined,
+      progress, timeSec: t, size, options };
+    const n = String(i + 1).padStart(4, '0');
+    fs.writeFileSync(path.join(dir, `main-${n}.svg`), renderChartSvg({ ...args, layer: 'main' }));
+    fs.writeFileSync(path.join(dir, `glow-${n}.svg`), renderChartSvg({ ...args, layer: 'glow' }));
+  }
+  return { dir, count };
 }

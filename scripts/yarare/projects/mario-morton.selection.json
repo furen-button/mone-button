@@ -1,0 +1,3102 @@
+{
+  "clips": {
+    "os5nL_EGbFg-110.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 106.4,
+      "end": 111,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 1,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-138.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 133.6,
+      "end": 138.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 2,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-165.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 160.8,
+      "end": 165.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 3,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-192.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 188,
+      "end": 192.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 4,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-219.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 215.2,
+      "end": 219.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 5,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-246.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 242.4,
+      "end": 247,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 6,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-328.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 323.5,
+      "end": 328.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 7,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-391.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 386.5,
+      "end": 391.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 8,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-617.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 613.2,
+      "end": 617.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 9,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-723.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 719.4,
+      "end": 724,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 10,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-1058.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1053.6,
+      "end": 1059.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 11,
+      "note": "点数 1.088"
+    },
+    "os5nL_EGbFg-1149.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1144.1,
+      "end": 1150.2,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 12,
+      "note": "点数 0.975"
+    },
+    "os5nL_EGbFg-1195.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1188.8,
+      "end": 1197,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 13,
+      "note": "点数 1.05"
+    },
+    "os5nL_EGbFg-1546.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1537.4,
+      "end": 1547.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 14,
+      "note": "点数 1.013"
+    },
+    "os5nL_EGbFg-1978.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1974.1,
+      "end": 1978.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 15,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-2421.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2415.4,
+      "end": 2421.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 16,
+      "note": "点数 1.25"
+    },
+    "os5nL_EGbFg-2448.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2444.3,
+      "end": 2448.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 17,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-2523.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2518.9,
+      "end": 2523.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 18,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-2613.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2609.2,
+      "end": 2613.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 19,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-2964.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2959.5,
+      "end": 2964.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 20,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-3157.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3150.8,
+      "end": 3158.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 21,
+      "note": "点数 1.013"
+    },
+    "os5nL_EGbFg-3266.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3262.1,
+      "end": 3266.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 22,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-3350.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3345.3,
+      "end": 3350.6,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 23,
+      "note": "点数 1.113"
+    },
+    "os5nL_EGbFg-3450.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3445.1,
+      "end": 3451.8,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 24,
+      "note": "点数 1.063"
+    },
+    "os5nL_EGbFg-3566.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3562.3,
+      "end": 3566.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 25,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-3746.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3742,
+      "end": 3746.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 26,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-3897.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3892.9,
+      "end": 3897.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 27,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-3929.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3920.2,
+      "end": 3929.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 28,
+      "note": "点数 1.075"
+    },
+    "os5nL_EGbFg-3946.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3939.7,
+      "end": 3947.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 29,
+      "note": "点数 1.125"
+    },
+    "os5nL_EGbFg-3980.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3975.8,
+      "end": 3980.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 30,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4001.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3996.7,
+      "end": 4001.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 31,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4028.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4024.4,
+      "end": 4029,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 32,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4097.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4093.4,
+      "end": 4098,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 33,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4148.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4144.2,
+      "end": 4148.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 34,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4420.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4415.5,
+      "end": 4420.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 35,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4521.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4516.6,
+      "end": 4521.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 36,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4649.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4644.8,
+      "end": 4650.5,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 37,
+      "note": "点数 1.013"
+    },
+    "os5nL_EGbFg-4716.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4711.5,
+      "end": 4716.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 38,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4797.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4792.6,
+      "end": 4797.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 39,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4924.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4919.5,
+      "end": 4925.3,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 40,
+      "note": "点数 0.825"
+    },
+    "os5nL_EGbFg-4957.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4952.9,
+      "end": 4957.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 41,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5108.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5103.5,
+      "end": 5108.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 42,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5255.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5250.4,
+      "end": 5255.7,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 43,
+      "note": "点数 0.888"
+    },
+    "os5nL_EGbFg-5385.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5380.5,
+      "end": 5385.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 44,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5403.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5398.7,
+      "end": 5403.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 45,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5420.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5415.6,
+      "end": 5421.3,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 46,
+      "note": "点数 1.038"
+    },
+    "os5nL_EGbFg-5433.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5429.2,
+      "end": 5434.9,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 47,
+      "note": "点数 0.813"
+    },
+    "os5nL_EGbFg-5715.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5711,
+      "end": 5715.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 48,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5746.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5741.5,
+      "end": 5746.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 49,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5778.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5773.9,
+      "end": 5778.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 50,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5824.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5820,
+      "end": 5824.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 51,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-5899.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 5894.9,
+      "end": 5899.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 52,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6011.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6007.1,
+      "end": 6011.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 53,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6064.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6059.6,
+      "end": 6064.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 54,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6135.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6126.8,
+      "end": 6135.8,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 55,
+      "note": "点数 1.038"
+    },
+    "os5nL_EGbFg-6223.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6218.7,
+      "end": 6223.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 56,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6253.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6248.7,
+      "end": 6253.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 57,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6415.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6410.8,
+      "end": 6416.7,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 58,
+      "note": "点数 1.113"
+    },
+    "os5nL_EGbFg-6496.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6492,
+      "end": 6496.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 59,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6563.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6559,
+      "end": 6563.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 60,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6704.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6699.7,
+      "end": 6704.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 61,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6790.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6785.5,
+      "end": 6790.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 62,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6864.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6860.2,
+      "end": 6864.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 63,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6879.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6875,
+      "end": 6879.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 64,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-6935.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6930.6,
+      "end": 6936.9,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 65,
+      "note": "点数 0.875"
+    },
+    "os5nL_EGbFg-7109.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7104.9,
+      "end": 7109.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 66,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7123.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7118.7,
+      "end": 7123.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 67,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7140.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7135.8,
+      "end": 7140.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 68,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7153.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7149.3,
+      "end": 7153.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 69,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7164.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7160.3,
+      "end": 7164.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 70,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7174.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7170.1,
+      "end": 7174.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 71,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7185.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7180.6,
+      "end": 7185.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 72,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7195.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7191,
+      "end": 7195.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 73,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7205.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7201.2,
+      "end": 7205.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 74,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7444.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7440.4,
+      "end": 7445,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 75,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7505.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7500.7,
+      "end": 7505.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 76,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7627.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7623,
+      "end": 7627.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 77,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7652.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7647.8,
+      "end": 7652.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 78,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-7795.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 7791.3,
+      "end": 7795.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 79,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8248.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8243.6,
+      "end": 8248.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 80,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8285.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8281.3,
+      "end": 8285.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 81,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8363.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8358.2,
+      "end": 8364.7,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 82,
+      "note": "点数 0.938"
+    },
+    "os5nL_EGbFg-8464.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8459.9,
+      "end": 8464.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 83,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8678.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8669.5,
+      "end": 8679,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 84,
+      "note": "点数 1.038"
+    },
+    "os5nL_EGbFg-8708.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8704.4,
+      "end": 8709,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 85,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8719.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8714.8,
+      "end": 8719.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 86,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8729.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8724.9,
+      "end": 8729.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 87,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8742.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8737.5,
+      "end": 8742.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 88,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8751.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8747.2,
+      "end": 8751.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 89,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8762.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8758.3,
+      "end": 8762.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 90,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8773.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8768.8,
+      "end": 8773.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 91,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8786.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8782,
+      "end": 8786.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 92,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8796.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8792,
+      "end": 8796.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 93,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8806.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8801.9,
+      "end": 8806.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 94,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8857.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8852.6,
+      "end": 8857.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 95,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-8908.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8900.7,
+      "end": 8908.3,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 96,
+      "note": "点数 0.813"
+    },
+    "os5nL_EGbFg-8924.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8919.2,
+      "end": 8924.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 97,
+      "note": "点数 0.938"
+    },
+    "os5nL_EGbFg-8938.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 8934,
+      "end": 8938.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 98,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9026.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9021.8,
+      "end": 9026.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 99,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9104.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9099.7,
+      "end": 9104.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 100,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9116.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9112,
+      "end": 9116.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 101,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9143.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9138.7,
+      "end": 9143.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 102,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9156.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9151.9,
+      "end": 9156.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 103,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9186.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9181.8,
+      "end": 9186.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 104,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9196.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9192.3,
+      "end": 9196.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 105,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9206.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9201.9,
+      "end": 9206.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 106,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9215.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9211.3,
+      "end": 9215.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 107,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9226.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9222,
+      "end": 9226.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 108,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9238.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9233.8,
+      "end": 9238.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 109,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9249.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9245.2,
+      "end": 9249.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 110,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9260.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9255.9,
+      "end": 9260.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 111,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9276.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9271.6,
+      "end": 9276.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 112,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9286.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9282.1,
+      "end": 9286.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 113,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9296.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9292,
+      "end": 9296.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 114,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9306.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9301.7,
+      "end": 9306.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 115,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9318.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9314.1,
+      "end": 9318.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 116,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9328.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9324.3,
+      "end": 9328.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 117,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9362.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9357.7,
+      "end": 9362.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 118,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9461.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9456.7,
+      "end": 9461.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 119,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9522.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9517.6,
+      "end": 9522.3,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 120,
+      "note": "点数 1.15"
+    },
+    "os5nL_EGbFg-9552.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9547.9,
+      "end": 9552.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 121,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9564.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9559.5,
+      "end": 9564.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 122,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9578.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9571.9,
+      "end": 9579.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 123,
+      "note": "点数 0.8"
+    },
+    "os5nL_EGbFg-9625.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9620.8,
+      "end": 9625.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 124,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9664.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9660,
+      "end": 9664.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 125,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9754.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9750.3,
+      "end": 9754.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 126,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9771.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9767.1,
+      "end": 9771.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 127,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9794.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9790.3,
+      "end": 9794.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 128,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9834.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9829.5,
+      "end": 9834.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 129,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9844.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9839.7,
+      "end": 9844.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 130,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9854.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9849.7,
+      "end": 9854.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 131,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9864.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9859.9,
+      "end": 9864.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 132,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9873.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9869,
+      "end": 9873.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 133,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9885.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9881.2,
+      "end": 9885.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 134,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9896.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9891.7,
+      "end": 9896.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 135,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9906.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9901.9,
+      "end": 9906.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 136,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9917.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9912.6,
+      "end": 9917.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 137,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9927.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9922.9,
+      "end": 9927.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 138,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9939.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9934.7,
+      "end": 9939.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 139,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9948.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9944,
+      "end": 9948.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 140,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9957.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9953.4,
+      "end": 9958,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 141,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9967.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9962.7,
+      "end": 9967.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 142,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-9978.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 9974.2,
+      "end": 9978.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 143,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10005.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10001.2,
+      "end": 10005.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 144,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10016.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10011.7,
+      "end": 10016.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 145,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10026.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10021.7,
+      "end": 10026.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 146,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10036.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10031.9,
+      "end": 10036.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 147,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10063.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10058.9,
+      "end": 10063.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 148,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10103.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10099,
+      "end": 10103.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 149,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10129.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10125,
+      "end": 10129.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 150,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10214.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10209.9,
+      "end": 10214.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 151,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10231.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10226.8,
+      "end": 10231.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 152,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10246.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10242.2,
+      "end": 10246.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 153,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10258.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10253.7,
+      "end": 10258.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 154,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10274.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10269.5,
+      "end": 10274.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 155,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-10629.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10622.9,
+      "end": 10627.83,
+      "serif": "いやちょっ あーん",
+      "kind": "death+scream",
+      "deathNo": 156,
+      "note": "モートン城のやられ 1/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 10622.9,
+          "end": 10627.83
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "いやちょっ",
+            "start": 3.23,
+            "end": 4.93
+          },
+          {
+            "text": "あーん",
+            "start": 3.23,
+            "end": 4.93
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-10823.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 10816.1,
+      "end": 10821.92,
+      "serif": "やっちゃったー",
+      "kind": "death+scream",
+      "deathNo": 157,
+      "note": "モートン城のやられ 2/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 10816.1,
+          "end": 10821.92
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やっちゃったー",
+            "start": 3.2,
+            "end": 5.82
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-11043.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 11036.58,
+      "end": 11044.26,
+      "serif": "うそっ！ そこ急がなきゃいけないのか",
+      "kind": "death",
+      "deathNo": 158,
+      "note": "モートン城のやられ 3/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 11036.58,
+          "end": 11044.26
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "うそっ！",
+            "start": 4.86,
+            "end": 6.08
+          },
+          {
+            "text": "そこ急がなきゃいけないのか",
+            "start": 6.08,
+            "end": 7.68
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-11268.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 11262.07,
+      "end": 11266.6,
+      "serif": "やめてっ！",
+      "kind": "death+scream",
+      "deathNo": 159,
+      "note": "モートン城のやられ 4/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 11262.07,
+          "end": 11266.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やめてっ！",
+            "start": 2.92,
+            "end": 4.53
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-11460.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 11453.2,
+      "end": 11459.77,
+      "serif": "ちょっとー！",
+      "kind": "death+scream",
+      "deathNo": 160,
+      "note": "モートン城のやられ 5/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 11453.2,
+          "end": 11459.77
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ちょっとー！",
+            "start": 4.7,
+            "end": 6.57
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-11485.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 11480.65,
+      "end": 11491.82,
+      "serif": "待って 大丈夫 落ち着いてみんな",
+      "kind": "death",
+      "deathNo": 161,
+      "note": "モートン城のやられ 6/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 11480.65,
+          "end": 11491.82
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "待って",
+            "start": 7.17,
+            "end": 9.59
+          },
+          {
+            "text": "大丈夫",
+            "start": 7.17,
+            "end": 9.59
+          },
+          {
+            "text": "落ち着いてみんな",
+            "start": 9.59,
+            "end": 11.17
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-11830.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 11822.9,
+      "end": 11831.03,
+      "serif": "待って待って待って 絶対無理だったりする？",
+      "kind": "death",
+      "deathNo": 162,
+      "note": "モートン城のやられ 7/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 11822.9,
+          "end": 11831.03
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "待って待って待って",
+            "start": 3.51,
+            "end": 4.41
+          },
+          {
+            "text": "絶対無理だったりする？",
+            "start": 6.85,
+            "end": 8.13
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-12016.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12012.01,
+      "end": 12015.49,
+      "serif": "ちょっと待ってー！",
+      "kind": "death",
+      "deathNo": 163,
+      "note": "モートン城のやられ 8/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 12012.01,
+          "end": 12015.49
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ちょっと待ってー！",
+            "start": 1.55,
+            "end": 3.48
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-12177.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12172.14,
+      "end": 12176.55,
+      "serif": "あーっ！",
+      "kind": "death",
+      "deathNo": 164,
+      "note": "モートン城のやられ 9/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 12172.14,
+          "end": 12176.55
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーっ！",
+            "start": 2.42,
+            "end": 4.41
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-12218.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12214.4,
+      "end": 12219,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 165,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12229.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12224.7,
+      "end": 12229.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 166,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12238.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12234.1,
+      "end": 12238.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 167,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12248.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12243.9,
+      "end": 12248.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 168,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12257.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12253.3,
+      "end": 12257.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 169,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12267.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12263.1,
+      "end": 12267.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 170,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12277.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12273.1,
+      "end": 12277.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 171,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12287.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12282.9,
+      "end": 12287.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 172,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12296.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12292.3,
+      "end": 12296.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 173,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12306.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12301.8,
+      "end": 12306.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 174,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12315.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12311.4,
+      "end": 12316,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 175,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12325.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12321.1,
+      "end": 12325.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 176,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12335.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12330.7,
+      "end": 12335.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 177,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12344.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12340.1,
+      "end": 12344.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 178,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12354.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12349.5,
+      "end": 12354.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 179,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12367.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12363,
+      "end": 12367.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 180,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12377.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12373.3,
+      "end": 12377.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 181,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12387.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12382.5,
+      "end": 12387.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 182,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12396.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12391.9,
+      "end": 12396.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 183,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12406.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12401.5,
+      "end": 12406.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 184,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12415.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12411.4,
+      "end": 12416,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 185,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12426.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12421.8,
+      "end": 12426.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 186,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-12637.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12631.19,
+      "end": 12638.21,
+      "serif": "まじでむずかしい",
+      "kind": "death",
+      "deathNo": 187,
+      "note": "モートン城のやられ 10/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 12631.19,
+          "end": 12638.21
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "まじでむずかしい",
+            "start": 5.67,
+            "end": 7.02
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-12717.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12710.4,
+      "end": 12726.08,
+      "serif": "なんでマリオは\n上ばっかり見て ドアに入んないの！ なんで私はドアに入る\nことさえままならないの！",
+      "kind": "death+scream",
+      "deathNo": 188,
+      "note": "モートン城のやられ 11/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 12710.4,
+          "end": 12726.08
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "なんでマリオは上ばっかり見て",
+            "start": 5.56,
+            "end": 7.93
+          },
+          {
+            "text": "ドアに入んないの！",
+            "start": 7.93,
+            "end": 9.97
+          },
+          {
+            "text": "なんで私はドアに入ることさえままならないの！",
+            "start": 11.31,
+            "end": 15.68
+          }
+        ]
+      },
+      "checked": true,
+      "serifFit": "each"
+    },
+    "os5nL_EGbFg-12900.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 12893.3,
+      "end": 12901.18,
+      "serif": "そういうことね",
+      "kind": "death",
+      "deathNo": 189,
+      "note": "モートン城のやられ 12/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 12893.3,
+          "end": 12901.18
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "そういうことね",
+            "start": 4.09,
+            "end": 5.98
+          }
+        ]
+      }
+    },
+    "os5nL_EGbFg-13070.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13064.17,
+      "end": 13069.5,
+      "serif": "何もないけど！？",
+      "kind": "death+scream",
+      "deathNo": 190,
+      "note": "モートン城のやられ 13/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 13064.17,
+          "end": 13069.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "何もないけど！？",
+            "start": 3.86,
+            "end": 5.33
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-13091.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13085.68,
+      "end": 13090.2,
+      "serif": "動揺した？",
+      "kind": "death",
+      "deathNo": 191,
+      "note": "モートン城のやられ 14/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 13085.68,
+          "end": 13090.2
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "動揺した？",
+            "start": 3.38,
+            "end": 4.52
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-13273.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13267.91,
+      "end": 13271.71,
+      "serif": "なーーっ",
+      "kind": "death",
+      "deathNo": 192,
+      "note": "モートン城のやられ 15/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 13267.91,
+          "end": 13271.71
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "なーーっ",
+            "start": 2.7,
+            "end": 3.8
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-13682.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13676.72,
+      "end": 13679.81,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 193,
+      "note": "モートン城のやられ 16/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "checked": true
+    },
+    "os5nL_EGbFg-13894.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13887.9,
+      "end": 13896.57,
+      "serif": "やっちゃった あああああああ",
+      "kind": "death",
+      "deathNo": 194,
+      "note": "モートン城のやられ 17/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 13887.9,
+          "end": 13896.57
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やっちゃった",
+            "start": 3.97,
+            "end": 5.35
+          },
+          {
+            "text": "あああああああ",
+            "start": 5.35,
+            "end": 8.67
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-13931.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13925.15,
+      "end": 13934.64,
+      "serif": "どうしようどうしようどうしよう ずっと一生ここに閉じ込められて",
+      "kind": "death",
+      "deathNo": 195,
+      "note": "モートン城のやられ 18/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 13925.15,
+          "end": 13934.64
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "どうしようどうしようどうしよう",
+            "start": 3.96,
+            "end": 6.48
+          },
+          {
+            "text": "ずっと一生ここに閉じ込められて",
+            "start": 6.48,
+            "end": 9.49
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-14124.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 14118.08,
+      "end": 14127.8,
+      "serif": "まじでむりかもしれないここ",
+      "kind": "death+scream",
+      "deathNo": 196,
+      "note": "モートン城のやられ 19/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 14118.08,
+          "end": 14127.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "まじでむりかもしれないここ",
+            "start": 4.77,
+            "end": 9.72
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-14421.5": {
+      "videoId": "os5nL_EGbFg",
+      "start": 14414.5,
+      "end": 14426.84,
+      "serif": "これ死んじゃったかもー",
+      "kind": "death+scream",
+      "deathNo": 197,
+      "note": "モートン城のやられ 20/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 14414.5,
+          "end": 14426.84
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "これ死んじゃったかもー",
+            "start": 8.14,
+            "end": 12.34
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-14642.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 14634.21,
+      "end": 14642.34,
+      "serif": "なんで戻ったのー！",
+      "kind": "death",
+      "deathNo": 198,
+      "note": "モートン城のやられ 21/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 14634.21,
+          "end": 14642.34
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "なんで戻ったのー！",
+            "start": 5.79,
+            "end": 8.13
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-15102.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 15095.6,
+      "end": 15111.3,
+      "serif": "もうほんとそうやって 全部に引っかかるの ふざけるなよ梢桃音",
+      "kind": "death",
+      "deathNo": 199,
+      "note": "モートン城のやられ 22/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 15095.6,
+          "end": 15111.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "もうほんとそうやって",
+            "start": 6.02,
+            "end": 8.02
+          },
+          {
+            "text": "全部に引っかかるの",
+            "start": 8.02,
+            "end": 11.95
+          },
+          {
+            "text": "ふざけるなよ梢桃音",
+            "start": 11.95,
+            "end": 15.7
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-15311.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 15304,
+      "end": 15310.96,
+      "serif": "ちょっと待ってー",
+      "kind": "death",
+      "deathNo": 200,
+      "note": "モートン城のやられ 23/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 15304,
+          "end": 15310.96
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ちょっと待ってー",
+            "start": 4.62,
+            "end": 6.96
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-15527.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 15522.7,
+      "end": 15528.92,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 201,
+      "note": "モートン城のやられ 24/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "checked": true
+    },
+    "os5nL_EGbFg-15925.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 15915.33,
+      "end": 15925.55,
+      "serif": "「そんなことにまで気が付けるなんて 天才すぎじゃありませんか？」",
+      "kind": "death",
+      "deathNo": 202,
+      "note": "モートン城のやられ 25/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 15915.33,
+          "end": 15925.55
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "「そんなことにまで気が付けるなんて",
+            "start": 1.01,
+            "end": 6.89
+          },
+          {
+            "text": "天才すぎじゃありませんか？」",
+            "start": 1.01,
+            "end": 6.89
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-16165.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16144.5,
+      "end": 16170.6,
+      "serif": "行くぞー！ あっあっあっあっ！ 踏めばよかった！ 踏みたいのに！ 踏もうと思った！",
+      "kind": "death",
+      "deathNo": 203,
+      "note": "モートン城のやられ 26/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。ボスのモートン戦。セリフは Whisper の聞き取りを整えた案（未確認）。 はじめてボス部屋に入る所（扉の前）から 1 本にした。",
+      "serifTiming": {
+        "range": {
+          "start": 16144.5,
+          "end": 16170.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "行くぞー！",
+            "start": 5.62,
+            "end": 7.93
+          },
+          {
+            "text": "あっあっあっあっ！",
+            "start": 18.36,
+            "end": 21.71
+          },
+          {
+            "text": "踏めばよかった！",
+            "start": 21.71,
+            "end": 22.79
+          },
+          {
+            "text": "踏みたいのに！",
+            "start": 22.79,
+            "end": 24.02
+          },
+          {
+            "text": "踏もうと思った！",
+            "start": 24.02,
+            "end": 26.1
+          }
+        ]
+      },
+      "checked": true,
+      "announce": "はじめてのボス戦",
+      "serifBig": [
+        0,
+        1
+      ]
+    },
+    "os5nL_EGbFg-16375.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16368.6,
+      "end": 16376.68,
+      "serif": "ちゅーしちゃったー！",
+      "kind": "death+scream",
+      "deathNo": 204,
+      "note": "モートン城のやられ 27/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。ボスのモートン戦。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 16368.6,
+          "end": 16376.68
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ちゅーしちゃったー！",
+            "start": 4.91,
+            "end": 8.08
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-16582.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16575.1,
+      "end": 16581.08,
+      "serif": "やっちゃったー ダメだー",
+      "kind": "death",
+      "deathNo": 205,
+      "note": "モートン城のやられ 28/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 16575.1,
+          "end": 16581.08
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やっちゃったー",
+            "start": 3.8,
+            "end": 5.24
+          },
+          {
+            "text": "ダメだー",
+            "start": 5.24,
+            "end": 5.98
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-16752.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16746.45,
+      "end": 16751.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 206,
+      "note": "モートン城のやられ 29/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは声が拾えず空。",
+      "checked": true
+    },
+    "os5nL_EGbFg-16978.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16974.3,
+      "end": 16978.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 207,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-16992.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16987.6,
+      "end": 16992.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 208,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17002.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16997.6,
+      "end": 17002.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 209,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17010.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17006.3,
+      "end": 17010.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 210,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17019.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17015.2,
+      "end": 17019.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 211,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17028.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17024.2,
+      "end": 17028.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 212,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17037.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17033.4,
+      "end": 17038,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 213,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17047.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17042.9,
+      "end": 17047.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 214,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17057.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17052.6,
+      "end": 17057.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 215,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17067.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17062.7,
+      "end": 17067.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 216,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17131.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17126.5,
+      "end": 17131.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 217,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-17459.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17451.84,
+      "end": 17459.69,
+      "serif": "お前はそれに乗るの！ それを持つんじゃない！",
+      "kind": "death",
+      "deathNo": 218,
+      "note": "モートン城のやられ 30/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは Whisper の聞き取りを整えた案（未確認）。",
+      "serifTiming": {
+        "range": {
+          "start": 17451.84,
+          "end": 17459.69
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "お前はそれに乗るの！",
+            "start": 1.56,
+            "end": 3.48
+          },
+          {
+            "text": "それを持つんじゃない！",
+            "start": 3.48,
+            "end": 4.39
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-17479.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17474.56,
+      "end": 17479.98,
+      "serif": "もう一回ぃ",
+      "kind": "death",
+      "deathNo": 219,
+      "note": "モートン城のやられ 31/31。マリオワールドは当たってから暗転まで約 3 秒の演出があるので、範囲を暗転の 7 秒前〜明けの 2.5 秒後に広げた（手で直した）。セリフは声が拾えず空。",
+      "serifTiming": {
+        "range": {
+          "start": 17474.56,
+          "end": 17479.98
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "もう一回ぃ",
+            "start": 3.41,
+            "end": 5.42
+          }
+        ]
+      },
+      "checked": true
+    },
+    "os5nL_EGbFg-18092.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 18087.9,
+      "end": 18092.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 220,
+      "note": "点数 0.3"
+    },
+    "os5nL_EGbFg-4256.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4253.4,
+      "end": 4260.9,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.962"
+    },
+    "os5nL_EGbFg-3652.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 3649,
+      "end": 3656,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.925"
+    },
+    "os5nL_EGbFg-13638.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13634.3,
+      "end": 13640.1,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.925"
+    },
+    "os5nL_EGbFg-2754.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2749.3,
+      "end": 2756.6,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.85"
+    },
+    "os5nL_EGbFg-1321.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1318.5,
+      "end": 1324.6,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.837"
+    },
+    "os5nL_EGbFg-4485.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 4482.3,
+      "end": 4488.7,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.813"
+    },
+    "os5nL_EGbFg-6304.1": {
+      "videoId": "os5nL_EGbFg",
+      "start": 6300.9,
+      "end": 6308.1,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.8"
+    },
+    "os5nL_EGbFg-1932.7": {
+      "videoId": "os5nL_EGbFg",
+      "start": 1929.8,
+      "end": 1938.2,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.788"
+    },
+    "os5nL_EGbFg-568.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 563.9,
+      "end": 572.9,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.775"
+    },
+    "os5nL_EGbFg-2868.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2863.6,
+      "end": 2872.6,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.775"
+    },
+    "os5nL_EGbFg-2285.9": {
+      "videoId": "os5nL_EGbFg",
+      "start": 2280.5,
+      "end": 2288.8,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.75"
+    },
+    "os5nL_EGbFg-840.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 837.6,
+      "end": 842.1,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.738"
+    },
+    "os5nL_EGbFg-18045.0": {
+      "videoId": "os5nL_EGbFg",
+      "start": 18015.5,
+      "end": 18069,
+      "serif": "でも大丈夫 あっ！あっ！あっ！ 本当に！？本当に！？ やったー！ きたー！ ギリギリセーフ！",
+      "kind": "clear",
+      "progress": false,
+      "note": "モートン城のクリア（最後に足す成功の流れ）。ボス部屋の扉に入る所〜モートンを倒して COURSE CLEAR・城が崩れるまで。やられとして数えないので progress:false。時刻は Whisper と音量から手で決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 18015.5,
+          "end": 18069
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "でも大丈夫",
+            "start": 4.4,
+            "end": 6.4
+          },
+          {
+            "text": "あっ！あっ！あっ！",
+            "start": 29.7,
+            "end": 31.9
+          },
+          {
+            "text": "本当に！？本当に！？",
+            "start": 32,
+            "end": 34.5
+          },
+          {
+            "text": "やったー！",
+            "start": 34.5,
+            "end": 39
+          },
+          {
+            "text": "きたー！",
+            "start": 39.4,
+            "end": 43.2
+          },
+          {
+            "text": "ギリギリセーフ！",
+            "start": 45.78,
+            "end": 50.7
+          }
+        ]
+      },
+      "checked": true,
+      "announce": "39 回目の挑戦",
+      "serifBig": [
+        3,
+        4,
+        5
+      ]
+    },
+    "os5nL_EGbFg-13453.3": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13446.3,
+      "end": 13453.78,
+      "serif": "むりだー",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.3 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 13446.3,
+          "end": 13453.78
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "むりだー",
+            "start": 4.69,
+            "end": 7.48
+          }
+        ]
+      }
+    },
+    "os5nL_EGbFg-13641.4": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13630.07,
+      "end": 13646.94,
+      "serif": "隠しブロックとかあるかな？ あ、1UP！  ふざけるな！ プラマイマリオじゃねえかよ！",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.2 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 13630.07,
+          "end": 13646.94
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "隠しブロックとかあるかな？",
+            "start": 0,
+            "end": 3.3
+          },
+          {
+            "text": "あ、1UP！",
+            "start": 7.09,
+            "end": 8.62
+          },
+          {
+            "text": "ふざけるな！",
+            "start": 13.72,
+            "end": 16.87
+          },
+          {
+            "text": "プラマイマリオじゃねえかよ！",
+            "start": 13.72,
+            "end": 16.87
+          }
+        ]
+      },
+      "serifBig": [
+        2,
+        3
+      ]
+    },
+    "os5nL_EGbFg-13708.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 13698.16,
+      "end": 13712.3,
+      "serif": "「カロンを軽んじてはいけないな」   みんな！  ダジャレとか言わないで！",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.2 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 13698.16,
+          "end": 13712.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "「カロンを軽んじてはいけないな」",
+            "start": 0,
+            "end": 6.2
+          },
+          {
+            "text": "みんな！",
+            "start": 10.97,
+            "end": 14.14
+          },
+          {
+            "text": "ダジャレとか言わないで！",
+            "start": 10.97,
+            "end": 14.14
+          }
+        ]
+      },
+      "audioGain": [
+        {
+          "start": 0,
+          "end": 6.2,
+          "db": 12
+        }
+      ]
+    },
+    "os5nL_EGbFg-14867.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 14860.8,
+      "end": 14871.5,
+      "serif": "ダッシュジャンプ？ あれ？",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.2 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14860.8,
+          "end": 14871.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ダッシュジャンプ？",
+            "start": 1.94,
+            "end": 3.34
+          },
+          {
+            "text": "あれ？",
+            "start": 9.39,
+            "end": 10.7
+          }
+        ]
+      }
+    },
+    "os5nL_EGbFg-16949.6": {
+      "videoId": "os5nL_EGbFg",
+      "start": 16942.6,
+      "end": 16952.63,
+      "serif": "やばいやばいやばい",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.2 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16942.6,
+          "end": 16952.63
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やばいやばいやばい",
+            "start": 6.93,
+            "end": 10.03
+          }
+        ]
+      }
+    },
+    "os5nL_EGbFg-17648.2": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17641.2,
+      "end": 17653.31,
+      "serif": "しれっと行ったら  行けっかなって思ったの",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.2 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17641.2,
+          "end": 17653.31
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "しれっと行ったら",
+            "start": 9.42,
+            "end": 12.11
+          },
+          {
+            "text": "行けっかなって思ったの",
+            "start": 9.42,
+            "end": 12.11
+          }
+        ]
+      }
+    },
+    "os5nL_EGbFg-17837.8": {
+      "videoId": "os5nL_EGbFg",
+      "start": 17830.8,
+      "end": 17845.26,
+      "serif": "もっかいもっかいもっかいもっかい！",
+      "kind": "death",
+      "note": "モートン城のやられ（後から追加）。トゲの床で当たって下の部屋へ落ちるやられなど。暗転は 1.3 秒と普通だが、立ち絵がゲーム画面の範囲に入っていて暗転中の平均輝度が約 25 になり、しきい値 20 で取りこぼしていた。マップの残機が 1 減るのをコマで確認。範囲は暗転の 7 秒前〜明けの 2.5 秒後（仮）。",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17830.8,
+          "end": 17845.26
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "もっかいもっかいもっかいもっかい！",
+            "start": 10.07,
+            "end": 14.46
+          }
+        ]
+      }
+    }
+  },
+  "all": [
+    "os5nL_EGbFg-10629.9",
+    "os5nL_EGbFg-10823.1",
+    "os5nL_EGbFg-11043.6",
+    "os5nL_EGbFg-11268.4",
+    "os5nL_EGbFg-11460.2",
+    "os5nL_EGbFg-11485.3",
+    "os5nL_EGbFg-11830.0",
+    "os5nL_EGbFg-12016.1",
+    "os5nL_EGbFg-12177.5",
+    "os5nL_EGbFg-12637.3",
+    "os5nL_EGbFg-12717.4",
+    "os5nL_EGbFg-12900.3",
+    "os5nL_EGbFg-13070.0",
+    "os5nL_EGbFg-13091.6",
+    "os5nL_EGbFg-13273.5",
+    "os5nL_EGbFg-13453.3",
+    "os5nL_EGbFg-13641.4",
+    "os5nL_EGbFg-13682.1",
+    "os5nL_EGbFg-13708.6",
+    "os5nL_EGbFg-13894.9",
+    "os5nL_EGbFg-13931.0",
+    "os5nL_EGbFg-14124.1",
+    "os5nL_EGbFg-14421.5",
+    "os5nL_EGbFg-14642.4",
+    "os5nL_EGbFg-14867.8",
+    "os5nL_EGbFg-15102.6",
+    "os5nL_EGbFg-15311.0",
+    "os5nL_EGbFg-15527.9",
+    "os5nL_EGbFg-15925.8",
+    "os5nL_EGbFg-16165.8",
+    "os5nL_EGbFg-16375.6",
+    "os5nL_EGbFg-16582.2",
+    "os5nL_EGbFg-16752.9",
+    "os5nL_EGbFg-16949.6",
+    "os5nL_EGbFg-17459.1",
+    "os5nL_EGbFg-17479.9",
+    "os5nL_EGbFg-17648.2",
+    "os5nL_EGbFg-17837.8",
+    "os5nL_EGbFg-18045.0"
+  ],
+  "best": [],
+  "promote": [
+    "os5nL_EGbFg-10823.1",
+    "os5nL_EGbFg-12177.5",
+    "os5nL_EGbFg-13273.5",
+    "os5nL_EGbFg-13894.9",
+    "os5nL_EGbFg-13931.0",
+    "os5nL_EGbFg-15102.6"
+  ],
+  "rejected": {
+    "os5nL_EGbFg-110.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-138.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-165.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-192.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-219.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-246.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-328.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-391.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-617.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-723.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-1058.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-1149.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-1195.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-1546.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-1978.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-2421.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-2448.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-2523.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-2613.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-2964.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3157.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3266.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3350.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3450.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3566.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3746.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3897.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3929.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3946.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-3980.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4001.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4028.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4097.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4148.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4420.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4521.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4649.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4716.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4797.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4924.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-4957.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5108.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5255.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5385.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5403.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5420.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5433.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5715.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5746.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5778.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5824.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-5899.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6011.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6064.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6135.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6223.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6253.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6415.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6496.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6563.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6704.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6790.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6864.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6879.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-6935.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7109.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7123.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7140.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7153.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7164.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7174.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7185.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7195.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7205.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7444.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7505.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7627.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7652.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-7795.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8248.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8285.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8363.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8464.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8678.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8708.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8719.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8729.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8742.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8751.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8762.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8773.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8786.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8796.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8806.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8857.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8908.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8924.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-8938.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9026.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9104.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9116.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9143.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9156.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9186.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9196.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9206.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9215.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9226.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9238.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9249.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9260.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9276.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9286.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9296.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9306.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9318.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9328.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9362.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9461.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9522.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9552.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9564.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9578.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9625.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9664.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9754.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9771.6": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9794.8": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9834.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9844.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9854.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9864.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9873.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9885.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9896.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9906.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9917.1": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9927.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9939.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9948.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9957.9": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9967.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-9978.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10005.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10016.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10026.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10036.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10063.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10103.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10129.5": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10214.4": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10231.3": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10246.7": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10258.2": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-10274.0": "モートン城の外のやられ・場面切り替え（今回はモートン城だけ）",
+    "os5nL_EGbFg-12218.9": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12229.2": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12238.6": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12248.4": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12257.8": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12267.6": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12277.6": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12287.4": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12296.8": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12306.3": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12315.9": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12325.6": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12335.2": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12344.6": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12354.0": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12367.5": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12377.8": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12387.0": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12396.4": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12406.0": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12415.9": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-12426.3": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-16978.8": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-16992.1": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17002.1": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17010.8": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17019.7": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17028.7": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17037.9": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17047.4": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17057.1": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17067.2": "城の途中でヨッシーアイランドのステージに入ってすぐ抜けた暗転（マップへ。やられではない）",
+    "os5nL_EGbFg-17131.0": "城の中の扉・入場・ゴールの暗転（コマで確認。やられではない）",
+    "os5nL_EGbFg-18092.4": "城の中の扉・入場・ゴールの暗転（コマで確認。やられではない）"
+  }
+}

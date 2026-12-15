@@ -118,6 +118,8 @@ export const DEFAULTS = {
         minWidth: 0.45,
         frames: 3,
       },
+      // 叫びのセリフ（クリップ JSON の serifBig）を揺らす。style は shake.js の SHAKE_STYLES、ghostColor は残像の縁の色。
+      shake: { enabled: false, style: 'echo', ghostColor: 'FF7AC8' },
     },
     survival: {
       enabled: false,
@@ -140,6 +142,21 @@ export const DEFAULTS = {
       color: 'FFFFFF',
       format: '{i} / {n}',
       bar: true,
+      // やられスタンプ。クリップ JSON の deathAt（先頭からの秒）で scale 倍に弾ませて戻す。color は弾む間の文字色。
+      pop: { enabled: false, scale: 1.6, upMs: 90, downMs: 260, color: null },
+    },
+    // クリップ JSON の announce の文言を、クリップの頭に画面中央へ大きく出す（最後の回の予告など）。
+    announce: {
+      enabled: false,
+      align: 'center',
+      size: 0.16,
+      font: null,
+      color: 'FFD800',
+      outlines: [{ width: 8, color: '000000' }],
+      sec: 1.8,
+      popIn: 1.8,
+      popMs: 220,
+      fade: [0, 300],
     },
   },
   cards: {
@@ -194,10 +211,28 @@ export const DEFAULTS = {
       duration: 6,
       title: 'クリアまでの生存時間',
       subtitle: 'やられ {deaths} 回 → {total} 回目でクリア（{clearTime}）',
+      // 2 行目の集計（{elapsed} かかった時間 / {playTime} 生存時間の合計 / {average} 平均 など）。null で出さない。
+      stats: null,
       background: { type: 'lastClip', blur: 40, brightness: -0.08 },
       movingAverage: 10,
       font: null,
       size: 0.055,
+      // 見出しと副題・集計の文字の大きさ（出力の高さ比）。null なら size と size の 0.52 倍。
+      titleSize: null,
+      subtitleSize: null,
+      // 目盛りの文字のフォント。null なら font。
+      axisFont: null,
+      // default = 従来のグラフ / deluxe = 金の立体の見出し・リボン・王冠・時間のプレート・光るグラフ（survival-deluxe.js）。
+      layout: 'default',
+      // deluxe の縦軸の見出し（縦書き）。null なら「生存時間」、空文字で出さない。
+      yAxisLabel: null,
+      // deluxe の見出しのまわりの星の数。
+      sparkles: 6,
+      // グラフをパーツ作成サイト（parts/survival-chart）の描画で重ねる。null 項目は render.js の既定。
+      chart: { enabled: false, theme: 'cyber', animSec: 2.5, delaySec: 0.3, confetti: true, xAxisLabel: '挑戦回数', panel: null },
+      // SE（[{ file, at, volume }]、at はカードの頭からの秒）。空なら無音。最後の audioFadeOut 秒で絞る。
+      se: [],
+      audioFadeOut: 0.8,
       outlines: [{ width: 2, color: '000000' }],
     },
     opening: {
@@ -208,6 +243,32 @@ export const DEFAULTS = {
       font: null,
       // 完成済み動画を指定するとその動画をそのまま OP に使う（テロップ/SE/duration は無視、音声は動画のもの）。
       video: null,
+      // default = カード背景に題名 / theater = 幕が開いて最初のクリップが現れる「開演」（theater.js）。
+      layout: 'default',
+      theater: {
+        openAt: 2.6,
+        openSec: 1.4,
+        folds: 7,
+        scallops: 9,
+        titleSize: 0.075,
+        // 題名の行ごとの大きさ（出力の高さ比）と色。null なら全行 titleSize / colors.title。足りない行は最後の値。
+        lineSizes: null,
+        lineColors: null,
+        // 行ごとの見た目（theater-title.js）。plain / gold（主役）/ silver（副題）/ plate（名前のプレート）。null なら全行 plain。
+        lineStyles: null,
+        // 主役の行のまわりにまたたかせる星の数。0 で無し。
+        sparkles: 0,
+        // プレートの幅・星の位置の見積もりに使う全角 1 字の幅（文字サイズ比）。Dela Gothic One で 0.74。
+        glyphRatio: 0.74,
+        valanceFadeOut: 0.4,
+        audioFadeOut: 0.6,
+        colors: {
+          base: '8E0E1E', shade: '4A0510', light: 'C8283A', valance: '5E0814', trim: 'D9A93A',
+          spot: 'FFF1C2', title: 'FFE7A0', titleOutline: '5E0814',
+        },
+        // 開演の SE。at は OP の頭からの秒。
+        se: [],
+      },
     },
     ending: {
       enabled: true,
@@ -237,6 +298,10 @@ export const DEFAULTS = {
     // 片側で流れる距離（画面幅比）と、切り替わりの瞬間の横ブラーの強さ（gblur の sigma、画面幅比）。
     shift: 1.0,
     blur: 0.03,
+    // 継ぎ目のクリップ音声のフェード（秒）。0 = 素のカット。audioFade は出る側のフェードアウト、
+    // audioFadeIn は入る側のフェードイン（null なら audioFade と同じ）。
+    audioFade: 0,
+    audioFadeIn: null,
     se: {
       enabled: true,
       file: 'assets/create-video/シーン切り替え1.mp3',
@@ -514,6 +579,8 @@ export function loadConfig(argv = process.argv.slice(2)) {
     cli: opts,
   };
   validateConfig(config);
+  // プリセットにリポジトリからの相対パス（assets/create-video/fonts など）を書けるようにする。
+  config.fontsDir = resolveProjectPath(config.fontsDir);
   return config;
 }
 
@@ -794,14 +861,37 @@ function validateTransitions(config, errors) {
   if (transitions.type !== 'whip') {
     errors.push(`transitions.type が不正です: ${transitions.type}`);
   }
-  for (const key of ['duration', 'shift', 'blur']) {
-    if (!Number.isFinite(Number(transitions[key])) || Number(transitions[key]) < 0) {
+  for (const key of ['duration', 'shift', 'blur', 'audioFade']) {
+    if (!Number.isFinite(Number(transitions[key] ?? 0)) || Number(transitions[key]) < 0) {
       errors.push(`transitions.${key} は 0 以上で指定してください: ${transitions[key]}`);
     }
+  }
+  if (transitions.audioFadeIn !== null && transitions.audioFadeIn !== undefined
+    && !(Number(transitions.audioFadeIn) >= 0)) {
+    errors.push(`transitions.audioFadeIn は 0 以上か null で指定してください: ${transitions.audioFadeIn}`);
   }
   const layout = config.endcaps.ending?.layout;
   if (layout !== undefined && !['default', 'endscreen'].includes(layout)) {
     errors.push(`endcaps.ending.layout が不正です: ${layout}`);
+  }
+  const openingLayout = config.endcaps.opening?.layout;
+  if (openingLayout !== undefined && !['default', 'theater'].includes(openingLayout)) {
+    errors.push(`endcaps.opening.layout が不正です: ${openingLayout}`);
+  }
+  const theater = config.endcaps.opening?.theater;
+  if (openingLayout === 'theater') {
+    for (const key of ['openAt', 'openSec', 'titleSize']) {
+      if (!(Number(theater?.[key]) > 0)) {
+        errors.push(`endcaps.opening.theater.${key} は 0 より大きくしてください: ${theater?.[key]}`);
+      }
+    }
+    const styles = theater?.lineStyles;
+    if (styles != null && (!Array.isArray(styles) || styles.some((name) => !['plain', 'gold', 'silver', 'plate'].includes(name)))) {
+      errors.push(`endcaps.opening.theater.lineStyles は plain / gold / silver / plate の配列で指定してください: ${JSON.stringify(styles)}`);
+    }
+    if (!Array.isArray(theater?.se) || theater.se.some((se) => !se?.file || !(Number(se.at ?? 0) >= 0))) {
+      errors.push('endcaps.opening.theater.se は [{ file, at, volume }] の配列で指定してください。');
+    }
   }
   const chaptersBy = config.summary?.chapters?.by;
   if (chaptersBy !== undefined && !['clip', 'stream', 'quarter', 'progress'].includes(chaptersBy)) {

@@ -9,6 +9,7 @@ export type FieldKind =
   | 'box'
   | 'fade'
   | 'outlines'
+  | 'seList'
   | 'enum'
   | 'boolean'
   | 'number'
@@ -34,6 +35,7 @@ const SPECIAL_DEFS = new Map<string, FieldKind>([
   ['fadeMs', 'fade'],
   ['fadeSec', 'fade'],
   ['outlines', 'outlines'],
+  ['seList', 'seList'],
 ])
 
 export function derefSchema(node: unknown, root: unknown): DerefResult {
