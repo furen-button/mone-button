@@ -100,6 +100,7 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('output.split'), 'nullable');
     assert.equal(fields.get('output.split.by'), 'enum');
     assert.equal(fields.get('output.split.minSec'), 'number');
+    assert.equal(fields.get('output.split.maxSec'), 'nullable');
   });
 
   it('keeps the special createVideo controls on their dedicated kinds', () => {

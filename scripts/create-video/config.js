@@ -753,8 +753,9 @@ function validateConfig(config) {
 
   const split = config.output.split;
   if (split != null && (typeof split !== 'object' || !['stream', 'clip'].includes(split.by) || !Number.isFinite(split.minSec) || split.minSec < 0
-    || (split.targetSec != null && (!Number.isFinite(split.targetSec) || split.targetSec <= 0)))) {
-    errors.push('output.split は {by: "stream" | "clip", minSec: 0以上の有限数, targetSec?: 正の有限数} または null で指定してください。');
+    || (split.targetSec != null && (!Number.isFinite(split.targetSec) || split.targetSec <= 0))
+    || (split.maxSec != null && (!Number.isFinite(split.maxSec) || split.maxSec < 1)))) {
+    errors.push('output.split は {by: "stream" | "clip", minSec: 0以上の有限数, targetSec?: 正の有限数, maxSec?: 1以上の有限数かnull} または null で指定してください。');
   }
   if (typeof config.effects?.camera?.enabled !== 'boolean') {
     errors.push('effects.camera.enabled は boolean で指定してください。');

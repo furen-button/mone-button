@@ -100,7 +100,7 @@
                 "clip"
               ],
               "default": "stream",
-              "description": "stream = 連続する同じ配信を塊にして配信の途中では切らない / clip = クリップごとに切ってよい（1 配信から多数のクリップを取ったとき）。"
+              "description": "stream = 連続する同じ配信を塊にする（maxSec を超えた塊だけクリップ単位へ分解） / clip = クリップごとに切ってよい（1 配信から多数のクリップを取ったとき）。"
             },
             "minSec": {
               "type": "number",
@@ -114,7 +114,13 @@
               ],
               "exclusiveMinimum": 0,
               "default": null,
-              "description": "各パートの目標尺（秒）。指定すると配信の塊を割らずに目標へ近い切り方を選び、余りが末尾に溜まらない。minSec 未満のパートは作らない。"
+              "description": "各パートの目標尺（秒）。指定すると塊の境界で目標へ近い切り方を選び、余りが末尾に溜まらない。minSec 未満のパートは作らない。"
+            },
+            "maxSec": {
+              "type": ["number", "null"],
+              "minimum": 1,
+              "default": null,
+              "description": "by=stream のとき、トリム尺の合計がこの秒数を超えた塊だけクリップ単位へ分解する。パート尺の上限ではない。null で分解せず、by=clip では無視する。"
             }
           }
         },
