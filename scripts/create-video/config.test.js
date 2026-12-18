@@ -94,6 +94,26 @@ describe('loadConfig', () => {
 
 
 describe('Shorts settings', () => {
+  it('split.maxSec は null または 1 以上の有限数を受け付ける', () => {
+    const load = (maxSec) => loadConfig(['--config', writeTempConfig({
+      output: { split: { by: 'stream', minSec: 10, maxSec } },
+    }), '--videoId', 'abc123']);
+    for (const maxSec of [null, 1, 30, 30.5]) {
+      assert.equal(load(maxSec).output.split.maxSec, maxSec);
+    }
+    for (const maxSec of [0, -1, 0.5, '30', true]) {
+      assert.throws(() => load(maxSec), /output\.split/u);
+    }
+  });
+  it('serif.popIn の既定値・上書き・不正値を検証する', () => {
+    const load = (popIn) => loadConfig(['--config', writeTempConfig({ telops: { serif: { popIn } } }), '--videoId', 'abc123']);
+    assert.deepEqual(load({}).telops.serif.popIn, { enabled: false, from: 0.4, peak: 1.18, ms: 260 });
+    assert.deepEqual(load({ enabled: true, from: 0.5, peak: 1.2, ms: 300 }).telops.serif.popIn,
+      { enabled: true, from: 0.5, peak: 1.2, ms: 300 });
+    for (const popIn of [null, false, { enabled: 'true' }, { from: -0.1 }, { peak: 0.9 }, { ms: 0 }, { ms: '260' }]) {
+      assert.throws(() => load(popIn), /telops\.serif\.popIn/u);
+    }
+  });
   it('Shorts と既定の設定、CLI part を読み込む', () => {
     const shorts = loadConfig(['--config', 'scripts/create-video/config-shorts.json', '--part', '3']);
     assert.equal(shorts.effects.reframe.enabled, true);

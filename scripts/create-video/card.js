@@ -12,6 +12,8 @@ import {
 } from './ass.js';
 import { buildSurvivalCardElements, survivalChartEnabled, survivalData, writeSurvivalChartFrames } from './survival.js';
 import { buildTheaterElements, firstFrameBackgroundFilter, isTheater, seMixAudioGraph, theaterAudioGraph } from './theater.js';
+import { transitionAudioGraph } from './transition.js';
+import { seAudioFilters } from './start-se.js';
 import { clipSourcePathFor } from './clip.js';
 import { deepMerge, resolveProjectPath } from './config.js';
 import { cacheThumbnail, optionalAsset } from './assets.js';
@@ -20,26 +22,43 @@ import { execFileSync } from 'child_process';
 
 // OP/ED に完成動画が指定されていれば、その動画を 1 セグメントとして
 // （映像は解像度/fps に正規化、音声はそのまま）出力する。未指定/欠落なら null。
-function renderEndcapVideo({ tools, kind, config, workDir, size }) {
+function renderEndcapVideo({ tools, kind, config, workDir, size, startSe = null }) {
   const videoPath = endcapVideoPath(kind, config);
   if (!videoPath) {
     return null;
   }
   const outPath = path.join(workDir, `${kind}.mp4`);
-  const vf = endcapVideoFilter(size);
   const hasAudio = streamSignature(tools.ffprobe, videoPath).some((s) => s.type === 'audio');
+  const args = endcapVideoCommand({ videoPath, hasAudio, startSe, size, config, outPath });
+  console.log(`🎬 ${kind} に指定動画を使用: ${path.basename(videoPath)}`);
+  execFileSync(tools.ffmpeg, args, { stdio: 'inherit' });
+  return { path: outPath, kind, sourcePath: videoPath, elements: [], startSe };
+}
+
+export function endcapVideoCommand({ videoPath, hasAudio, startSe = null, size, config, outPath }) {
+  const vf = endcapVideoFilter(size);
   const args = ['-y', '-i', videoPath];
-  if (hasAudio) {
+  if (startSe) {
+    if (!hasAudio) {
+      args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo');
+    }
+    const audioIndex = hasAudio ? 0 : 1;
+    const seIndex = hasAudio ? 1 : 2;
+    args.push('-i', startSe.file, '-vf', vf, '-filter_complex',
+      transitionAudioGraph(null, { audioIndex, effects: [{ ...startSe, index: seIndex }] }),
+      '-map', '0:v', '-map', '[a]');
+    if (!hasAudio) {
+      args.push('-shortest');
+    }
+  } else if (hasAudio) {
     // クリップと同じく pts の穴を無音で埋めてから揃える（clip.js の execClip を参照）。
     args.push('-vf', vf, '-af', `${AUDIO_RESAMPLE},aformat=sample_fmts=fltp:channel_layouts=stereo`);
   } else {
     // 音声トラックが無い動画には無音を付与して concat の署名を揃える。
-    args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-vf', vf, '-map', '0:v', '-map', '1:a', '-shortest');
+    args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+      '-vf', vf, '-map', '0:v', '-map', '1:a', '-shortest');
   }
-  args.push(...encodeArgs(config), '-movflags', '+faststart', outPath);
-  console.log(`🎬 ${kind} に指定動画を使用: ${path.basename(videoPath)}`);
-  execFileSync(tools.ffmpeg, args, { stdio: 'inherit' });
-  return { path: outPath, kind, sourcePath: videoPath, elements: [] };
+  return [...args, ...encodeArgs(config), '-movflags', '+faststart', outPath];
 }
 
 // OP/ED に指定された完成動画のパス。未指定・欠落なら null。
@@ -61,12 +80,13 @@ export function endcapVideoFilter(size) {
   ].join(',');
 }
 
-export async function renderClipCard({ tools, clip, index, total, config, workDir, size }) {
+export async function renderClipCard({ tools, clip, index, total, config, workDir, size, startSe = null }) {
   if (!config.cards.enabled) return null;
   const thumbnail = await cacheThumbnail(clip.videoId, config);
   return renderCard({
     tools,
     kind: 'clip',
+    startSe,
     clip,
     index,
     total,
@@ -78,13 +98,14 @@ export async function renderClipCard({ tools, clip, index, total, config, workDi
   });
 }
 
-export async function renderOpeningCard({ tools, clips, config, workDir, size, title }) {
+export async function renderOpeningCard({ tools, clips, config, workDir, size, title, startSe = null }) {
   if (!config.endcaps.opening?.enabled) return null;
-  const videoSegment = renderEndcapVideo({ tools, kind: 'opening', config, workDir, size });
+  const videoSegment = renderEndcapVideo({ tools, kind: 'opening', config, workDir, size, startSe });
   if (videoSegment) return videoSegment;
   return renderCard({
     tools,
     kind: 'opening',
+    startSe,
     clips,
     index: 0,
     total: clips.length,
@@ -145,17 +166,18 @@ function svgDecoderAvailable(ffmpeg) {
   return svgDecoderCache.get(ffmpeg);
 }
 
-async function renderCard({ tools, kind, clip, clips, index, total, config, workDir, size, thumbnail, title, duration }) {
+async function renderCard({ tools, kind, clip, clips, index, total, config, workDir, size, thumbnail, title, duration, startSe = null }) {
   const plan = planCardRender({ kind, clip, clips, index, total, config, size, title, duration, thumbnail });
   const assPath = path.join(workDir, `${plan.safeKind}.ass`);
   const outPath = path.join(workDir, `${plan.safeKind}.mp4`);
   fs.writeFileSync(assPath, plan.ass);
 
-  const command = buildCardCommand({ tools, kind, clips, assPath, outPath, config, size, duration, thumbnail });
+  const command = buildCardCommand({ tools, kind, clips, assPath, outPath, config, size, duration, thumbnail, startSe });
   execFileSync(tools.ffmpeg, command, { stdio: 'inherit' });
   return {
     path: outPath,
     kind: kind === 'clip' ? 'card' : kind,
+    startSe,
     clip,
     sourcePath: plan.background.path || cardSourcePath(config),
     elements: plan.elements,
@@ -448,9 +470,9 @@ export function buildCardVideoGraph({ kind, clips, assPath, config, size, durati
 }
 
 // カードの音声グラフ。SE が無ければ無音を敷いて concat の署名を揃える。エンドスクリーンは常に無音。
-function buildCardAudioGraph({ kind, config, duration, audioIndex }) {
+function buildCardAudioGraph({ kind, config, duration, audioIndex, startSe }) {
   if (kind === 'opening' && isTheater(config)) {
-    return theaterAudioGraph({ config, duration, audioIndex });
+    return theaterAudioGraph({ config, duration, audioIndex, extraSe: startSe ? [startSe] : [] });
   }
   // 生存時間のエンドカードの SE（endcaps.survival.se）。無ければ従来どおり無音。
   if (kind === 'survival' && config.endcaps.survival?.se?.length) {
@@ -471,12 +493,21 @@ function buildCardAudioGraph({ kind, config, duration, audioIndex }) {
   }
   filters.push('aresample=44100', 'aformat=sample_fmts=fltp:channel_layouts=stereo', 'apad', `atrim=0:${duration}[a]`);
 
+  if (startSe) {
+    const base = filters.join(',').replace(/\[a\]$/u, '[startbase]');
+    inputs.push('-i', startSe.file);
+    return { inputs, filter: [
+      base,
+      `[${audioIndex + 1}:a]${seAudioFilters(startSe)}[startse]`,
+      '[startbase][startse]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]',
+    ].join(';') };
+  }
   return { inputs, filter: filters.join(',') };
 }
 
-export function buildCardCommand({ kind, clips, assPath, outPath, config, size, duration, thumbnail }) {
+export function buildCardCommand({ kind, clips, assPath, outPath, config, size, duration, thumbnail, startSe = null }) {
   const video = buildCardVideoGraph({ kind, clips, assPath, config, size, duration, thumbnail });
-  const audio = buildCardAudioGraph({ kind, config, duration, audioIndex: video.inputCount });
+  const audio = buildCardAudioGraph({ kind, config, duration, audioIndex: video.inputCount, startSe });
 
   return [
     '-y',

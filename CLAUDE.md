@@ -89,6 +89,8 @@ mone-button/
 | 話し場面の Shorts | `npm run talkShort` | `scripts/talk-short/CLAUDE.md` |
 | チルな横の切り抜き | `npm run chillKirinuki` | `scripts/chill-kirinuki/CLAUDE.md` |
 | 朗読の動画 | `npm run readingVideo` | `scripts/reading-video/CLAUDE.md` |
+| もねちかるた | `npm run karutaVideo`、`karuta.html` | `scripts/karuta-video/CLAUDE.md` |
+| もねち算の検証動画 | `npm run ghostRace`、`ghost-race.html` | `scripts/ghost-race/CLAUDE.md` |
 
 新しいツールを足したら、説明はそのフォルダの CLAUDE.md に書き、この表に 1 行足す。
 

@@ -68,6 +68,13 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('summary.sourcesOverflow'), 'enum');
     assert.equal(fields.get('summary.sourcesCommentNote'), 'string');
     assert.equal(fields.get('effects.camera.enabled'), 'boolean');
+    assert.equal(fields.get('effects.punchFx.enabled'), 'boolean');
+    assert.equal(fields.get('effects.punchFx.focus.lineCount'), 'number');
+    assert.equal(fields.get('effects.punchFx.se'), 'nullable');
+    assert.equal(fields.get('effects.punchFx.overrides'), 'object');
+    assert.equal(fields.get('effects.startSe'), 'nullable');
+    assert.equal(fields.get('effects.startSe.at'), 'number');
+    assert.equal(fields.get('effects.startSe.fadeOut'), 'nullable');
     assert.equal(fields.get('effects.enhance.backend'), 'enum');
     assert.equal(fields.get('effects.enhance.realesrgan'), 'object');
     assert.equal(fields.get('effects.enhance.realesrgan.model'), 'enum');
@@ -85,6 +92,11 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('telops.serif.layout'), 'enum');
     assert.equal(fields.get('telops.serif.timing.enabled'), 'boolean');
     assert.equal(fields.get('telops.serif.timing.minShowSec'), 'number');
+    assert.equal(fields.get('telops.serif.popIn'), 'object');
+    assert.equal(fields.get('telops.serif.popIn.enabled'), 'boolean');
+    assert.equal(fields.get('telops.serif.popIn.from'), 'number');
+    assert.equal(fields.get('telops.serif.popIn.peak'), 'number');
+    assert.equal(fields.get('telops.serif.popIn.ms'), 'number');
     assert.equal(fields.get('telops.title.box.anchor'), 'enum');
     assert.equal(fields.get('telops.serif.faceRange'), 'object');
     assert.equal(fields.get('telops.serif.faceRange.enabled'), 'boolean');
@@ -95,6 +107,7 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('output.split'), 'nullable');
     assert.equal(fields.get('output.split.by'), 'enum');
     assert.equal(fields.get('output.split.minSec'), 'number');
+    assert.equal(fields.get('output.split.maxSec'), 'nullable');
   });
 
   it('keeps the special createVideo controls on their dedicated kinds', () => {

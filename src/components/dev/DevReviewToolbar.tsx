@@ -24,6 +24,8 @@ const KIND_TITLES: Record<ClipIssueKind, string> = {
 const DEV_PAGES = [
   { href: `${import.meta.env.BASE_URL}thumb.html`, icon: '🎨', label: 'サムネイル', title: 'まとめ動画のサムネイルを作る（thumb.html）' },
   { href: `${import.meta.env.BASE_URL}crop.html`, icon: '🖼️', label: '切り出しツール', title: '動画をドロップして枠とキーフレームで切り出す（crop.html）' },
+  { href: `${import.meta.env.BASE_URL}karuta.html`, icon: '🀄', label: 'もねちかるた', title: 'かるた動画の札を句ごとに確認・編集・作成する（karuta.html）' },
+  { href: `${import.meta.env.BASE_URL}ghost-race.html`, icon: '👻', label: 'もねち算', title: 'もねち算の検証動画のデータを入力し、ゴースト対決を確かめて書き出す（ghost-race.html）' },
   { href: `${import.meta.env.BASE_URL}editor.html`, icon: '🎬', label: '設定エディタ', title: 'createVideo のプリセットを編集・プレビュー・ビルドする（editor.html）' },
 ]
 
@@ -47,6 +49,26 @@ function useYarareProjects(): string[] {
   return projects
 }
 
+// オチの演出が有効なプリセットだけを dev サーバから取得する。
+function usePunchPresets(): string[] {
+  const [presets, setPresets] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    fetch('/__cv/punch/presets')
+      .then((res) => res.ok ? res.json() : { presets: [] })
+      .then((data: { presets?: unknown }) => {
+        if (alive && Array.isArray(data.presets)) {
+          setPresets(data.presets.filter((name): name is string => typeof name === 'string'));
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return presets;
+}
+
 type DevReviewToolbarProps = {
   summary: ReviewSummary
   totalClips: number
@@ -58,6 +80,7 @@ type DevReviewToolbarProps = {
 
 export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, onToggleKind, onToggleAll }: DevReviewToolbarProps) {
   const yarareProjects = useYarareProjects()
+  const punchPresets = usePunchPresets();
   const pages = [
     ...DEV_PAGES,
     ...yarareProjects.map((name) => ({
@@ -65,6 +88,12 @@ export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, on
       icon: '💀',
       label: `やられ確認: ${name}`,
       title: `やられ集 ${name} の確認ページ（範囲・セリフ・出る時刻を直して保存）`,
+    })),
+    ...punchPresets.map((name) => ({
+      href: `/__cv/punch/${encodeURIComponent(name)}/review`,
+      icon: '💥',
+      label: `オチの調整: ${name}`,
+      title: `オチの時刻を調整して ${name} に保存`,
     })),
   ]
   const allActive = filter !== null && ISSUE_KINDS.every((kind) => filter.has(kind))

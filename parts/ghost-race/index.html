@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>ghost-race</title>
+<link rel="stylesheet" href="../_canvas/preview.css">
+<style>
+@font-face{font-family:'Dela';src:url('../../assets/create-video/fonts/DelaGothicOne-Regular.ttf')}
+@font-face{font-family:'RocknRoll';src:url('../../assets/create-video/fonts/RocknRollOne-Regular.ttf')}
+</style></head>
+<body>
+<script src="../_canvas/util.js"></script>
+<script src="rounds.js"></script>
+<script src="draw.js"></script>
+<script src="../_canvas/preview.js"></script>
+<script>
+// 顔の切り抜き（assets/face-focus、gitignore 済み）。無ければ丸に「も」で描く。
+const face = new Image();
+face.src = '../../assets/face-focus/mone/crop/0002_f00279546_r5_crop.png';
+globalThis.PartsAssets = { moneFace: face };
+Promise.all([
+  document.fonts.load("40px 'Dela'", 'あ'), document.fonts.load("40px 'RocknRoll'", 'あ'),
+  new Promise((r) => { face.onload = r; face.onerror = r; }),
+]).catch(() => {}).then(() => Preview.mount('ghost-race'));
+</script>
+</body></html>

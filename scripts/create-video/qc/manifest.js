@@ -206,6 +206,16 @@ function segmentManifest(segment, size) {
       ...(transition.audioFade ? { audioFade: transition.audioFade } : {}),
     };
   }
+  if (segment.punchFx) {
+    const { punch, punchEnd, method, focus, se } = segment.punchFx;
+    out.punchFx = {
+      punch, punchEnd, method, focus,
+      se: se ? { ...se, file: relativePath(se.file) } : null,
+    };
+  }
+  if (segment.startSe) {
+    out.startSe = { ...segment.startSe, file: relativePath(segment.startSe.file) };
+  }
   // 補正（Anime4K）の判断を残す。見送り（fallback）は QC が warn で拾う。
   if (segment.enhance) {
     const enhance = segment.enhance;

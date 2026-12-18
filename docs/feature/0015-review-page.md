@@ -191,4 +191,24 @@ ok <id>                                   直す所が無かった（確認し�
 4. **変更の文字の行を決める。** `<動詞> <id> <JSON>` の形にする。一覧の出し入れは `+<一覧> <id>` / `-<一覧> <id>`。apply は全部確かめてから書く。dev サーバに「ページを組み立てる GET」と「変更の文字を当てる POST」を置き、ページの保存から呼ぶ。
 5. **未対応の印の条件を決める。** 人が見たことは正本の `checked` に残す。
 
-ページの部品（タイムライン・キー・未対応の印・変更をコピー）は `review.js` の `CLIENT_JS` にまとまっている。2 つ目のツールで使うときに、共通の部品として切り出す（今は yarare の 1 か所だけ）。
+ページの部品（タイムライン・キー・未対応の印・変更をコピー）は `review.js` の `CLIENT_JS` にまとまっている。オチの調整では同じ保存・再読み込みの形を使い、波形のバイト列への変換を共有する。
+
+## オチの調整ページ（punch）
+
+同じ形の 2 例目。正本は `scripts/create-video/config-*.json` の `effects.punchFx.overrides` だけ。`punchFx.enabled: true` のプリセットを DEV ツールバーから開く。ページは毎回正本と推定キャッシュから組み立て、Whisper やソースの DL は起動しない。選択・順番・分割は createVideo と共通。
+
+| 経路 | 中身 |
+|---|---|
+| `GET /__cv/punch/presets` | オチの演出が有効なプリセット一覧 |
+| `GET /__cv/punch/<preset>/review` | パート別の調整ページ |
+| `GET /__cv/punch/<preset>/media/<base>.mp4` | 描画用ソース。キャッシュが無ければ public/videos（Range 対応） |
+| `GET /__cv/punch/<preset>/media/<base>.peaks` | 8kHz モノラルの 10ms ごとの最大振幅。ソースのパス・mtime・size をキーに `cache/createVideo/punch-review/` へ保存 |
+| `GET /__cv/punch/parts/<file>` | `_canvas/util.js` と `focus-lines/draw.js` のみ |
+| `GET /__cv/punch/se/<preset>` | プリセットの拍子木 SE（Range 対応） |
+| `POST /__cv/punch/<preset>/save` | `{ "overrides": { "<base>": { "punch": 6.9, "punchEnd": 8.1 } } }`（punchEnd は任意、null で上書き削除） |
+
+「保存」（Ctrl+S / ⌘S）は変更分だけを送る。選択内の base・有限数・punch が 0 以上でソース尺未満・punchEnd が punch 以上かをすべて検証し、1 件でも不正なら 400 `{ ok: false, errors }` で何も書かない。成功は 200 `{ ok: true, applied, parts }`。overrides 以外の項目・キーの順を保ち、2 スペースと末尾改行で保存し、空の overrides は削除する。保存後は再読み込みしてスクロール位置を戻し、保存件数を表示する。未保存のまま閉じるとブラウザが確認する。ガードは他の `/__cv` と同じ（ループバック・Origin 一致・Sec-Fetch-Site）。
+
+動画・波形・集中線・SE をその場で確認できる。タイムラインの取っ手または 0.01 秒刻みの数値欄で punch / punchEnd を変え、「推定に戻す」で上書きを消す。キーは Space（再生・停止）、P（オチの 1 秒前）、O / E（オチ / 言い終わり＝今）、← →（1 コマ、Shift で 0.1 秒）、[ ]（前後の行）。保存しても出力動画は変わらないため、render.json と現在の時刻が違う「要作り直し」のパートを、ナビのコマンドで再生成する。
+
+画面の撮影: `npm run shots -- --page punch --preset config-shorts-gahaha-20s.json --viewport`（波形の描画後の `data-ready="1"` を待つ）。ハンドラ変更後は dev サーバを再起動する。

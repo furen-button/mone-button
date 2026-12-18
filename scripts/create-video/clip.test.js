@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { countLines, elementTextRect, makeTextElement } from './ass.js';
+import { buildAss, countLines, elementRect, elementTextLineRects, elementTextRect, makeTextElement } from './ass.js';
 import { buildClipElements } from './clip.js';
 import { DEFAULTS, deepMerge } from './config.js';
 
@@ -112,5 +112,128 @@ describe('serifTiming', () => {
     const stale = structuredClone(clip);
     stale.data.serifTiming.cues[0].text = '変更';
     assert.equal(buildClipElements({ clip: stale, index: 0, total: 1, config, size }).filter((el) => el.name === 'serif').length, 1);
+  });
+});
+
+describe('セリフの popIn', () => {
+  const clip = {
+    base: 'pop-in', startTime: 0, endTime: 4, duration: 4, meta: {},
+    data: { serif: '短い 長いセリフ' },
+  };
+  const popTags = '\\fscx40\\fscy40\\t(0,143,\\fscx118\\fscy118)\\t(143,260,\\fscx100\\fscy100)';
+  const configOf = (style = {}) => deepMerge(DEFAULTS, { telops: { serif: {
+    box: { enabled: false }, popIn: { enabled: true }, ...style,
+  } } });
+  const serifsOf = (config, source = clip, dimensions = size) => buildClipElements({
+    clip: source, index: 0, total: 1, config, size: dimensions,
+  }).filter((element) => element.name === 'serif');
+  const assOf = (elements, dimensions = size) => buildAss(elements, { ...dimensions, font: 'Hiragino Sans' });
+  const dialoguesOf = (ass) => ass.split('\n').filter((line) => line.startsWith('Dialogue:'));
+  const rectsOf = (element, dimensions = size) => {
+    const copy = structuredClone(element);
+    return {
+      rect: elementRect(copy, dimensions.width, dimensions.height),
+      text: elementTextRect(copy, dimensions.width, dimensions.height),
+      lines: elementTextLineRects(copy, dimensions.width, dimensions.height),
+    };
+  };
+
+  it('wrap の Dialogue を矩形の中心に an5 で置き、QC・manifest の矩形を変えない', () => {
+    for (const enabled of [false, true]) {
+      const style = { align: 'bottom-right', box: { enabled } };
+      const plain = serifsOf(configOf({ ...style, popIn: { enabled: false } }))[0];
+      const popped = serifsOf(configOf(style))[0];
+      const before = rectsOf(plain);
+      assert.deepEqual(rectsOf(popped), before);
+      assert.equal(popped.tags, popTags);
+      const ass = assOf([popped]);
+      const text = dialoguesOf(ass).find((line) => line.includes('短い'));
+      assert.ok(text.includes('\\an5'));
+      assert.ok(text.includes(popTags));
+      const [, x, y] = text.match(/\\pos\(([\d.]+),([\d.]+)\)/u);
+      assert.ok(Math.abs(Number(x) - (before.text.x + before.text.w / 2)) <= 1);
+      assert.ok(Math.abs(Number(y) - (before.text.y + before.text.h / 2)) <= 1);
+      assert.deepEqual(rectsOf(popped), before);
+      assert.equal(popped.align, 'bottom-right');
+    }
+  });
+
+  it('space-lines の各行・二重縁取りへ同じタグを付け、各行の中心で弾ませる', () => {
+    const dimensions = { width: 1080, height: 1920 };
+    const style = { layout: 'space-lines', align: 'top-left', size: 100, maxHeight: 0.3,
+      outlines: [{ width: 2, color: 'FFFFFF' }, { width: 3, color: '000000' }] };
+    const plain = serifsOf(configOf({ ...style, popIn: { enabled: false } }), clip, dimensions)[0];
+    const popped = serifsOf(configOf(style), clip, dimensions)[0];
+    const before = rectsOf(plain, dimensions);
+    assert.deepEqual(rectsOf(popped, dimensions), before);
+    const dialogues = dialoguesOf(assOf([popped], dimensions));
+    assert.equal(dialogues.length, 4);
+    for (const [index, text] of popped.text.split('\n').entries()) {
+      const line = before.lines[index];
+      const layers = dialogues.filter((dialogue) => dialogue.endsWith(text));
+      assert.equal(layers.length, 2);
+      for (const dialogue of layers) {
+        assert.ok(dialogue.includes('\\an5'));
+        assert.ok(dialogue.includes(popTags));
+        const [, x, y] = dialogue.match(/\\pos\(([\d.]+),([\d.]+)\)/u);
+        assert.ok(Math.abs(Number(x) - (line.x + line.w / 2)) <= 1);
+        assert.ok(Math.abs(Number(y) - (line.y + line.h / 2)) <= 1);
+      }
+    }
+    assert.deepEqual(rectsOf(popped, dimensions), before);
+  });
+
+  it('serifTiming の各 cue の開始から弾み、揺れる cue だけ popIn を付けない', () => {
+    const source = { ...clip, data: { ...clip.data, serifTiming: { source: 'manual', cues: [
+      { text: '短い', start: 0.4, end: 1.2 }, { text: '長いセリフ', start: 2, end: 3.2 },
+    ] } } };
+    const config = configOf({ timing: { enabled: true, minShowSec: 0.1 }, shake: { enabled: true } });
+    const cues = serifsOf(config, source);
+    assert.deepEqual(cues.map(({ start, end, tags }) => ({ start, end, tags })), [
+      { start: 0.4, end: 1.2, tags: popTags }, { start: 2, end: 3.2, tags: popTags },
+    ]);
+    const dialogues = dialoguesOf(assOf(cues));
+    assert.equal(dialogues.length, 2);
+    assert.ok(dialogues[0].includes(',0:00:00.40,0:00:01.20,'));
+    assert.ok(dialogues[1].includes(',0:00:02.00,0:00:03.20,'));
+    assert.ok(dialogues.every((line) => line.includes('\\an5') && line.includes(popTags)));
+    const mixed = serifsOf(config, { ...source, data: { ...source.data, serifBig: [1] } });
+    assert.equal(mixed[0].tags, popTags);
+    assert.equal(mixed[1].tags, undefined);
+    assert.ok(mixed[1].shake);
+    const shaken = dialoguesOf(assOf(mixed)).filter((line) => line.endsWith('長いセリフ'));
+    assert.ok(shaken.length > 30);
+    assert.ok(shaken.some((line) => line.includes('\\frz') && line.includes('\\alpha&H')));
+    assert.ok(shaken.every((line) => !line.includes('\\t(') && !line.includes('\\fscx')));
+  });
+
+  it('全文の揺れを優先し、shake が無効なら serifBig にも popIn を付ける', () => {
+    const source = { ...clip, data: { ...clip.data, serifBig: true } };
+    for (const layout of ['wrap', 'space-lines']) {
+      const config = configOf({ layout, shake: { enabled: true } });
+      const [shaken] = serifsOf(config, source);
+      assert.ok(shaken.shake);
+      assert.equal(shaken.tags, undefined);
+      assert.equal(shaken.popIn, undefined);
+      assert.ok(!assOf([shaken]).includes('\\t('));
+      const [popped] = serifsOf(deepMerge(config, { telops: { serif: { shake: { enabled: false } } } }), source);
+      assert.equal(popped.tags, popTags);
+    }
+  });
+
+  it('倍率を百分率に丸め、設定した長さで等倍へ戻す', () => {
+    const [popped] = serifsOf(configOf({ popIn: { enabled: true, from: 0.456, peak: 1.234, ms: 301 } }));
+    assert.equal(popped.tags, '\\fscx46\\fscy46\\t(0,166,\\fscx123\\fscy123)\\t(166,301,\\fscx100\\fscy100)');
+  });
+
+  it('既定の無効時は、設定の追加前と ASS がバイト単位で一致する', () => {
+    for (const layout of ['wrap', 'space-lines']) {
+      const config = configOf({ layout, popIn: { enabled: false } });
+      const legacy = structuredClone(config);
+      delete legacy.telops.serif.popIn;
+      const actual = serifsOf(config);
+      assert.equal(actual[0].tags, undefined);
+      assert.equal(assOf(actual), assOf(serifsOf(legacy)));
+    }
   });
 });

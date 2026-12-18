@@ -67,3 +67,4 @@ npm run upload -- --video output/gag-short/<project>/<id>.mp4 [--video ...]
 - 警告「対応する QC が無い」は想定どおり（gag-short は QC の対象外）
 - 送るのは非公開。公開は Studio での手作業
 - 描き直した後に差し替えるときは、ユーザーに Studio で古い動画を削除してもらってから `.upload.json` を消して送り直す。古い動画が残ったまま送り直さない
+- アップロードが成功したら、続けて `publish-checklist` スキルで公開前チェックリスト（文字・顔の大きさ、効果音のバランスなど）を作ってユーザーに見せる

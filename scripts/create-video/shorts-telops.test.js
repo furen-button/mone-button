@@ -93,6 +93,23 @@ describe('Shorts space-lines serif', () => {
     assert.ok(lines.every(r => r.x >= 1080 * 0.16 - 1 && r.x + r.w <= 1080 * 0.84 + 1));
   });
 
+  it('lineHeight で行送りを狭められ、無指定なら従来の 1.25 のまま', () => {
+    const base = serif('ちょうはれてますね 腸だけに', { size: 100, maxHeight: 1 });
+    const tight = serif('ちょうはれてますね 腸だけに', { size: 100, maxHeight: 1, lineHeight: 1.0 });
+    assert.equal(base.lineHeight, undefined);
+    assert.equal(tight.lineHeight, 1.0);
+    const [a0, a1] = elementTextLineRects(base, size.width, size.height);
+    const [b0, b1] = elementTextLineRects(tight, size.width, size.height);
+    assert.equal(Math.round(a1.y - a0.y), Math.round(base.lineSizes[0] * 1.25));
+    assert.equal(Math.round(b1.y - b0.y), tight.lineSizes[0]);
+    // 下揃えなので上端が下がり、ブロックの高さが縮む。
+    assert.ok(b0.y > a0.y);
+    assert.ok(elementTextRect(tight, size.width, size.height).h < elementTextRect(base, size.width, size.height).h);
+    // 高さで縮めるときも狭い行送りで測る。
+    const shrunk = serif('短い とても長い行になっているよね', { size: 150, maxHeight: 0.05, lineHeight: 1.0 });
+    assert.equal(shrunk.lineSizes[0], Math.floor(96 / 2));
+  });
+
   it('区切りだけのセリフは描画要素を作らない', () => {
     assert.equal(serif('  \n \r\n '), null);
   });
