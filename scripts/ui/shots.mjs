@@ -23,7 +23,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const EDITOR_PATH = '/mone-button/editor.html';
 const CROP_PATH = '/mone-button/crop.html';
 const THUMB_PATH = '/mone-button/thumb.html';
-const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit', 'ghost-race'];
+const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit', 'karuta', 'ghost-race'];
 const TABS = ['clips', 'preview', 'settings', 'build', 'summary'];
 const CHROME_CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -86,6 +86,10 @@ function parseArgs(argv) {
       options.base = next();
     } else if (arg === '--template') {
       options.templates = next().split(',').map((name) => name.trim()).filter(Boolean);
+    } else if (arg === '--kana') {
+      options.kana = next();
+    } else if (arg === '--project') {
+      options.project = next();
     } else if (arg === '--clip') {
       options.clip = next();
     } else if (arg === '--at') {
@@ -132,7 +136,8 @@ function usage() {
   --width/--height    ビューポート（既定 1600x1000。既定はページ全体を撮る）
   --viewport          ページ全体ではなくビューポートだけ撮る
   --kind <k>          プレビュー対象（clip / card / opening / ending）
-  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）/ ghost-race（--seed でラウンドの番号）
+  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）/ karuta / ghost-race（--seed でラウンドの番号）
+  --project / --kana  karuta: プロジェクトと選ぶ仮名
   --seed <number>     battle: 出題の種
   --base <name>       thumb: 動画の出力名
   --template <a,b,c>  thumb: テンプレートをまとめて撮る
@@ -213,6 +218,13 @@ function shotTargets(options, presetBase) {
     return [{ tab: 'clip-edit', out: path.join(options.out, `clip-edit-${options.clip}.png`),
       url: `${options.baseUrl}/mone-button/?edit=${encodeURIComponent(options.clip)}` }];
   }
+  if (options.page === 'karuta') {
+    const query = new URLSearchParams();
+    if (options.project) query.set('project', options.project);
+    if (options.kana) query.set('kana', options.kana);
+    return [{ tab: 'karuta', out: path.join(options.out, `karuta${options.kana ? `-${options.kana}` : ''}.png`),
+      url: `${options.baseUrl}/mone-button/karuta.html${query.size ? `?${query}` : ''}` }];
+  }
   if (options.page === 'ghost-race') {
     const query = options.seed === null ? '' : `?round=${encodeURIComponent(options.seed)}`;
     return [{ tab: 'ghost-race', out: path.join(options.out, `ghost-race${options.seed === null ? '' : `-${options.seed}`}.png`), url: `${options.baseUrl}/mone-button/ghost-race.html${query}` }];
@@ -259,6 +271,9 @@ function pageReadyExpression(page) {
   }
   if (page === 'ghost-race') {
     return "!!document.querySelector('.gr-preview canvas, .gr-preview-empty')";
+  }
+  if (page === 'karuta') {
+    return "document.querySelector('.kr-shell')?.dataset.ready === '1'";
   }
   if (page === 'clip-edit') {
     // タイミング欄の読み込みを待つ。広い画面（2 列）は全体が見えているのでそのまま、

@@ -88,6 +88,7 @@ node .claude/skills/category-video/scripts/thumb-draft.mjs \
 - QC の error を目視で誤検知と確かめ、ユーザーが了承したら `--allow-qc-error` を付ける
 - 非公開の動画にはコメントできない（`commentThreads.insert` が HTTP 403 forbidden）。Shorts は `--no-comment` で上げる。横の固定コメントは、Studio で公開に切り替えてから同じコマンドを再実行して投稿する（upload は未完了の段から再開する）
 - 10 本前後を続けて上げると HTTP 400 で止まったことがある。止まったら翌日に同じコマンドで続きから上げる
+- アップロードが成功したら、続けて `publish-checklist` スキルで公開前チェックリスト（文字・顔の大きさ、効果音のバランスなど）を作ってユーザーに見せる
 
 ## 6. 報告とあと片付け
 

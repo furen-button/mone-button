@@ -6,6 +6,7 @@ import {
   schemaPath,
 } from '../lib/paths.js';
 import { createClipRoutes } from './clips.js';
+import { createKarutaRoutes } from './karuta.js';
 import { createGhostRaceRoutes } from './ghost-race.js';
 import { createCropRoutes } from './crop.js';
 import { createFileRoutes } from './files.js';
@@ -41,6 +42,7 @@ export function createHandlers(context = {}) {
     ...createThumbnailRoutes(resolvedContext),
     ...createFileRoutes(resolvedContext),
     ...createYarareRoutes(),
+    ...createKarutaRoutes(resolvedContext, jobs),
     ...createGhostRaceRoutes(resolvedContext, jobs),
   ];
 }

@@ -1,0 +1,294 @@
+#karuta-root {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+}
+
+#karuta-root * {
+  box-sizing: border-box;
+}
+
+.kr-shell {
+  width: min(1720px, 100%);
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.kr-top,
+.kr-head,
+.kr-row,
+.kr-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kr-top {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kr-top h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.kr-grow {
+  flex: 1;
+}
+
+.kr-counts,
+.kr-hint,
+.kr-scene {
+  color: var(--text-muted, #888);
+}
+
+.kr-job {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(120, 120, 255, 0.12);
+}
+
+.kr-job-done {
+  background: rgba(60, 180, 90, 0.14);
+}
+
+.kr-error {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(230, 70, 70, 0.15);
+  color: #e14d4d;
+  white-space: pre-wrap;
+}
+
+.kr-main {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.kr-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 40px);
+  gap: 6px;
+  position: sticky;
+  top: 12px;
+}
+
+.kr-kana {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kr-done {
+  background: #e2574a;
+  color: #fff;
+}
+
+.kr-stale {
+  background: #f0a43a;
+  color: #fff;
+}
+
+.kr-new {
+  background: #fbe3df;
+  color: #b8392d;
+}
+
+.kr-pending {
+  background: #d9d9d9;
+  color: #555;
+}
+
+.kr-none {
+  background: transparent;
+  color: #bbb;
+  border-color: #ddd;
+}
+
+.kr-sel {
+  outline: 3px solid #2b6526;
+  outline-offset: 2px;
+}
+
+.kr-legend {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.kr-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 4px 0 8px;
+  vertical-align: -1px;
+}
+
+.kr-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.kr-big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #e2574a;
+  color: #fff;
+}
+
+.kr-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.kr-primary {
+  background: #2b6526;
+  color: #fff;
+}
+
+.kr-columns {
+  display: grid;
+  grid-template-columns: 960px minmax(360px, 1fr);
+  gap: 18px;
+}
+
+.kr-col h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+
+.kr-result {
+  width: 960px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.kr-stage {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  user-select: none;
+}
+
+.kr-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kr-novideo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #aaa;
+}
+
+.kr-card,
+.kr-sub {
+  position: absolute;
+  cursor: move;
+  touch-action: none;
+}
+
+.kr-card {
+  outline: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+.kr-card.kr-ghost {
+  opacity: 0.45;
+}
+
+.kr-sub {
+  outline: 2px dashed rgba(255, 220, 80, 0.8);
+}
+
+.kr-card img,
+.kr-sub img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.kr-card span,
+.kr-sub span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  background: rgba(43, 101, 38, 0.5);
+}
+
+.kr-transport input[type='range'] {
+  flex: 1;
+}
+
+.kr-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.kr-form input[type='number'] {
+  width: 90px;
+}
+
+.kr-subs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kr-subs td {
+  padding: 3px 2px;
+  white-space: nowrap;
+}
+
+.kr-subs input[type='number'] {
+  width: 64px;
+}
+
+.kr-subs .kr-text,
+.kr-subs .kr-text input {
+  width: 100%;
+}
+
+.kr-subs tr.kr-now {
+  background: rgba(255, 220, 80, 0.18);
+}
+
+.kr-link {
+  border: none;
+  background: none;
+  color: #2b6526;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.kr-pending-view h2 {
+  font-size: 18px;
+}

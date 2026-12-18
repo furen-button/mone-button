@@ -24,6 +24,7 @@ const KIND_TITLES: Record<ClipIssueKind, string> = {
 const DEV_PAGES = [
   { href: `${import.meta.env.BASE_URL}thumb.html`, icon: '🎨', label: 'サムネイル', title: 'まとめ動画のサムネイルを作る（thumb.html）' },
   { href: `${import.meta.env.BASE_URL}crop.html`, icon: '🖼️', label: '切り出しツール', title: '動画をドロップして枠とキーフレームで切り出す（crop.html）' },
+  { href: `${import.meta.env.BASE_URL}karuta.html`, icon: '🀄', label: 'もねちかるた', title: 'かるた動画の札を句ごとに確認・編集・作成する（karuta.html）' },
   { href: `${import.meta.env.BASE_URL}ghost-race.html`, icon: '👻', label: 'もねち算', title: 'もねち算の検証動画のデータを入力し、ゴースト対決を確かめて書き出す（ghost-race.html）' },
   { href: `${import.meta.env.BASE_URL}editor.html`, icon: '🎬', label: '設定エディタ', title: 'createVideo のプリセットを編集・プレビュー・ビルドする（editor.html）' },
 ]

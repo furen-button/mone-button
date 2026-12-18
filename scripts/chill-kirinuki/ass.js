@@ -63,6 +63,9 @@ function typewriter(text, from, to) {
   const step = chars.length > 1 ? span / chars.length : 0;
   return chars.map((ch, i) => {
     const t = ms(i * step);
+    if (ch === '\n') {
+      return '\\N';
+    }
     return `{\\alpha&HFF&\\t(${t},${t + 320},\\alpha&H00&)}${clean(ch)}`;
   }).join('');
 }
@@ -70,12 +73,38 @@ function typewriter(text, from, to) {
 // オチの単語の大きさ。縦に積むので字数で決める。
 export function punchSize(text) {
   const n = [...text].length;
-  return n >= 3 ? 210 : n === 2 ? 250 : 300;
+  return n >= 3 ? 260 : n === 2 ? 340 : 420;
 }
 
-export const PUNCH_CENTER = { x: 1585, y: 470 };
-const SETUP_POS = { x: 120, y: 870 };
-const REPLY_POS = { x: 132, y: 985 };
+export const PUNCH_CENTER = { x: 1585, y: 430 };
+const SETUP_POS = { x: 120, y: 850 };
+const REPLY_POS = { x: 132, y: 1005 };
+const SETUP_SIZE = 125;
+const REPLY_SIZE = 115;
+const SETUP_MAX_CHARS = 11;
+
+// 長い前振りは「、」の後ろで 2 行に分ける（左下から上へ積む）。
+export function setupLines(text) {
+  const chars = [...text];
+  const comma = text.indexOf('、');
+  if (chars.length <= SETUP_MAX_CHARS || comma < 0) {
+    return text;
+  }
+  return `${text.slice(0, comma + 1)}\n${text.slice(comma + 1)}`;
+}
+
+// 左下のテロップの後ろに敷く、うすい背景（ぼかした角丸の板）。読みやすさを優先して姿にも重ねる。幅は文字数から見積もる。
+const PANEL_COLOR = '2A1838';
+function textWidth(text, size, spacing) {
+  return Math.max(...String(text).split('\n').map((line) => [...line].length * (size + spacing)));
+}
+function panelLine(from, to, top, width) {
+  const x = SETUP_POS.x - 50;
+  const w = Math.round(width + 100);
+  const h = Math.round(CANVAS.height - 30 - top);
+  return dialogue(5, from, to, 'Panel',
+    `{\\an7\\pos(${x},${Math.round(top)})\\p1\\bord0\\shad0\\1c${assColor(PANEL_COLOR)}\\alpha&H68&\\blur28\\fad(500,600)}${roundRectDrawing(w, h, 40)}{\\p0}`);
+}
 
 function maroLines(m) {
   const lines = [];
@@ -83,18 +112,24 @@ function maroLines(m) {
   const end = m.end;
   // 前振り（オチが出たら少し沈める）。
   const dim = ms(m.punchAt - m.setupFrom);
+  const setupText = setupLines(m.setup);
+  const setupRows = setupText.split('\n').length;
+  const labelY = Math.round(SETUP_POS.y - 30 - SETUP_SIZE * 1.1 * setupRows);
+  const width = Math.max(textWidth(setupText, SETUP_SIZE, 3), m.reply ? textWidth(m.reply, REPLY_SIZE, 2) : 0);
+  lines.push(panelLine(m.setupFrom, Math.max(end, m.reply ? m.replyTo + 0.3 : end), labelY + 10, width));
   lines.push(dialogue(10, m.setupFrom, end, 'Setup',
-    `{\\an1\\pos(${SETUP_POS.x},${SETUP_POS.y})\\blur1.2\\fad(0,${fadeOut})\\t(${dim},${dim + 500},\\1a&H50&\\3a&HB0&)}${typewriter(m.setup, m.setupFrom, m.setupTo)}`));
+    `{\\an1\\pos(${SETUP_POS.x},${SETUP_POS.y})\\blur1.2\\fad(0,${fadeOut})\\t(${dim},${dim + 500},\\1a&H50&\\3a&HB0&)}${typewriter(setupLines(m.setup), m.setupFrom, m.setupTo)}`));
   // 前振りの上の小さな見出し。
   lines.push(dialogue(10, m.setupFrom, end, 'Label',
-    `{\\an1\\pos(${SETUP_POS.x + 6},${SETUP_POS.y - 112})\\fad(500,${fadeOut})}KuSoMaRo  No.${String(m.no).padStart(2, '0')}`));
+    `{\\an1\\pos(${SETUP_POS.x + 6},${labelY})\\fad(500,${fadeOut})}KuSoMaRo  No.${String(m.no).padStart(2, '0')}`));
 
   // オチの単語: 右に縦に大きく。ぼけて大きい所から焦点が合って収まる。後ろに桃色の光。
   const size = punchSize(m.punch);
   const vertical = [...m.punch].map(clean).join('\\N');
   const n = [...m.punch].length;
   const lineH = size * 1.12;
-  const pos = `\\an5\\pos(${PUNCH_CENTER.x},${PUNCH_CENTER.y})`;
+  const cy = n >= 3 ? PUNCH_CENTER.y + 40 : PUNCH_CENTER.y;
+  const pos = `\\an5\\pos(${PUNCH_CENTER.x},${cy})`;
   const settle = 750;
   lines.push(dialogue(20, m.punchAt, end, 'PunchGlow',
     `{${pos}\\fs${size}\\fsp0\\fscx150\\fscy150\\alpha&HFF&\\blur30\\t(0,${settle},0.5,\\fscx104\\fscy104\\alpha&H70&\\blur22)\\fad(0,${fadeOut})}${vertical}`));
@@ -107,7 +142,7 @@ function maroLines(m) {
     const rx = size * 0.9 + rand() * 60;
     const ry = (n * lineH) / 2 + rand() * 40;
     const x = Math.round(PUNCH_CENTER.x + Math.cos(angle) * rx);
-    const y = Math.round(PUNCH_CENTER.y + Math.sin(angle) * ry);
+    const y = Math.round(cy + Math.sin(angle) * ry);
     const delay = ms(0.35 + i * 0.22 + rand() * 0.2);
     const s = Math.round(26 + rand() * 22);
     lines.push(dialogue(22, m.punchAt, end, 'Star',
@@ -122,7 +157,7 @@ function maroLines(m) {
 }
 
 function asideLines(a) {
-  return [dialogue(10, a.from, a.to + 0.4, 'Reply', `{\\an1\\pos(${REPLY_POS.x},${REPLY_POS.y})\\blur1.2\\fad(350,600)\\frz2}${clean(a.text)}`)];
+  return [panelLine(a.from, a.to + 0.4, REPLY_POS.y - REPLY_SIZE - 60, textWidth(a.text, REPLY_SIZE, 2)), dialogue(10, a.from, a.to + 0.4, 'Reply', `{\\an1\\pos(${REPLY_POS.x},${REPLY_POS.y})\\blur1.2\\fad(350,600)\\frz2}${clean(a.text)}`)];
 }
 
 // 淡い光の玉。顔のある真ん中は避けて左右に置き、ゆっくり上へ漂わせる。
@@ -162,7 +197,7 @@ function introLines(intro) {
   const end = intro.sec;
   return [
     dialogue(30, 0.3, end, 'Title', `{\\an5\\pos(960,520)\\fad(900,700)\\blur0.6}${clean(intro.title)}`),
-    dialogue(29, 0.3, end, 'Line', `{\\an5\\pos(960,600)\\p1\\fad(900,700)\\blur1}m 0 0 l 420 0 l 420 2 l 0 2{\\p0}`),
+    dialogue(29, 0.3, end, 'Line', `{\\an5\\pos(960,650)\\p1\\fad(900,700)\\blur1}m 0 0 l 420 0 l 420 2 l 0 2{\\p0}`),
   ];
 }
 
@@ -182,24 +217,25 @@ export function buildAss(plan) {
   const st = (name, font, size, color, { outline = 0, outlineColor = COLORS.ink, shadow = 0, bord = 0, spacing = 0, alpha = '00' } = {}) =>
     `Style: ${name},${font},${size},&H${alpha}${assColor(color).slice(2, -1)},&H000000FF,${assColor(outlineColor)},&H96000000,0,0,0,0,100,100,${spacing},0,1,${bord || outline},${shadow},5,0,0,0,1`;
   const styles = [
-    st('Setup', FONTS.soft, 78, COLORS.white, { bord: 5, outlineColor: COLORS.lavender, spacing: 3 }),
-    st('Label', FONTS.mincho, 32, COLORS.cream, { bord: 2, outlineColor: COLORS.ink, spacing: 8, alpha: '20' }),
-    st('PunchGlow', FONTS.mincho, 250, COLORS.pink, { bord: 16, outlineColor: COLORS.pink }),
-    st('Punch', FONTS.mincho, 250, COLORS.cream, { bord: 4, outlineColor: COLORS.pinkDeep }),
+    st('Setup', FONTS.soft, SETUP_SIZE, COLORS.white, { bord: 7, outlineColor: COLORS.lavender, spacing: 3 }),
+    st('Label', FONTS.mincho, 50, COLORS.cream, { bord: 2, outlineColor: COLORS.ink, spacing: 8, alpha: '20' }),
+    st('PunchGlow', FONTS.mincho, 340, COLORS.pink, { bord: 16, outlineColor: COLORS.pink }),
+    st('Punch', FONTS.mincho, 340, COLORS.cream, { bord: 6, outlineColor: COLORS.pinkDeep }),
     st('Star', FONTS.soft, 40, 'FFF3B8', { bord: 2, outlineColor: 'FFC86B' }),
-    st('Reply', FONTS.hand, 70, COLORS.reply, { bord: 6, outlineColor: COLORS.ink, spacing: 2 }),
+    st('Reply', FONTS.hand, REPLY_SIZE, COLORS.reply, { bord: 8, outlineColor: COLORS.ink, spacing: 2 }),
     st('Bokeh', FONTS.soft, 10, COLORS.white),
-    st('Credit', FONTS.soft, 26, COLORS.white, { bord: 2, outlineColor: COLORS.ink, spacing: 2, alpha: '60' }),
-    st('Title', FONTS.mincho, 132, COLORS.cream, { bord: 6, outlineColor: COLORS.pinkDeep, spacing: 10 }),
+    st('Panel', FONTS.soft, 10, COLORS.white),
+    st('Credit', FONTS.soft, 34, COLORS.white, { bord: 2, outlineColor: COLORS.ink, spacing: 2, alpha: '60' }),
+    st('Title', FONTS.mincho, 200, COLORS.cream, { bord: 6, outlineColor: COLORS.pinkDeep, spacing: 10 }),
     st('Line', FONTS.soft, 10, COLORS.reply),
     st('Frame', FONTS.soft, 10, COLORS.white, { outlineColor: COLORS.white }),
-    st('EndLabel', FONTS.soft, 56, COLORS.white, { bord: 5, outlineColor: COLORS.ink, spacing: 4 }),
-    st('Thanks', FONTS.mincho, 96, COLORS.cream, { bord: 5, outlineColor: COLORS.pinkDeep, spacing: 16 }),
+    st('EndLabel', FONTS.soft, 78, COLORS.white, { bord: 5, outlineColor: COLORS.ink, spacing: 4 }),
+    st('Thanks', FONTS.mincho, 150, COLORS.cream, { bord: 5, outlineColor: COLORS.pinkDeep, spacing: 16 }),
   ];
   const events = [
     ...bokehLines(0, plan.contentEnd),
     ...introLines(plan.intro),
-    dialogue(5, plan.intro.sec, plan.contentEnd, 'Credit', `{\\an9\\pos(1880,40)\\fad(1500,800)}${clean(plan.credit)}`),
+    ...(plan.credit ? [dialogue(5, plan.intro.sec, plan.contentEnd, 'Credit', `{\\an9\\pos(1880,40)\\fad(1500,800)}${clean(plan.credit)}`)] : []),
     ...plan.maros.flatMap(maroLines),
     ...plan.asides.flatMap(asideLines),
     ...endscreenLines(plan.contentEnd, plan.duration, plan.endscreen),
