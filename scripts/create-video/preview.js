@@ -1042,7 +1042,7 @@ function normalizePlans(plans = {}, cli = {}) {
 }
 
 function normalizeAssPlans(plans = {}) {
-  const out = { zoom: false, avoid: false, enhance: false, reframe: false, camera: false };
+  const out = { zoom: false, avoid: false, enhance: false, reframe: false, camera: false, punchFx: false };
   for (const key of ['zoom', 'avoid', 'enhance', 'reframe', 'camera']) {
     if (plans?.[key] !== undefined) {
       out[key] = plans[key];

@@ -7,11 +7,12 @@ const trimmedSec = (clips) => clips.reduce((sum, clip) => sum + (clip.endTime - 
 // targetSec があれば、塊を割らずに各パートの尺が targetSec に近くなる切り方を選ぶ（minSec 未満のパートは作らない）。
 // 同じ配信が離れた位置で再登場しても別の塊として扱う。
 // by: 'clip' はクリップ 1 本ずつを塊にする（1 配信の長尺から多数のクリップを取ったときに、配信の途中でも切る）。
+// maxSec を超える配信の塊だけはクリップ単位に展開し、ほかの塊は保つ。
 export function splitClips(clips, split = null) {
   if (!split) {
     return clips.length > 0 ? [clips] : [];
   }
-  const groups = [];
+  let groups = [];
   for (const clip of clips) {
     const last = groups.at(-1);
     if (split.by !== 'clip' && last && last.at(-1).videoId === clip.videoId) {
@@ -19,6 +20,10 @@ export function splitClips(clips, split = null) {
     } else {
       groups.push([clip]);
     }
+  }
+  if (split.by === 'stream' && split.maxSec != null) {
+    groups = groups.flatMap((group) => trimmedSec(group) > split.maxSec
+      ? group.map((clip) => [clip]) : [group]);
   }
   if (split.targetSec != null && groups.length > 0) {
     const balanced = balanceGroups(groups, split.targetSec, split.minSec);

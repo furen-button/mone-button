@@ -1,3 +1,4 @@
+import { seAudioFilters } from './start-se.js';
 // OP の「開演」レイアウト（endcaps.opening.layout: theater）。
 //
 // 幕が閉じた舞台に題名が浮かび、開演ブザーが鳴った後、幕が左右に開いて最初のクリップの 1 枚目が現れる。
@@ -173,17 +174,17 @@ function titleLineElements({ spec, title, titleStyle, width, height, duration })
  * 開演の音。SE の一覧（{ file, at, volume }）を時刻をずらして無音の上に重ね、最後の fadeOut 秒で絞る。
  * 見つからない SE は飛ばす（警告は optionalAsset が出す）。audioIndex は最初の音声入力の番号。
  */
-export function theaterAudioGraph({ config, duration, audioIndex }) {
+export function theaterAudioGraph({ config, duration, audioIndex, extraSe = [] }) {
   const spec = config.endcaps.opening.theater;
-  return seMixAudioGraph({ se: spec.se, fadeOut: spec.audioFadeOut, duration, audioIndex, label: '開演の SE' });
+  return seMixAudioGraph({ se: spec.se, fadeOut: spec.audioFadeOut, duration, audioIndex, extraSe, label: '開演の SE' });
 }
 
 /**
  * SE の一覧（{ file, at, volume }）を時刻をずらして無音の上に重ね、最後の fadeOut 秒で絞る音声グラフ。
  * 開演の OP と生存時間のエンドカード（endcaps.survival.se）が使う。見つからない SE は飛ばす。
  */
-export function seMixAudioGraph({ se, fadeOut: fadeOutSec = 0, duration, audioIndex, label = 'SE' }) {
-  const ses = (se || [])
+export function seMixAudioGraph({ se, fadeOut: fadeOutSec = 0, duration, audioIndex, extraSe = [], label = 'SE' }) {
+  const ses = [...(se || []), ...extraSe]
     .map((item) => ({ ...item, path: item.file ? optionalAsset(item.file, label) : null }))
     .filter((se) => se.path);
   const inputs = ['-f', 'lavfi', '-t', String(duration), '-i', 'anullsrc=r=44100:cl=stereo',
@@ -191,6 +192,10 @@ export function seMixAudioGraph({ se, fadeOut: fadeOutSec = 0, duration, audioIn
   const fmt = 'aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo';
   const parts = [`[${audioIndex}:a]${fmt}[tb]`];
   ses.forEach((se, i) => {
+    if (se.fadeOut > 0) {
+      parts.push(`[${audioIndex + 1 + i}:a]${seAudioFilters(se)}[ts${i}]`);
+      return;
+    }
     const delay = Math.max(0, Math.round(Number(se.at || 0) * 1000));
     parts.push(`[${audioIndex + 1 + i}:a]${fmt},volume=${Number(se.volume ?? 1)},adelay=${delay}|${delay}[ts${i}]`);
   });

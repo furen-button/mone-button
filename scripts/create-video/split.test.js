@@ -37,6 +37,35 @@ describe('stream split', () => {
     assert.deepEqual(parts.flat(), clips);
     assert.deepEqual(parts.map(trimmed), [60, 60]);
   });
+  it('maxSec を超えた配信だけクリップ単位にして targetSec の DP で分ける', () => {
+    const clips = [25, 4.9, 7.5, 11.2, 11.5].map((sec) => clip('a', sec));
+    const settings = { by: 'stream', minSec: 10, targetSec: 20 };
+    assert.deepEqual(splitClips(clips, settings), [clips]);
+    assert.deepEqual(splitClips(clips, { ...settings, maxSec: null }), [clips]);
+    const parts = splitClips(clips, { ...settings, maxSec: 30 });
+    assert.deepEqual(parts, [clips.slice(0, 1), clips.slice(1, 3), clips.slice(3)]);
+    assert.deepEqual(parts.map((part) => Number(trimmed(part).toFixed(1))), [25, 12.4, 22.7]);
+  });
+  it('maxSec 以下と同値の塊は保ち、単独で超えるクリップも切らない', () => {
+    const clips = [clip('a', 14), clip('a', 15), clip('b', 15), clip('b', 15),
+      clip('c', 16), clip('c', 15), clip('d', 40)];
+    const expected = [clips.slice(0, 2), clips.slice(2, 4), [clips[4]], [clips[5]], [clips[6]]];
+    for (const targetSec of [null, 10]) {
+      assert.deepEqual(splitClips(clips, { by: 'stream', minSec: 0, maxSec: 30, targetSec }), expected);
+    }
+  });
+  it('maxSec による分解後も minSec と短い末尾の結合を守る', () => {
+    const clips = [clip('a', 12), clip('a', 12), clip('a', 2)];
+    const expected = [clips.slice(0, 1), clips.slice(1)];
+    for (const targetSec of [null, 10]) {
+      assert.deepEqual(splitClips(clips, { by: 'stream', minSec: 10, maxSec: 20, targetSec }), expected);
+    }
+  });
+  it('by: clip では maxSec を無視する', () => {
+    const clips = [clip('a', 12), clip('a', 12), clip('b', 12), clip('b', 12)];
+    const settings = { by: 'clip', minSec: 10, targetSec: 20 };
+    assert.deepEqual(splitClips(clips, { ...settings, maxSec: 1 }), splitClips(clips, settings));
+  });
   it('離れて再登場する同じ配信を合体させない', () => {
     assert.equal(splitClips([clip('a', 10), clip('b', 10), clip('a', 10)], split).length, 3);
   });

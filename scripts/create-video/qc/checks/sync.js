@@ -1,3 +1,4 @@
+import { outsideFocus } from './fx-windows.js';
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
@@ -42,8 +43,8 @@ function runAudioSyncChecks({ tools, videoPath, segments, config, workDir, pytho
     const sourceWav = path.join(dir, `${safeName(segment.base)}-source.wav`);
     const targetWav = path.join(dir, `${safeName(segment.base)}-target.wav`);
     // 入りのトランジション（ホイップ・音のフェード・SE）の間は音が元と違うので、その後ろの 2 秒で合わせる。
-    const skip = audioSyncSkip(segment, tools);
-    if (skip + 2 > Number(segment.durationSec)) {
+    const skip = audioSyncSample(segment, tools);
+    if (skip === null || skip + 2 > Number(segment.durationSec)) {
       results.push(result('info', 'sync_audio_transition_skip', `${segment.base} はトランジションの後に比べる長さが無いため A/V 同期検査をスキップします。`));
       continue;
     }
@@ -109,8 +110,11 @@ function runPhashChecks({ tools, videoPath, segments, manifest, config, workDir,
       results.push(result('info', 'sync_phash_telop_skip', `${segment.base} はテロップ外の比較範囲が狭いためpHash検査をスキップします。`));
       continue;
     }
-    const offset = afterAnnounce(segment, afterTransitionIn(segment, Math.min(0.2, Math.max(0.05, Number(segment.durationSec) / 2))));
-    if (offset >= Number(segment.durationSec)) {
+    const preferred = afterAnnounce(segment, afterTransitionIn(segment, Math.min(0.2, Math.max(0.05, Number(segment.durationSec) / 2))));
+    const offset = outsideFocus(segment, preferred,
+      afterAnnounce(segment, afterTransitionIn(segment, 0.05)),
+      segment.transition?.out?.start ?? Number(segment.durationSec));
+    if (offset === null || offset >= Number(segment.durationSec)) {
       results.push(result('info', 'sync_phash_telop_skip', `${segment.base} は中央の予告が終わった後に比べる長さが無いためpHash検査をスキップします。`));
       continue;
     }
@@ -299,6 +303,29 @@ export function audioSyncSkip(segment, tools = {}) {
     end = Math.max(end, Number(transition.in.start || 0) + (seDurations.get(file) ?? 1));
   }
   return end > 0 ? end + 0.05 : 0;
+}
+
+// 効果音が鳴っている区間を避けた 2 秒。入りの既存 SE の規則はそのまま使う。
+export function audioSyncSample(segment, tools = {}) {
+  let start = audioSyncSkip(segment, tools);
+  const end = segment.transition?.out?.start ?? Number(segment.durationSec);
+  const windows = [segment.punchFx?.se, segment.startSe].filter(Boolean).map((se) => {
+    const file = se.file;
+    if (!seDurations.has(file)) {
+      seDurations.set(file, probeSeconds(tools.ffprobe, resolvePath(file)));
+    }
+    const duration = se.fadeOut ?? seDurations.get(file) ?? 1;
+    return { from: Math.max(0, se.at - 0.05), to: se.at + duration + 0.05 };
+  }).sort((left, right) => left.from - right.from);
+  for (const window of windows) {
+    if (start + 2 <= window.from) {
+      break;
+    }
+    if (start < window.to) {
+      start = window.to;
+    }
+  }
+  return start + 2 <= end ? start : null;
 }
 
 function probeSeconds(ffprobe, filePath) {

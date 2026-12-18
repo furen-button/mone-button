@@ -16,6 +16,7 @@ import { createStillRoutes } from './still.js';
 import { createThumbnailRoutes } from './thumb.js';
 import { createValidateRoutes } from './validate.js';
 import { createYarareRoutes } from './yarare.js';
+import { createPunchRoutes } from './punch.js';
 
 export { shutdownJobs } from './jobs.js';
 
@@ -44,6 +45,7 @@ export function createHandlers(context = {}) {
     ...createYarareRoutes(),
     ...createKarutaRoutes(resolvedContext, jobs),
     ...createGhostRaceRoutes(resolvedContext, jobs),
+    ...createPunchRoutes(resolvedContext),
   ];
 }
 

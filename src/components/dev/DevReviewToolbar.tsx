@@ -49,6 +49,26 @@ function useYarareProjects(): string[] {
   return projects
 }
 
+// オチの演出が有効なプリセットだけを dev サーバから取得する。
+function usePunchPresets(): string[] {
+  const [presets, setPresets] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    fetch('/__cv/punch/presets')
+      .then((res) => res.ok ? res.json() : { presets: [] })
+      .then((data: { presets?: unknown }) => {
+        if (alive && Array.isArray(data.presets)) {
+          setPresets(data.presets.filter((name): name is string => typeof name === 'string'));
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return presets;
+}
+
 type DevReviewToolbarProps = {
   summary: ReviewSummary
   totalClips: number
@@ -60,6 +80,7 @@ type DevReviewToolbarProps = {
 
 export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, onToggleKind, onToggleAll }: DevReviewToolbarProps) {
   const yarareProjects = useYarareProjects()
+  const punchPresets = usePunchPresets();
   const pages = [
     ...DEV_PAGES,
     ...yarareProjects.map((name) => ({
@@ -67,6 +88,12 @@ export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, on
       icon: '💀',
       label: `やられ確認: ${name}`,
       title: `やられ集 ${name} の確認ページ（範囲・セリフ・出る時刻を直して保存）`,
+    })),
+    ...punchPresets.map((name) => ({
+      href: `/__cv/punch/${encodeURIComponent(name)}/review`,
+      icon: '💥',
+      label: `オチの調整: ${name}`,
+      title: `オチの時刻を調整して ${name} に保存`,
     })),
   ]
   const allActive = filter !== null && ISSUE_KINDS.every((kind) => filter.has(kind))
