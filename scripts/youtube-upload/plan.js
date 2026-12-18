@@ -9,7 +9,7 @@ export function tagLength(tags) {
 }
 
 // 検査自体は値だけから行う。ファイルの読み取りと API 呼び出しは分離する。
-export function buildPlan({ videoPath, sha256, meta, description, thumbnail = null, comments = [],
+export function buildPlan({ videoPath, sha256, meta, description, thumbnail = null, comments = [], captions = [],
   manifest = null, qc = null, qcTrusted = false, record = null, options = {} }) {
   const errors = [];
   const warnings = [];
@@ -56,7 +56,7 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
       errors.push('qc.json に error があります。目視で問題が無ければ --allow-qc-error を指定してください。');
     }
   }
-  errors.push(...recordErrors(record, sha256, options));
+  errors.push(...recordErrors(record, sha256, { ...options, captions: captions.map((c) => c.lang) }));
   // 公開予約は非公開のまま status.publishAt を付ける（YouTube は private のときだけ受ける）。
   // 送信までの時間と YouTube 側の処理を見込み、10 分より先の日時だけを受ける。
   const publishAt = options.publishAt ?? null;
@@ -64,7 +64,7 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
     errors.push(`公開予約の日時（${publishAt}）は 10 分以上先にしてください。`);
   }
   return {
-    videoPath, sha256, thumbnail, comments, record, errors, warnings, qcErrorAllowed,
+    videoPath, sha256, thumbnail, comments, captions, record, errors, warnings, qcErrorAllowed,
     requestBody: {
       snippet: { title, description, tags, categoryId: upload.categoryId ?? '24', defaultLanguage: 'ja', defaultAudioLanguage: 'ja' },
       status: {
@@ -76,6 +76,16 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
 }
 
 const PUBLISH_MARGIN_MS = 10 * 60 * 1000;
+
+// 字幕は mp4 の隣の `<名前>.<言語>.srt`（例 01-obs-lag.en.srt）。言語は en / ja / pt-BR の形だけを受ける。
+export function captionFiles(videoPath) {
+  const dir = path.dirname(videoPath);
+  const base = path.basename(videoPath, path.extname(videoPath));
+  return fs.readdirSync(dir).flatMap((name) => {
+    const match = name.startsWith(`${base}.`) && /^([a-z]{2,3}(?:-[A-Z]{2})?)\.srt$/u.exec(name.slice(base.length + 1));
+    return match ? [{ lang: match[1], path: path.join(dir, name) }] : [];
+  }).sort((a, b) => a.lang.localeCompare(b.lang));
+}
 
 function thumbnailInfo(file) {
   const handle = fs.openSync(file, 'r');
@@ -139,7 +149,8 @@ export async function loadPlan(videoPath, { projectRoot, outputDir = path.join(p
     }
   }
   return buildPlan({ videoPath, sha256, meta: JSON.parse(required('meta.json')), description: required('youtube.txt'),
-    thumbnail: thumbnailPath ? thumbnailInfo(thumbnailPath) : null, comments, manifest, qc,
+    thumbnail: thumbnailPath ? thumbnailInfo(thumbnailPath) : null, comments,
+    captions: options.noCaptions ? [] : captionFiles(videoPath), manifest, qc,
     qcTrusted: manifest?.version === 2 && manifest.videoSha256 === sha256,
     record: readRecord(videoPath), options });
 }

@@ -308,7 +308,7 @@ npm run createVideo -- --videoId xxx --qc   # 生成前 L0 + 生成後 L1
 createVideo の mp4 と付随ファイルを非公開で上げ、サムネイルとコメントまで投稿する。公開への切り替えは Studio で手作業か、`--publish-start` で公開予約する。
 
 ```
-npm run upload -- --login                    # 初回の OAuth 認可（macOS のブラウザで開く）
+npm run upload -- --login                    # 初回の OAuth 認可（macOS は open、WSL は Windows の既定のブラウザで開く）
 npm run upload -- --video 'output/shorts/*.mp4' --dry-run
 npm run upload -- --video output/0_reviewed/example.mp4
 npm run upload -- --video output/0_reviewed/example.mp4 --retry-video
@@ -319,6 +319,7 @@ npm run upload -- --video a.mp4 --video b.mp4 --publish-start 2026-11-22T18:00+0
 
 - 実装は `scripts/youtube-upload/`。認証情報は `.env.local` の `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` / `YOUTUBE_CHANNEL_ID`。優先順位はプロセス環境変数 > `.env.local` > `.env`。`VITE_` を付けない。Google Cloud でデスクトップアプリ用 OAuth クライアントを作り、同意画面を本番にして使う。
 - `--login` は 127.0.0.1 の空きポートで OAuth（PKCE、offline、consent）を受け、認可されたチャンネルを表示する。設定済み ID と違えば token を保存しない。token 行と、未設定時のチャンネル行だけを書き換える。認証情報は端末に出さない。
+- 字幕: mp4 の隣の `<名前>.<言語>.srt`（例 `01-obs-lag.en.srt`。言語は `en` / `pt-BR` の形）があれば、コメントの後に `captions.insert`（1 本 400 ユニット）で言語ごとに送り、upload.json の `captionIds` に残す。動画・サムネイル・コメントが済んだ記録でも、送っていない字幕があれば同じコマンドで字幕だけ送る。`--no-captions` で送らない。
 - 付随ファイルは mp4 の隣 → output → output/0_reviewed。meta / youtube は必須、サムネイルとコメントは無ければ省略する。`--title` でタイトルを上書き、`--no-thumbnail` / `--no-comment` で段を省略できる。`--video` は繰り返し指定と glob に対応し、順に処理して失敗時は止まる。
 - 事前検査は通信なし。タイトル 1〜100 文字・概要欄 5,000 バイト・両方の `< >`、タグ合計 500 文字（カンマと空白入りタグの引用符も含む）、サムネイル jpeg/png・50MB、manifest v2 の SHA-256、QC の error、二重アップロードを検査する。全候補の error が無い場合だけ送信する。QC は SHA が一致した manifest の隣にあるものだけ採用する。QC の error を目視で誤検出と確かめたときだけ `--allow-qc-error` で警告に下げられ、upload.json に `qcErrorAllowed: true` が残る（qc.json の形式不正は下げない）。
 - 送信前にチャンネルを再確認する。`privacyStatus: private` は固定。動画は公式ライブラリの multipart 一括送信で、自動再送しない。`<name>.upload.json` に段ごとの結果とコメント ID を残し、再実行では未完了の段から再開する。API の失敗は、HTTP ステータス・応答の reason（例 `uploadLimitExceeded`）・応答の文言・通信エラーのコードだけを端末に出し、upload.json の `failures`（直近 10 件。送り直しが成功しても消さない）にも残す。例外そのもの（リクエスト本文・認証ヘッダーを含みうる）は出さない。送信中の中断も含め動画送信は `failed` を残すので、Studio で動画が無いことを確認してから `--retry-video`。SHA が変わったら古い動画を Studio で削除してから記録を削除する。
@@ -497,6 +498,21 @@ npm run upload -- --video output/gag-short/mario-fall/01-ue-niwa-ue.mp4 --dry-ru
 - 候補探し（やられの検出・チャット・確認用の一覧）はスクリプトにしていない。テストも無い。
 
 詳細・判断・検証結果は docs/tasks/12-13-gag-short.md を参照。
+
+## 話し場面のカット編集 Shorts（talk-short）
+
+配信の話している場面を、元動画の区間（cuts）を並べてテンポよく詰めた縦 Shorts にする。gag-short（寄り → 止め絵 → 顔の 1 本道）と部品（camera.js の寄り・Anime4K・音量・揺れるテロップ・アップロードの付随ファイル）を共有する別のツール。最初のプロジェクトはマリオ3 #7（W2Q238hGi9Y）の「OBS とラグの心配」（`scripts/talk-short/projects/mario3-obs-lag.json`）。
+
+```
+npm run talkShort -- --project mario3-obs-lag [--only 01-obs-lag] [--sheet] [--subs-only]
+```
+
+- 時刻はすべて配信の秒で書き、`sourceOffset`（手元の区間 mp4 の先頭が配信の何秒か）で手元の秒へ直す。セリフ・コメントなどはカットの並びから出力の秒へ直し、詰めた所に落ちた端は前後のカットの端へ寄せる（`outputTime`）。
+- 画面は 1080x1920 の上下 2 段（参考: https://www.youtube.com/shorts/xW4F8WUQS4w 、ユーザー指定）。上 810px にゲーム画面（`views.game`、カットの `game` キーフレームで寄る）、下 1110px に顔（`views` の名前 = `face`、`push` で寄せる。Anime4K）。セリフは顔の枠の上端に ラノベPOP v2 190px のピンクに白縁 17px（ユーザーが見本から選んだ。BOOTH から取って `assets/create-video/fonts/LightNovelPOPv2.otf` に置く。ASS の名前は `LightNovelPopV2 V2` で、合わない名前を書くと libass は黙って別の書体で描くので `-v verbose` の `fontselect` で確かめる）。カットごとに `tint`（sad / dark / gray）・`shake`（顔だけ）・`flash`（game / face / all）・`se`。視聴者のコメントのカード（`comments`、normal / horror、投稿者名は出さない）・`impacts`（slam / sad / count。count に `icon`（PNG のパス）と `iconColor` を書くと、色の丸に白縁・白くしたアイコンの丸枠を弾ませて出し、文字はその下に出す。アイコンは `assets/create-video/icons/`、gitignore 済み）・流れるチャット（`chat`）はゲーム画面の側に ASS で重ねる（顔に重ねない）。
+- 英語字幕: serifs・comments・impacts に `en`（英訳）を書くと、描画のたびに出力の秒で `<id>.en.srt` を書く（カードは `[Chat] ` 付き、`en` の無い行は出さない）。`--subs-only` は動画を作り直さずに字幕だけ書く（アップロード済みの mp4 の SHA を変えない）。`npm run upload` が mp4 の隣の字幕も送る。
+- カットの中間ファイルは `cache/talk-short/<id>/` で使い回す。libplacebo 入りの ffmpeg が要る。音量は gag-short と同じ（-14 LUFS）。テストは `scripts/talk-short/talk-short.test.js`。
+
+詳細・判断は docs/tasks/12-16-talk-short.md を参照。
 
 ## チルな横の切り抜き（chill-kirinuki）
 

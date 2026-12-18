@@ -27,7 +27,7 @@ export function parseOptions(args) {
   const { values } = parseArgs({ args, options: {
     login: { type: 'boolean' }, video: { type: 'string', multiple: true },
     'dry-run': { type: 'boolean' }, title: { type: 'string' },
-    'no-thumbnail': { type: 'boolean' }, 'no-comment': { type: 'boolean' }, 'retry-video': { type: 'boolean' },
+    'no-thumbnail': { type: 'boolean' }, 'no-comment': { type: 'boolean' }, 'no-captions': { type: 'boolean' }, 'retry-video': { type: 'boolean' },
     'allow-qc-error': { type: 'boolean' },
     'source-playlist': { type: 'boolean' },
     'playlist-privacy': { type: 'string' }, 'playlist-title': { type: 'string' },
@@ -63,7 +63,7 @@ export function parseOptions(args) {
   return { login: values.login, videos: values.video || [], dryRun: values['dry-run'], title: values.title,
     sourcePlaylist: values['source-playlist'], playlistPrivacy: values['playlist-privacy'] ?? 'unlisted',
     playlistTitle: values['playlist-title'],
-    noThumbnail: values['no-thumbnail'], noComment: values['no-comment'], retryVideo: values['retry-video'],
+    noThumbnail: values['no-thumbnail'], noComment: values['no-comment'], noCaptions: values['no-captions'], retryVideo: values['retry-video'],
     allowQcError: values['allow-qc-error'], publishStart, publishIntervalHours };
 }
 
@@ -123,7 +123,8 @@ export async function main(args = process.argv.slice(2), root = path.resolve(pat
       invalid ||= plan.errors.length > 0;
       console.log(JSON.stringify({ ...plan.requestBody,
         thumbnail: plan.thumbnail ? path.relative(root, plan.thumbnail.path) : null,
-        comments: plan.comments, resume: plan.record?.steps || null }, null, 2));
+        comments: plan.comments, captions: plan.captions.map((c) => `${c.lang}: ${path.relative(root, c.path)}`),
+        resume: plan.record?.steps || null }, null, 2));
     } catch (error) {
       invalid = true;
       console.error(`エラー: ${path.relative(root, videoPath)}: ${error.message}`);

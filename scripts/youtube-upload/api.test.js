@@ -40,6 +40,7 @@ function fixture(t) {
     thumbnails: { set: method('thumbnails.set', {}) },
     commentThreads: { insert: method('commentThreads.insert', { snippet: { topLevelComment: { id: 'top-comment-id' } } }) },
     comments: { insert: method('comments.insert', { id: 'reply-id' }) },
+    captions: { insert: method('captions.insert', { id: 'caption-id' }) },
   };
   return { plan, client, calls, setFailure: (name, error = null) => { fail = name; failError = error; } };
 }
@@ -203,4 +204,28 @@ test('公開予約の日時を private のまま videos.insert に渡し、uploa
   assert.equal(f.calls[1].args.requestBody.status.privacyStatus, 'private');
   assert.equal(record.publishAt, '2099-01-01T09:00:00Z');
   assert.equal(readRecord(plan.videoPath).publishAt, '2099-01-01T09:00:00Z');
+});
+
+test('字幕は動画の後に言語ごとに送り、送った言語は送り直さない', async (t) => {
+  const f = fixture(t);
+  const srt = path.join(path.dirname(f.plan.videoPath), 'video.en.srt');
+  fs.writeFileSync(srt, '1\n00:00:00,000 --> 00:00:01,000\nHi\n');
+  const plan = { ...f.plan, captions: [{ lang: 'en', path: srt }] };
+  const record = await uploadPlan(plan, { client: f.client, ...options });
+  const call = f.calls.find((c) => c.name === 'captions.insert');
+  assert.deepEqual(call.args.requestBody, { snippet: { videoId: 'video-id', language: 'en', name: '', isDraft: false } });
+  assert.equal(call.options.retry, false);
+  assert.deepEqual(record.captionIds, { en: 'caption-id' });
+  assert.deepEqual(readRecord(f.plan.videoPath).captionIds, { en: 'caption-id' });
+  // 動画などが済んでいても字幕が残っていれば続きを送れ、全部済めばアップロード済みになる。
+  const again = buildPlan({ videoPath: f.plan.videoPath, sha256: 'a'.repeat(64), meta: { upload: { title: '題' } }, description: '概要',
+    captions: [{ lang: 'en', path: srt }, { lang: 'pt-BR', path: srt }], record: readRecord(f.plan.videoPath) });
+  assert.deepEqual(again.errors, []);
+  f.calls.length = 0;
+  const next = await uploadPlan(again, { client: f.client, ...options });
+  assert.deepEqual(f.calls.map((c) => c.name), ['channels.list', 'captions.insert']);
+  assert.deepEqual(next.captionIds, { en: 'caption-id', 'pt-BR': 'caption-id' });
+  const done = buildPlan({ videoPath: f.plan.videoPath, sha256: 'a'.repeat(64), meta: { upload: { title: '題' } }, description: '概要',
+    captions: [{ lang: 'en', path: srt }], record: readRecord(f.plan.videoPath) });
+  assert.match(done.errors.join(), /アップロード済み/u);
 });

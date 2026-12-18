@@ -1,3 +1,4 @@
+import os from 'node:os';
 import http from 'node:http';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { execFile } from 'node:child_process';
@@ -23,14 +24,26 @@ export function createApiClient(env) {
   return youtube({ version: 'v3', auth: oauth });
 }
 
+// macOS は open、WSL は Windows の既定のブラウザ（rundll32 は URL の & をそのまま渡せる）、ほかの Linux は xdg-open。
+// どれも使えなければ URL を表示して手で開いてもらう（loopback の待ち受けは WSL2 でも Windows から届く）。
+export function browserCommand(platform = process.platform, release = os.release()) {
+  if (platform === 'darwin') {
+    return ['open', []];
+  }
+  if (platform === 'linux' && /microsoft/i.test(release)) {
+    return ['rundll32.exe', ['url.dll,FileProtocolHandler']];
+  }
+  return ['xdg-open', []];
+}
+
 export function openBrowser(url) {
-  return new Promise((resolve, reject) => {
-    execFile('open', [url], (error) => {
+  const [command, args] = browserCommand();
+  return new Promise((resolve) => {
+    execFile(command, [...args, url], (error) => {
       if (error) {
-        reject(new Error('ブラウザを開けませんでした。macOS の open を確認してください。'));
-      } else {
-        resolve();
+        console.log(`ブラウザを開けませんでした（${command}）。次の URL を手で開いてください:\n${url}`);
       }
+      resolve();
     });
   });
 }

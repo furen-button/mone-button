@@ -15,7 +15,9 @@ export function readRecord(videoPath) {
       || !['done', 'skipped', 'pending'].includes(record.steps?.comment)
       || !Array.isArray(record.commentIds) || record.commentIds.some((id) => typeof id !== 'string' || !id)
       || (record.steps.video === 'done' && !record.videoId)
-      || (record.steps.video !== 'done' && record.videoId)) {
+      || (record.steps.video !== 'done' && record.videoId)
+      || (record.captionIds !== undefined && (typeof record.captionIds !== 'object' || record.captionIds === null || Array.isArray(record.captionIds)
+        || Object.values(record.captionIds).some((id) => typeof id !== 'string' || !id)))) {
       throw new Error('形式が不正です');
     }
     return record;
@@ -27,7 +29,8 @@ export function readRecord(videoPath) {
   }
 }
 
-export function recordErrors(record, sha256, { retryVideo = false } = {}) {
+// captions は送る字幕の言語の一覧。字幕が残っていれば、動画・サムネイル・コメントが済んでいても続きを送る。
+export function recordErrors(record, sha256, { retryVideo = false, captions = [] } = {}) {
   if (!record) {
     return [];
   }
@@ -39,7 +42,8 @@ export function recordErrors(record, sha256, { retryVideo = false } = {}) {
     errors.push('動画送信が失敗済みです。Studio を確認し、動画が無い場合だけ --retry-video を指定してください。');
   }
   if (record.steps.video === 'done' && ['done', 'skipped'].includes(record.steps.thumbnail)
-    && ['done', 'skipped'].includes(record.steps.comment)) {
+    && ['done', 'skipped'].includes(record.steps.comment)
+    && captions.every((lang) => record.captionIds?.[lang])) {
     errors.push('この mp4 はアップロード済みです。');
   }
   return errors;

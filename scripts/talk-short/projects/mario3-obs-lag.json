@@ -1,0 +1,489 @@
+{
+  "title": "スーパーマリオブラザーズ3 #7 OBS とラグの心配",
+  "source": "cache/mone-mario3-07-obs.mp4",
+  "sourceOffset": 3570,
+  "videoId": "W2Q238hGi9Y",
+  "uploadDate": "2025-02-25",
+  "streamTitle": "【スーパーマリオブラザーズ３】#7 完全初見🔰ワールド５から！サクサクマリオにしてみせるっ！【にじさんじ/梢桃音】",
+  "outDir": "output/talk-short/mario3-obs-lag",
+  "se": {
+    "pop": {
+      "file": "assets/create-video/se/パッ.mp3",
+      "volume": 0.5
+    },
+    "punch": {
+      "file": "assets/create-video/se/鈴を鳴らす.mp3",
+      "volume": 0.6
+    }
+  },
+  "views": {
+    "game": {
+      "x": 0.357,
+      "y": 0.5,
+      "zoom": 1.05
+    },
+    "face": {
+      "x": 0.895,
+      "y": 0.579,
+      "zoom": 2.63
+    },
+    "faceTight": {
+      "x": 0.9,
+      "y": 0.575,
+      "zoom": 3.1
+    }
+  },
+  "upload": {
+    "intro": "にじさんじ所属・梢桃音さんのスーパーマリオブラザーズ3 完全初見配信から、「OBSの画面を見てプレイしてラグってるのでは？」と心配するコメントへの答えを切り抜きました。",
+    "titleSuffix": "【梢桃音/にじさんじ切り抜き】",
+    "siteUrl": "https://furen-button.github.io/mone-button/",
+    "officialChannelUrl": "https://www.youtube.com/@KozueMone",
+    "footer": [
+      "#梢桃音 #にじさんじ #にじさんじ切り抜き"
+    ],
+    "tags": [
+      "梢桃音",
+      "にじさんじ",
+      "切り抜き",
+      "スーパーマリオブラザーズ3",
+      "マリオ",
+      "Shorts"
+    ]
+  },
+  "shorts": [
+    {
+      "id": "01-obs-lag",
+      "title": "ラグを心配された\n{梢桃音}の答え",
+      "cuts": [
+        {
+          "from": 3672.45,
+          "to": 3674.45
+        },
+        {
+          "from": 3675.62,
+          "to": 3678.15
+        },
+        {
+          "from": 3678.2,
+          "to": 3681.35
+        },
+        {
+          "from": 3681.45,
+          "to": 3682.7,
+          "face": "faceTight",
+          "push": 1.1
+        },
+        {
+          "from": 3682.72,
+          "to": 3685.2
+        },
+        {
+          "from": 3685.85,
+          "to": 3688.75
+        },
+        {
+          "from": 3690,
+          "to": 3691.45,
+          "face": "faceTight",
+          "push": 1.08
+        },
+        {
+          "from": 3694.5,
+          "to": 3696.6
+        },
+        {
+          "from": 3696.6,
+          "to": 3698.55,
+          "push": 1.1
+        },
+        {
+          "from": 3698.55,
+          "to": 3701.2,
+          "face": "faceTight",
+          "push": 1.12,
+          "tint": "sad"
+        },
+        {
+          "from": 3708,
+          "to": 3712.95,
+          "game": [
+            {
+              "t": 0,
+              "x": 0.4,
+              "y": 0.42,
+              "zoom": 1.13
+            },
+            {
+              "t": 4.95,
+              "x": 0.4,
+              "y": 0.5,
+              "zoom": 1.45
+            }
+          ]
+        },
+        {
+          "from": 3712.95,
+          "to": 3714.6,
+          "flash": "game",
+          "se": "punch",
+          "game": [
+            {
+              "t": 0,
+              "x": 0.357,
+              "y": 0.5,
+              "zoom": 1.05
+            },
+            {
+              "t": 0.22,
+              "x": 0.375,
+              "y": 0.385,
+              "zoom": 1.76
+            },
+            {
+              "t": 1.65,
+              "x": 0.375,
+              "y": 0.385,
+              "zoom": 1.9
+            }
+          ]
+        },
+        {
+          "from": 3715.55,
+          "to": 3717.8
+        },
+        {
+          "from": 3717.82,
+          "to": 3720.15,
+          "face": "faceTight",
+          "shake": 18
+        },
+        {
+          "from": 3723.35,
+          "to": 3727.05,
+          "push": 1.1,
+          "tint": "dark"
+        },
+        {
+          "from": 3727.05,
+          "to": 3730.8,
+          "face": "faceTight",
+          "push": 1.1,
+          "tint": "dark",
+          "flash": true
+        },
+        {
+          "from": 3733.2,
+          "to": 3736.45
+        },
+        {
+          "from": 3736.5,
+          "to": 3739.25,
+          "push": 1.08
+        },
+        {
+          "from": 3739.95,
+          "to": 3743.3,
+          "push": 1.2
+        }
+      ],
+      "serifs": [
+        {
+          "from": 3672.45,
+          "to": 3674.45,
+          "text": "OBSの画面\n見てね",
+          "en": "Looking at the OBS screen—"
+        },
+        {
+          "from": 3675.62,
+          "to": 3676.95,
+          "text": "やってるんじゃ\nないのかって",
+          "en": "\"Is she playing off that?\""
+        },
+        {
+          "from": 3676.95,
+          "to": 3678.15,
+          "text": "心配して\nくださる方が",
+          "en": "Some of you worry about that,"
+        },
+        {
+          "from": 3678.2,
+          "to": 3680.2,
+          "text": "毎回\n1名2名3名ぐらい",
+          "en": "like one, two, three people every time,"
+        },
+        {
+          "from": 3680.2,
+          "to": 3681.35,
+          "text": "いらっしゃる\nんですけれども",
+          "en": "and I appreciate it, but..."
+        },
+        {
+          "from": 3681.45,
+          "to": 3682.7,
+          "text": "申し訳ない\nんですけど",
+          "en": "I'm sorry to say,"
+        },
+        {
+          "from": 3682.72,
+          "to": 3684.45,
+          "text": "{パススルー}\nというものを使って",
+          "en": "I use something called a passthrough,"
+        },
+        {
+          "from": 3684.45,
+          "to": 3685.2,
+          "text": "{時差なし}で",
+          "en": "so there's zero delay,"
+        },
+        {
+          "from": 3685.85,
+          "to": 3686.9,
+          "text": "{コントローラー}\nもね",
+          "en": "and my controller too—"
+        },
+        {
+          "from": 3686.9,
+          "to": 3688.75,
+          "text": "ちゃんとしたものを\n使ってやっております",
+          "en": "I'm using proper gear."
+        },
+        {
+          "from": 3690,
+          "to": 3691.45,
+          "text": "はい\n申し訳ないです",
+          "en": "Yep, sorry about that."
+        },
+        {
+          "from": 3694.5,
+          "to": 3696.6,
+          "text": "問題解決を\nしようとしてくれて",
+          "en": "Thanks for trying to solve the problem,"
+        },
+        {
+          "from": 3696.6,
+          "to": 3698,
+          "text": "{ラグ}とか\n全然ないんです",
+          "en": "but there's no lag at all."
+        },
+        {
+          "from": 3698,
+          "to": 3698.55,
+          "text": "本当に",
+          "en": "Honestly."
+        },
+        {
+          "from": 3709.8,
+          "to": 3711.3,
+          "text": "あー待って",
+          "big": true,
+          "en": "Ah, wait!"
+        },
+        {
+          "from": 3711.3,
+          "to": 3712.95,
+          "text": "待って\n待って！",
+          "big": true,
+          "en": "Wait, wait!"
+        },
+        {
+          "from": 3715.55,
+          "to": 3717.8,
+          "text": "ありがとうございます\n怖くなりました",
+          "en": "\"Thank you, now I'm scared.\""
+        },
+        {
+          "from": 3717.82,
+          "to": 3718.6,
+          "text": "おい！",
+          "big": true,
+          "en": "Hey!"
+        },
+        {
+          "from": 3718.6,
+          "to": 3720.15,
+          "text": "怖くなる\nんじゃねー！",
+          "big": true,
+          "en": "Don't get scared!"
+        },
+        {
+          "from": 3723.35,
+          "to": 3724.5,
+          "text": "世の中にはね",
+          "en": "You see, in this world,"
+        },
+        {
+          "from": 3724.5,
+          "to": 3727.05,
+          "text": "自分の物差しで\n測れない",
+          "en": "things you can't measure with your own yardstick—"
+        },
+        {
+          "from": 3727.05,
+          "to": 3729.2,
+          "text": "超常現象的な\n何かが",
+          "en": "something supernatural—"
+        },
+        {
+          "from": 3729.2,
+          "to": 3730.8,
+          "text": "起こることが\nあるんだよ みんな",
+          "en": "can happen, everyone."
+        },
+        {
+          "from": 3733.2,
+          "to": 3735.3,
+          "text": "確かにみんなの\n物差しの中には",
+          "en": "Sure, by your yardsticks,"
+        },
+        {
+          "from": 3735.3,
+          "to": 3736.45,
+          "text": "私みたいな人間",
+          "en": "a person like me"
+        },
+        {
+          "from": 3736.5,
+          "to": 3738,
+          "text": "今まで\n存在して",
+          "en": "may never have"
+        },
+        {
+          "from": 3738,
+          "to": 3739.25,
+          "text": "いなかったのかも\nしれない",
+          "en": "existed until now."
+        },
+        {
+          "from": 3739.95,
+          "to": 3741.9,
+          "text": "でも突然\n現れるのが人生",
+          "en": "But that's life—they suddenly appear,"
+        },
+        {
+          "from": 3741.9,
+          "to": 3743.3,
+          "text": "そういう\n存在が",
+          "en": "beings like that."
+        }
+      ],
+      "comments": [
+        {
+          "from": 3672.45,
+          "to": 3678.15,
+          "text": "もしかして\nOBSの画面みてやられてます？",
+          "y": 420,
+          "size": 76,
+          "en": "Are you dying because you're watching the OBS screen?"
+        },
+        {
+          "from": 3715.5,
+          "to": 3720.15,
+          "text": "ありがとうございます\nこわくなりました",
+          "style": "horror",
+          "y": 420,
+          "size": 72
+        }
+      ],
+      "impacts": [
+        {
+          "from": 3678.64,
+          "to": 3681.35,
+          "text": "1名",
+          "style": "count",
+          "x": 230,
+          "y": 380,
+          "icon": "assets/create-video/icons/たぬきアイコン1.png",
+          "iconColor": "FF8A3D"
+        },
+        {
+          "from": 3679.32,
+          "to": 3681.35,
+          "text": "2名",
+          "style": "count",
+          "x": 540,
+          "y": 330,
+          "icon": "assets/create-video/icons/ロータスアイコン1.png",
+          "iconColor": "FF5FA2"
+        },
+        {
+          "from": 3679.64,
+          "to": 3681.35,
+          "text": "3名",
+          "style": "count",
+          "x": 850,
+          "y": 380,
+          "icon": "assets/create-video/icons/辞書アイコン1.png",
+          "iconColor": "7B5CFF"
+        },
+        {
+          "from": 3698.62,
+          "to": 3701.2,
+          "text": "悲しいほどに",
+          "style": "sad",
+          "en": "Sadly enough."
+        },
+        {
+          "from": 3727.1,
+          "to": 3730.8,
+          "text": "超常現象",
+          "style": "slam",
+          "se": "pop"
+        }
+      ],
+      "chat": [
+        {
+          "at": 3698.7,
+          "text": "絶望の情報開示"
+        },
+        {
+          "at": 3699,
+          "text": "ラグあってくれ"
+        },
+        {
+          "at": 3699.35,
+          "text": "かなしいね…"
+        },
+        {
+          "at": 3699.7,
+          "text": "悲しいけどラグ無いんです…"
+        },
+        {
+          "at": 3700.05,
+          "text": "ラグなし定期"
+        },
+        {
+          "at": 3700.35,
+          "text": "補足すればするほど悲しくなってきた"
+        },
+        {
+          "at": 3727.3,
+          "text": "もねち=超常現象w"
+        },
+        {
+          "at": 3727.6,
+          "text": "怪異・梢桃音"
+        },
+        {
+          "at": 3727.9,
+          "text": "もねちUMA説"
+        },
+        {
+          "at": 3728.25,
+          "text": "アンビリーバボー"
+        },
+        {
+          "at": 3728.6,
+          "text": "もねちscp説！？"
+        },
+        {
+          "at": 3728.95,
+          "text": "科学では説明できないものがある"
+        },
+        {
+          "at": 3729.3,
+          "text": "もねちのマリオはホラー配信です"
+        }
+      ]
+    }
+  ]
+}

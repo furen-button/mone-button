@@ -50,7 +50,8 @@ function isPlainObject(value) {
 }
 
 export async function uploadPlan(plan, { client, channelId, retryVideo = false, noThumbnail = false, noComment = false }) {
-  const errors = [...plan.errors, ...recordErrors(plan.record, plan.sha256, { retryVideo })];
+  const captions = plan.captions ?? [];
+  const errors = [...plan.errors, ...recordErrors(plan.record, plan.sha256, { retryVideo, captions: captions.map((c) => c.lang) })];
   if (errors.length > 0) {
     throw new Error(errors.join('\n'));
   }
@@ -157,6 +158,27 @@ export async function uploadPlan(plan, { client, channelId, retryVideo = false, 
       }
       record.steps.comment = 'done';
       save();
+    }
+  }
+  // 字幕は言語ごとに 1 本。送った言語は captionIds に残し、再実行では残りだけ送る。
+  for (const caption of captions) {
+    if (record.captionIds?.[caption.lang]) {
+      continue;
+    }
+    const body = fs.createReadStream(caption.path);
+    try {
+      const { data } = await client.captions.insert({ part: ['snippet'], requestBody: {
+        snippet: { videoId: record.videoId, language: caption.lang, name: '', isDraft: false },
+      }, media: { mimeType: 'application/octet-stream', body } }, NO_RETRY);
+      if (!data.id) {
+        throw new Error('字幕 ID がありません。');
+      }
+      record.captionIds = { ...(record.captionIds ?? {}), [caption.lang]: data.id };
+      save();
+    } catch (error) {
+      throw fail(`字幕送信（${caption.lang}）`, error);
+    } finally {
+      body.destroy();
     }
   }
   return record;
