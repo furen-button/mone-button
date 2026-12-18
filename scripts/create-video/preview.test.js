@@ -47,7 +47,7 @@ function clip(override = {}) {
   };
 }
 
-function baseFilters(cfg = config()) {
+function baseFilters() {
   return [
     `scale=${size.width}:${size.height}:force_original_aspect_ratio=decrease`,
     `pad=${size.width}:${size.height}:(ow-iw)/2:(oh-ih)/2`,

@@ -65,7 +65,7 @@ export function fxConfig(project, { start, duration, layout }) {
 }
 
 // 消える直前に画面に出ている台本の列（ffmpeg の帯と同じ位置・同じ濃さ）。
-export function eraseColumnsHtml({ columns, colCss, at, scrollAt, layout, lefts }) {
+export function eraseColumnsHtml({ columns, at, scrollAt, layout, lefts }) {
   const { PITCH, PANEL_W, MARGIN, CX } = layout;
   const n = columns.length;
   const x = scrollAt(at);
