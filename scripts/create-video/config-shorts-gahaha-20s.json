@@ -1,0 +1,387 @@
+{
+  "select": {
+    "mode": "files",
+    "videoId": null,
+    "order": "as-listed",
+    "limit": null,
+    "categories": [],
+    "exclude": [],
+    "files": [
+      "2026-07-05-vM7Q1GJuIX4-016325-016355",
+      "2026-07-13-i5uDF_DmPyM-003061-003091",
+      "2026-07-20-dyzi1KnDYck-003985-004015",
+      "2026-07-20-dyzi1KnDYck-005319-005349",
+      "2026-07-22-n5QHz9H5Rq0-001776-001806",
+      "2026-07-22-n5QHz9H5Rq0-005748-005778",
+      "2026-07-26-mR7TNy495ow-001946-001976",
+      "2026-07-26-mR7TNy495ow-003208-003238",
+      "2026-07-29-rPfIpDhEsA4-006300-006330",
+      "2026-07-29-rPfIpDhEsA4-006497-006527",
+      "2026-07-29-rPfIpDhEsA4-009174-009204",
+      "2026-08-01-uT0Zyqzh7-Q-000459-000489",
+      "2026-08-02-_566j4VUyOw-000282-000312",
+      "2026-08-03-Hde0wHvZrjw-005313-005343",
+      "2026-08-05-CZu39La_mdw-002655-002685",
+      "2026-08-10-2MTznllNxYI-004472-004502",
+      "2026-08-12-DCaYy8vBqfk-004871-004901",
+      "2026-08-15-YYSZ0LcQJkI-014853-014883",
+      "2026-08-15-YYSZ0LcQJkI-025879-025909",
+      "2026-08-16-N5i4WZvwjEE-004094-004124",
+      "2026-08-24-hlLoiPOsBdM-002020-002050",
+      "2026-08-27-LYT8SiEZ4DI-000646-000676",
+      "2026-08-27-LYT8SiEZ4DI-002342-002372",
+      "2026-08-29-iGLfEeLGwpI-001351-001381",
+      "2026-08-31-HzcfLbMZ1hE-003091-003121",
+      "2026-09-02-SwZPueUQBcc-001625-001655",
+      "2026-09-10-xkkCfiFyuvg-000239-000269",
+      "2026-09-15-a8GcF0bXVG4-005142-005172",
+      "2026-09-15-a8GcF0bXVG4-013642-013672",
+      "2026-09-17-qVQ7KOUpUSU-001454-001484",
+      "2026-09-17-qVQ7KOUpUSU-003091-003121",
+      "2026-09-28-7tPIyFEvZuo-000748-000778",
+      "2026-10-14-H_EOMm2V4Xg-004963-004993",
+      "2026-10-14-H_EOMm2V4Xg-006005-006035",
+      "2026-10-19-zR34hQU5SkA-001172-001202",
+      "2026-10-20-oh6iJ7mP0DM-001018-001048",
+      "2026-10-20-oh6iJ7mP0DM-013374-013404",
+      "2026-10-23-hxpA5sUcMKU-001762-001792",
+      "2026-10-23-hxpA5sUcMKU-012523-012553",
+      "2026-10-31-tlKi5_uh_jM-004539-004564",
+      "2026-10-31-tlKi5_uh_jM-004525-004555",
+      "2026-10-31-tlKi5_uh_jM-004713-004743",
+      "2026-10-31-tlKi5_uh_jM-004729-004734",
+      "2026-10-31-tlKi5_uh_jM-005569-005599",
+      "2026-11-08-Wgkr_3f63Uc-000462-000492",
+      "2026-11-08-Wgkr_3f63Uc-000994-001024"
+    ]
+  },
+  "output": {
+    "resolution": "1080x1920",
+    "fps": 30,
+    "name": "output/shorts/2024-07-11-category-ガハハ-shorts-20s.mp4",
+    "dir": "output/shorts",
+    "split": {
+      "by": "stream",
+      "minSec": 12,
+      "targetSec": 20,
+      "maxSec": 30
+    }
+  },
+  "source": "cache",
+  "normalizeCache": true,
+  "font": "Hiragino Sans",
+  "fontsDir": "/System/Library/Fonts",
+  "telops": {
+    "title": {
+      "enabled": true,
+      "align": "top-center",
+      "size": 50,
+      "minSize": 50,
+      "marginH": 0.035,
+      "format": "{title}",
+      "singleLine": false,
+      "font": "Hiragino Sans W8",
+      "color": "FFFFFF",
+      "outlines": [
+        {
+          "width": 3,
+          "color": "3B2366"
+        }
+      ],
+      "box": {
+        "enabled": true,
+        "fill": "7E57C2",
+        "pad": 8,
+        "minHeight": 0.11,
+        "opacity": 1,
+        "offsetY": 0,
+        "anchor": "bottom"
+      },
+      "fade": [
+        0,
+        0
+      ],
+      "marginV": 0.1,
+      "layout": "date-title"
+    },
+    "date": {
+      "enabled": false,
+      "align": "top-left",
+      "size": 0.03,
+      "color": "FFFFFF",
+      "marginV": 0.0125
+    },
+    "time": {
+      "enabled": false,
+      "align": "top-right",
+      "size": 0.03,
+      "color": "FFFFFF",
+      "marginV": 0.0125
+    },
+    "serif": {
+      "enabled": true,
+      "align": "center",
+      "size": 0.5,
+      "font": "Hiragino Sans W9",
+      "autoShrink": true,
+      "minSize": 0.032,
+      "maxHeight": 0.3,
+      "marginH": 0.046296296296296294,
+      "marginV": 0.02,
+      "color": "FF4FA0",
+      "bold": false,
+      "shadow": 3,
+      "fade": [
+        80,
+        80
+      ],
+      "box": {
+        "enabled": false
+      },
+      "outlines": [
+        {
+          "width": 9,
+          "color": "FFFFFF"
+        },
+        {
+          "width": 4,
+          "color": "6B3FA0"
+        }
+      ],
+      "emphasis": {
+        "color": "FFD800"
+      },
+      "karaoke": false,
+      "avoidFace": {
+        "enabled": false
+      },
+      "layout": "space-lines",
+      "faceRange": {
+        "enabled": true,
+        "top": 0.065,
+        "minHeight": 0.12,
+        "maxHeight": 0.3,
+        "fallbackBottom": 0.24
+      },
+      "popIn": {
+        "enabled": true,
+        "from": 0.4,
+        "peak": 1.18,
+        "ms": 260
+      },
+      "lineHeight": 1
+    },
+    "progress": {
+      "enabled": true,
+      "align": "top-center",
+      "size": 0.03,
+      "font": "Hiragino Sans W8",
+      "color": "FFFFFF",
+      "format": "ダジャレ集 {i}/{n}",
+      "bar": false,
+      "marginV": 0.012,
+      "outlines": [
+        {
+          "width": 3,
+          "color": "3B2366"
+        }
+      ],
+      "box": {
+        "enabled": true,
+        "fit": true,
+        "fill": "7E57C2",
+        "border": "FFFFFF",
+        "borderWidth": 4,
+        "pad": 8,
+        "padX": 24,
+        "radius": 18,
+        "opacity": 1,
+        "glyphRatio": 0.66
+      }
+    }
+  },
+  "cards": {
+    "enabled": false,
+    "se": {
+      "enabled": false
+    }
+  },
+  "endcaps": {
+    "opening": {
+      "enabled": false
+    },
+    "ending": {
+      "enabled": false
+    }
+  },
+  "transitions": {
+    "mode": "stream",
+    "type": "whip",
+    "duration": 0.5,
+    "se": {
+      "enabled": false,
+      "file": "assets/create-video/シーン切り替え1.mp3",
+      "volume": 0.5
+    }
+  },
+  "effects": {
+    "zoom": {
+      "enabled": false
+    },
+    "enhance": {
+      "enabled": true,
+      "restore": "Restore_CNN_Soft_M",
+      "upscale": "Upscale_Denoise_CNN_x2_M",
+      "minSourceHeight": 720,
+      "required": false
+    },
+    "reframe": {
+      "enabled": true,
+      "zoom": 1,
+      "frames": 3,
+      "pick": "right",
+      "x": 0.92,
+      "y": 0.72,
+      "target": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "maxZoom": 1.8,
+      "minFaceHeight": 0.26,
+      "fill": "blur"
+    },
+    "punchFx": {
+      "enabled": true,
+      "overrides": {
+        "2026-07-29-rPfIpDhEsA4-009174-009204": {
+          "punch": 1.8
+        },
+        "2026-08-03-Hde0wHvZrjw-005313-005343": {
+          "punch": 7.787
+        },
+        "2026-08-12-DCaYy8vBqfk-004871-004901": {
+          "punch": 5.94
+        },
+        "2026-07-05-vM7Q1GJuIX4-016325-016355": {
+          "punch": 1.3
+        },
+        "2026-07-20-dyzi1KnDYck-003985-004015": {
+          "punch": 4.47
+        },
+        "2026-07-22-n5QHz9H5Rq0-005748-005778": {
+          "punch": 1.04
+        },
+        "2026-07-26-mR7TNy495ow-003208-003238": {
+          "punch": 1.6
+        },
+        "2026-07-29-rPfIpDhEsA4-006300-006330": {
+          "punch": 5.39,
+          "punchEnd": 7.566667
+        },
+        "2026-08-01-uT0Zyqzh7-Q-000459-000489": {
+          "punch": 3.3
+        },
+        "2026-08-05-CZu39La_mdw-002655-002685": {
+          "punch": 2.53
+        },
+        "2026-08-15-YYSZ0LcQJkI-014853-014883": {
+          "punch": 1.3
+        },
+        "2026-08-16-N5i4WZvwjEE-004094-004124": {
+          "punch": 4.08,
+          "punchEnd": 5.93
+        },
+        "2026-08-24-hlLoiPOsBdM-002020-002050": {
+          "punch": 1.43,
+          "punchEnd": 4.14
+        },
+        "2026-08-27-LYT8SiEZ4DI-000646-000676": {
+          "punch": 3.29
+        },
+        "2026-08-27-LYT8SiEZ4DI-002342-002372": {
+          "punch": 0.86
+        },
+        "2026-08-29-iGLfEeLGwpI-001351-001381": {
+          "punch": 5.57,
+          "punchEnd": 7.1
+        },
+        "2026-08-31-HzcfLbMZ1hE-003091-003121": {
+          "punch": 0.9
+        },
+        "2026-09-02-SwZPueUQBcc-001625-001655": {
+          "punch": 3.57
+        },
+        "2026-09-10-xkkCfiFyuvg-000239-000269": {
+          "punch": 1.25
+        },
+        "2026-09-15-a8GcF0bXVG4-005142-005172": {
+          "punch": 2.56,
+          "punchEnd": 4
+        },
+        "2026-09-15-a8GcF0bXVG4-013642-013672": {
+          "punch": 1.95
+        },
+        "2026-09-17-qVQ7KOUpUSU-001454-001484": {
+          "punch": 3.91
+        },
+        "2026-09-17-qVQ7KOUpUSU-003091-003121": {
+          "punch": 0.94
+        },
+        "2026-10-14-H_EOMm2V4Xg-004963-004993": {
+          "punch": 1.24
+        },
+        "2026-10-14-H_EOMm2V4Xg-006005-006035": {
+          "punch": 0.85
+        },
+        "2026-10-19-zR34hQU5SkA-001172-001202": {
+          "punch": 6.65,
+          "punchEnd": 8.44
+        },
+        "2026-10-20-oh6iJ7mP0DM-013374-013404": {
+          "punch": 1.87
+        },
+        "2026-10-23-hxpA5sUcMKU-001762-001792": {
+          "punch": 1.67
+        },
+        "2026-10-23-hxpA5sUcMKU-012523-012553": {
+          "punch": 1.32
+        },
+        "2026-10-31-tlKi5_uh_jM-004729-004734": {
+          "punch": 1.2,
+          "punchEnd": 1.86
+        },
+        "2026-10-31-tlKi5_uh_jM-005569-005599": {
+          "punch": 3.45,
+          "punchEnd": 4.65
+        },
+        "2026-11-08-Wgkr_3f63Uc-000462-000492": {
+          "punch": 4.65
+        }
+      }
+    },
+    "startSe": {
+      "file": "assets/create-video/和太鼓でドン.mp3",
+      "volume": 0.5,
+      "at": 0,
+      "fadeOut": 1.2
+    }
+  },
+  "summary": {
+    "intro": "にじさんじ所属・梢桃音さんの配信から名場面をまとめました。",
+    "notice": "※このチャンネルは非公式のファン制作です。",
+    "tags": [
+      "梢桃音",
+      "にじさんじ",
+      "切り抜き",
+      "名場面",
+      "まとめ",
+      "Shorts"
+    ],
+    "chapters": {
+      "enabled": false
+    }
+  },
+  "upload": {
+    "title": "{serifs}【梢桃音/にじさんじ切り抜き】"
+  }
+}
