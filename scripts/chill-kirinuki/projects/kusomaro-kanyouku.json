@@ -1,0 +1,329 @@
+{
+  "id": "2025-06-29-_J4UGy2Pl5U-kusomaro-kanyouku-chill",
+  "outDir": "output/chill-kirinuki",
+  "videoId": "_J4UGy2Pl5U",
+  "streamTitle": "【KuSoMaRo】ささやき声で睡眠導入🍭黙々とクソマロ食べるよ🫶🏻【にじさんじ/梢桃音】",
+  "uploadDate": "2025-06-29",
+  "source": "cache/chill-kirinuki/_J4UGy2Pl5U-001963-002066.mp4",
+  "sourceStart": 1963,
+  "credit": "梢桃音　ささやき声で睡眠導入　2025.06.29",
+  "intro": {
+    "sec": 3.2,
+    "title": "ささやきクソマロ",
+    "en": "Whispered \"Kuso-Maro\": silly anonymous messages, read in a whisper",
+    "se": {
+      "file": "assets/create-video/se/鈴を鳴らす.mp3"
+    }
+  },
+  "camera": {
+    "x": 0.5,
+    "y": 0.545,
+    "zoom": [
+      1.1,
+      1.15
+    ]
+  },
+  "cuts": [
+    {
+      "from": 0,
+      "to": 35.2
+    },
+    {
+      "from": 52.6,
+      "to": 83.0
+    },
+    {
+      "from": 88.6,
+      "to": 91.0
+    }
+  ],
+  "maros": [
+    {
+      "setup": "バシバシ売ってます",
+      "setupFrom": 0.3,
+      "setupTo": 2.2,
+      "punch": "油",
+      "punchAt": 2.4,
+      "idiom": "油を売る",
+      "reply": "ん？　たくさん売りな",
+      "replyFrom": 4.44,
+      "replyTo": 7.0,
+      "end": 7.7,
+      "idiomReading": "あぶらをうる",
+      "note": "仕事の途中で無駄話などをして怠けること。江戸時代の油売りが、客と世間話をしながら油を量り売りしたことから。",
+      "en": {
+        "setup": "I'm selling it like crazy.",
+        "punch": "…Oil.",
+        "note": "abura o uru, lit. \"to sell oil\": to slack off, chatting instead of working",
+        "reply": "Hm? Sell plenty, then."
+      }
+    },
+    {
+      "setup": "ちょっと浴びてくるわ",
+      "setupFrom": 8.18,
+      "setupTo": 9.76,
+      "punch": "脚光",
+      "punchAt": 10.02,
+      "idiom": "脚光を浴びる",
+      "reply": "ん？　たくさん浴びな",
+      "replyFrom": 11.58,
+      "replyTo": 14.04,
+      "end": 15.3,
+      "idiomReading": "きゃっこうをあびる",
+      "note": "世間から注目されること。「脚光」は舞台の床から役者を照らすフットライトのこと。",
+      "en": {
+        "setup": "I'm gonna go bask in it for a bit.",
+        "punch": "…The spotlight.",
+        "note": "kyakkō o abiru, lit. \"to bathe in the footlights\": to be in the spotlight",
+        "reply": "Hm? Bask plenty, then."
+      }
+    },
+    {
+      "setup": "今すぐ取ってきます",
+      "setupFrom": 16.28,
+      "setupTo": 18.14,
+      "punch": "機嫌",
+      "punchAt": 18.46,
+      "idiom": "機嫌を取る",
+      "reply": "ん？　たくさん取ってきな",
+      "replyFrom": 19.76,
+      "replyTo": 22.24,
+      "end": 24.2,
+      "idiomReading": "きげんをとる",
+      "note": "相手の気分がよくなるように振る舞うこと。",
+      "en": {
+        "setup": "I'll go get it right now.",
+        "punch": "…Your good mood.",
+        "note": "kigen o toru, lit. \"to take someone's mood\": to butter someone up",
+        "reply": "Hm? Go get plenty, then."
+      }
+    },
+    {
+      "setup": "もねち、どこで買ってきたのよ",
+      "setupFrom": 28.1,
+      "setupTo": 31.3,
+      "punch": "恨み",
+      "punchAt": 31.46,
+      "idiom": "恨みを買う",
+      "reply": "ん？　買った覚えないよ",
+      "replyFrom": 32.62,
+      "replyTo": 34.84,
+      "end": 34.95,
+      "idiomReading": "うらみをかう",
+      "note": "自分の言動が原因で、人から恨まれること。",
+      "en": {
+        "setup": "Monechi, where did you buy it?",
+        "punch": "…This grudge.",
+        "note": "urami o kau, lit. \"to buy a grudge\": to make someone resent you",
+        "reply": "Hm? I don't remember buying it."
+      }
+    },
+    {
+      "setup": "すっごくいいね",
+      "setupFrom": 52.92,
+      "setupTo": 54.5,
+      "punch": "外面",
+      "punchAt": 54.88,
+      "idiom": "外面がいい",
+      "reply": "あ、まあね",
+      "replyFrom": 55.84,
+      "replyTo": 57.16,
+      "end": 57.9,
+      "idiomReading": "そとづらがいい",
+      "note": "家族や身内以外の人に対しての愛想がいいこと。",
+      "en": {
+        "setup": "It's sooo good.",
+        "punch": "…Your public face.",
+        "note": "sotozura ga ii, lit. \"one's outer face is good\": to be nice to outsiders (but maybe not at home)",
+        "reply": "Ah, well, yeah."
+      }
+    },
+    {
+      "setup": "ねえねえ、知ってる？",
+      "setupFrom": 58.2,
+      "setupTo": 59.5,
+      "punch": "身の程",
+      "punchAt": 59.78,
+      "idiom": "身の程を知る",
+      "reply": "ふざけるな",
+      "replyFrom": 62.26,
+      "replyTo": 63.68,
+      "end": 64.2,
+      "idiomReading": "みのほどをしる",
+      "note": "自分の能力や立場をわきまえること。",
+      "en": {
+        "setup": "Hey, hey, do you know it?",
+        "punch": "…Your place.",
+        "note": "mi no hodo o shiru, lit. \"to know one's place\": to be aware of one's own limits",
+        "reply": "How dare you!"
+      }
+    },
+    {
+      "setup": "ごめん、すっかり忘れてた",
+      "setupFrom": 67.18,
+      "setupTo": 69.9,
+      "punch": "我を",
+      "punchAt": 70.04,
+      "idiom": "我を忘れる",
+      "reply": "忘れるな",
+      "replyFrom": 71.62,
+      "replyTo": 72.84,
+      "end": 73.6,
+      "idiomReading": "われをわすれる",
+      "note": "何かに夢中になったり興奮したりして、自分を見失うこと。",
+      "en": {
+        "setup": "Sorry, I totally forgot.",
+        "punch": "…Myself.",
+        "note": "ware o wasureru, lit. \"to forget oneself\": to get carried away",
+        "reply": "Don't forget!"
+      }
+    },
+    {
+      "setup": "いやー、すっごい走ったよ",
+      "setupFrom": 74.06,
+      "setupTo": 76.32,
+      "punch": "虫唾",
+      "punchAt": 76.4,
+      "idiom": "虫唾が走る",
+      "reply": "仕方がないかもしれないな",
+      "replyFrom": 78.68,
+      "replyTo": 80.96,
+      "end": 82.2,
+      "idiomReading": "むしずがはしる",
+      "note": "ひどく不快で、吐き気がするほど嫌なこと。「虫唾」は胃から口に上がってくる酸っぱい液のこと。",
+      "en": {
+        "setup": "Man, it really ran through me.",
+        "punch": "…The creeps.",
+        "note": "mushizu ga hashiru, lit. \"stomach acid runs up\": to be utterly disgusted",
+        "reply": "Well, I guess that can't be helped."
+      }
+    }
+  ],
+  "asides": [
+    {
+      "text": "すごいよ、まだ続く",
+      "from": 64.36,
+      "to": 66.84,
+      "en": "Wow, it keeps going."
+    },
+    {
+      "text": "次いきます",
+      "from": 89.32,
+      "to": 90.8,
+      "en": "On to the next one."
+    }
+  ],
+  "se": {
+    "file": "assets/create-video/se/チリン.mp3",
+    "volume": 0.18
+  },
+  "endscreen": {
+    "sec": 10,
+    "top": "おすすめアーカイブはこちら",
+    "bottom": "登録がまだの方はこちら",
+    "en": "Good night.",
+    "playThrough": true
+  },
+  "upload": {
+    "intro": "にじさんじ所属・梢桃音さんの「ささやき声で睡眠導入」配信から、慣用句のクソマロの場面を切り抜きました。",
+    "siteUrl": "https://furen-button.github.io/mone-button/",
+    "officialChannelUrl": "https://www.youtube.com/@KozueMone",
+    "footer": [
+      "#梢桃音 #にじさんじ #にじさんじ切り抜き"
+    ],
+    "title": "ささやき声でクソマロを読むもねち【梢桃音/にじさんじ切り抜き】",
+    "tags": [
+      "梢桃音",
+      "にじさんじ",
+      "切り抜き",
+      "クソマロ",
+      "ASMR",
+      "ささやき"
+    ]
+  },
+  "keepColor": {
+    "feather": 28,
+    "polygon": [
+      [
+        860,
+        140
+      ],
+      [
+        970,
+        160
+      ],
+      [
+        1070,
+        240
+      ],
+      [
+        1120,
+        400
+      ],
+      [
+        1130,
+        560
+      ],
+      [
+        1240,
+        590
+      ],
+      [
+        1285,
+        700
+      ],
+      [
+        1320,
+        710
+      ],
+      [
+        1410,
+        690
+      ],
+      [
+        1570,
+        770
+      ],
+      [
+        1590,
+        1080
+      ],
+      [
+        370,
+        1080
+      ],
+      [
+        380,
+        850
+      ],
+      [
+        395,
+        700
+      ],
+      [
+        465,
+        630
+      ],
+      [
+        595,
+        590
+      ],
+      [
+        615,
+        420
+      ],
+      [
+        670,
+        250
+      ],
+      [
+        760,
+        170
+      ]
+    ]
+  },
+  "download": {
+    "start": 1963,
+    "end": 2066
+  }
+}
