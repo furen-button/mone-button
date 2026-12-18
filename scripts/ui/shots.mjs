@@ -23,7 +23,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const EDITOR_PATH = '/mone-button/editor.html';
 const CROP_PATH = '/mone-button/crop.html';
 const THUMB_PATH = '/mone-button/thumb.html';
-const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit'];
+const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit', 'punch'];
 const TABS = ['clips', 'preview', 'settings', 'build', 'summary'];
 const CHROME_CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -112,6 +112,9 @@ function parseArgs(argv) {
   if (!PAGES.includes(options.page)) {
     throw new Error(`不明なページ: ${options.page}（${PAGES.join(' / ')}）`);
   }
+  if (options.page === 'punch' && !/^config-[a-z0-9][a-z0-9-]{0,40}\.json$/u.test(options.preset)) {
+    throw new Error('punch の --preset は config-*.json で指定してください。');
+  }
   if (options.page === 'clip-edit' && !/^[\w.-]+$/u.test(options.clip ?? '')) {
     throw new Error('clip-edit は --clip <base> が必要です。');
   }
@@ -132,7 +135,7 @@ function usage() {
   --width/--height    ビューポート（既定 1600x1000。既定はページ全体を撮る）
   --viewport          ページ全体ではなくビューポートだけ撮る
   --kind <k>          プレビュー対象（clip / card / opening / ending）
-  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）
+  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit / punch（オチの調整）
   --seed <number>     battle: 出題の種
   --base <name>       thumb: 動画の出力名
   --template <a,b,c>  thumb: テンプレートをまとめて撮る
@@ -209,6 +212,10 @@ function isSerious(message) {
 
 // 撮る画面の一覧。editor はタブごと、crop は 1 枚、thumb はテンプレートごと。
 function shotTargets(options, presetBase) {
+  if (options.page === 'punch') {
+    return [{ tab: 'punch', out: path.join(options.out, `punch-${options.preset.replace(/\.json$/u, '')}.png`),
+      url: `${options.baseUrl}/__cv/punch/${encodeURIComponent(options.preset)}/review` }];
+  }
   if (options.page === 'clip-edit') {
     return [{ tab: 'clip-edit', out: path.join(options.out, `clip-edit-${options.clip}.png`),
       url: `${options.baseUrl}/mone-button/?edit=${encodeURIComponent(options.clip)}` }];
@@ -250,7 +257,7 @@ function shotTargets(options, presetBase) {
 }
 
 function pageReadyExpression(page) {
-  if (page === 'thumb') {
+  if (page === 'thumb' || page === 'punch') {
     return "document.body.dataset.ready === '1'";
   }
   if (page === 'clip-edit') {

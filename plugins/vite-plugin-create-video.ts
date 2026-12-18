@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
-import { assertLocalRequest, readBody, sendError, sendJson, statusFromError } from './lib/dev-http'
+import { assertLocalRequest, readBody, sendError, sendJson, statusFromError } from './lib/dev-http.ts'
 import { rawBodyContentTypes } from '../scripts/dev-server/lib/guards.js'
 import type { HandlerRequest, HandlerResult, Route } from '../scripts/dev-server/handlers'
 
