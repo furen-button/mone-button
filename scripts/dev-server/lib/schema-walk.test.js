@@ -68,6 +68,13 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('summary.sourcesOverflow'), 'enum');
     assert.equal(fields.get('summary.sourcesCommentNote'), 'string');
     assert.equal(fields.get('effects.camera.enabled'), 'boolean');
+    assert.equal(fields.get('effects.punchFx.enabled'), 'boolean');
+    assert.equal(fields.get('effects.punchFx.focus.lineCount'), 'number');
+    assert.equal(fields.get('effects.punchFx.se'), 'nullable');
+    assert.equal(fields.get('effects.punchFx.overrides'), 'object');
+    assert.equal(fields.get('effects.startSe'), 'nullable');
+    assert.equal(fields.get('effects.startSe.at'), 'number');
+    assert.equal(fields.get('effects.startSe.fadeOut'), 'nullable');
     assert.equal(fields.get('effects.enhance.backend'), 'enum');
     assert.equal(fields.get('effects.enhance.realesrgan'), 'object');
     assert.equal(fields.get('effects.enhance.realesrgan.model'), 'enum');

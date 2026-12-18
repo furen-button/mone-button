@@ -983,6 +983,233 @@
       "additionalProperties": false,
       "description": "動画クリップに適用する演出。今回の zoom はパンチイン用で、将来のズームアウト/モノクロ化などのオチ演出は sibling キーとして追加する。",
       "properties": {
+        "punchFx": {
+          "type": "object",
+          "description": "ダジャレのオチに集中線と効果音を付ける。",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "focus": {
+              "type": "object",
+              "description": "オチの集中線。テロップの裏に描く。",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "minSec": {
+                  "type": "number",
+                  "description": "最短の表示秒数",
+                  "minimum": 0,
+                  "default": 1
+                },
+                "maxSec": {
+                  "type": "number",
+                  "description": "最長の表示秒数",
+                  "minimum": 0,
+                  "default": 2.2
+                },
+                "tail": {
+                  "type": "number",
+                  "description": "言い終わりから延ばす秒数",
+                  "minimum": 0,
+                  "default": 0.4
+                },
+                "gapX": {
+                  "type": "number",
+                  "description": "楕円の横の余白（%）",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "default": 56
+                },
+                "gapY": {
+                  "type": "number",
+                  "description": "楕円の縦の余白（%）",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "default": 28
+                },
+                "lineCount": {
+                  "type": "integer",
+                  "description": "線の本数",
+                  "minimum": 1,
+                  "default": 96
+                },
+                "lineWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "default": 16,
+                  "description": "線の太さ（px）"
+                },
+                "variation": {
+                  "type": "number",
+                  "description": "ばらつき（%）",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "default": 70
+                },
+                "frequency": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "default": 10,
+                  "description": "模様を切り替える回数/秒"
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$",
+                  "default": "#ffffff",
+                  "description": "線の色（#RRGGBB）"
+                },
+                "fade": {
+                  "type": "number",
+                  "description": "前後のフェード秒数",
+                  "minimum": 0,
+                  "default": 0.06
+                },
+                "centerY": {
+                  "type": "number",
+                  "description": "中心の高さ（出力高さの比率）",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.46
+                },
+                "shadow": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "default": "rgba(0,0,0,0.45)",
+                  "description": "影の CSS 色。null で影なし。"
+                },
+                "shadowBlur": {
+                  "type": "number",
+                  "description": "影のぼかし（px）",
+                  "minimum": 0,
+                  "default": 8
+                }
+              }
+            },
+            "se": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "オチの SE。null なら鳴らさない。",
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "default": "assets/create-video/拍子木1.mp3"
+                },
+                "volume": {
+                  "type": "number",
+                  "description": "音量",
+                  "minimum": 0,
+                  "default": 0.7
+                },
+                "lead": {
+                  "type": "number",
+                  "description": "オチより早く鳴らす秒数",
+                  "minimum": 0,
+                  "default": 0.05
+                }
+              },
+              "default": {
+                "file": "assets/create-video/拍子木1.mp3",
+                "volume": 0.7,
+                "lead": 0.05
+              },
+              "required": [
+                "file"
+              ]
+            },
+            "overrides": {
+              "type": "object",
+              "description": "base ごとの上書き",
+              "properties": {},
+              "additionalProperties": {
+                "type": "object",
+                "description": "クリップごとのオチの上書き（秒はクリップ先頭から）",
+                "additionalProperties": false,
+                "properties": {
+                  "punch": {
+                    "type": "number",
+                    "description": "オチの言い始め",
+                    "minimum": 0
+                  },
+                  "punchEnd": {
+                    "type": "number",
+                    "description": "オチの言い終わり",
+                    "minimum": 0
+                  },
+                  "off": {
+                    "type": "boolean",
+                    "description": "このクリップの演出を無効化"
+                  },
+                  "focusY": {
+                    "type": "number",
+                    "description": "中心の高さ",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "se": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ],
+                    "description": "false で効果音のみ停止"
+                  }
+                }
+              },
+              "default": {}
+            }
+          }
+        },
+        "startSe": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "各パートの最初のセグメントに重ねる効果音。",
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "volume": {
+              "type": "number",
+              "description": "音量",
+              "minimum": 0,
+              "default": 1
+            },
+            "at": {
+              "type": "number",
+              "description": "鳴らし始める秒数",
+              "minimum": 0,
+              "default": 0
+            },
+            "fadeOut": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0,
+              "default": null,
+              "description": "SE の先頭からこの秒数で消し切って止める。null で最後まで。"
+            }
+          },
+          "default": null,
+          "required": [
+            "file"
+          ]
+        },
         "camera": {
           "type": "object",
           "title": "キーフレーム切り出し",

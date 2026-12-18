@@ -11,6 +11,7 @@ import { concatSegments, mixBgm, probeDuration, resolveFfmpeg } from './ffmpeg.j
 import { buildSummaryEntry, writeSummary } from './summary.js';
 import { rewriteSummaries } from './summary-only.js';
 import { selectParts, splitClips, partOutputPath } from './split.js';
+import { startSeForSegment } from './start-se.js';
 import { planTransitions } from './transition.js';
 import { writeRenderManifest } from './qc/manifest.js';
 import { runQc } from './qc/index.js';
@@ -89,6 +90,7 @@ async function renderVideo({ config, clips, outPath, tools, part, parts }) {
       workDir,
       size,
       title: titleOverride || null,
+      startSe: startSeForSegment(config, renderedSegments.length),
     });
     if (opening) pushSegment(opening);
 
@@ -105,6 +107,7 @@ async function renderVideo({ config, clips, outPath, tools, part, parts }) {
         size,
         titleOverride,
         transition: transitions[i],
+        startSe: config.cards.enabled ? null : startSeForSegment(config, renderedSegments.length),
       });
       if (!clipSegment) continue;
 
@@ -116,6 +119,7 @@ async function renderVideo({ config, clips, outPath, tools, part, parts }) {
         config,
         workDir,
         size,
+        startSe: startSeForSegment(config, renderedSegments.length),
       });
       // クリップのブロック先頭（区切りカードがあればその開始）を出現時刻とする。
       summaryEntries.push(buildSummaryEntry(clip, timelineSec));

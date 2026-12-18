@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { PUNCH_FX_DEFAULTS, validatePunchFx } from './punch-fx-options.js';
 import { validateRealesrgan } from './realesrgan-options.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -397,6 +398,8 @@ export const DEFAULTS = {
     },
   },
   effects: {
+    punchFx: PUNCH_FX_DEFAULTS,
+    startSe: null,
     camera: { enabled: true },
     reframe: {
       enabled: false,
@@ -652,6 +655,10 @@ function cliConfig(opts) {
   if (bgm !== undefined) out.bgm = { enabled: bgm };
 
   // --zoom / --enhance はどちらも out.effects へ merge する（後勝ちで潰さない）。
+  const punchFx = optBool(opts, 'punch-fx');
+  if (punchFx !== undefined) {
+    out.effects = { ...(out.effects || {}), punchFx: { enabled: punchFx } };
+  }
   const zoom = optBool(opts, 'zoom');
   if (zoom !== undefined) {
     out.effects = { ...(out.effects || {}), zoom: { enabled: zoom } };
@@ -961,6 +968,7 @@ function validateQc(config, errors) {
 }
 
 function validateEffects(config, errors) {
+  validatePunchFx(config.effects, errors);
   const zoomModes = new Set(['punch', 'full']);
   const focusModes = new Set(['face', 'fixed', 'center']);
   const zoom = config.effects?.zoom;

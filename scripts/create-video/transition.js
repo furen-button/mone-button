@@ -1,5 +1,6 @@
 import { optionalAsset } from './assets.js';
 import { AUDIO_RESAMPLE } from './ffmpeg.js';
+import { seAudioFilters } from './start-se.js';
 
 // クリップ同士の繋ぎ目に入れるトランジション。今は whip（横モーションブラーのホイップパン）だけ。
 //
@@ -145,7 +146,7 @@ function blurStages({ window, plan, entering }) {
 // SE もフェードも無ければ null（従来の -af を使う）。
 // クリップ音声は従来どおり AUDIO_RESAMPLE を通してから混ぜ、長さはクリップ音声に揃える（amix duration=first）。
 // フェードはクリップ音声だけに掛け、SE の立ち上がりは削らない。
-export function transitionAudioGraph(plan, { audioIndex = 0, seIndex = 1 } = {}) {
+export function transitionAudioGraph(plan, { audioIndex = 0, seIndex = 1, effects = [] } = {}) {
   const fades = [];
   if (plan?.fade?.in > 0) {
     fades.push(`afade=t=in:st=0:d=${fmt(plan.fade.in)}:curve=qsin`);
@@ -153,11 +154,22 @@ export function transitionAudioGraph(plan, { audioIndex = 0, seIndex = 1 } = {})
   if (plan?.fade?.out > 0) {
     fades.push(`afade=t=out:st=${fmt(Math.max(0, plan.duration - plan.fade.out))}:d=${fmt(plan.fade.out)}:curve=qsin`);
   }
-  if (!plan?.se && fades.length === 0) {
+  if (!plan?.se && fades.length === 0 && effects.length === 0) {
     return null;
   }
   const clipAudio = [`[${audioIndex}:a]${AUDIO_RESAMPLE}`, 'aformat=sample_fmts=fltp:channel_layouts=stereo', ...fades].join(',');
-  if (!plan.se) {
+  if (effects.length > 0) {
+    const ses = [
+      ...(plan?.se ? [{ ...plan.se, index: seIndex }] : []), ...effects,
+    ];
+    return [
+      `${clipAudio}[tca]`,
+      ...ses.map((se, index) => `[${se.index}:a]${seAudioFilters(se)}[fxse${index}]`),
+      `[tca]${ses.map((_, index) => `[fxse${index}]`).join('')}`
+        + `amix=inputs=${ses.length + 1}:duration=first:dropout_transition=0:normalize=0[a]`,
+    ].join(';');
+  }
+  if (!plan?.se) {
     return `${clipAudio}[a]`;
   }
   return [

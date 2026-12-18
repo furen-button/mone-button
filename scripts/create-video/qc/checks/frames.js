@@ -1,3 +1,4 @@
+import { outsideFocus } from './fx-windows.js';
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
@@ -274,5 +275,5 @@ export function telopSampleTime(segment, telop) {
   if (end <= start) {
     return null;
   }
-  return start + (end - start) / 2;
+  return outsideFocus(segment, start + (end - start) / 2, start, end);
 }

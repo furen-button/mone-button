@@ -225,6 +225,11 @@ PATH=/opt/homebrew/bin:$PATH npm run createVideo -- --config scripts/create-vide
 - Shortsのセリフは **marginH=50/1080（各50px、内幅980px）/ size:0.5（上限960px）**、配色は config-kirinuki と同じピンク文字 FF4FA0＋白縁 9px＋紫 6B3FA0 の外縁 4px＋影 3（白＋濃紫の太縁も試したが、ユーザーの判断でこの配色に戻した）。トランジションの SE は鳴らさない（`transitions.se.enabled:false`、ホイップパンの映像は残す）。`telops.serif.faceRange`（既定enabled:false）で上端〜前髪付近に収める。Shortsは `enabled:true / top:0.02 / minHeight:0.12 / maxHeight:0.30 / fallbackBottom:0.24`。顔の枠の上端をreframeの元座標から実出力へ写し、topからそこまでの高さを12〜30%に制限する。reframeなし・顔未検出・手動焦点で顔サイズ不明のときは固定2〜24%。範囲内で上下中央に置き、合計行送りが範囲を超えると全行を同率縮小する（fitSpaceLinesの0.97の余裕は維持）。狭い範囲を最低12%に広げた場合は前髪への軽い重なりを許す。rangeを`serifOverrides`と同じく共有描画計画から渡し、`serifRange`としてセグメントとstillのJSONへ残す。描画・manifestの行別矩形・QCは同じ計画を使う。描画前のL0は未検出相当の固定範囲で検査する。
 - 2026-11-01のデータで、やられ25クリップ→7本（11.01〜51.13秒）、侍73クリップ→23本（10.20〜37.54秒）。本数はクリップの追加で変わるので、`split.test.js` は本数を固定せず「漏れなく分ける・各パートが minSec 以上」だけを実データで確かめる。
 
+- `effects.punchFx`（既定 `enabled: false`、`--punch-fx` / `--no-punch-fx`）はダジャレのオチに集中線と拍子木の SE を付ける。ソース音声と強調記号を除いたセリフの最後のかたまりから Whisper で言い始め・言い終わりを推定し、単一かたまりは中央で分ける。Whisper が使えなければ最後の発話区間、発話も無ければ末尾 1.5 秒を使う。推定は `cache/createVideo/punch/<base>.json` にセリフ・区間・尺のキー付きで保存する。
+- 集中線は `parts/focus-lines` を Chrome で透過動画に描き、クリップの ASS（subtitles）の前、whip の前に重ねる。`cache/createVideo/punch-fx/<hash>/` は設定・出力サイズ・尺・draw.js の内容で再利用し、still も同じ計画を使う。`focus` で長さ・中心・線を調整し、`overrides.<base>` の `punch/punchEnd`（クリップ先頭からの秒）、`off/focusY/se:false` で個別に上書きする。`se: null` で効果音なし。
+- dev の `/__cv/punch/<config-*.json>/review`（DEV ツールバーの「オチの調整」）で波形・集中線・拍子木を確認し、時刻をプリセットの `effects.punchFx.overrides` に保存できる。保存後は表示された該当パートを `--part N --qc` で作り直す。
+- `effects.startSe` は既定 null。`{file, volume: 1, at: 0, fadeOut: null}` で各パートの最初のセグメント（OP があれば OP）に効果音を重ねる。`fadeOut` があれば SE の頭からその秒数で絞って止める。オチ・トランジションの SE と同じ音声グラフで混ぜ、元の音量を保つ。両演出は `render.json` に残し、QC は集中線・SE の区間を避けて比較する。
+
 ### クリップごとのキーフレーム切り出し（effects.camera）
 
 ```
