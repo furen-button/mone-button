@@ -1,0 +1,31 @@
+{
+  "videoId": "bPyy_-1AP5o",
+  "serif": "おいでっ",
+  "ruby": "おいでっ",
+  "categories": [
+    "世界"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=bPyy_-1AP5o&t=4519s",
+  "memo": "ポケモンを呼ぶ「おいでっ」（4519.6 秒ごろ）。30 秒後に本人が「今のおいで好き」「みんなもねちのところにおいでー」（4548〜4554.6 秒）と言っている。範囲は Whisper の単語時刻と波形で決めた（ゲームの BGM あり）。",
+  "trimming": {
+    "startTime": 4519.734684737905,
+    "endTime": 4520.27480913044,
+    "duration": 0.5401243925348144,
+    "original": {
+      "startTime": 4518.8,
+      "endTime": 4522,
+      "duration": 3.2
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "bPyy_-1AP5o",
+      "title": "【ぽこ あ ポケモン】昼のぽこポケ☕今度こそ！入団試験クリアしよう✨【にじさんじ/梢桃音】",
+      "duration": 12607,
+      "thumbnail": "https://i.ytimg.com/vi/bPyy_-1AP5o/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261216",
+      "url": "https://www.youtube.com/watch?v=bPyy_-1AP5o"
+    }
+  }
+}
