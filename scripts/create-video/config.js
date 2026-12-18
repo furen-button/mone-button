@@ -120,6 +120,10 @@ export const DEFAULTS = {
       },
       // 叫びのセリフ（クリップ JSON の serifBig）を揺らす。style は shake.js の SHAKE_STYLES、ghostColor は残像の縁の色。
       shake: { enabled: false, style: 'echo', ghostColor: 'FF7AC8' },
+      // 表示の頭で小さく出て弾む。叫びの揺れがある表示区間では揺れを優先する。
+      popIn: { enabled: false, from: 0.4, peak: 1.18, ms: 260 },
+      // space-lines の行送り（文字の大きさに対する倍率）。null は既定の 1.25。
+      lineHeight: null,
     },
     survival: {
       enabled: false,
@@ -790,6 +794,15 @@ function validateConfig(config) {
   const timing = config.telops.serif.timing;
   if (typeof timing?.enabled !== 'boolean' || !Number.isFinite(timing?.minShowSec) || timing.minShowSec <= 0) {
     errors.push('telops.serif.timing は enabled（boolean）と minShowSec（正の秒数）で指定してください。');
+  }
+  const popIn = config.telops.serif.popIn;
+  if (typeof popIn?.enabled !== 'boolean' || !Number.isFinite(popIn?.from) || popIn.from < 0
+      || !Number.isFinite(popIn?.peak) || popIn.peak < 1 || !Number.isFinite(popIn?.ms) || popIn.ms <= 0) {
+    errors.push('telops.serif.popIn は enabled（boolean）、from（0以上）、peak（1以上）、ms（正の有限数）で指定してください。');
+  }
+  const lineHeight = config.telops.serif.lineHeight;
+  if (lineHeight != null && (!Number.isFinite(lineHeight) || lineHeight < 0.8 || lineHeight > 2)) {
+    errors.push('telops.serif.lineHeight は 0.8〜2 の数か null で指定してください。');
   }
   const faceRange = config.telops.serif.faceRange;
   if (!faceRange || typeof faceRange.enabled !== 'boolean') {

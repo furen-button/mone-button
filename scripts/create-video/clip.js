@@ -417,6 +417,7 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
   }));
   const serifAlign = config.telops.serif.alignOverrides?.[clip.base];
+  const popIn = serifPopIn(config);
   const serifArgs = {
     name: 'serif',
     text: clip.data.serif || '',
@@ -450,12 +451,14 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
       const shake = bigCue[visibleIndexes[cueIndex]] ? serifShake(config) : null;
       elements.push(makeTextElement({
         ...serifArgs, text: cue.text, style, duration: cue.end - cue.start,
-        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end, ...(shake ? { shake } : {}) },
+        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end, ...(shake ? { shake } : popIn) },
       }));
     }
   } else {
     const shake = serifBigChunk(clip, 0) && clip.data?.serifBig === true ? serifShake(config) : null;
-    elements.push(makeTextElement(shake ? { ...serifArgs, overrides: { ...serifArgs.overrides, shake } } : serifArgs));
+    elements.push(makeTextElement({
+      ...serifArgs, overrides: { ...serifArgs.overrides, ...(shake ? { shake } : popIn) },
+    }));
   }
 
   const progress = clipProgress({ clip, index, total });
@@ -530,6 +533,22 @@ export function serifBigChunk(clip, chunk) {
 function serifShake(config) {
   const shake = config.telops.serif.shake;
   return shake?.enabled ? { style: shake.style, ...(shake.ghostColor ? { ghostColor: shake.ghostColor } : {}) } : null;
+}
+
+// ASS の変形時刻は各 Dialogue の開始から。cue ごとに同じタグを付ければ、その頭で弾む。
+function serifPopIn(config) {
+  const pop = config.telops.serif.popIn;
+  if (!pop?.enabled) {
+    return {};
+  }
+  const from = Math.round((pop.from ?? 0.4) * 100);
+  const peak = Math.round((pop.peak ?? 1.18) * 100);
+  const ms = Math.round(pop.ms ?? 260);
+  const upMs = Math.round(ms * 0.55);
+  return {
+    popIn: true,
+    tags: `\\fscx${from}\\fscy${from}\\t(0,${upMs},\\fscx${peak}\\fscy${peak})\\t(${upMs},${ms},\\fscx100\\fscy100)`,
+  };
 }
 
 // serifTiming の表示区間を、一緒に出すかたまり（開始・終わりが前と同じ）ごとにまとめた番号の並び。planSerifTiming の cues と同じ順。

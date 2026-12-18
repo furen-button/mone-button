@@ -1247,6 +1247,18 @@
       "additionalProperties": false,
       "description": "セリフ（メインの発話ボックス）のスタイル。telops.serif と cards.serif が共有。",
       "properties": {
+        "lineHeight": { "type": ["number", "null"], "minimum": 0.8, "maximum": 2, "default": null, "description": "space-lines の行送り（文字の大きさに対する倍率）。null は既定の 1.25。" },
+        "popIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "表示の頭で小さく出て弾み、等倍へ戻る。serifTiming は各表示区間、space-lines は各行の中心から弾む。shake がある表示区間では揺れを優先する。",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "from": { "type": "number", "minimum": 0, "default": 0.4, "description": "出た瞬間の倍率。" },
+            "peak": { "type": "number", "minimum": 1, "default": 1.18, "description": "弾んだときの倍率。" },
+            "ms": { "type": "number", "exclusiveMinimum": 0, "default": 260, "description": "等倍へ戻るまでの ms。55% の時点で最大になる。" }
+          }
+        },
         "shake": {
           "type": "object",
           "additionalProperties": false,

@@ -85,6 +85,11 @@ describe('schema walk classification', () => {
     assert.equal(fields.get('telops.serif.layout'), 'enum');
     assert.equal(fields.get('telops.serif.timing.enabled'), 'boolean');
     assert.equal(fields.get('telops.serif.timing.minShowSec'), 'number');
+    assert.equal(fields.get('telops.serif.popIn'), 'object');
+    assert.equal(fields.get('telops.serif.popIn.enabled'), 'boolean');
+    assert.equal(fields.get('telops.serif.popIn.from'), 'number');
+    assert.equal(fields.get('telops.serif.popIn.peak'), 'number');
+    assert.equal(fields.get('telops.serif.popIn.ms'), 'number');
     assert.equal(fields.get('telops.title.box.anchor'), 'enum');
     assert.equal(fields.get('telops.serif.faceRange'), 'object');
     assert.equal(fields.get('telops.serif.faceRange.enabled'), 'boolean');

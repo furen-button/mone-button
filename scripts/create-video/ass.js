@@ -656,11 +656,16 @@ function normalizeOutlines(outlines) {
 
 function textDialogue(el, width, height) {
   const fs = fontSize(el.size, height);
-  const pos = el.textPos || alignedPosition(el.align, width, height, el.marginH, el.marginV);
+  // 登場の弾みは描画時だけ矩形の中心へ置き直す。要素自体の align・矩形は QC・manifest 用に保つ。
+  // space-lines は textDialogues で行ごとの中心に配置済み。
+  const rect = el.popIn && !el.box?.enabled && alignCode(el.align) !== ALIGN.center
+    ? elementTextRect(el, width, height) : null;
+  const pos = rect ? { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }
+    : el.textPos || alignedPosition(el.align, width, height, el.marginH, el.marginV);
   // ボックス内テキスト（title バー・serif ボックス）は textPos がボックス中心なので、
   // 中央アンカー(\an5)にしてボックス内で水平・垂直とも中央寄せする。
   // それ以外は要素の align どおりに配置する。
-  const anchor = el.box?.enabled ? ALIGN.center : alignCode(el.align);
+  const anchor = rect || el.box?.enabled ? ALIGN.center : alignCode(el.align);
   // posOffset は揺れのずれ（px、小数 1 桁まで）。無ければ従来どおり整数の位置。
   const at = el.posOffset
     ? { x: Math.round((pos.x + el.posOffset.dx) * 10) / 10, y: Math.round((pos.y + el.posOffset.dy) * 10) / 10 }
@@ -791,7 +796,7 @@ export function textBoxRect(el, width, height) {
     : null;
   const boxWidth = el.box.width || fitWidth
     || (asymmetric ? Math.round(width - el.marginL - el.marginR) : Math.round(width - marginH * 2));
-  const textHeight = el.lineSizes ? el.lineSizes.reduce((sum, size) => sum + size * LINE_HEIGHT, 0) : lines * fs * LINE_HEIGHT;
+  const textHeight = el.lineSizes ? el.lineSizes.reduce((sum, size) => sum + size * (el.lineHeight ?? LINE_HEIGHT), 0) : lines * fs * LINE_HEIGHT;
   const boxHeight = el.box.height || (el.lineSizes ? textHeight + 2 * (pad + border) : boxHeightFor(lines, fs, pad, border));
   const align = el.align || 'bottom-center';
   let x = marginH;
@@ -923,7 +928,9 @@ function variableLineLayout(el, width, height) {
     textBoxRect(el, width, height);
   }
   const texts = String(el.text).split('\n');
-  const blockHeight = el.lineSizes.reduce((sum, size) => sum + size * LINE_HEIGHT, 0);
+  // 行送りの倍率は space-lines だけ telops.serif.lineHeight で変えられる（既定 LINE_HEIGHT）。
+  const lineHeight = el.lineHeight ?? LINE_HEIGHT;
+  const blockHeight = el.lineSizes.reduce((sum, size) => sum + size * lineHeight, 0);
   const pos = el.textPos || alignedPosition(el.align, width, height, el.marginH, el.marginV);
   const anchor = el.box?.enabled ? ALIGN.center : alignCode(el.align);
   let y = pos.y;
@@ -941,7 +948,7 @@ function variableLineLayout(el, width, height) {
     } else if ([9, 6, 3].includes(anchor)) {
       x -= lineWidth;
     }
-    const line = { text, size, x, y, width: lineWidth, height: size * LINE_HEIGHT };
+    const line = { text, size, x, y, width: lineWidth, height: size * lineHeight };
     y += line.height;
     return line;
   });
@@ -965,14 +972,14 @@ function lineEmphasis(el, index) {
   return { ...el.emphasis, plain: lines[index], spans };
 }
 
-function fitSpaceLines(text, { baseFs, width, marginL, marginR, budget }) {
+function fitSpaceLines(text, { baseFs, width, marginL, marginR, budget, lineHeight = LINE_HEIGHT }) {
   const lines = text.split(/[ \r\n]+/).filter(Boolean);
   const available = Math.max(1, width - marginL - marginR);
   // 同じ画面のセリフは全行を同じ大きさにする（ユーザー指定）。最も長い行が幅に収まる大きさに揃え、
   // 合計の高さが範囲を超えたら全行を同じだけ縮める。
   const widest = Math.max(0.5, ...lines.map((line) => measureWidth(line)));
   const byWidth = Math.floor(available * 0.97 / (widest * GLYPH_RATIO));
-  const byHeight = Math.floor(budget / (lines.length * LINE_HEIGHT));
+  const byHeight = Math.floor(budget / (lines.length * lineHeight));
   const size = Math.max(1, Math.min(baseFs, byWidth, byHeight));
   return { text: lines.join('\n'), sizes: lines.map(() => size) };
 }
@@ -1111,7 +1118,8 @@ export function makeTextElement({ name, text, style, width, height, duration, in
   const emphasis = name === 'serif' ? parseEmphasis(cleaned) : null;
   const stripped = emphasis ? emphasis.plain : cleaned;
   const spaceLines = name === 'serif' && style.layout === 'space-lines'
-    ? fitSpaceLines(stripped, { baseFs, width, marginL, marginR, budget: Math.round(height * (overrides.maxHeight ?? style.maxHeight ?? 0.3)) })
+    ? fitSpaceLines(stripped, { baseFs, width, marginL, marginR, budget: Math.round(height * (overrides.maxHeight ?? style.maxHeight ?? 0.3)),
+      lineHeight: style.lineHeight ?? LINE_HEIGHT })
     : null;
   if (spaceLines && spaceLines.sizes.length === 0) {
     return null;
@@ -1166,6 +1174,9 @@ export function makeTextElement({ name, text, style, width, height, duration, in
     element.layout = 'space-lines';
     element.karaoke = false;
     element.lineSizes = spaceLines.sizes;
+    if (style.lineHeight != null) {
+      element.lineHeight = style.lineHeight;
+    }
   } else if (fixedLines) {
     element.layout = 'date-title';
   }
