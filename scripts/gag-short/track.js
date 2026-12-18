@@ -30,7 +30,7 @@ export function trackColor({ ffmpeg, source, from, to, area, rgb, sourceSize }) 
         for (let y = 0; y < height; y++) {
           for (let x = 0; x < width; x++) {
             const i = (y * width + x) * 3;
-            if (frame[i] >= rgb.rMin && frame[i + 1] <= rgb.gMax && frame[i + 2] <= rgb.bMax) {
+            if (frame[i] >= rgb.rMin && frame[i + 1] <= rgb.gMax && frame[i + 2] <= rgb.bMax && frame[i + 2] >= (rgb.bMin ?? 0)) {
               sumX += x;
               sumY += y;
               count++;

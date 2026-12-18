@@ -85,25 +85,26 @@ export function planShort(short) {
     throw new Error(`${short.id}: end が start より前です`);
   }
   const { zoom, punch, face } = short;
-  if (!zoom || !punch || !face) {
-    throw new Error(`${short.id}: zoom / punch / face を指定してください`);
+  if (!zoom || !punch) {
+    throw new Error(`${short.id}: zoom / punch を指定してください`);
   }
   const zoomFrom = rel(zoom.from);
   const zoomTo = rel(zoom.to);
   const punchAt = rel(punch.at);
-  const faceAt = rel(face.at);
-  if (!(zoomFrom >= 0 && zoomFrom + ZOOM_IN_SEC < zoomTo && zoomTo <= punchAt && punchAt + 0.3 <= faceAt && faceAt < duration)) {
-    throw new Error(`${short.id}: start ≤ zoom.from < zoom.to ≤ punch.at < face.at < end の順にしてください（止め絵は 0.3 秒以上）`);
+  // face を省くと顔へは寄らず、止め絵のまま end で終わる（faceAt = duration）。
+  const faceAt = face ? rel(face.at) : duration;
+  if (!(zoomFrom >= 0 && zoomFrom + ZOOM_IN_SEC < zoomTo && zoomTo <= punchAt && punchAt + 0.3 <= faceAt && (!face || faceAt < duration))) {
+    throw new Error(`${short.id}: start ≤ zoom.from < zoom.to ≤ punch.at < face.at < end の順にしてください（止め絵は 0.3 秒以上。face を省くときは punch.at から end まで）`);
   }
   // face の枠は中心と横幅だけを使い、縦は顔の枠（FACE_FRAME）の縦横比に伸ばす。
-  const faceCrop = {
+  const faceCrop = face && {
     cx: face.x + face.w / 2,
     cy: face.y + face.h / 2,
     w: face.w,
     h: face.w * FACE_FRAME.height / FACE_FRAME.width,
   };
-  if (faceCrop.cx - faceCrop.w / 2 < 0 || faceCrop.cy - faceCrop.h / 2 < 0
-      || faceCrop.cx + faceCrop.w / 2 > SOURCE_SIZE.width || faceCrop.cy + faceCrop.h / 2 > SOURCE_SIZE.height) {
+  if (faceCrop && (faceCrop.cx - faceCrop.w / 2 < 0 || faceCrop.cy - faceCrop.h / 2 < 0
+      || faceCrop.cx + faceCrop.w / 2 > SOURCE_SIZE.width || faceCrop.cy + faceCrop.h / 2 > SOURCE_SIZE.height)) {
     throw new Error(`${short.id}: face の枠（縦を ${round(faceCrop.h)}px に伸ばした分）が元映像（${SOURCE_SIZE.width}x${SOURCE_SIZE.height}）からはみ出しています`);
   }
   const serifs = (short.serifs ?? []).map((serif) => ({
@@ -202,7 +203,7 @@ function cameraPlan(keyframes, { libplacebo, workDir, id, duration }) {
   return plan;
 }
 
-// 入力の番号: 0 = 本編、1 = 止め絵の 1 枚、2 = 顔へ寄った後、3〜 = 効果音。
+// 入力の番号: 0 = 本編、1 = 止め絵の 1 枚、2 = 顔へ寄った後（face があるときだけ）、その後ろ = 効果音。
 export function videoGraph(plan, { camera, freezeRect, assPath, face }) {
   const lines = [`[0:v]${cameraFilters(camera, FRAME_SIZE)}[cam]`];
   let main = '[cam]';
@@ -230,15 +231,22 @@ export function videoGraph(plan, { camera, freezeRect, assPath, face }) {
     );
     main = '[g]';
   }
+  lines.push(
+    `color=c=black:s=${CANVAS.width}x${CANVAS.height}:r=${FPS}:d=${plan.duration}[bg]`,
+    `[bg]${main}overlay=${FRAME.x}:${FRAME.y}:shortest=1[base]`,
+  );
+  const finish = `${subtitlesFilter(assPath, path.dirname(assPath))},format=yuv420p[v]`;
+  if (!plan.face) {
+    lines.push(`[base]${finish}`);
+    return lines;
+  }
   // 顔の枠は libplacebo なら時刻の式で寄せ、使えなければ先頭の枠で止める（Lanczos）。
   const faceFilters = face.camera.backend === 'libplacebo'
     ? cameraFilters(face.camera, FACE_SIZE, { enhance: face.enhance })
     : cameraFilters(face.camera, FACE_SIZE, { rect: cameraRectAt(face.camera.keyframes, 0, SOURCE_SIZE, FACE_ASPECT) });
   lines.push(
-    `color=c=black:s=${CANVAS.width}x${CANVAS.height}:r=${FPS}:d=${plan.duration}[bg]`,
-    `[bg]${main}overlay=${FRAME.x}:${FRAME.y}:shortest=1[base]`,
     `[2:v]${faceFilters},setpts=PTS-STARTPTS+${plan.faceAt}/TB[face]`,
-    `[base][face]overlay=${FACE_FRAME.x}:${FACE_FRAME.y}:eof_action=pass,${subtitlesFilter(assPath, path.dirname(assPath))},format=yuv420p[v]`,
+    `[base][face]overlay=${FACE_FRAME.x}:${FACE_FRAME.y}:eof_action=pass,${finish}`,
   );
   return lines;
 }
@@ -310,17 +318,18 @@ async function renderShort({ tools, libplacebo, enhance, project, short, outDir,
   const outPath = path.join(outDir, `${plan.id}.mp4`);
   fs.writeFileSync(assPath, buildAss({ ...plan, tag: project.tag }));
 
+  // short.track で追う範囲・色をその 1 本だけ上書きできる（rgb は項目ごとに重ねる）。
   const raw = await trackColor({
     ffmpeg: tools.ffmpeg, source, from: short.zoom.from, to: short.zoom.to,
-    area: project.track.area, rgb: project.track.rgb, sourceSize: SOURCE_SIZE,
+    area: short.track?.area ?? project.track.area, rgb: { ...project.track.rgb, ...short.track?.rgb }, sourceSize: SOURCE_SIZE,
   });
   const track = smoothTrack(raw, { duration: plan.zoom.to - plan.zoom.from });
   const keyframes = cameraKeyframes(plan, track);
   const camera = cameraPlan(keyframes, { libplacebo, workDir: outDir, id: plan.id, duration: plan.duration });
   const freezeRect = cameraRectAt(keyframes, plan.punchAt, SOURCE_SIZE, ASPECT);
-  const faceKeys = faceKeyframes(plan);
-  const faceCamera = { applied: true, aspect: FACE_ASPECT, keyframes: faceKeys, from: SOURCE_SIZE, backend: libplacebo ? 'libplacebo' : 'static', fallback: !libplacebo };
-  fs.writeFileSync(path.join(outDir, `${plan.id}.camera.json`), `${JSON.stringify({ backend: camera.backend, keyframes, freezeRect, face: { keyframes: faceKeys, enhance: enhance?.applied ? enhance.upscale : null } }, null, 2)}\n`);
+  const faceKeys = plan.face ? faceKeyframes(plan) : null;
+  const faceCamera = faceKeys && { applied: true, aspect: FACE_ASPECT, keyframes: faceKeys, from: SOURCE_SIZE, backend: libplacebo ? 'libplacebo' : 'static', fallback: !libplacebo };
+  fs.writeFileSync(path.join(outDir, `${plan.id}.camera.json`), `${JSON.stringify({ backend: camera.backend, keyframes, freezeRect, face: faceKeys && { keyframes: faceKeys, enhance: enhance?.applied ? enhance.upscale : null } }, null, 2)}\n`);
 
   // 素材を -23 LUFS に揃えてから大声を抑え、効果音を足した全体を一度測って -14 LUFS に合わせる。
   const loudness = await measureRange({ ffmpeg: tools.ffmpeg, input: source, start: plan.start, duration: plan.duration });
@@ -328,13 +337,17 @@ async function renderShort({ tools, libplacebo, enhance, project, short, outDir,
   const inputs = [
     '-ss', String(plan.start), '-t', String(plan.duration), '-i', source,
     '-ss', String(short.punch.at), '-t', '0.2', '-i', source,
-    '-ss', String(short.face.at), '-t', String(round(plan.duration - plan.faceAt)), '-i', source,
   ];
+  if (plan.face) {
+    inputs.push('-ss', String(short.face.at), '-t', String(round(plan.duration - plan.faceAt)), '-i', source);
+  }
+  // 効果音の入力は本編・止め絵（・顔）の後ろ。
+  const seBase = inputs.filter((arg) => arg === '-i').length;
   const ses = [];
   for (const [key, at] of [['start', 0], ['punch', plan.punchAt]]) {
     const se = project.se?.[key];
     if (se && !(key === 'punch' && !plan.freeze)) {
-      ses.push({ input: 3 + ses.length, at, volume: se.volume ?? 1 });
+      ses.push({ input: seBase + ses.length, at, volume: se.volume ?? 1 });
       inputs.push('-i', path.join(ROOT, se.file));
     }
   }
@@ -369,11 +382,12 @@ async function renderShort({ tools, libplacebo, enhance, project, short, outDir,
   const videoSha256 = createHash('sha256').update(fs.readFileSync(outPath)).digest('hex');
   fs.writeFileSync(path.join(outDir, `${plan.id}.render.json`), `${JSON.stringify({ version: 2, generator: 'gag-short', video: path.basename(outPath), videoBytes: fs.statSync(outPath).size, videoSha256 }, null, 2)}\n`);
   const final = await measureRange({ ffmpeg: tools.ffmpeg, input: outPath, start: 0, duration: plan.duration });
-  console.log(`✅ ${path.relative(ROOT, outPath)}（${plan.duration} 秒、追跡 ${raw.length} 点、カメラ ${camera.backend}、顔 ${enhance?.applied ? `Anime4K ${enhance.upscale}` : 'Lanczos'}、音量 素材 ${loudness.integrated} LUFS → ${gainDb >= 0 ? '+' : ''}${gainDb} dB・${reason}、仕上がり ${final.integrated} LUFS・true peak ${final.truePeak} dBTP、${((Date.now() - started) / 1000).toFixed(1)} 秒）`);
+  console.log(`✅ ${path.relative(ROOT, outPath)}（${plan.duration} 秒、追跡 ${raw.length} 点、カメラ ${camera.backend}、顔 ${!plan.face ? 'なし' : enhance?.applied ? `Anime4K ${enhance.upscale}` : 'Lanczos'}、音量 素材 ${loudness.integrated} LUFS → ${gainDb >= 0 ? '+' : ''}${gainDb} dB・${reason}、仕上がり ${final.integrated} LUFS・true peak ${final.truePeak} dBTP、${((Date.now() - started) / 1000).toFixed(1)} 秒）`);
 
   if (sheet) {
     const z = plan.zoom;
-    const times = [0.6, z.from + (z.to - z.from) * 0.4, z.to - 0.1, plan.punchAt + 0.25, plan.faceAt + 0.6, plan.duration - 0.8];
+    const last = plan.duration - 0.1;
+    const times = [0.6, z.from + (z.to - z.from) * 0.4, z.to - 0.1, plan.punchAt + 0.25, plan.faceAt + 0.6, plan.duration - 0.8].map((t) => Math.min(t, last));
     const sheetPath = path.join(outDir, `${plan.id}.sheet.png`);
     const inputs = times.flatMap((t) => ['-ss', t.toFixed(3), '-i', outPath]);
     const stack = times.map((_, i) => `[${i}:v]crop=${CANVAS.width}:1440:0:120,scale=540:-2[s${i}]`).join(';');
