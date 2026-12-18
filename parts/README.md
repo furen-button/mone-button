@@ -57,3 +57,5 @@ parts/_canvas/
 | `bokeh` 玉ボケ | 朗読動画の別れの場面 | `scenes.bokeh` |
 | `typewriter-title` 1 字ずつ打つ題 | 朗読動画の序（黒地に日付を打って開く） | `scenes.intro` |
 | `glitch-text` 暗転とグリッチの文字 | 朗読動画の告白。色ずれ・切れ目のずれ・走査線、`crumble` で文字が欠けていく | `scenes.blackout` |
+| `focus-lines` 集中線 | ダジャレのオチ。テロップの裏に重ねる | `effects.punchFx` |
+| `chat-comments` 流れるコメント | 動画に重ねるコメントの Canvas 部品（createVideo では未使用） | `parts/chat-comments/index.html` で調整 |
