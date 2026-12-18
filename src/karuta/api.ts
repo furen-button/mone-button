@@ -66,10 +66,13 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
 
 const post = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
+// プロジェクト名はページの URL（?project=）から来るので、パスに入れる前にエスケープする。
+const projectApi = (project: string) => `${API}/karuta/${encodeURIComponent(project)}`
+
 export const listProjects = () => call<{ projects: string[] }>(`${API}/karuta/projects`)
-export const getState = (project: string) => call<KarutaState>(`${API}/karuta/${project}`)
-export const saveCard = (project: string, index: number, card: CardSpec) => call<KarutaState>(`${API}/karuta/${project}/cards/${index}`, post({ card }))
-export const startRender = (project: string, only?: string[]) => call<{ job: Job }>(`${API}/karuta/${project}/render`, post(only ? { only } : {}))
-export const getJob = (id: string) => call<Job>(`${API}/jobs/${id}`)
+export const getState = (project: string) => call<KarutaState>(`${projectApi(project)}`)
+export const saveCard = (project: string, index: number, card: CardSpec) => call<KarutaState>(`${projectApi(project)}/cards/${index}`, post({ card }))
+export const startRender = (project: string, only?: string[]) => call<{ job: Job }>(`${projectApi(project)}/render`, post(only ? { only } : {}))
+export const getJob = (id: string) => call<Job>(`${API}/jobs/${encodeURIComponent(id)}`)
 export const fileUrl = (project: string, rel: string, v?: string | number) =>
-  `${API}/karuta/${project}/file?path=${encodeURIComponent(rel)}${v ? `&v=${encodeURIComponent(String(v))}` : ''}`
+  `${projectApi(project)}/file?path=${encodeURIComponent(rel)}${v ? `&v=${encodeURIComponent(String(v))}` : ''}`
