@@ -14,7 +14,6 @@ import {
   fontSize,
 } from './ass.js';
 import {
-  buildClipElements,
   clipSourcePathFor,
   planClipRender,
   prepareClipEnhance,

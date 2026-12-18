@@ -82,7 +82,7 @@ export function formatJst(iso) {
 export function expandVideos(patterns, root) {
   const files = [];
   for (const pattern of patterns) {
-    const matches = /[*?\[\]{}]/u.test(pattern) ? fs.globSync(pattern, { cwd: root }).sort() : [pattern];
+    const matches = /[*?[\]{}]/u.test(pattern) ? fs.globSync(pattern, { cwd: root }).sort() : [pattern];
     if (matches.length === 0) {
       throw new Error(`動画が見つかりません: ${pattern}`);
     }

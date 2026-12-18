@@ -24,6 +24,11 @@ jobs:
       - name: Check i18n
         run: npm run check:i18n
 
-      # npm run lint は src/components/ToastLayer.tsx の既存 react-hooks/set-state-in-effect で初日から赤になるため、ここでは回さない。
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
       - name: Run tests
         run: npm test

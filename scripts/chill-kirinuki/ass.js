@@ -30,10 +30,6 @@ function ms(sec) {
   return Math.max(0, Math.round(sec * 1000));
 }
 
-function r1(value) {
-  return Math.round(value * 10) / 10;
-}
-
 function clean(text) {
   return String(text).replace(/\\/g, '＼').replace(/\{/g, '｛').replace(/\}/g, '｝');
 }
