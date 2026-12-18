@@ -23,7 +23,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const EDITOR_PATH = '/mone-button/editor.html';
 const CROP_PATH = '/mone-button/crop.html';
 const THUMB_PATH = '/mone-button/thumb.html';
-const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit', 'karuta'];
+const PAGES = ['editor', 'crop', 'thumb', 'battle', 'clip-edit', 'karuta', 'ghost-race'];
 const TABS = ['clips', 'preview', 'settings', 'build', 'summary'];
 const CHROME_CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -136,7 +136,7 @@ function usage() {
   --width/--height    ビューポート（既定 1600x1000。既定はページ全体を撮る）
   --viewport          ページ全体ではなくビューポートだけ撮る
   --kind <k>          プレビュー対象（clip / card / opening / ending）
-  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）/ karuta
+  --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）/ karuta / ghost-race（--seed でラウンドの番号）
   --project / --kana  karuta: プロジェクトと選ぶ仮名
   --seed <number>     battle: 出題の種
   --base <name>       thumb: 動画の出力名
@@ -225,6 +225,10 @@ function shotTargets(options, presetBase) {
     return [{ tab: 'karuta', out: path.join(options.out, `karuta${options.kana ? `-${options.kana}` : ''}.png`),
       url: `${options.baseUrl}/mone-button/karuta.html${query.size ? `?${query}` : ''}` }];
   }
+  if (options.page === 'ghost-race') {
+    const query = options.seed === null ? '' : `?round=${encodeURIComponent(options.seed)}`;
+    return [{ tab: 'ghost-race', out: path.join(options.out, `ghost-race${options.seed === null ? '' : `-${options.seed}`}.png`), url: `${options.baseUrl}/mone-button/ghost-race.html${query}` }];
+  }
   if (options.page === 'battle') {
     const query = options.seed === null ? '' : `?seed=${encodeURIComponent(options.seed)}`;
     return [{ tab: 'battle', out: path.join(options.out, 'battle.png'), url: `${options.baseUrl}/mone-button/battle.html${query}` }];
@@ -264,6 +268,9 @@ function shotTargets(options, presetBase) {
 function pageReadyExpression(page) {
   if (page === 'thumb') {
     return "document.body.dataset.ready === '1'";
+  }
+  if (page === 'ghost-race') {
+    return "!!document.querySelector('.gr-preview canvas, .gr-preview-empty')";
   }
   if (page === 'karuta') {
     return "document.querySelector('.kr-shell')?.dataset.ready === '1'";

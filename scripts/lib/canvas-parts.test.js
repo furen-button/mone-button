@@ -37,7 +37,12 @@ globalThis.OffscreenCanvas = class {
   }
 };
 await import(path.join(PARTS, '_canvas/util.js'));
-for (const n of names) await import(path.join(PARTS, n, 'draw.js'));
+// 見本サイトと同じく、データのファイル（ghost-race の rounds.js）があれば draw.js より先に読む。
+for (const n of names) {
+  const data = path.join(PARTS, n, 'rounds.js');
+  if (fs.existsSync(data)) await import(data);
+  await import(path.join(PARTS, n, 'draw.js'));
+}
 
 test('Canvas パーツは見本サイトと draw.js が揃い、フォルダ名で登録される', () => {
   assert.ok(names.length >= 6);

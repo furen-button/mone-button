@@ -32,6 +32,7 @@
     "gagShort": "node scripts/gag-short/index.js",
     "readingVideo": "node scripts/reading-video/index.js",
     "karutaVideo": "node scripts/karuta-video/index.js",
+    "ghostRace": "node scripts/ghost-race/index.js",
     "talkShort": "node scripts/talk-short/index.js",
     "chillKirinuki": "node scripts/chill-kirinuki/index.js"
   },
