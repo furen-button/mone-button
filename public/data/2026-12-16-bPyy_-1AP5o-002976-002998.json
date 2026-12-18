@@ -1,0 +1,26 @@
+{
+  "videoId": "bPyy_-1AP5o",
+  "serif": "ポケモンセンターBGM",
+  "ruby": "ぽけもんせんたーBGM",
+  "categories": [
+    "お歌"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=bPyy_-1AP5o&t=2976s",
+  "memo": "ポケセンへ向かう途中の鼻歌（どーん どーん へいらっしゃい …）。範囲は文字起こしと波形で決めた。セリフは Whisper の聞き取りを整えた案（未確認）。",
+  "trimming": {
+    "startTime": 2976.2,
+    "endTime": 2998.6,
+    "duration": 22.4
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "bPyy_-1AP5o",
+      "title": "【ぽこ あ ポケモン】昼のぽこポケ☕今度こそ！入団試験クリアしよう✨【にじさんじ/梢桃音】",
+      "duration": 12607,
+      "thumbnail": "https://i.ytimg.com/vi/bPyy_-1AP5o/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261216",
+      "url": "https://www.youtube.com/watch?v=bPyy_-1AP5o"
+    }
+  }
+}
