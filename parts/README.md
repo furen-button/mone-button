@@ -56,6 +56,7 @@ parts/_canvas/
 | `falling-leaves` 枯れ葉 | 朗読動画の失われた森の話 | `scenes.leaves` |
 | `bokeh` 玉ボケ | 朗読動画の別れの場面 | `scenes.bokeh` |
 | `typewriter-title` 1 字ずつ打つ題 | 朗読動画の序（黒地に日付を打って開く） | `scenes.intro` |
+| `ghost-race` ゴースト対決 | もねち算の検証動画（試作）。他のライバーのクリア時間を名前の無いゴーストにして走らせ、もねちと競走させる。中央値・もねち算の予想・最後のゴースト・もねちのゴールで見出し、最後に順位・係数・ハンコ | データは `output/monechi-zan/data.json`（入力ページ ghost-race.html）→ `convert.js` → `rounds.js`。`roundKey`（`rounds.js` の 6 ラウンド）。`ghosts`（[秒, 1=確認 / 0=推定]）・`mone`・`timeline`（無ければ自動）で上書き。`duration(opts)` で長さ。左上はダイジェストの枠（`digestHole` で透明） |
 | `glitch-text` 暗転とグリッチの文字 | 朗読動画の告白。色ずれ・切れ目のずれ・走査線、`crumble` で文字が欠けていく | `scenes.blackout` |
 | `focus-lines` 集中線 | ダジャレのオチ。テロップの裏に重ねる | `effects.punchFx` |
 | `chat-comments` 流れるコメント | 動画に重ねるコメントの Canvas 部品（createVideo では未使用） | `parts/chat-comments/index.html` で調整 |

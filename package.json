@@ -8,7 +8,7 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "build": "npm run check:i18n && tsc -b && vite build",
     "lint": "eslint .",
-    "test": "node --test scripts/battle/*.test.js scripts/*.test.js scripts/create-video/*.test.js scripts/create-video/qc/*.test.js scripts/create-video/qc/checks/*.test.js scripts/dev-server/lib/*.test.js scripts/dev-server/handlers/*.test.js scripts/youtube-upload/*.test.js scripts/otomad/*.test.js scripts/yarare/*.test.js scripts/reading-video/*.test.js scripts/lib/*.test.js scripts/talk-short/*.test.js",
+    "test": "node --test scripts/battle/*.test.js scripts/*.test.js scripts/create-video/*.test.js scripts/create-video/qc/*.test.js scripts/create-video/qc/checks/*.test.js scripts/dev-server/lib/*.test.js scripts/dev-server/handlers/*.test.js scripts/youtube-upload/*.test.js scripts/otomad/*.test.js scripts/yarare/*.test.js scripts/reading-video/*.test.js scripts/karuta-video/*.test.js scripts/lib/*.test.js scripts/talk-short/*.test.js",
     "golden:ass": "node scripts/create-video/golden-ass.mjs",
     "preview": "vite preview",
     "editor": "vite --open /mone-button/editor.html",
@@ -31,6 +31,8 @@
     "yarare": "node scripts/yarare/index.js",
     "gagShort": "node scripts/gag-short/index.js",
     "readingVideo": "node scripts/reading-video/index.js",
+    "karutaVideo": "node scripts/karuta-video/index.js",
+    "ghostRace": "node scripts/ghost-race/index.js",
     "talkShort": "node scripts/talk-short/index.js",
     "chillKirinuki": "node scripts/chill-kirinuki/index.js"
   },
