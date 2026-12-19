@@ -9,7 +9,7 @@ import { toRuby } from '../dev-server/lib/transcribe.js';
 import { buildMix } from './mix.js';
 import { readJson, root, writeJson } from './project.js';
 import { exportSerifTiming } from './serif-timing.js';
-import { survivalFor, survivalMaxSec } from './survival.js';
+import { survivalFor, survivalMaxSec, survivalStreams } from './survival.js';
 import { readMetadataSeries } from './scan.js';
 import { NON_DEATH_KINDS } from './selection.js';
 import { splitSerifChunks } from '../create-video/serif-chunks.js';
@@ -279,9 +279,10 @@ function allListSurvival(ctx, selection) {
   const maxSec = survivalMaxSec(attempts);
   const byDeath = new Map(attempts.filter((a) => a.deathId).map((a) => [a.deathId, a]));
   const clear = attempts.find((a) => a.clear);
+  const videoIds = new Set(survivalStreams(spec).map((s) => s.videoId));
   return (id) => {
     const clip = selection.clips[id];
-    if (clip.videoId !== spec.videoId || (NON_DEATH_KINDS.has(clip.kind) && clip.kind !== 'clear')) {
+    if (!videoIds.has(clip.videoId) || (NON_DEATH_KINDS.has(clip.kind) && clip.kind !== 'clear')) {
       return undefined;
     }
     const a = clip.kind === 'clear' ? clear : byDeath.get(id);

@@ -14,7 +14,7 @@ import { NON_DEATH_KINDS, applyAndSaveReviewChanges, draftSelection, readSelecti
 import { buildMix, shortRange, shortTargets } from './mix.js';
 import { buildReviewPage } from './review.js';
 import { exportSelection } from './export.js';
-import { measureSurvival, restartRuns, survivalMaxSec } from './survival.js';
+import { joinStreamAttempts, measureSurvival, restartRuns, survivalMaxSec, survivalStreams } from './survival.js';
 import { describeTiming, estimateClipTiming, timingTargets } from './serif-timing.js';
 
 const USAGE = `使い方: npm run yarare -- <command> --project <name>
@@ -93,7 +93,9 @@ async function transcribe(ctx, options) {
   const { candidates: list } = readJson(path.join(ctx.outDir, 'candidates.json'));
   const kinds = new Set(String(options.kinds ?? 'death+scream,death,scream').split(','));
   const minScore = Number(options['min-score'] ?? 0);
-  const targets = list.filter((c) => kinds.has(c.kind) && c.score >= minScore);
+  // 選択で外した候補（別のステージのやられなど）は文字起こししない。
+  const { rejected } = readSelection(ctx.name);
+  const targets = list.filter((c) => kinds.has(c.kind) && c.score >= minScore && !rejected[c.id]);
   await transcribeCandidates({ ctx, targets, ffmpeg, config });
 }
 
@@ -160,19 +162,19 @@ function short(ctx, options) {
  *   { crop: [x, y, w, h]（元動画の px）, y: [lo, hi], v: [lo, hi], fps（既定 4）, from（既定 最初のやられの 15 分前）, minSec }
  * 配信の from〜clearAt を ffmpeg で読み、cache/yarare/<videoId>/restart-<from>-<to>.tsv に残す（2 時間で 5 分ほど）。
  */
-function restartSeries(ctx, spec, deaths) {
+function restartSeries(ctx, spec, deaths, { videoId, clearAt, from: fromSec }) {
   const r = spec.restart;
-  const from = Math.max(0, Math.floor(r.from ?? deaths[0].start - 900));
-  const to = Math.ceil((spec.clearAt ?? deaths.at(-1).start) + 5);
+  const from = Math.max(0, Math.floor(fromSec ?? deaths[0].start - 900));
+  const to = Math.ceil((clearAt ?? deaths.at(-1).start) + 5);
   const fps = r.fps ?? 4;
   const [x, y, w, h] = r.crop;
-  const file = path.join(ctx.signalDir(spec.videoId), `restart-${from}-${to}-${x}-${y}-${w}-${h}-${fps}.tsv`);
+  const file = path.join(ctx.signalDir(videoId), `restart-${from}-${to}-${x}-${y}-${w}-${h}-${fps}.tsv`);
   if (!fs.existsSync(file)) {
-    const stream = ctx.project.streams.find((st) => st.videoId === spec.videoId);
+    const stream = ctx.project.streams.find((st) => st.videoId === videoId);
     const { ffmpeg } = resolveFfmpeg();
     const tmp = `${file}.y.txt`;
     const tmpV = `${file}.v.txt`;
-    console.log(`  入り直す画面の目印を読みます（${from}〜${to} 秒）`);
+    console.log(`  ${videoId}: 入り直す画面の目印を読みます（${from}〜${to} 秒）`);
     execFileSync(ffmpeg, ['-v', 'error', '-ss', String(from), '-to', String(to), '-i', ctx.sourcePath(stream), '-an',
       '-vf', `fps=${fps},crop=${w}:${h}:${x}:${y},signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=${tmp},`
         + `metadata=print:key=lavfi.signalstats.VAVG:file=${tmpV}`,
@@ -191,54 +193,71 @@ function restartSeries(ctx, spec, deaths) {
 }
 
 /**
- * 挑戦ごとの生存時間を測る。対象はプロジェクトの survival: { videoId, clearAt } の配信で、やられは全部版（selection.all）の
- * その配信のもの。倒した回（clearAt）も最後の 1 本として測る。
+ * 挑戦ごとの生存時間を測る。対象はプロジェクトの survival の配信（{ videoId, clearAt } か streams: [{ videoId, clearAt?, from? }]）で、
+ * やられは全部版（selection.all）のその配信のもの。倒した回（clearAt）も最後の 1 本として測る。配信をまたぐときは通しの番号にする。
  */
 function survival(ctx) {
   const spec = ctx.project.survival;
-  if (!spec?.videoId) {
-    throw new Error(`${ctx.name}: プロジェクトに survival.videoId がありません`);
-  }
-  const yavgFile = path.join(ctx.signalDir(spec.videoId), 'yavg.txt');
-  if (!fs.existsSync(yavgFile)) {
-    throw new Error(`${spec.videoId}: 映像の信号がありません（npm run yarare -- scan）`);
+  const streams = survivalStreams(spec);
+  if (streams.length === 0) {
+    throw new Error(`${ctx.name}: プロジェクトに survival.videoId（または survival.streams）がありません`);
   }
   const selection = readSelection(ctx.name);
   const { candidates: list } = readJson(path.join(ctx.outDir, 'candidates.json'));
   const byId = new Map(list.map((c) => [c.id, c]));
-  const deaths = selection.all
-    .filter((id) => selection.clips[id].videoId === spec.videoId && !NON_DEATH_KINDS.has(selection.clips[id].kind))
-    .map((id) => {
-      const c = byId.get(id);
-      if (c?.death) {
-        return { id, start: c.death.start, sec: c.death.sec };
-      }
-      // 検出の候補に無い、手で足したやられ。id の秒（暗転の頭）を使う。
-      const at = Number(id.slice(spec.videoId.length + 1));
-      if (!Number.isFinite(at)) {
-        throw new Error(`${id}: 候補にやられが無く、id から暗転の秒も読めません`);
-      }
-      return { id, start: at, sec: null };
-    })
-    .sort((a, b) => a.start - b.start);
-  const yavg = readMetadataSeries(yavgFile, 'lavfi.signalstats.YAVG');
-  let restartEnds = null;
-  if (spec.restart) {
-    const runs = restartRuns(restartSeries(ctx, spec, deaths), spec.restart);
-    restartEnds = runs.map((r) => r.end);
-    console.log(`  入り直す画面 ${runs.length} 回`);
+  const perStream = [];
+  let deathCount = 0;
+  for (const st of streams) {
+    const yavgFile = path.join(ctx.signalDir(st.videoId), 'yavg.txt');
+    if (!fs.existsSync(yavgFile)) {
+      throw new Error(`${st.videoId}: 映像の信号がありません（npm run yarare -- scan）`);
+    }
+    const deaths = selection.all
+      .filter((id) => selection.clips[id].videoId === st.videoId && !NON_DEATH_KINDS.has(selection.clips[id].kind))
+      .map((id) => {
+        const c = byId.get(id);
+        if (c?.death) {
+          return { id, start: c.death.start, sec: c.death.sec };
+        }
+        // 検出の候補に無い、手で足したやられ。id の秒（暗転の頭）を使う。
+        const at = Number(id.slice(st.videoId.length + 1));
+        if (!Number.isFinite(at)) {
+          throw new Error(`${id}: 候補にやられが無く、id から暗転の秒も読めません`);
+        }
+        return { id, start: at, sec: null };
+      })
+      .sort((a, b) => a.start - b.start);
+    if (deaths.length === 0 && st.clearAt === null) {
+      continue;
+    }
+    deathCount += deaths.length;
+    const yavg = readMetadataSeries(yavgFile, 'lavfi.signalstats.YAVG');
+    let restartEnds = null;
+    if (spec.restart) {
+      const restart = { ...spec.restart, ...(st.restart ?? {}) };
+      const runs = restartRuns(restartSeries(ctx, { ...spec, restart }, deaths, st), restart);
+      restartEnds = runs.map((r) => r.end);
+      console.log(`  ${st.videoId}: 入り直す画面 ${runs.length} 回`);
+    }
+    const attempts = measureSurvival(yavg, deaths, {
+      clearAt: st.clearAt, blackLuma: ctx.project.death?.blackLuma, restartEnds,
+    });
+    perStream.push({ videoId: st.videoId, attempts });
   }
-  const attempts = measureSurvival(yavg, deaths, {
-    clearAt: spec.clearAt ?? null, blackLuma: ctx.project.death?.blackLuma, restartEnds,
-  });
+  const attempts = perStream.length === 1 ? perStream[0].attempts : joinStreamAttempts(perStream);
+  const clearAt = streams.at(-1).clearAt;
   const file = path.join(ctx.outDir, 'survival.json');
-  writeJson(file, { project: ctx.name, videoId: spec.videoId, clearAt: spec.clearAt ?? null, createdAt: new Date().toISOString(), attempts });
+  writeJson(file, {
+    project: ctx.name,
+    ...(streams.length === 1 ? { videoId: streams[0].videoId } : { videoIds: streams.map((s) => s.videoId) }),
+    clearAt, createdAt: new Date().toISOString(), attempts,
+  });
 
   const secs = attempts.map((a) => a.sec).sort((a, b) => a - b);
   const at = (p) => secs[Math.floor(p * (secs.length - 1))].toFixed(1);
   const hms = (sec) => `${Math.floor(sec / 3600)}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
   const label = (a) => `#${a.n}${a.clear ? '（倒した回）' : ''} ${a.sec.toFixed(1)} 秒（${hms(a.start)}〜${hms(a.end)}）`;
-  console.log(`  挑戦 ${attempts.length} 本（やられ ${deaths.length}${spec.clearAt ? ' + 倒した回 1' : ''}）: 最短 ${at(0)} / 中央 ${at(0.5)} / 最長 ${at(1)} 秒、縦軸の上限 ${survivalMaxSec(attempts)} 秒`);
+  console.log(`  挑戦 ${attempts.length} 本（やられ ${deathCount}${clearAt ? ' + 倒した回 1' : ''}）: 最短 ${at(0)} / 中央 ${at(0.5)} / 最長 ${at(1)} 秒、縦軸の上限 ${survivalMaxSec(attempts)} 秒`);
   for (let k = 0; k < attempts.length; k += 50) {
     const part = attempts.slice(k, k + 50);
     console.log(`  #${k + 1}〜${k + part.length}: 平均 ${(part.reduce((sum, a) => sum + a.sec, 0) / part.length).toFixed(1)} 秒`);

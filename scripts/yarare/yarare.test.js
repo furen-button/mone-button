@@ -10,8 +10,9 @@ import { collapseRepeats } from './transcribe.js';
 import { parseElapsed, gameAreaCrop, readMetadataSeries } from './scan.js';
 import { applyReviewChanges, validateSelection, draftSerif, draftSelection } from './selection.js';
 import { clipBase, clipGain, clipJson, MIX_SHORT_MAX_BOOST_DB, planMix, trashedDataBases } from './export.js';
-import { measureSurvival, restartRuns, survivalFor, survivalMaxSec } from './survival.js';
+import { joinStreamAttempts, measureSurvival, restartRuns, survivalFor, survivalMaxSec, survivalStreams } from './survival.js';
 import { buildMix, shortRange } from './mix.js';
+import { buildReviewRows } from './review.js';
 import { exportSerifTiming, selectedTimingValid, timingTargets } from './serif-timing.js';
 
 /** 10Hz の等間隔の列を作る。fn(秒) が値。 */
@@ -422,6 +423,25 @@ describe('生存時間（measureSurvival・survivalFor）', () => {
     assert.deepEqual(survivalFor(attempts, 3), { index: 3, total: 3, sec: 34, clear: true, elapsedSec: 119, history: [29, 44, 34], maxSec: 60 });
     assert.equal(survivalMaxSec([{ sec: 232.5 }]), 240);
   });
+
+  it('配信をまたぐ挑戦は通しの番号にし、かかった時間は配信ごとのプレイ時間を足す', () => {
+    const a = [{ n: 1, deathId: 'x1', start: 100, end: 130, sec: 30, clear: false, fallback: false },
+      { n: 2, deathId: 'x2', start: 140, end: 160, sec: 20, clear: false, fallback: false }];
+    const b = [{ n: 1, deathId: 'y1', start: 10, end: 25, sec: 15, clear: false, fallback: false },
+      { n: 2, deathId: null, start: 30, end: 70, sec: 40, clear: true, fallback: false }];
+    const joined = joinStreamAttempts([{ videoId: 'A', attempts: a }, { videoId: 'B', attempts: b }, { videoId: 'C', attempts: [] }]);
+    assert.deepEqual(joined.map((x) => [x.n, x.videoId, x.elapsedSec]), [[1, 'A', 30], [2, 'A', 60], [3, 'B', 75], [4, 'B', 120]]);
+    assert.deepEqual(survivalFor(joined, 4), { index: 4, total: 4, sec: 40, clear: true, elapsedSec: 120, history: [30, 20, 15, 40], maxSec: 60 });
+  });
+
+  it('survival の配信は videoId 1 本でも streams でも同じ形にする', () => {
+    assert.deepEqual(survivalStreams({ videoId: 'A', clearAt: 9, restart: { from: 5 } }), [{ videoId: 'A', clearAt: 9, from: 5 }]);
+    assert.deepEqual(survivalStreams({ streams: [{ videoId: 'A', from: 3 }, { videoId: 'B', clearAt: 9 }], restart: { from: 5 } }),
+      [{ videoId: 'A', clearAt: null, from: 3 }, { videoId: 'B', clearAt: 9, from: null }]);
+    assert.deepEqual(survivalStreams({ streams: [{ videoId: 'A', restart: { y: [150, 160] } }] }),
+      [{ videoId: 'A', clearAt: null, from: null, restart: { y: [150, 160] } }]);
+    assert.deepEqual(survivalStreams({}), []);
+  });
 });
 
 describe('生存時間付きの mix（planMix）', () => {
@@ -653,5 +673,20 @@ describe('サイトに置くクリップ（promote）', () => {
     }
     assert.deepEqual([...trashedDataBases(dir)].sort(), ['2026-12-12-a-000001-000002', '2026-12-12-b-000003-000004']);
     assert.equal(trashedDataBases(path.join(dir, 'none')).size, 0);
+  });
+});
+
+describe('確認ページの並び（buildReviewRows）', () => {
+  it('やられは配信の順（プロジェクトの streams）→ 配信の中の秒に並べる', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yarare-review-'));
+    const ctx = { project: { streams: [{ videoId: 'first' }, { videoId: 'second' }] }, signalDir: () => dir };
+    const cand = (videoId, at) => ({ id: `${videoId}-${at}`, videoId, kind: 'death', range: { start: at - 4, end: at }, death: { start: at, sec: 1.2 } });
+    const candidates = [cand('second', 100), cand('first', 500), cand('second', 50), cand('first', 900)];
+    const clip = (c) => ({ videoId: c.videoId, start: c.range.start, end: c.range.end, serif: '', kind: 'death' });
+    const selection = { clips: Object.fromEntries(candidates.map((c) => [c.id, clip(c)])), all: candidates.map((c) => c.id), best: [], promote: [], rejected: {} };
+    selection.clips['second-300'] = { videoId: 'second', start: 296, end: 300, serif: '', kind: 'death' };
+    selection.all.push('second-300');
+    const { deaths } = buildReviewRows({ ctx, candidates, selection, picked: true });
+    assert.deepEqual(deaths.map((r) => r.id), ['first-500', 'first-900', 'second-50', 'second-100', 'second-300']);
   });
 });

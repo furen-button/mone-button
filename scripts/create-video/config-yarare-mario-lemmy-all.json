@@ -1,0 +1,312 @@
+{
+  "select": {
+    "mode": "category",
+    "videoId": null,
+    "order": "date",
+    "limit": null,
+    "categories": [
+      "やられ"
+    ],
+    "dataDir": "output/yarare/mario-lemmy/all"
+  },
+  "output": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "name": "output/2026-12-19-yarare-mario-lemmy-all-kirinuki.mp4"
+  },
+  "source": "cache",
+  "normalizeCache": true,
+  "font": "Hiragino Sans",
+  "fontsDir": "assets/create-video/fonts",
+  "telops": {
+    "title": {
+      "enabled": true,
+      "align": "top-center",
+      "size": 0.03,
+      "minSize": 0.022,
+      "marginH": 0.11,
+      "format": "{title}",
+      "singleLine": true,
+      "font": "Hiragino Sans W8",
+      "color": "FFFFFF",
+      "outlines": [
+        {
+          "width": 3,
+          "color": "3B2366"
+        }
+      ],
+      "box": {
+        "enabled": true,
+        "fill": "7E57C2",
+        "pad": 8,
+        "minHeight": 0.055,
+        "opacity": 1
+      },
+      "fade": [
+        0,
+        0
+      ]
+    },
+    "date": {
+      "enabled": true,
+      "align": "top-left",
+      "size": 0.03,
+      "color": "FFFFFF",
+      "marginV": 0.0125
+    },
+    "time": {
+      "enabled": true,
+      "align": "top-right",
+      "size": 0.03,
+      "color": "FFFFFF",
+      "marginV": 0.0125
+    },
+    "serif": {
+      "enabled": true,
+      "align": "bottom-center",
+      "size": 0.195,
+      "font": "RocknRoll One",
+      "autoShrink": true,
+      "minSize": 0.06,
+      "maxHeight": 0.4,
+      "marginH": 0.06,
+      "marginV": 0.04,
+      "color": "FF4FA0",
+      "bold": false,
+      "shadow": 3,
+      "fade": [
+        80,
+        80
+      ],
+      "box": {
+        "enabled": false
+      },
+      "outlines": [
+        {
+          "width": 9,
+          "color": "FFFFFF"
+        },
+        {
+          "width": 4,
+          "color": "6B3FA0"
+        }
+      ],
+      "emphasis": {
+        "color": "FFD800"
+      },
+      "karaoke": false,
+      "avoidFace": {
+        "enabled": false
+      },
+      "timing": {
+        "enabled": true
+      },
+      "shake": {
+        "enabled": true,
+        "style": "echo",
+        "ghostColor": "FF7AC8"
+      }
+    },
+    "progress": {
+      "enabled": true,
+      "align": "top-right",
+      "size": 0.072,
+      "font": "Dela Gothic One",
+      "color": "FFE14D",
+      "format": "やられ {i} 回目",
+      "bar": false,
+      "marginV": 0.14,
+      "marginH": 0.04,
+      "pop": {
+        "enabled": true,
+        "scale": 1.35,
+        "upMs": 80,
+        "downMs": 320,
+        "color": "FFFFFF"
+      },
+      "outlines": [
+        {
+          "width": 5,
+          "color": "3A1A5E"
+        }
+      ],
+      "box": {
+        "enabled": true,
+        "fit": true,
+        "fill": "3A1A5E",
+        "border": "FFFFFF",
+        "borderWidth": 5,
+        "pad": 10,
+        "padX": 24,
+        "radius": 22,
+        "opacity": 0.92,
+        "glyphRatio": 0.74
+      }
+    },
+    "announce": {
+      "enabled": true,
+      "align": "center",
+      "size": 0.17,
+      "font": "Dela Gothic One",
+      "color": "FFD800",
+      "outlines": [
+        {
+          "width": 8,
+          "color": "6B3FA0"
+        },
+        {
+          "width": 6,
+          "color": "FFFFFF"
+        }
+      ],
+      "sec": 2.2,
+      "popIn": 2,
+      "popMs": 240,
+      "fade": [
+        0,
+        350
+      ]
+    }
+  },
+  "cards": {
+    "enabled": false,
+    "se": {
+      "enabled": false
+    }
+  },
+  "endcaps": {
+    "opening": {
+      "enabled": true,
+      "duration": 4.6,
+      "layout": "theater",
+      "font": "Dela Gothic One",
+      "title": "梢桃音\nスーパーマリオワールド\nW3-城まとめ",
+      "theater": {
+        "openAt": 2.6,
+        "openSec": 1.4,
+        "se": [
+          {
+            "file": "assets/create-video/se/開演ブザー.mp3",
+            "at": 0.15,
+            "volume": 0.4
+          },
+          {
+            "file": "assets/create-video/se/歓声と拍手.mp3",
+            "at": 2.5,
+            "volume": 0.3
+          }
+        ],
+        "titleSize": 0.075,
+        "lineSizes": [
+          0.085,
+          0.12,
+          0.27
+        ],
+        "lineStyles": [
+          "plate",
+          "silver",
+          "gold"
+        ],
+        "sparkles": 6
+      },
+      "subtitle": ""
+    },
+    "ending": {
+      "enabled": false,
+      "video": "assets/create-video/endcard-pink-04-pop-bg035.mp4",
+      "duration": 20,
+      "layout": "endscreen",
+      "font": "Hiragino Sans W9",
+      "endscreen": {
+        "background": {
+          "type": "lastClip",
+          "blur": 40,
+          "brightness": -0.08
+        },
+        "labels": {
+          "top": "おすすめアーカイブはこちら",
+          "bottom": "登録がまだの方はこちら"
+        },
+        "label": {
+          "size": 0.065,
+          "color": "FFFFFF",
+          "outlines": [
+            {
+              "width": 6,
+              "color": "3B2366"
+            }
+          ]
+        }
+      }
+    },
+    "survival": {
+      "enabled": true,
+      "duration": 10,
+      "font": "Dela Gothic One",
+      "title": "{total} 回目でクリア！",
+      "subtitle": "かかった時間 {elapsed}",
+      "stats": null,
+      "titleSize": 0.14,
+      "subtitleSize": 0.065,
+      "outlines": [
+        {
+          "width": 7,
+          "color": "3A1A5E"
+        }
+      ],
+      "se": [
+        {
+          "file": "assets/create-video/bgm/sake ni nomareru2.mp3",
+          "at": 0,
+          "volume": 0.125
+        }
+      ],
+      "audioFadeOut": 0.4,
+      "axisFont": "Hiragino Sans W6",
+      "layout": "deluxe",
+      "chart": {
+        "enabled": true
+      }
+    }
+  },
+  "transitions": {
+    "mode": "all",
+    "type": "whip",
+    "duration": 0.5,
+    "audioFade": 0.3,
+    "se": {
+      "enabled": true,
+      "file": "assets/create-video/se/シーン切り替え1.mp3",
+      "volume": 0.25
+    },
+    "audioFadeIn": 0.05
+  },
+  "effects": {
+    "zoom": {
+      "enabled": false
+    },
+    "enhance": {
+      "enabled": true,
+      "restore": "Restore_CNN_M",
+      "upscale": "Upscale_CNN_x2_M",
+      "minSourceHeight": 720,
+      "required": false
+    }
+  },
+  "summary": {
+    "intro": "にじさんじ所属・梢桃音さんの『スーパーマリオワールド』初見配信（#2・#3）から、ワールド3のお城（レミー城）でのやられ 264 回を全部まとめました。",
+    "notice": "※このチャンネルは非公式のファン制作です。",
+    "tags": [
+      "梢桃音",
+      "にじさんじ",
+      "切り抜き",
+      "スーパーマリオワールド",
+      "マリオ",
+      "やられ",
+      "まとめ"
+    ]
+  },
+  "upload": {
+    "title": "【梢桃音】マリオワールド レミー城 やられ全集【にじさんじ切り抜き】"
+  }
+}
