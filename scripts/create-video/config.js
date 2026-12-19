@@ -450,6 +450,8 @@ export const DEFAULTS = {
       clampHighlights: true,
       minSourceHeight: 720,
       required: false,
+      // 補正（scale〜Anime4K の復元）までを済ませた映像を cache/createVideo/enhanced/ に残し、描き直しで使い回す（enhance-cache.js）。
+      cache: true,
     },
   },
 };
@@ -675,6 +677,10 @@ function cliConfig(opts) {
 
   if (opts['enhance-backend'] !== undefined) {
     out.effects = { ...(out.effects || {}), enhance: { ...(out.effects?.enhance || {}), backend: opts['enhance-backend'] } };
+  }
+  const enhanceCache = optBool(opts, 'enhance-cache');
+  if (enhanceCache !== undefined) {
+    out.effects = { ...(out.effects || {}), enhance: { ...(out.effects?.enhance || {}), cache: enhanceCache } };
   }
 
   const qc = optBool(opts, 'qc');
@@ -1035,7 +1041,7 @@ function validateEnhance(config, errors) {
   if (enhance.shadersDir !== null && enhance.shadersDir !== undefined && typeof enhance.shadersDir !== 'string') {
     errors.push('effects.enhance.shadersDir は文字列または null で指定してください。');
   }
-  for (const key of ['enabled', 'clampHighlights', 'required']) {
+  for (const key of ['enabled', 'clampHighlights', 'required', 'cache']) {
     if (typeof enhance[key] !== 'boolean') {
       errors.push(`effects.enhance.${key} は true / false で指定してください: ${enhance[key]}`);
     }

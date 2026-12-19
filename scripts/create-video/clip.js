@@ -20,6 +20,7 @@ import {
 import { buildZoomFilterComplex, planZoom, zoomCropFilters } from './effects.js';
 import { formatAvoidLog, planSerifAvoidance } from './avoid.js';
 import { formatEnhanceLog, planEnhance, restoreFilter, upscaleFilter } from './enhance.js';
+import { useEnhanceCache } from './enhance-cache.js';
 import { planCamera, cameraFilters } from './camera-render.js';
 import { planReframe, reframeFilters } from './reframe.js';
 import { renderRealesrgan } from './realesrgan.js';
@@ -80,9 +81,11 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
   };
   const prepared = await prepareClipEnhance(renderArgs, await planClipRender(renderArgs));
   const { plan } = prepared;
+  // Anime4K の補正までを済ませた映像を残しておき、描き直しではテロップ・つなぎ目だけを焼く（enhance-cache.js）。
+  const cached = useEnhanceCache({ tools, plan, sourceMp4, config, size });
   try {
     fs.writeFileSync(assPath, plan.ass);
-    execClip(tools.ffmpeg, sourceMp4, plan.graph, outPath, config);
+    execClip(tools.ffmpeg, cached?.input ?? sourceMp4, cached?.graph ?? plan.graph, outPath, config);
   } finally {
     if (prepared.dir) {
       fs.rmSync(prepared.dir, { recursive: true, force: true });
@@ -100,7 +103,7 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
     serifRange: plan.serifRange,
     serifTiming: plan.serifTiming,
     avoid: plan.avoid,
-    enhance: plan.enhance,
+    enhance: cached ? { ...plan.enhance, cache: cached.describe } : plan.enhance,
     transition: describeTransition(plan.transition),
     punchFx: describePunchFx(plan.punchFx),
     startSe: plan.startSe,
@@ -227,6 +230,8 @@ export async function planClipRender({
     // 等倍の線復元は fps を揃えた後（60fps ソースでも出力 fps 分だけ処理）、ズームの切り出しやテロップより前に掛ける。
     ...(enhance?.applied && enhance.restorePreset ? [restoreFilter(enhance), 'setsar=1'] : []),
   ];
+  // 補正済みの映像のキャッシュ（enhance-cache.js）が置き換える、普通の流れの基本フィルタ列（scale〜Anime4K の復元）。
+  const baseChain = !camera?.applied && !reframe?.applied && !foregroundInput ? baseFilters.join(',') : null;
   // ズームの切り出し後の拡大。補正が効くときだけ lanczos を CNN 拡大に差し替える。
   const subFilter = [focusFilter, subtitlesFilter(assPath, config.fontsDir)]
     .filter(Boolean).join(',');
@@ -247,6 +252,7 @@ export async function planClipRender({
       transition: transitionPlan,
       punchFx,
       startSe,
+      baseChain,
       graph: {
         complex: whip ? `${complex.replace(/\[v\]$/, '[vtr]')};[vtr]${whip}[v]` : complex,
         audio,
@@ -276,6 +282,7 @@ export async function planClipRender({
     transition: transitionPlan,
     punchFx,
     startSe,
+    baseChain,
     graph: foregroundInput || focusFilter
       ? { complex: `${foregroundInput ? '' : '[0:v]'}${vf}[v]`, audio, inputs }
       : { vf, audio, inputs },
