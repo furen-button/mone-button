@@ -1817,7 +1817,8 @@
       "serif": "",
       "kind": "death",
       "deathNo": 79,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-13760.3": {
       "videoId": "6m5mXJn83WM",
@@ -1943,74 +1944,210 @@
     "6m5mXJn83WM-13953.1": {
       "videoId": "6m5mXJn83WM",
       "start": 13948.6,
-      "end": 13953.2,
-      "serif": "うわーーーーーいきなり現れるよくない？",
+      "end": 13954.78,
+      "serif": "いきなり現れるの よくないと思うんだ",
       "kind": "death",
       "deathNo": 85,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 13948.6,
+          "end": 13954.78
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "いきなり現れるの",
+            "start": 2.63,
+            "end": 6.18
+          },
+          {
+            "text": "よくないと思うんだ",
+            "start": 2.63,
+            "end": 6.18
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-13984.9": {
       "videoId": "6m5mXJn83WM",
       "start": 13980.4,
-      "end": 13985,
-      "serif": "ねえさ",
+      "end": 13988.57,
+      "serif": "ねえさ 労働（残機稼ぎ）に行かなきゃぁ",
       "kind": "death",
       "deathNo": 86,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 13980.4,
+          "end": 13988.57
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねえさ",
+            "start": 1.6,
+            "end": 4.94
+          },
+          {
+            "text": "労働（残機稼ぎ）に行かなきゃぁ",
+            "start": 4.94,
+            "end": 8.17
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14370.9": {
       "videoId": "6m5mXJn83WM",
-      "start": 14366.4,
+      "start": 14362.05,
       "end": 14371,
-      "serif": "何？ そんなことが…",
+      "serif": "そんな器用に？ そんなことが！",
       "kind": "death",
       "deathNo": 87,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14362.05,
+          "end": 14371
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "そんな器用に？",
+            "start": 3.24,
+            "end": 6.11
+          },
+          {
+            "text": "そんなことが！",
+            "start": 6.11,
+            "end": 8.95
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14398.5": {
       "videoId": "6m5mXJn83WM",
-      "start": 14394,
-      "end": 14398.6,
-      "serif": "かなとか言ったらあーあーあーご覧の通り一生今日が",
+      "start": 14393.76,
+      "end": 14398.36,
+      "serif": "クリアできたら 終わりかなとか言ったら あーあーあー ご覧の通り",
       "kind": "death",
       "deathNo": 88,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14393.76,
+          "end": 14398.36
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "クリアできたら",
+            "start": 0,
+            "end": 1.82
+          },
+          {
+            "text": "終わりかなとか言ったら",
+            "start": 0,
+            "end": 1.82
+          },
+          {
+            "text": "あーあーあー",
+            "start": 1.82,
+            "end": 3.25
+          },
+          {
+            "text": "ご覧の通り",
+            "start": 3.25,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14477.6": {
       "videoId": "6m5mXJn83WM",
       "start": 14473.1,
       "end": 14477.7,
-      "serif": "その",
+      "serif": "そんなー！",
       "kind": "death+scream",
       "deathNo": 89,
-      "note": "点数 0.888"
+      "note": "点数 0.888",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14473.1,
+          "end": 14477.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "そんなー！",
+            "start": 2.51,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14502.9": {
       "videoId": "6m5mXJn83WM",
       "start": 14498.4,
       "end": 14503,
-      "serif": "おso Some",
+      "serif": "",
       "kind": "death",
       "deathNo": 90,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-14551.4": {
       "videoId": "6m5mXJn83WM",
       "start": 14546.9,
       "end": 14551.5,
-      "serif": "あ やっちゃった",
+      "serif": "やっちゃった",
       "kind": "death",
       "deathNo": 91,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14546.9,
+          "end": 14551.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やっちゃった",
+            "start": 1.7,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14585.6": {
       "videoId": "6m5mXJn83WM",
       "start": 14581.1,
       "end": 14585.7,
-      "serif": "較りぉ",
+      "serif": "なぁーん！",
       "kind": "death",
       "deathNo": 92,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14581.1,
+          "end": 14585.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "なぁーん！",
+            "start": 2.13,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14606.3": {
       "videoId": "6m5mXJn83WM",
@@ -2019,70 +2156,186 @@
       "serif": "ブレーキができない",
       "kind": "death",
       "deathNo": 93,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14601.8,
+          "end": 14606.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ブレーキができない",
+            "start": 2.35,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14627.3": {
       "videoId": "6m5mXJn83WM",
       "start": 14622.8,
       "end": 14627.4,
-      "serif": "えっマジでブレーキができる",
+      "serif": "えっマジで ブレーキができない",
       "kind": "death",
       "deathNo": 94,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14622.8,
+          "end": 14627.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えっマジで",
+            "start": 1.66,
+            "end": 4.6
+          },
+          {
+            "text": "ブレーキができない",
+            "start": 1.66,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14663.1": {
       "videoId": "6m5mXJn83WM",
       "start": 14658.6,
       "end": 14663.2,
-      "serif": "んん mo",
+      "serif": "ハハハハハハハ",
       "kind": "death",
       "deathNo": 95,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14658.6,
+          "end": 14663.2
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ハハハハハハハ",
+            "start": 3.2,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14700.2": {
       "videoId": "6m5mXJn83WM",
       "start": 14695.7,
       "end": 14700.3,
-      "serif": "初刺 JEFF",
+      "serif": "キャー",
       "kind": "death",
       "deathNo": 96,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14695.7,
+          "end": 14700.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "キャー",
+            "start": 1.01,
+            "end": 2.63
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14730.0": {
       "videoId": "6m5mXJn83WM",
       "start": 14725.5,
-      "end": 14730.1,
-      "serif": "いやマジで集中力がさ",
+      "end": 14731.53,
+      "serif": "いやマジで集中力がさ 終わってきているんだよね",
       "kind": "death",
       "deathNo": 97,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14725.5,
+          "end": 14731.53
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "いやマジで集中力がさ",
+            "start": 3.06,
+            "end": 6.03
+          },
+          {
+            "text": "終わってきているんだよね",
+            "start": 3.06,
+            "end": 6.03
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14862.2": {
       "videoId": "6m5mXJn83WM",
-      "start": 14857.7,
+      "start": 14856.39,
       "end": 14862.3,
-      "serif": "てこないでん",
+      "serif": "やめてカメやめて来ないで",
       "kind": "death",
       "deathNo": 99,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14856.39,
+          "end": 14862.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やめてカメやめて来ないで",
+            "start": 0,
+            "end": 2.63
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14930.5": {
       "videoId": "6m5mXJn83WM",
       "start": 14926,
       "end": 14930.6,
-      "serif": "あないの",
+      "serif": "あーダメだー",
       "kind": "death",
       "deathNo": 100,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14926,
+          "end": 14930.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーダメだー",
+            "start": 1.2,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-14970.9": {
       "videoId": "6m5mXJn83WM",
       "start": 14966.4,
       "end": 14971,
-      "serif": "あ あ あったそう",
+      "serif": "",
       "kind": "death",
       "deathNo": 101,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-15018.7": {
       "videoId": "6m5mXJn83WM",
@@ -2091,88 +2344,248 @@
       "serif": "えっ私？",
       "kind": "death",
       "deathNo": 102,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15014.2,
+          "end": 15018.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えっ私？",
+            "start": 0.75,
+            "end": 2.53
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15078.0": {
       "videoId": "6m5mXJn83WM",
       "start": 15073.31,
       "end": 15078.1,
-      "serif": "え<|sl|>做いしかするないああ",
+      "serif": "えーえぇ！",
       "kind": "death+scream",
       "deathNo": 103,
-      "note": "点数 0.975"
+      "note": "点数 0.975",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15073.31,
+          "end": 15078.1
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えーえぇ！",
+            "start": 1.48,
+            "end": 4.79
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15102.5": {
       "videoId": "6m5mXJn83WM",
       "start": 15098,
       "end": 15102.6,
-      "serif": "ん あーだめだん",
+      "serif": "あーだめだ もういっかい",
       "kind": "death",
       "deathNo": 104,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15098,
+          "end": 15102.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーだめだ",
+            "start": 1.6,
+            "end": 4.6
+          },
+          {
+            "text": "もういっかい",
+            "start": 1.6,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15378.7": {
       "videoId": "6m5mXJn83WM",
       "start": 15374.01,
       "end": 15378.81,
-      "serif": "やばいうわあああああああ そんなあああああああ",
+      "serif": "うわあああああああ そんなあああああああ",
       "kind": "death+scream",
       "deathNo": 107,
-      "note": "点数 0.913"
+      "note": "点数 0.913",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15374.01,
+          "end": 15378.81
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "うわあああああああ",
+            "start": 1.43,
+            "end": 2.62
+          },
+          {
+            "text": "そんなあああああああ",
+            "start": 2.62,
+            "end": 4.8
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15521.3": {
       "videoId": "6m5mXJn83WM",
       "start": 15516.8,
       "end": 15521.4,
-      "serif": "え？ え？ え？",
+      "serif": "えーーーー",
       "kind": "death",
       "deathNo": 109,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15516.8,
+          "end": 15521.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えーーーー",
+            "start": 1.99,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15556.1": {
       "videoId": "6m5mXJn83WM",
       "start": 15551.6,
       "end": 15556.2,
-      "serif": "ねえねえ待って",
+      "serif": "ねーえーえーえー待ってー",
       "kind": "death",
       "deathNo": 110,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15551.6,
+          "end": 15556.2
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねーえーえーえー待ってー",
+            "start": 1.74,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15585.3": {
       "videoId": "6m5mXJn83WM",
       "start": 15580.8,
       "end": 15585.4,
-      "serif": "あ あ 待て待て待て待て",
+      "serif": "あ",
       "kind": "death",
       "deathNo": 111,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15580.8,
+          "end": 15585.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あ",
+            "start": 1.15,
+            "end": 2.09
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15632.6": {
       "videoId": "6m5mXJn83WM",
       "start": 15628.1,
       "end": 15632.7,
-      "serif": "んねーです",
+      "serif": "あれーちょっと待って",
       "kind": "death",
       "deathNo": 112,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15628.1,
+          "end": 15632.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あれーちょっと待って",
+            "start": 1.68,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15666.3": {
       "videoId": "6m5mXJn83WM",
       "start": 15661.8,
       "end": 15666.4,
-      "serif": "う xうとう",
+      "serif": "うぅーーぅー",
       "kind": "death",
       "deathNo": 113,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15661.8,
+          "end": 15666.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "うぅーーぅー",
+            "start": 2.03,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15700.6": {
       "videoId": "6m5mXJn83WM",
       "start": 15696.1,
       "end": 15700.7,
-      "serif": "んん",
+      "serif": "んうぅーん",
       "kind": "death",
       "deathNo": 114,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15696.1,
+          "end": 15700.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "んうぅーん",
+            "start": 2.72,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15737.5": {
       "videoId": "6m5mXJn83WM",
@@ -2181,25 +2594,80 @@
       "serif": "あーーーーー",
       "kind": "death",
       "deathNo": 115,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15733,
+          "end": 15737.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーーーーー",
+            "start": 1.72,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16181.9": {
       "videoId": "6m5mXJn83WM",
       "start": 16177.4,
       "end": 16182,
-      "serif": "scanner人って水ですね貯荷",
+      "serif": "んあぁーーーぁ",
       "kind": "death",
       "deathNo": 116,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16177.4,
+          "end": 16182
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "んあぁーーーぁ",
+            "start": 1.52,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16215.8": {
       "videoId": "6m5mXJn83WM",
-      "start": 16211.3,
+      "start": 16210.47,
       "end": 16215.9,
-      "serif": "もう自分が悪者になろうって",
+      "serif": "じゃあもう 自分が 悪者になろうって",
       "kind": "death",
       "deathNo": 117,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16210.47,
+          "end": 16215.9
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "じゃあもう",
+            "start": 0,
+            "end": 1.8
+          },
+          {
+            "text": "自分が",
+            "start": 1.8,
+            "end": 3.73
+          },
+          {
+            "text": "悪者になろうって",
+            "start": 3.73,
+            "end": 5.43
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16269.2": {
       "videoId": "6m5mXJn83WM",
@@ -2208,25 +2676,90 @@
       "serif": "あーーーーー！ ほんとくだらない！ 自分てば",
       "kind": "death+scream",
       "deathNo": 119,
-      "note": "点数 0.825"
+      "note": "点数 0.825",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16264.7,
+          "end": 16269.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーーーーー！",
+            "start": 1.6,
+            "end": 3
+          },
+          {
+            "text": "ほんとくだらない！",
+            "start": 3,
+            "end": 4.6
+          },
+          {
+            "text": "自分てば",
+            "start": 3,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16312.2": {
       "videoId": "6m5mXJn83WM",
       "start": 16307.7,
       "end": 16312.3,
-      "serif": "ん？ 違う！ 飛ばない！ 飛ばないんだよね？",
+      "serif": "飛ばない！ 飛ばないんだよね？",
       "kind": "death",
       "deathNo": 120,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16307.7,
+          "end": 16312.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "飛ばない！",
+            "start": 2.17,
+            "end": 4.6
+          },
+          {
+            "text": "飛ばないんだよね？",
+            "start": 2.17,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16381.2": {
       "videoId": "6m5mXJn83WM",
       "start": 16376.7,
-      "end": 16381.3,
-      "serif": "ねぇなんでそうやって私が飛んで",
+      "end": 16382.24,
+      "serif": "ねぇなんで！そうやって 私が飛んでいく先",
       "kind": "death",
       "deathNo": 121,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16376.7,
+          "end": 16382.24
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねぇなんで！そうやって",
+            "start": 1.8,
+            "end": 5.54
+          },
+          {
+            "text": "私が飛んでいく先",
+            "start": 1.8,
+            "end": 5.54
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16417.9": {
       "videoId": "6m5mXJn83WM",
@@ -2235,79 +2768,196 @@
       "serif": "あー もう一回",
       "kind": "death+scream",
       "deathNo": 122,
-      "note": "点数 0.85"
+      "note": "点数 0.85",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16413.4,
+          "end": 16418
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あー",
+            "start": 1.5,
+            "end": 4.6
+          },
+          {
+            "text": "もう一回",
+            "start": 1.5,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16450.1": {
       "videoId": "6m5mXJn83WM",
-      "start": 16445.6,
-      "end": 16450.2,
-      "serif": "おもろいよねおいふざけんな私のキノコをキノコを",
+      "start": 16444.53,
+      "end": 16453.18,
+      "serif": "おいふざけんな私のキノコをキノコを",
       "kind": "death",
       "deathNo": 123,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16444.53,
+          "end": 16453.18
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "おいふざけんな私のキノコをキノコを",
+            "start": 2.89,
+            "end": 8.65
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16484.7": {
       "videoId": "6m5mXJn83WM",
       "start": 16480.2,
       "end": 16484.8,
-      "serif": "え？ ねえ もう本当になんねんねんねんねん",
+      "serif": "もう本当にねんねんねんねん",
       "kind": "death",
       "deathNo": 124,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16480.2,
+          "end": 16484.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "もう本当にねんねんねんねん",
+            "start": 1.91,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16521.9": {
       "videoId": "6m5mXJn83WM",
-      "start": 16517.4,
+      "start": 16517,
       "end": 16522,
-      "serif": "P",
+      "serif": "",
       "kind": "death",
       "deathNo": 125,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-16575.4": {
       "videoId": "6m5mXJn83WM",
       "start": 16570.9,
       "end": 16575.5,
-      "serif": "バイバイ",
+      "serif": "",
       "kind": "death",
       "deathNo": 126,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-16597.5": {
       "videoId": "6m5mXJn83WM",
       "start": 16593,
       "end": 16597.6,
-      "serif": "無寿命がないんだ",
+      "serif": "だからもう寿命がね ないんだ",
       "kind": "death",
       "deathNo": 127,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16593,
+          "end": 16597.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "だからもう寿命がね",
+            "start": 0,
+            "end": 2.27
+          },
+          {
+            "text": "ないんだ",
+            "start": 2.27,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16625.3": {
       "videoId": "6m5mXJn83WM",
       "start": 16620.8,
       "end": 16625.4,
-      "serif": "あああ何て",
+      "serif": "あああ待ってー",
       "kind": "death",
       "deathNo": 128,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16620.8,
+          "end": 16625.4
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あああ待ってー",
+            "start": 1.2,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16688.0": {
       "videoId": "6m5mXJn83WM",
       "start": 16683.5,
       "end": 16688.1,
-      "serif": "ねぇマジでもう普通に",
+      "serif": "ねぇマジでもう本当に",
       "kind": "death",
       "deathNo": 130,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16683.5,
+          "end": 16688.1
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねぇマジでもう本当に",
+            "start": 1.86,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16738.7": {
       "videoId": "6m5mXJn83WM",
       "start": 16734.2,
       "end": 16738.8,
-      "serif": "んんん",
+      "serif": "んん！",
       "kind": "death",
       "deathNo": 131,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16734.2,
+          "end": 16738.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "んん！",
+            "start": 3.02,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16793.6": {
       "videoId": "6m5mXJn83WM",
@@ -2316,79 +2966,230 @@
       "serif": "ねえその反動で",
       "kind": "death",
       "deathNo": 132,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16789.1,
+          "end": 16793.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねえその反動で",
+            "start": 1.38,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16824.4": {
       "videoId": "6m5mXJn83WM",
       "start": 16819.9,
       "end": 16824.5,
-      "serif": "えっ",
+      "serif": "ええっ",
       "kind": "death",
       "deathNo": 133,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16819.9,
+          "end": 16824.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ええっ",
+            "start": 1.54,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16915.6": {
       "videoId": "6m5mXJn83WM",
-      "start": 16911.1,
-      "end": 16915.7,
-      "serif": "どれだけクリアの時間",
+      "start": 16908.41,
+      "end": 16915.45,
+      "serif": "でもそれでももねちは マリオにどれだけクリアの時間",
       "kind": "death",
       "deathNo": 134,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16908.41,
+          "end": 16915.45
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "でもそれでももねちは",
+            "start": 0,
+            "end": 2.15
+          },
+          {
+            "text": "マリオにどれだけクリアの時間",
+            "start": 2.15,
+            "end": 4.51
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16948.5": {
       "videoId": "6m5mXJn83WM",
       "start": 16943.41,
       "end": 16948.6,
-      "serif": "あー",
+      "serif": "あー！！",
       "kind": "death+scream",
       "deathNo": 135,
-      "note": "点数 0.9"
+      "note": "点数 0.9",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16943.41,
+          "end": 16948.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あー！！",
+            "start": 1.58,
+            "end": 5.19
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17044.6": {
       "videoId": "6m5mXJn83WM",
       "start": 17040.1,
-      "end": 17045.9,
-      "serif": "ねえあーだめじゃんだめじゃん",
+      "end": 17046.71,
+      "serif": "だめじゃん！",
       "kind": "death+scream",
       "deathNo": 136,
-      "note": "点数 0.95"
+      "note": "点数 0.95",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17040.1,
+          "end": 17046.71
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "だめじゃん！",
+            "start": 2.16,
+            "end": 6.61
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17066.5": {
       "videoId": "6m5mXJn83WM",
-      "start": 17062,
-      "end": 17066.6,
-      "serif": "あー！ 僕がいい！ 何て言うかないの？",
+      "start": 17058.7,
+      "end": 17068.85,
+      "serif": "「なんで待たないの？」 って言われた！ もう1回！ 「なんで動かないの？」 このこのこのぉ！",
       "kind": "death",
       "deathNo": 137,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17058.7,
+          "end": 17068.85
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "「なんで待たないの？」",
+            "start": 0,
+            "end": 3.99
+          },
+          {
+            "text": "って言われた！",
+            "start": 0,
+            "end": 3.99
+          },
+          {
+            "text": "もう1回！",
+            "start": 3.99,
+            "end": 6.91
+          },
+          {
+            "text": "「なんで動かないの？」",
+            "start": 6.91,
+            "end": 10.15
+          },
+          {
+            "text": "このこのこのぉ！",
+            "start": 6.91,
+            "end": 10.15
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17100.5": {
       "videoId": "6m5mXJn83WM",
       "start": 17096,
       "end": 17100.6,
-      "serif": "ん あーもっかいん",
+      "serif": "あーもっかい",
       "kind": "death",
       "deathNo": 138,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17096,
+          "end": 17100.6
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーもっかい",
+            "start": 1.84,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17114.1": {
       "videoId": "6m5mXJn83WM",
       "start": 17109.6,
       "end": 17114.2,
-      "serif": "無い",
+      "serif": "",
       "kind": "death",
       "deathNo": 139,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-17192.7": {
       "videoId": "6m5mXJn83WM",
       "start": 17186.51,
       "end": 17192.8,
-      "serif": "さて 気をつけてbetter ぐれる",
+      "serif": "あー あっーー！！！",
       "kind": "death+scream",
       "deathNo": 140,
-      "note": "点数 1.15"
+      "note": "点数 1.15",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17186.51,
+          "end": 17192.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あー",
+            "start": 1.52,
+            "end": 2.63
+          },
+          {
+            "text": "あっーー！！！",
+            "start": 2.63,
+            "end": 6.29
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17224.4": {
       "videoId": "6m5mXJn83WM",
@@ -2397,7 +3198,22 @@
       "serif": "やっぱり今集中力が一番ないからね",
       "kind": "death",
       "deathNo": 141,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17219.9,
+          "end": 17224.5
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やっぱり今集中力が一番ないからね",
+            "start": 0,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17284.5": {
       "videoId": "6m5mXJn83WM",
@@ -2406,79 +3222,240 @@
       "serif": "飛ばないで飛ばないで",
       "kind": "death+scream",
       "deathNo": 142,
-      "note": "点数 0.875"
+      "note": "点数 0.875",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17279.91,
+          "end": 17284.81
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "飛ばないで飛ばないで",
+            "start": 1.39,
+            "end": 4.9
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17387.0": {
       "videoId": "6m5mXJn83WM",
       "start": 17380.91,
       "end": 17387.1,
-      "serif": "怖い！ あーーー！ なんで！ ちょっとずっと…",
+      "serif": "こわい！ あーーー！ なんで！",
       "kind": "death+scream",
       "deathNo": 143,
-      "note": "点数 0.838"
+      "note": "点数 0.838",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17380.91,
+          "end": 17387.1
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "こわい！",
+            "start": 2.12,
+            "end": 3
+          },
+          {
+            "text": "あーーー！",
+            "start": 3,
+            "end": 3.72
+          },
+          {
+            "text": "なんで！",
+            "start": 3.72,
+            "end": 6.19
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17625.7": {
       "videoId": "6m5mXJn83WM",
       "start": 17621.2,
       "end": 17625.8,
-      "serif": "出てきて寝たごまくが出てきて…ぽん",
+      "serif": "",
       "kind": "death",
       "deathNo": 145,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true
     },
     "6m5mXJn83WM-17654.2": {
       "videoId": "6m5mXJn83WM",
       "start": 17649.01,
-      "end": 17654.3,
-      "serif": "あーーー！ ねえマジでするやめて！ なんか本当に",
+      "end": 17653.32,
+      "serif": "ねえマジでそれやめて！",
       "kind": "death+scream",
       "deathNo": 146,
-      "note": "点数 0.813"
+      "note": "点数 0.813",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17649.01,
+          "end": 17653.32
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねえマジでそれやめて！",
+            "start": 2.26,
+            "end": 4.31
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17690.0": {
       "videoId": "6m5mXJn83WM",
       "start": 17685.5,
-      "end": 17690.1,
-      "serif": "ん ねえねえねえねえなんでそんなマイクをなじ",
+      "end": 17691.67,
+      "serif": "ねえねえねえねえ なんでそんな 毎回同じパターンなの？",
       "kind": "death",
       "deathNo": 147,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17685.5,
+          "end": 17691.67
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねえねえねえねえ",
+            "start": 1.64,
+            "end": 3.33
+          },
+          {
+            "text": "なんでそんな",
+            "start": 3.33,
+            "end": 6.17
+          },
+          {
+            "text": "毎回同じパターンなの？",
+            "start": 3.33,
+            "end": 6.17
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17750.5": {
       "videoId": "6m5mXJn83WM",
       "start": 17746,
-      "end": 17750.6,
-      "serif": "え 待ってー！ 本当に無理かもー！",
+      "end": 17750.8,
+      "serif": "待ってー！本当にむりかもー！",
       "kind": "death",
       "deathNo": 149,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17746,
+          "end": 17750.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "待ってー！本当にむりかもー！",
+            "start": 1.68,
+            "end": 4.8
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17952.7": {
       "videoId": "6m5mXJn83WM",
-      "start": 17948.11,
-      "end": 17952.8,
-      "serif": "ガチで許せないかもほらー本当に許せない",
+      "start": 17948,
+      "end": 17953.19,
+      "serif": "ガチで許せないかも ほらー！本当に許せない",
       "kind": "death+scream",
       "deathNo": 150,
-      "note": "点数 0.938"
+      "note": "点数 0.938",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17948,
+          "end": 17953.19
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ガチで許せないかも",
+            "start": 0,
+            "end": 1.69
+          },
+          {
+            "text": "ほらー！本当に許せない",
+            "start": 1.69,
+            "end": 5.19
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-18003.0": {
       "videoId": "6m5mXJn83WM",
       "start": 17998.41,
-      "end": 18004.3,
-      "serif": "ん おーらーマジでななんで歩いてるところに先",
+      "end": 18003.95,
+      "serif": "ほらー！ マジでさ なんで歩いてるところにさ",
       "kind": "death+scream",
       "deathNo": 151,
-      "note": "点数 0.9"
+      "note": "点数 0.9",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17998.41,
+          "end": 18003.95
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ほらー！",
+            "start": 1.55,
+            "end": 3.94
+          },
+          {
+            "text": "マジでさ",
+            "start": 1.55,
+            "end": 3.94
+          },
+          {
+            "text": "なんで歩いてるところにさ",
+            "start": 3.94,
+            "end": 5.54
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-18199.7": {
       "videoId": "6m5mXJn83WM",
       "start": 18195.2,
       "end": 18199.8,
-      "serif": "あーーーーー！！！ 閉じ合った！！！",
+      "serif": "あーーーーー！！！ あとちょっと！！！",
       "kind": "death",
       "deathNo": 152,
-      "note": "点数 0.3"
+      "note": "点数 0.3",
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 18195.2,
+          "end": 18199.8
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あーーーーー！！！",
+            "start": 1.6,
+            "end": 4.6
+          },
+          {
+            "text": "あとちょっと！！！",
+            "start": 1.6,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "B_FFgBg0SJA-564.9": {
       "videoId": "B_FFgBg0SJA",
@@ -3528,11 +4505,26 @@
     "6m5mXJn83WM-14826.1": {
       "videoId": "6m5mXJn83WM",
       "start": 14821.6,
-      "end": 14826.2,
-      "serif": "っちに行かなきゃいけないんだあー上に登ったら出し",
+      "end": 14825.3,
+      "serif": "そっちに行かなきゃいけないんだ",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 14826.1 秒・長さ 1.4 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 98
+      "deathNo": 98,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 14821.6,
+          "end": 14825.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "そっちに行かなきゃいけないんだ",
+            "start": 1.32,
+            "end": 3.7
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15160.0": {
       "videoId": "6m5mXJn83WM",
@@ -3541,7 +4533,22 @@
       "serif": "えーなんで滑るんだここは",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 15160 秒・長さ 1.4 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 105
+      "deathNo": 105,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15155.5,
+          "end": 15160.1
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "えーなんで滑るんだここは",
+            "start": 1.86,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15215.2": {
       "videoId": "6m5mXJn83WM",
@@ -3550,34 +4557,124 @@
       "serif": "やばい",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 15215.2 秒・長さ 1.4 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 106
+      "deathNo": 106,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15210.7,
+          "end": 15215.3
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "やばい",
+            "start": 3.3,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-15459.9": {
       "videoId": "6m5mXJn83WM",
       "start": 15455.4,
       "end": 15460,
-      "serif": "あ あ ジャンプ！ ジャンプしたがんた！",
+      "serif": "あージャンプ！ ジャンプしたかった！",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 15459.9 秒・長さ 1.4 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 108
+      "deathNo": 108,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 15455.4,
+          "end": 15460
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "あージャンプ！",
+            "start": 1.25,
+            "end": 2.95
+          },
+          {
+            "text": "ジャンプしたかった！",
+            "start": 2.95,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16249.8": {
       "videoId": "6m5mXJn83WM",
-      "start": 16245.3,
-      "end": 16249.9,
-      "serif": "オはね気がつくまでこうやって繰り返させられるあー",
+      "start": 16245.38,
+      "end": 16249.7,
+      "serif": "だからマリオはね 気がつくまでこうやって 繰り返させられる",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 16249.8 秒・長さ 1.4 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 118
+      "deathNo": 118,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16245.38,
+          "end": 16249.7
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "だからマリオはね",
+            "start": 0,
+            "end": 2.03
+          },
+          {
+            "text": "気がつくまでこうやって",
+            "start": 2.03,
+            "end": 4.32
+          },
+          {
+            "text": "繰り返させられる",
+            "start": 2.03,
+            "end": 4.32
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-16653.0": {
       "videoId": "6m5mXJn83WM",
-      "start": 16648.5,
-      "end": 16653.1,
-      "serif": "あははあははあはは",
+      "start": 16643.78,
+      "end": 16653.38,
+      "serif": "wwwww wwww ww wwwww",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 16653 秒・長さ 1.3 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 129
+      "deathNo": 129,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 16643.78,
+          "end": 16653.38
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "wwwww",
+            "start": 0,
+            "end": 3.2
+          },
+          {
+            "text": "wwww",
+            "start": 3.2,
+            "end": 5.48
+          },
+          {
+            "text": "ww",
+            "start": 5.48,
+            "end": 7.54
+          },
+          {
+            "text": "wwwww",
+            "start": 7.54,
+            "end": 9.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17589.9": {
       "videoId": "6m5mXJn83WM",
@@ -3586,7 +4683,22 @@
       "serif": "ねえ本当にそれやめて",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 17589.9 秒・長さ 1.5 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 144
+      "deathNo": 144,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 17585.4,
+          "end": 17590
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "ねえ本当にそれやめて",
+            "start": 2.59,
+            "end": 4.6
+          }
+        ]
+      }
     },
     "6m5mXJn83WM-17722.3": {
       "videoId": "6m5mXJn83WM",
@@ -3599,12 +4711,32 @@
     },
     "6m5mXJn83WM-18273.9": {
       "videoId": "6m5mXJn83WM",
-      "start": 18269.4,
-      "end": 18274,
-      "serif": "",
+      "start": 18268.39,
+      "end": 18277.56,
+      "serif": "（1日目ラストの挑戦） （威嚇）",
       "kind": "death",
       "note": "レミー城のやられ（後から追加）。立ち絵が暗転にかぶり、暗転中の平均輝度が 20〜30 になって取りこぼしていた。直後のマップに「バニラドームのしろ」が出て、直前の画面が止まっている（倒れた後）のをコマで確認。暗転の頭 18273.9 秒・長さ 1.3 秒（輝度 40 以下）。範囲は検出と同じく暗転の 4.5 秒前〜頭 +0.1 秒。",
-      "deathNo": 153
+      "deathNo": 153,
+      "checked": true,
+      "serifTiming": {
+        "range": {
+          "start": 18268.39,
+          "end": 18277.56
+        },
+        "source": "manual",
+        "cues": [
+          {
+            "text": "（1日目ラストの挑戦）",
+            "start": 0,
+            "end": 2.45
+          },
+          {
+            "text": "（威嚇）",
+            "start": 4.21,
+            "end": 9.17
+          }
+        ]
+      }
     },
     "B_FFgBg0SJA-1771.9": {
       "videoId": "B_FFgBg0SJA",
