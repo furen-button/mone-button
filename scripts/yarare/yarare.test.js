@@ -9,7 +9,7 @@ import { buildStreamCandidates, scoreOf } from './candidates.js';
 import { collapseRepeats } from './transcribe.js';
 import { parseElapsed, gameAreaCrop, readMetadataSeries } from './scan.js';
 import { applyReviewChanges, validateSelection, draftSerif, draftSelection } from './selection.js';
-import { clipBase, clipGain, clipJson, MIX_SHORT_MAX_BOOST_DB, planMix, trashedDataBases } from './export.js';
+import { clipBase, clipGain, clipJson, cutSpec, cutState, MIX_SHORT_MAX_BOOST_DB, planMix, trashedDataBases, writeCutRecord } from './export.js';
 import { joinStreamAttempts, measureSurvival, restartRuns, survivalFor, survivalMaxSec, survivalStreams } from './survival.js';
 import { buildMix, shortRange } from './mix.js';
 import { buildReviewRows } from './review.js';
@@ -688,5 +688,23 @@ describe('確認ページの並び（buildReviewRows）', () => {
     selection.all.push('second-300');
     const { deaths } = buildReviewRows({ ctx, candidates, selection, picked: true });
     assert.deepEqual(deaths.map((r) => r.id), ['first-500', 'first-900', 'second-50', 'second-100', 'second-300']);
+  });
+});
+
+describe('高画質キャッシュの切り出しの記録', () => {
+  it('範囲を 1 秒未満動かしても（ファイル名が同じでも）切り直しにする', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yarare-cut-'));
+    const hq = path.join(dir, '2026-12-13-v-008815-008823.mp4');
+    const spec = cutSpec({ src: '/src.mp4', start: 8815.2, end: 8822.5, maxBoostDb: undefined, audioGain: undefined });
+    assert.equal(cutState(hq, spec), 'missing');
+    fs.writeFileSync(hq, 'x');
+    assert.equal(cutState(hq, spec), 'unknown');
+    writeCutRecord(hq, spec);
+    assert.equal(cutState(hq, spec), 'current');
+    assert.equal(cutState(hq, cutSpec({ src: '/src.mp4', start: 8815.2, end: 8823.21 })), 'stale');
+    assert.equal(cutState(hq, cutSpec({ src: '/src.mp4', start: 8815.2, end: 8822.5, audioGain: [{ start: 0, end: 1, db: 6 }] })), 'stale');
+    // ファイルを別の手段で書き換えたら（fixCacheAudio など）切り直す。
+    fs.writeFileSync(hq, 'xy');
+    assert.equal(cutState(hq, spec), 'stale');
   });
 });

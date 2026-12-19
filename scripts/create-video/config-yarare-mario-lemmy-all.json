@@ -304,7 +304,12 @@
       "マリオ",
       "やられ",
       "まとめ"
-    ]
+    ],
+    "chapters": {
+      "by": "progress",
+      "progressStep": 50,
+      "progressLabel": "やられ {from}〜{to} 回目"
+    }
   },
   "upload": {
     "title": "【梢桃音】マリオワールド レミー城 やられ全集【にじさんじ切り抜き】"

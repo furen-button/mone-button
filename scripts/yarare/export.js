@@ -208,6 +208,66 @@ function shiftedGain(selected, clip) {
 
 const HQ_VIDEO = ['-c:v', 'libx264', '-preset', 'fast', '-crf', '14', '-pix_fmt', 'yuv420p'];
 const HQ_AUDIO = ['-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2'];
+
+// 高画質キャッシュの切り出しの記録（<mp4>.cut.json）。ファイル名は範囲を秒に丸めて作るので、確認ページで範囲を 1 秒未満
+// 動かしても名前が変わらない。記録した範囲・音量の揃え方と今の選択が違えば切り直す（2026-12-20、レミー城で 14 本が古い範囲のまま描かれた）。
+const CUT_VERSION = 1;
+
+/** 切り出しの条件（記録と比べる）。 */
+export function cutSpec({ src, start, end, maxBoostDb, audioGain }) {
+  return {
+    v: CUT_VERSION, src: path.resolve(src), start: round3(start), end: round3(end),
+    maxBoostDb: maxBoostDb ?? null, audioGain: audioGain?.length ? audioGain : null, video: HQ_VIDEO, audio: HQ_AUDIO,
+  };
+}
+
+const cutRecordPath = (hq) => `${hq}.cut.json`;
+
+function fileStamp(file) {
+  const st = fs.statSync(file);
+  return { size: st.size, mtimeMs: Math.round(st.mtimeMs) };
+}
+
+export function writeCutRecord(hq, spec) {
+  writeJson(cutRecordPath(hq), { ...spec, file: fileStamp(hq) });
+}
+
+/**
+ * 高画質キャッシュが今の条件で切ったものか。'current'（そのまま使う）/ 'stale'（記録と違う・ファイルが変わった）/
+ * 'missing'（ファイルが無い）/ 'unknown'（記録が無い。記録を付ける前に切ったもの）。
+ */
+export function cutState(hq, spec) {
+  if (!fs.existsSync(hq)) {
+    return 'missing';
+  }
+  if (!fs.existsSync(cutRecordPath(hq))) {
+    return 'unknown';
+  }
+  const { file, ...recorded } = readJson(cutRecordPath(hq));
+  const stamp = fileStamp(hq);
+  if (JSON.stringify(recorded) !== JSON.stringify(spec) || file?.size !== stamp.size || file?.mtimeMs !== stamp.mtimeMs) {
+    return 'stale';
+  }
+  return 'current';
+}
+
+/**
+ * 記録の無い高画質キャッシュが今の範囲で切ったものかを、尺（1 フレーム）と先頭のコマ（長尺の同じ秒と PSNR）で確かめる。
+ * 範囲の頭だけ動かして長さが同じ、という直し方も先頭のコマで見分ける。
+ */
+export async function legacyCutMatches({ ffmpeg, ffprobe, src, hq, start, end }) {
+  const { stdout } = await run(ffprobe, ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'format=duration', '-of', 'csv=p=0', hq]);
+  if (Math.abs(Number(stdout.trim()) - (end - start)) > 0.05) {
+    return false;
+  }
+  const { stderr } = await run(ffmpeg, ['-nostdin', '-hide_banner', '-ss', start.toFixed(3), '-i', src, '-i', hq,
+    '-filter_complex', '[0:v]scale=320:180,format=gray[a];[1:v]scale=320:180,format=gray[b];[a][b]psnr',
+    '-frames:v', '1', '-f', 'null', '-']);
+  const m = /average:(inf|[\d.]+)/u.exec(stderr);
+  return !!m && (m[1] === 'inf' || Number(m[1]) >= LEGACY_PSNR_DB);
+}
+// 同じコマ（crf 14 の往復）は 40 dB 以上。ずれたコマは動いている所で 15〜25 dB。
+const LEGACY_PSNR_DB = 32;
 // public/videos（サイト用）は download.js と同じ 256x144・crf 28・AAC 96k。
 const SITE_VIDEO = ['-vf', 'scale=256:144', '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p'];
 const SITE_AUDIO = ['-c:a', 'aac', '-b:a', '96k', '-ac', '2'];
@@ -403,19 +463,45 @@ export async function exportSelection({
     count[e.list]++;
   }
   let cut = 0;
+  const restale = [];
+  let adopted = 0;
   for (const e of byBase.values()) {
     const hq = path.join(cacheRoot, e.stream.videoId, `${e.base}.mp4`);
-    // 既にあれば切らない。音量の揃え方などを変えたときは recut（--recut）で書き出す一覧の分を切り直す。
-    if (recut || !fs.existsSync(hq)) {
+    const src = ctx.sourcePath(e.stream);
+    const audioGain = shiftedGain(selection.clips[e.id], e.clip);
+    const spec = cutSpec({ src, start: e.clip.start, end: e.clip.end, maxBoostDb: e.maxBoostDb, audioGain });
+    // 今の条件で切ったものがあれば切らない（記録 <mp4>.cut.json と比べる）。音量の揃え方の実装などを変えたときは recut（--recut）で切り直す。
+    let state = recut ? 'stale' : cutState(hq, spec);
+    if (state === 'unknown') {
+      // 記録を付ける前に切ったもの。範囲が合っていれば記録だけ付ける（音量の揃え方は確かめられないので、変えたときは --recut）。
+      if (await legacyCutMatches({ ...tools, src, hq, start: e.clip.start, end: e.clip.end })) {
+        writeCutRecord(hq, spec);
+        adopted++;
+        state = 'current';
+      } else {
+        state = 'stale';
+      }
+    }
+    if (state !== 'current') {
+      if (state === 'stale' && !recut) {
+        restale.push(e.base);
+      }
       await cutClip({
-        ...tools, src: ctx.sourcePath(e.stream), start: e.clip.start, end: e.clip.end, out: hq, video: HQ_VIDEO, audio: HQ_AUDIO,
-        maxBoostDb: e.maxBoostDb, audioGain: shiftedGain(selection.clips[e.id], e.clip),
+        ...tools, src, start: e.clip.start, end: e.clip.end, out: hq, video: HQ_VIDEO, audio: HQ_AUDIO,
+        maxBoostDb: e.maxBoostDb, audioGain,
       });
+      writeCutRecord(hq, spec);
       cut++;
       if (cut % 20 === 0) {
         console.log(`  高画質キャッシュ ${cut} 件`);
       }
     }
+  }
+  if (adopted > 0) {
+    console.log(`  記録の無い高画質キャッシュ ${adopted} 件は範囲が合っていたので、切り出しの記録だけ付けました`);
+  }
+  if (restale.length > 0) {
+    console.log(`  範囲か音量の揃え方が変わったので切り直しました（${restale.length} 件）: ${restale.join(', ')}`);
   }
   const baseOf = {};
   for (const e of entries.filter((x) => x.list === 'all' || x.list === 'best')) {
