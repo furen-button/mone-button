@@ -1,0 +1,128 @@
+{
+  "title": "スーパーマリオワールド レミー城 やられ集",
+  "streams": [
+    {
+      "videoId": "6m5mXJn83WM",
+      "file": "cache/mone-mario-world-2.mp4",
+      "uploadDate": "2026-12-13",
+      "title": "【スーパーマリオワールド】#２完全初見🔰ワールド3から🦖✨【にじさんじ/梢桃音】",
+      "extraDeaths": []
+    },
+    {
+      "videoId": "B_FFgBg0SJA",
+      "file": "cache/mone-mario-world-3.mp4",
+      "uploadDate": "2026-12-19",
+      "title": "【スーパーマリオワールド】#3 完全初見🔰ワールド3の城から🏰✨【にじさんじ/梢桃音】",
+      "extraDeaths": []
+    }
+  ],
+  "scan": {
+    "fps": 10,
+    "gameArea": {
+      "x": 0,
+      "y": 0,
+      "w": 0.73,
+      "h": 1
+    }
+  },
+  "death": {
+    "blackLuma": 20,
+    "minSec": 1.05,
+    "maxSec": 1.35,
+    "isolationSec": 4,
+    "fadeInFrames": [
+      3,
+      6
+    ],
+    "gameOver": {
+      "minSec": 2.2,
+      "maxSec": 2.7,
+      "afterMaxLuma": 35
+    }
+  },
+  "scream": {
+    "baselineSec": 60,
+    "riseLu": 10,
+    "minLufs": -16,
+    "mergeSec": 3
+  },
+  "chat": {
+    "delaySec": [
+      1,
+      15
+    ],
+    "words": [
+      "おしい",
+      "惜し",
+      "もっかい",
+      "悲しい",
+      "あっ",
+      "ああ",
+      "あー",
+      "どんまい",
+      "ドンマイ",
+      "草",
+      "ｗ",
+      "w",
+      "かわいそう",
+      "うわ"
+    ]
+  },
+  "telop": {
+    "bigLufs": -13,
+    "deathLeadSec": 3.7
+  },
+  "clipTailSec": 0.1,
+  "survival": {
+    "streams": [
+      {
+        "videoId": "6m5mXJn83WM",
+        "from": 8700,
+        "elapsed": [
+          8760,
+          19438
+        ]
+      },
+      {
+        "videoId": "B_FFgBg0SJA",
+        "from": 0,
+        "clearAt": 18858.0,
+        "restart": {
+          "y": [
+            152,
+            162
+          ],
+          "v": [
+            131,
+            135
+          ]
+        },
+        "elapsed": [
+          0,
+          18900
+        ]
+      }
+    ],
+    "restart": {
+      "crop": [
+        0,
+        0,
+        200,
+        40
+      ],
+      "y": [
+        175,
+        192
+      ],
+      "v": [
+        130,
+        138
+      ],
+      "fps": 4,
+      "minSec": 0.5
+    },
+    "lists": [
+      "all"
+    ]
+  }
+}

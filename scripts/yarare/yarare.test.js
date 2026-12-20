@@ -9,9 +9,10 @@ import { buildStreamCandidates, scoreOf } from './candidates.js';
 import { collapseRepeats } from './transcribe.js';
 import { parseElapsed, gameAreaCrop, readMetadataSeries } from './scan.js';
 import { applyReviewChanges, validateSelection, draftSerif, draftSelection } from './selection.js';
-import { clipBase, clipGain, clipJson, MIX_SHORT_MAX_BOOST_DB, planMix, trashedDataBases } from './export.js';
-import { measureSurvival, restartRuns, survivalFor, survivalMaxSec } from './survival.js';
+import { clipBase, clipGain, clipJson, cutSpec, cutState, MIX_SHORT_MAX_BOOST_DB, planMix, trashedDataBases, writeCutRecord } from './export.js';
+import { joinStreamAttempts, measureSurvival, restartRuns, survivalFor, survivalMaxSec, survivalStreams } from './survival.js';
 import { buildMix, shortRange } from './mix.js';
+import { buildReviewRows } from './review.js';
 import { exportSerifTiming, selectedTimingValid, timingTargets } from './serif-timing.js';
 
 /** 10Hz の等間隔の列を作る。fn(秒) が値。 */
@@ -422,6 +423,25 @@ describe('生存時間（measureSurvival・survivalFor）', () => {
     assert.deepEqual(survivalFor(attempts, 3), { index: 3, total: 3, sec: 34, clear: true, elapsedSec: 119, history: [29, 44, 34], maxSec: 60 });
     assert.equal(survivalMaxSec([{ sec: 232.5 }]), 240);
   });
+
+  it('配信をまたぐ挑戦は通しの番号にし、かかった時間は配信ごとのプレイ時間を足す', () => {
+    const a = [{ n: 1, deathId: 'x1', start: 100, end: 130, sec: 30, clear: false, fallback: false },
+      { n: 2, deathId: 'x2', start: 140, end: 160, sec: 20, clear: false, fallback: false }];
+    const b = [{ n: 1, deathId: 'y1', start: 10, end: 25, sec: 15, clear: false, fallback: false },
+      { n: 2, deathId: null, start: 30, end: 70, sec: 40, clear: true, fallback: false }];
+    const joined = joinStreamAttempts([{ videoId: 'A', attempts: a }, { videoId: 'B', attempts: b }, { videoId: 'C', attempts: [] }]);
+    assert.deepEqual(joined.map((x) => [x.n, x.videoId, x.elapsedSec]), [[1, 'A', 30], [2, 'A', 60], [3, 'B', 75], [4, 'B', 120]]);
+    assert.deepEqual(survivalFor(joined, 4), { index: 4, total: 4, sec: 40, clear: true, elapsedSec: 120, history: [30, 20, 15, 40], maxSec: 60 });
+  });
+
+  it('survival の配信は videoId 1 本でも streams でも同じ形にする', () => {
+    assert.deepEqual(survivalStreams({ videoId: 'A', clearAt: 9, restart: { from: 5 } }), [{ videoId: 'A', clearAt: 9, from: 5 }]);
+    assert.deepEqual(survivalStreams({ streams: [{ videoId: 'A', from: 3 }, { videoId: 'B', clearAt: 9 }], restart: { from: 5 } }),
+      [{ videoId: 'A', clearAt: null, from: 3 }, { videoId: 'B', clearAt: 9, from: null }]);
+    assert.deepEqual(survivalStreams({ streams: [{ videoId: 'A', restart: { y: [150, 160] } }] }),
+      [{ videoId: 'A', clearAt: null, from: null, restart: { y: [150, 160] } }]);
+    assert.deepEqual(survivalStreams({}), []);
+  });
 });
 
 describe('生存時間付きの mix（planMix）', () => {
@@ -653,5 +673,54 @@ describe('サイトに置くクリップ（promote）', () => {
     }
     assert.deepEqual([...trashedDataBases(dir)].sort(), ['2026-12-12-a-000001-000002', '2026-12-12-b-000003-000004']);
     assert.equal(trashedDataBases(path.join(dir, 'none')).size, 0);
+  });
+});
+
+describe('確認ページの並び（buildReviewRows）', () => {
+  it('やられは配信の順（プロジェクトの streams）→ 配信の中の秒に並べる', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yarare-review-'));
+    const ctx = { project: { streams: [{ videoId: 'first' }, { videoId: 'second' }] }, signalDir: () => dir };
+    const cand = (videoId, at) => ({ id: `${videoId}-${at}`, videoId, kind: 'death', range: { start: at - 4, end: at }, death: { start: at, sec: 1.2 } });
+    const candidates = [cand('second', 100), cand('first', 500), cand('second', 50), cand('first', 900)];
+    const clip = (c) => ({ videoId: c.videoId, start: c.range.start, end: c.range.end, serif: '', kind: 'death' });
+    const selection = { clips: Object.fromEntries(candidates.map((c) => [c.id, clip(c)])), all: candidates.map((c) => c.id), best: [], promote: [], rejected: {} };
+    selection.clips['second-300'] = { videoId: 'second', start: 296, end: 300, serif: '', kind: 'death' };
+    selection.all.push('second-300');
+    const { deaths } = buildReviewRows({ ctx, candidates, selection, picked: true });
+    assert.deepEqual(deaths.map((r) => r.id), ['first-500', 'first-900', 'second-50', 'second-100', 'second-300']);
+  });
+});
+
+describe('高画質キャッシュの切り出しの記録', () => {
+  it('範囲を 1 秒未満動かしても（ファイル名が同じでも）切り直しにする', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yarare-cut-'));
+    const hq = path.join(dir, '2026-12-13-v-008815-008823.mp4');
+    const spec = cutSpec({ src: '/src.mp4', start: 8815.2, end: 8822.5, maxBoostDb: undefined, audioGain: undefined });
+    assert.equal(cutState(hq, spec), 'missing');
+    fs.writeFileSync(hq, 'x');
+    assert.equal(cutState(hq, spec), 'unknown');
+    writeCutRecord(hq, spec);
+    assert.equal(cutState(hq, spec), 'current');
+    assert.equal(cutState(hq, cutSpec({ src: '/src.mp4', start: 8815.2, end: 8823.21 })), 'stale');
+    assert.equal(cutState(hq, cutSpec({ src: '/src.mp4', start: 8815.2, end: 8822.5, audioGain: [{ start: 0, end: 1, db: 6 }] })), 'stale');
+    // ファイルを別の手段で書き換えたら（fixCacheAudio など）切り直す。
+    fs.writeFileSync(hq, 'xy');
+    assert.equal(cutState(hq, spec), 'stale');
+  });
+});
+
+describe('配信をまたぐかかった時間の時間帯（elapsed）', () => {
+  it('クリアの回のかかった時間だけ、配信ごとの [from, to] の合計にする（ほかの回・生存時間は変えない）', () => {
+    const joined = joinStreamAttempts([
+      { videoId: 'a', elapsed: { from: 8760, to: 19438 }, attempts: [{ start: 8800, end: 8850, sec: 50, clear: false }] },
+      { videoId: 'b', elapsed: { from: 0, to: 18900 }, attempts: [
+        { start: 100, end: 160, sec: 60, clear: false },
+        { start: 18670, end: 18858, sec: 188, clear: true },
+      ] },
+    ]);
+    assert.deepEqual(joined.map((a) => a.elapsedSec), [50, 50 + 60, 29578]);
+    assert.deepEqual(joined.map((a) => a.sec), [50, 60, 188]);
+    assert.deepEqual(survivalStreams({ streams: [{ videoId: 'a', elapsed: [8760, 19438] }] })[0].elapsed, { from: 8760, to: 19438 });
+    assert.throws(() => survivalStreams({ streams: [{ videoId: 'a', elapsed: [10, 5] }] }));
   });
 });

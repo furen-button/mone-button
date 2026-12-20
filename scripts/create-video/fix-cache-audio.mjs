@@ -21,7 +21,7 @@ import { projectRoot } from './config.js';
 import { resolveFfmpeg } from './ffmpeg.js';
 
 // クリップ以外（サムネイル、モデル、プレビュー、エディタの作業用）は対象にしない。
-const SKIP_DIRS = new Set(['thumbnails', 'models', 'tools', 'preview', 'editor']);
+const SKIP_DIRS = new Set(['thumbnails', 'models', 'tools', 'preview', 'editor', 'enhanced']);
 
 function parseArgs(argv) {
   const options = { dryRun: false, toleranceMs: ALIGN_GAP_TOLERANCE_MS, dir: cacheRoot };

@@ -126,8 +126,10 @@ export function buildReviewRows({ ctx, candidates, selection, screamLimit = 120,
   // 全部版に手で足したクリップ（検出の候補に無いやられ・クリアの流れなど）も、やられの欄に時刻順で混ぜる。
   const bestSet = new Set(selection.best);
   const extra = selection.all.filter((id) => !byId.has(id) && !bestSet.has(id) && selection.clips[id]);
+  // 時系列: プロジェクトの配信の順（streams）→ 配信の中の秒（配信の秒だけで並べると 2 本目が 1 本目に混ざる）。
+  const streamOrder = new Map(ctx.project.streams.map((s, i) => [s.videoId, i]));
   const deaths = [...candidates.filter((c) => c.death && keep(c.id)).map((c) => row(c.id)), ...extra.map(row)]
-    .sort((a, b) => a.start - b.start);
+    .sort((a, b) => (streamOrder.get(a.videoId) ?? 0) - (streamOrder.get(b.videoId) ?? 0) || a.start - b.start);
   const used = new Set([...selection.best, ...candidates.filter((c) => c.death).map((c) => c.id)]);
   const screams = candidates
     .filter((c) => !c.death && !used.has(c.id) && keep(c.id))
