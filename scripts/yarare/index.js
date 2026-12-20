@@ -242,7 +242,7 @@ function survival(ctx) {
     const attempts = measureSurvival(yavg, deaths, {
       clearAt: st.clearAt, blackLuma: ctx.project.death?.blackLuma, restartEnds,
     });
-    perStream.push({ videoId: st.videoId, attempts });
+    perStream.push({ videoId: st.videoId, attempts, ...(st.elapsed ? { elapsed: st.elapsed } : {}) });
   }
   const attempts = perStream.length === 1 ? perStream[0].attempts : joinStreamAttempts(perStream);
   const clearAt = streams.at(-1).clearAt;

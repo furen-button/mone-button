@@ -102,6 +102,7 @@ export function survivalStreams(spec) {
   if (Array.isArray(spec?.streams) && spec.streams.length > 0) {
     return spec.streams.map((s) => ({
       videoId: s.videoId, clearAt: s.clearAt ?? null, from: s.from ?? null, ...(s.restart ? { restart: s.restart } : {}),
+      ...(s.elapsed ? { elapsed: elapsedWindow(s) } : {}),
     }));
   }
   if (spec?.videoId) {
@@ -110,23 +111,43 @@ export function survivalStreams(spec) {
   return [];
 }
 
+// streams[i].elapsed: [from, to]（配信の中の秒）。かかった時間として数える時間帯（ユーザーが決めた区切り）。
+function elapsedWindow(s) {
+  const [from, to] = s.elapsed;
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) {
+    throw new Error(`${s.videoId}: survival.streams の elapsed は [開始の秒, 終わりの秒] で書いてください`);
+  }
+  return { from, to };
+}
+
 /**
  * 配信ごとに測った挑戦をつなぎ、通しの番号と videoId、かかった時間 elapsedSec を付ける。
  * かかった時間は配信ごとの「最初の挑戦の開始〜その挑戦の終わり」を前の配信の分に足していく（配信の間の日は数えない）。
- * perStream: [{ videoId, attempts }]（時系列）。
+ * 配信に elapsed（{ from, to }）があれば、クリアの回のかかった時間（グラフに出る合計）だけ、その配信の分を to - from にして数え直す
+ * （各挑戦の生存時間と、ほかの回の値は変えない）。レミー城はユーザーの決めた「#2 の 2:26:00〜終わり + #3 の 0:00〜5:15:00」= 8:12:58。
+ * perStream: [{ videoId, attempts, elapsed? }]（時系列）。
  */
 export function joinStreamAttempts(perStream) {
   const joined = [];
   let offset = 0;
-  for (const { videoId, attempts } of perStream) {
+  let windowTotal = 0;
+  const windowed = perStream.some((s) => s.elapsed);
+  for (const { videoId, attempts, elapsed } of perStream) {
     if (attempts.length === 0) {
+      windowTotal += elapsed ? elapsed.to - elapsed.from : 0;
       continue;
     }
     const first = attempts[0].start;
+    const span = attempts.at(-1).end - first;
+    windowTotal += elapsed ? elapsed.to - elapsed.from : span;
     for (const a of attempts) {
       joined.push({ ...a, n: joined.length + 1, videoId, elapsedSec: round(offset + a.end - first) });
     }
-    offset += attempts.at(-1).end - first;
+    offset += span;
+  }
+  const clear = joined.findLast((a) => a.clear);
+  if (windowed && clear) {
+    clear.elapsedSec = round(windowTotal);
   }
   return joined;
 }

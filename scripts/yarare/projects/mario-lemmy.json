@@ -77,7 +77,11 @@
     "streams": [
       {
         "videoId": "6m5mXJn83WM",
-        "from": 8700
+        "from": 8700,
+        "elapsed": [
+          8760,
+          19438
+        ]
       },
       {
         "videoId": "B_FFgBg0SJA",
@@ -92,7 +96,11 @@
             131,
             135
           ]
-        }
+        },
+        "elapsed": [
+          0,
+          18900
+        ]
       }
     ],
     "restart": {

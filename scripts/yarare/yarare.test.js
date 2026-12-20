@@ -708,3 +708,19 @@ describe('高画質キャッシュの切り出しの記録', () => {
     assert.equal(cutState(hq, spec), 'stale');
   });
 });
+
+describe('配信をまたぐかかった時間の時間帯（elapsed）', () => {
+  it('クリアの回のかかった時間だけ、配信ごとの [from, to] の合計にする（ほかの回・生存時間は変えない）', () => {
+    const joined = joinStreamAttempts([
+      { videoId: 'a', elapsed: { from: 8760, to: 19438 }, attempts: [{ start: 8800, end: 8850, sec: 50, clear: false }] },
+      { videoId: 'b', elapsed: { from: 0, to: 18900 }, attempts: [
+        { start: 100, end: 160, sec: 60, clear: false },
+        { start: 18670, end: 18858, sec: 188, clear: true },
+      ] },
+    ]);
+    assert.deepEqual(joined.map((a) => a.elapsedSec), [50, 50 + 60, 29578]);
+    assert.deepEqual(joined.map((a) => a.sec), [50, 60, 188]);
+    assert.deepEqual(survivalStreams({ streams: [{ videoId: 'a', elapsed: [8760, 19438] }] })[0].elapsed, { from: 8760, to: 19438 });
+    assert.throws(() => survivalStreams({ streams: [{ videoId: 'a', elapsed: [10, 5] }] }));
+  });
+});
