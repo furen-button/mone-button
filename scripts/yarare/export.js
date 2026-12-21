@@ -21,7 +21,8 @@ const run = promisify(execFile);
 //     全部版・厳選版・短くつないだ版をフォルダで分け、プリセットは select.dataDir + mode category で読む（ファイル一覧を持たない）
 //   高画質キャッシュ … cache/createVideo/<videoId>/<base>.mp4。手元の長尺から切り出し、
 //     -23 LUFS に揃え、音声を映像の長さに合わせる（YouTube から取り直さない）。
-//     短くつないだ版の短い所（1〜3 秒）だけは、上げる幅を +3 dB までにする（clipGain）
+//     短くつないだ版の短い所（1〜3 秒）だけは、上げる幅を +3 dB までにする（clipGain）。
+//     プロジェクトの loudness.mode が "stream" なら配信ごとに 1 つのゲインにし、小さい声の所の提案を quiet.md に書く
 //   --promote のときだけ public/data と public/videos（256x144）にも置き、サイトのボタンにする
 
 const UPLOADER = '梢桃音 / Kozue Mone【にじさんじ】';
@@ -171,7 +172,137 @@ export function sectionGainFilter(gains, rampSec = 0.15) {
   return `volume='${factors.join('*')}':eval=frame`;
 }
 
-export async function cutClip({ ffmpeg, ffprobe, src, start, end, out, video, audio, maxBoostDb, audioGain }) {
+// 配信ごとに同じ音量にする（プロジェクトの loudness.mode: "stream"）ときの目安。
+// 1 配信の中でクリップごとに -23 LUFS へ揃えると、静かなやられの物音と叫びが同じ大きさになり、配信の中の大小が消える
+// （2026-12-21 ユーザーの指摘。レミー城）。配信ごとに 1 つのゲインにして、小さすぎる所だけ audioGain を提案する。
+export const STREAM_GAIN_STEP_DB = 0.5;
+// 声のかたまりの一番大きい 400ms（momentary の最大）で測る。かたまりの表示区間は声の前後の間も含むので、integrated だと
+// 普通の声まで小さく出る（レミー城で 71 本が引っかかった）。声の山の中央値は約 -21 LUFS で、-32 は約 11 LU 下（30 本）。
+export const QUIET_LUFS = -32;
+export const QUIET_TARGET_LUFS = -22;
+export const QUIET_MAX_BOOST_DB = 15;
+
+/**
+ * scan の momentary loudness（10Hz、各値は終わりが t の 400ms 窓）から、[start, end] に入る窓の値を返す。
+ * 窓は BS.1770 の 75% 重なりのブロックと同じなので、gatedLoudness で integrated を近似できる。
+ */
+export function momentaryBlocks(series, start, end) {
+  const out = [];
+  if (!series) {
+    return out;
+  }
+  for (let i = 0; i < series.t.length; i++) {
+    if (series.t[i] - 0.4 >= start - 1e-6 && series.t[i] <= end + 1e-6) {
+      out.push(series.v[i]);
+    }
+  }
+  return out;
+}
+
+/** BS.1770 のゲート（絶対 -70 LUFS・相対 -10 LU）付きの integrated loudness。測れなければ null。 */
+export function gatedLoudness(values) {
+  const energy = (v) => 10 ** (v / 10);
+  const mean = (vs) => 10 * Math.log10(vs.reduce((sum, v) => sum + energy(v), 0) / vs.length);
+  const loud = values.filter((v) => v > -70);
+  if (loud.length === 0) {
+    return null;
+  }
+  const relative = mean(loud) - 10;
+  const gated = loud.filter((v) => v > relative);
+  return gated.length ? mean(gated) : null;
+}
+
+/**
+ * 配信ごとのゲイン（dB）。その配信の書き出すクリップの範囲をつないだ音が -23 LUFS になる値を STREAM_GAIN_STEP_DB に丸める
+ * （丸めるのは、クリップを 1 本足し引きしただけで全部の高画質キャッシュを切り直さないため）。
+ * ranges は [{ videoId, start, end }]、seriesOf(videoId) は momentary loudness（無ければ null）。
+ */
+export function streamGains(ranges, seriesOf, target = -23) {
+  const blocks = new Map();
+  for (const r of ranges) {
+    const list = blocks.get(r.videoId) ?? [];
+    list.push(...momentaryBlocks(seriesOf(r.videoId), r.start, r.end));
+    blocks.set(r.videoId, list);
+  }
+  const gains = new Map();
+  for (const [videoId, values] of blocks) {
+    const integrated = gatedLoudness(values);
+    if (integrated === null) {
+      throw new Error(`${videoId}: 配信の音量（scan の loudness.txt）が無いので、配信ごとのゲインを決められません`);
+    }
+    gains.set(videoId, {
+      integrated: Math.round(integrated * 10) / 10,
+      gainDb: Math.round((target - integrated) / STREAM_GAIN_STEP_DB) * STREAM_GAIN_STEP_DB,
+    });
+  }
+  return gains;
+}
+
+/**
+ * 配信ごとのゲインを掛けた後も小さすぎる声の所（持ち上げの提案）。セリフのあるクリップだけを見る（声の無い静かなやられは
+ * 配信の中の大小としてそのままにする）。出る時刻（serifTiming）があればかたまりごと、無ければクリップ全体の、一番大きい
+ * momentary がゲイン込みで quietLufs 未満の所に、targetLufs まで（最大 maxDb）上げる audioGain を出す。
+ * audioGain を付け済みのクリップ、「」（ゲームの文字）・（）（注釈・物音）のかたまり、前と同じ区間のかたまりは見ない。
+ * 戻り値は [{ id, n, serif, sections: [{ start, end, text, lufs, db }] }]（start / end はクリップ先頭からの秒）。
+ */
+export function quietProposals({ selection, ids, seriesOf, gainOf, quietLufs = QUIET_LUFS, targetLufs = QUIET_TARGET_LUFS,
+  maxDb = QUIET_MAX_BOOST_DB }) {
+  const out = [];
+  ids.forEach((id, index) => {
+    const clip = selection.clips[id];
+    if (!clip?.serif || Array.isArray(clip.audioGain)) {
+      return;
+    }
+    const gain = gainOf(clip.videoId);
+    const timing = clip.serifTiming;
+    const cues = timing?.cues?.length && Math.abs((timing.range?.start ?? clip.start) - clip.start) < 1e-3
+      ? timing.cues.map((c) => ({ start: c.start, end: c.end, text: c.text }))
+      : [{ start: 0, end: round3(clip.end - clip.start), text: clip.serif }];
+    const sections = [];
+    const seen = new Set();
+    for (const cue of cues) {
+      const key = `${cue.start}-${cue.end}`;
+      if (cue.end - cue.start < 0.4 || seen.has(key) || /^[「（(]/u.test(cue.text.trim())) {
+        continue;
+      }
+      seen.add(key);
+      const blocks = momentaryBlocks(seriesOf(clip.videoId), clip.start + cue.start, clip.start + cue.end);
+      const peak = blocks.length ? Math.max(...blocks) : null;
+      if (peak === null || peak <= -70 || peak + gain >= quietLufs) {
+        continue;
+      }
+      const after = peak + gain;
+      sections.push({ ...cue, lufs: Math.round(after * 10) / 10, db: Math.min(maxDb, Math.round(targetLufs - after)) });
+    }
+    if (sections.length > 0) {
+      out.push({ id, n: index + 1, serif: clip.serif, sections });
+    }
+  });
+  return out;
+}
+
+/** quietProposals を人が読む文字にする（選択の audioGain にそのまま貼れる形も添える）。 */
+export function formatQuietProposals(proposals, gains) {
+  const lines = ['# 配信ごとのゲインを掛けた後も小さい声の所（提案。選択の clips[id].audioGain に足すと持ち上がる）', ''];
+  for (const [videoId, g] of gains) {
+    lines.push(`- ${videoId}: 選んだ範囲 ${g.integrated} LUFS → ${g.gainDb >= 0 ? '+' : ''}${g.gainDb} dB`);
+  }
+  lines.push('');
+  if (proposals.length === 0) {
+    lines.push('小さすぎる所はありません。');
+  }
+  for (const p of proposals) {
+    lines.push(`## ${p.n} 回目 ${p.id}「${p.serif.replace(/\s+/gu, ' ')}」`);
+    for (const s of p.sections) {
+      lines.push(`- ${s.start}〜${s.end} 秒「${s.text}」一番大きい所 ${s.lufs} LUFS → +${s.db} dB`);
+    }
+    lines.push(`  "audioGain": ${JSON.stringify(p.sections.map((s) => ({ start: s.start, end: s.end, db: s.db })))}`);
+    lines.push('');
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+export async function cutClip({ ffmpeg, ffprobe, src, start, end, out, video, audio, maxBoostDb, audioGain, gainDb }) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const raw = `${out}.raw.mkv`;
   const tmp = `${out}.tmp.mp4`;
@@ -181,7 +312,10 @@ export async function cutClip({ ffmpeg, ffprobe, src, start, end, out, video, au
     const section = sectionGainFilter(audioGain);
     await run(ffmpeg, ['-nostdin', '-v', 'error', '-y', '-ss', start.toFixed(3), '-i', src, '-t', (end - start).toFixed(3),
       '-map', '0:v:0', '-map', '0:a:0', ...video, ...(section ? ['-af', section, '-c:a', 'pcm_f32le'] : ['-c:a', 'pcm_s16le']), raw]);
-    const gain = clipGain(await measureLoudness({ ffmpeg, input: raw }), maxBoostDb);
+    // gainDb（配信ごとのゲイン）があればそれを掛ける。無ければクリップ自身を -23 LUFS に揃える。
+    const gain = Number.isFinite(gainDb)
+      ? { gainDb, reason: 'stream' }
+      : clipGain(await measureLoudness({ ffmpeg, input: raw }), maxBoostDb);
     const af = [AUDIO_RESAMPLE, volumeFilter(gain.gainDb)].filter(Boolean).join(',');
     await run(ffmpeg, ['-nostdin', '-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', af, ...audio,
       '-movflags', '+faststart', tmp]);
@@ -214,10 +348,12 @@ const HQ_AUDIO = ['-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2'];
 const CUT_VERSION = 1;
 
 /** 切り出しの条件（記録と比べる）。 */
-export function cutSpec({ src, start, end, maxBoostDb, audioGain }) {
+export function cutSpec({ src, start, end, maxBoostDb, audioGain, gainDb }) {
   return {
     v: CUT_VERSION, src: path.resolve(src), start: round3(start), end: round3(end),
     maxBoostDb: maxBoostDb ?? null, audioGain: audioGain?.length ? audioGain : null, video: HQ_VIDEO, audio: HQ_AUDIO,
+    // 配信ごとのゲインのときだけ持つ（クリップごとに揃える今までの記録はそのまま使えるように）。
+    ...(Number.isFinite(gainDb) ? { gainDb } : {}),
   };
 }
 
@@ -449,6 +585,25 @@ export async function exportSelection({
     }
   }
 
+  // 配信ごとに同じ音量にする（loudness.mode: "stream"）。サイトに置く promote は今までどおりクリップごとに -23 LUFS。
+  let gains = null;
+  if (ctx.project.loudness?.mode === 'stream') {
+    const ranges = [...byBase.values()].filter((e) => e.list !== 'promote')
+      .map((e) => ({ videoId: e.stream.videoId, start: e.clip.start, end: e.clip.end }));
+    gains = streamGains(ranges, loudnessOf);
+    for (const [videoId, g] of gains) {
+      console.log(`  配信ごとの音量: ${videoId} は選んだ範囲が ${g.integrated} LUFS → ${g.gainDb >= 0 ? '+' : ''}${g.gainDb} dB`);
+    }
+    const ids = lists.includes('all') ? selection.all : lists.includes('best') ? selection.best : [];
+    const proposals = quietProposals({
+      selection, ids, seriesOf: loudnessOf, gainOf: (videoId) => gains.get(videoId)?.gainDb ?? 0,
+      quietLufs: ctx.project.loudness.quietLufs, targetLufs: ctx.project.loudness.quietTargetLufs,
+    });
+    const file = path.join(ctx.outDir, 'quiet.md');
+    fs.writeFileSync(file, formatQuietProposals(proposals, gains));
+    console.log(`  小さい声の所の提案 ${proposals.length} 本（${pathRel(file)}）`);
+  }
+
   for (const list of lists) {
     fs.rmSync(path.join(ctx.outDir, list), { recursive: true, force: true });
     fs.mkdirSync(path.join(ctx.outDir, list), { recursive: true });
@@ -469,12 +624,14 @@ export async function exportSelection({
     const hq = path.join(cacheRoot, e.stream.videoId, `${e.base}.mp4`);
     const src = ctx.sourcePath(e.stream);
     const audioGain = shiftedGain(selection.clips[e.id], e.clip);
-    const spec = cutSpec({ src, start: e.clip.start, end: e.clip.end, maxBoostDb: e.maxBoostDb, audioGain });
+    const gainDb = gains && e.list !== 'promote' ? gains.get(e.stream.videoId)?.gainDb : undefined;
+    const spec = cutSpec({ src, start: e.clip.start, end: e.clip.end, maxBoostDb: e.maxBoostDb, audioGain, gainDb });
     // 今の条件で切ったものがあれば切らない（記録 <mp4>.cut.json と比べる）。音量の揃え方の実装などを変えたときは recut（--recut）で切り直す。
     let state = recut ? 'stale' : cutState(hq, spec);
     if (state === 'unknown') {
       // 記録を付ける前に切ったもの。範囲が合っていれば記録だけ付ける（音量の揃え方は確かめられないので、変えたときは --recut）。
-      if (await legacyCutMatches({ ...tools, src, hq, start: e.clip.start, end: e.clip.end })) {
+      // 配信ごとのゲインでは、古いキャッシュ（クリップごとに揃えた音）は使えないので切り直す。
+      if (!Number.isFinite(gainDb) && await legacyCutMatches({ ...tools, src, hq, start: e.clip.start, end: e.clip.end })) {
         writeCutRecord(hq, spec);
         adopted++;
         state = 'current';
@@ -488,7 +645,7 @@ export async function exportSelection({
       }
       await cutClip({
         ...tools, src, start: e.clip.start, end: e.clip.end, out: hq, video: HQ_VIDEO, audio: HQ_AUDIO,
-        maxBoostDb: e.maxBoostDb, audioGain,
+        maxBoostDb: e.maxBoostDb, audioGain, gainDb,
       });
       writeCutRecord(hq, spec);
       cut++;

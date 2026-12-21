@@ -124,5 +124,8 @@
     "lists": [
       "all"
     ]
+  },
+  "loudness": {
+    "mode": "stream"
   }
 }
