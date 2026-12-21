@@ -9,7 +9,7 @@ import { buildStreamCandidates, scoreOf } from './candidates.js';
 import { collapseRepeats } from './transcribe.js';
 import { parseElapsed, gameAreaCrop, readMetadataSeries } from './scan.js';
 import { applyReviewChanges, validateSelection, draftSerif, draftSelection } from './selection.js';
-import { clipBase, clipGain, clipJson, cutSpec, cutState, MIX_SHORT_MAX_BOOST_DB, planMix, trashedDataBases, writeCutRecord } from './export.js';
+import { clipBase, clipGain, clipJson, cutSpec, cutState, formatQuietProposals, gatedLoudness, MIX_SHORT_MAX_BOOST_DB, momentaryBlocks, planMix, quietProposals, streamGains, trashedDataBases, writeCutRecord } from './export.js';
 import { joinStreamAttempts, measureSurvival, restartRuns, survivalFor, survivalMaxSec, survivalStreams } from './survival.js';
 import { buildMix, shortRange } from './mix.js';
 import { buildReviewRows } from './review.js';
@@ -722,5 +722,70 @@ describe('配信をまたぐかかった時間の時間帯（elapsed）', () => 
     assert.deepEqual(joined.map((a) => a.sec), [50, 60, 188]);
     assert.deepEqual(survivalStreams({ streams: [{ videoId: 'a', elapsed: [8760, 19438] }] })[0].elapsed, { from: 8760, to: 19438 });
     assert.throws(() => survivalStreams({ streams: [{ videoId: 'a', elapsed: [10, 5] }] }));
+  });
+});
+
+describe('配信ごとの音量（loudness.mode: stream）', () => {
+  // 10Hz の momentary。from〜to 秒を v LUFS にした系列。
+  const series = (parts, end = 30) => {
+    const t = [];
+    const v = [];
+    for (let i = 4; i <= end * 10; i++) {
+      const sec = i / 10;
+      t.push(sec);
+      v.push(parts.find((p) => sec > p.from && sec <= p.to)?.v ?? -120);
+    }
+    return { t: Float64Array.from(t), v: Float32Array.from(v) };
+  };
+
+  it('ゲートは絶対 -70・相対 -10 で、同じ値なら integrated はその値', () => {
+    assert.equal(gatedLoudness([-120, -80]), null);
+    assert.ok(Math.abs(gatedLoudness([-20, -20, -20, -120]) - -20) < 1e-9);
+    // 相対ゲート（-20 の平均の 10 LU 下）より小さい -40 は数えない
+    assert.ok(Math.abs(gatedLoudness([-20, -20, -40]) - -20) < 1e-9);
+  });
+
+  it('momentary の窓は範囲に丸ごと入るものだけ', () => {
+    const s = series([{ from: 0, to: 30, v: -20 }]);
+    assert.equal(momentaryBlocks(s, 1, 2).length, 7); // 終わりが 1.4〜2.0 の窓
+    assert.deepEqual(momentaryBlocks(null, 1, 2), []);
+  });
+
+  it('配信ごとに選んだ範囲をつないだ音が -23 LUFS になるゲインを 0.5 dB に丸める', () => {
+    const a = series([{ from: 0, to: 30, v: -17.3 }]);
+    const b = series([{ from: 0, to: 30, v: -25 }]);
+    const gains = streamGains([
+      { videoId: 'A', start: 1, end: 5 }, { videoId: 'A', start: 10, end: 12 }, { videoId: 'B', start: 1, end: 3 },
+    ], (id) => ({ A: a, B: b })[id]);
+    assert.deepEqual(gains.get('A'), { integrated: -17.3, gainDb: -5.5 });
+    assert.deepEqual(gains.get('B'), { integrated: -25, gainDb: 2 });
+    assert.throws(() => streamGains([{ videoId: 'C', start: 1, end: 3 }], () => null), /loudness\.txt/);
+  });
+
+  it('切り出しの記録は配信ごとのゲインのときだけ gainDb を持つ', () => {
+    assert.equal('gainDb' in cutSpec({ src: '/s.mp4', start: 1, end: 2 }), false);
+    assert.equal(cutSpec({ src: '/s.mp4', start: 1, end: 2, gainDb: -5.5 }).gainDb, -5.5);
+  });
+
+  it('小さい声の提案はセリフのあるクリップのかたまりだけで、audioGain 済み・注釈・同じ区間は見ない', () => {
+    const s = series([{ from: 10, to: 12, v: -20 }, { from: 12, to: 14, v: -32 }]);
+    const cues = [{ text: '来た！', start: 0, end: 2 }, { text: 'なんだこれ', start: 2, end: 4 }, { text: 'まじで', start: 2, end: 4 },
+      { text: '（泣）', start: 2, end: 4 }];
+    const selection = {
+      clips: {
+        quiet: { videoId: 'A', start: 10, end: 14, serif: '来た！ なんだこれ まじで （泣）', serifTiming: { range: { start: 10, end: 14 }, cues } },
+        silent: { videoId: 'A', start: 12, end: 14, serif: '' },
+        done: { videoId: 'A', start: 12, end: 14, serif: 'なんだこれ', audioGain: [{ start: 0, end: 2, db: 10 }] },
+        whole: { videoId: 'A', start: 12, end: 14, serif: 'なんだこれ' },
+        loudEnough: { videoId: 'A', start: 10, end: 14, serif: '来た！' },
+      },
+    };
+    const proposals = quietProposals({ selection, ids: ['quiet', 'silent', 'done', 'whole', 'loudEnough'], seriesOf: () => s, gainOf: () => -3 });
+    assert.deepEqual(proposals.map((p) => [p.id, p.n]), [['quiet', 1], ['whole', 4]]);
+    assert.deepEqual(proposals[0].sections, [{ start: 2, end: 4, text: 'なんだこれ', lufs: -35, db: 13 }]);
+    assert.deepEqual(proposals[1].sections.map((x) => [x.start, x.end, x.db]), [[0, 2, 13]]);
+    const text = formatQuietProposals(proposals, new Map([['A', { integrated: -20, gainDb: -3 }]]));
+    assert.match(text, /1 回目 quiet/);
+    assert.match(text, /"audioGain": \[\{"start":2,"end":4,"db":13\}\]/);
   });
 });
