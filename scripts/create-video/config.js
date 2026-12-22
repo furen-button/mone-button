@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { PUNCH_FX_DEFAULTS, validatePunchFx } from './punch-fx-options.js';
 import { validateRealesrgan } from './realesrgan-options.js';
+import { songConfigErrors } from './song-telop.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const moduleDir = path.dirname(__filename);
@@ -125,6 +126,16 @@ export const DEFAULTS = {
       popIn: { enabled: false, from: 0.4, peak: 1.18, ms: 260 },
       // space-lines の行送り（文字の大きさに対する倍率）。null は既定の 1.25。
       lineHeight: null,
+    },
+    // 長い歌のテロップ（song-telop.js）。minSec 秒以上のクリップか clips に書いたクリップで、曲名を左上のタグへ縮める。
+    // clips の { mode: tag / lyrics / count / off } で、歌に合わせて塗る歌詞か、歌うたびに増える数を足す。
+    song: {
+      enabled: false,
+      minSec: 15,
+      introSec: 2.5,
+      tag: { x: 0.019, y: 0.074, size: 0.05, maxWidth: 0.55, fill: '7E57C2', bar: 'FFE8A9', barBack: '6B3FA0' },
+      lyrics: { size: 0.16, unsung: 'C8B8E0' },
+      clips: {},
     },
     survival: {
       enabled: false,
@@ -851,6 +862,7 @@ function validateConfig(config) {
 
 // 生存時間の設定は CLI と設定エディタで同じ制約を使う。
 function validateSurvival(config, errors) {
+  errors.push(...songConfigErrors(config.telops.song));
   const telop = config.telops.survival;
   const card = config.endcaps.survival;
   for (const [name, spec] of [['telops.survival', telop], ['endcaps.survival', card]]) {
@@ -1082,6 +1094,10 @@ function validateColors(config, errors) {
     config.telops.serif.box?.fill,
     config.telops.serif.box?.border,
     config.telops.progress.color,
+    config.telops.song?.tag?.fill,
+    config.telops.song?.tag?.bar,
+    config.telops.song?.tag?.barBack,
+    config.telops.song?.lyrics?.unsung,
     config.telops.survival?.color,
     ...Object.values(config.telops.survival?.colors || {}),
     config.cards.background.color,
