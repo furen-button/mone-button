@@ -52,6 +52,7 @@ PATH=/opt/homebrew/bin:$PATH npm run createVideo -- --config scripts/create-vide
 - `PATH=/opt/homebrew/bin:$PATH` を必ず付ける。pyenv の python3 には numpy/cv2 が無く、A/V 同期・pHash・焼き込みの検査が黙って skip される
 - 高画質 DL は 1 クリップ 10〜30 秒ほど（YouTube の応答次第）。70 クリップの初回は 30 分前後かかることがある
 - 結果は `output/<name>.qc.md`（Shorts は `output/shorts/<name>-NN.qc.md`）。終了コード 1 = error あり
+- Shorts は `shorts-layout` スキルの `safe-zones.mjs` で 1 本見て、顔とセリフが y 200〜1350 にあるか確かめる。下の題名と日付の帯は YouTube の UI に隠れる所にある（ユーザー指定の配置。変えるならユーザーに聞く）
 
 QC の読み方（侍で判断した前例）:
 

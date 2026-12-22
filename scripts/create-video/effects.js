@@ -327,7 +327,7 @@ async function detectFaceFocus({ tools, focus, sourceMp4, zoomStart, size, workD
   }
 }
 
-function hasCv2(python) {
+export function hasCv2(python) {
   if (cv2Availability.has(python)) {
     return cv2Availability.get(python);
   }
@@ -356,7 +356,7 @@ function warnCv2() {
   warnedCv2 = true;
 }
 
-async function ensureCascade(configuredPath) {
+export async function ensureCascade(configuredPath) {
   const cascadePath = configuredPath
     ? resolveProjectPath(configuredPath)
     : path.join(cacheRoot, 'models', 'lbpcascade_animeface.xml');

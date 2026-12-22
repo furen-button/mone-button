@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 配信の 1 場面を、チルな見た目の横の切り抜きにする（chill-kirinuki）。
 //
-//   npm run chillKirinuki -- --project kusomaro-kanyouku [--sheet] [--subs-only]
+//   npm run chillKirinuki -- --project kusomaro-kanyouku [--shorts] [--sheet] [--subs-only]
 //
+// --shorts で縦（1080x1920）の Shorts にする（プロジェクトの shorts。配置は shorts-ass.js）。
 // 高画質キャッシュ（createVideo と同じ cache/createVideo/<videoId>/<base>.mp4）から区間（cuts）を取り、
 // ゆっくり寄るカメラ（camera.js・Anime4K）で切り出してディゾルブでつなぐ。全体は暖かく柔らかい色、うっすら光をにじませ、
 // 周辺を落として粒子を少し足す。頭は 1 コマ目をぼかしたタイトル、終わりは最後のコマをぼかした終了画面。
@@ -21,6 +22,7 @@ import { downloadHighQuality } from '../create-video/assets.js';
 import { parseEbur128Summary } from '../dev-server/lib/loudness.js';
 import { metaJson, youtubeText } from '../gag-short/index.js';
 import { buildAss, CANVAS } from './ass.js';
+import { buildShortsAss, panelRect } from './shorts-ass.js';
 import { buildEnSrt, buildJaSrt } from './subs.js';
 
 const execFileAsync = promisify(execFile);
@@ -30,6 +32,10 @@ const SOURCE_SIZE = { width: 1920, height: 1080 };
 const FONTS_DIR = path.join(ROOT, 'assets/create-video/fonts');
 const XFADE_SEC = 0.8;
 const TARGET_LUFS = -16;
+// Shorts はほかの縦のツール（gag-short・talk-short）と揃える。
+const SHORTS_TARGET_LUFS = -14;
+// -14 LUFS だと AAC にした後に約 1 dB 上ぶれして -1 dBTP を超えたので、Shorts は低めで止める。
+const SHORTS_LIMIT_DB = -3;
 const LIMIT_DB = -2;
 // 効果音は声（素材 -23 LUFS）よりこれだけ小さく。
 const SE_BELOW_VOICE_LU = 9;
@@ -39,7 +45,7 @@ const GRADE = [
 ].join(',');
 
 function parseArgs(argv) {
-  const args = { project: null, sheet: false, subsOnly: false };
+  const args = { project: null, sheet: false, subsOnly: false, shorts: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--project') {
       args.project = argv[++i];
@@ -47,6 +53,8 @@ function parseArgs(argv) {
       args.sheet = true;
     } else if (argv[i] === '--subs-only') {
       args.subsOnly = true;
+    } else if (argv[i] === '--shorts') {
+      args.shorts = true;
     } else {
       throw new Error(`知らない引数です: ${argv[i]}`);
     }
@@ -86,12 +94,20 @@ export function outputTime(cuts, t) {
   return round(cut.start + (t - cut.from));
 }
 
-export function planVideo(project) {
-  const introSec = project.intro?.sec ?? 0;
-  const cuts = layoutCuts(project.cuts, introSec);
+// shorts: 縦の Shorts。頭のタイトル画面と終了画面は付けず（終わりは頭へつなぐ）、cuts は shorts.cuts があればそれ。
+// カットの外に落ちるクソマロ・ひとことは落とす（横はエラーにする）。
+export function planVideo(project, { shorts = false } = {}) {
+  const s = shorts ? (project.shorts ?? {}) : null;
+  const introSec = shorts ? 0 : (project.intro?.sec ?? 0);
+  const cuts = layoutCuts(s?.cuts ?? project.cuts, introSec);
   const map = (t) => outputTime(cuts, t);
+  const inCuts = (t) => cuts.some((c) => t >= c.from - 1e-6 && t <= c.to + 1e-6);
   const contentEnd = cuts.at(-1).end;
-  const maros = project.maros.map((m, i) => ({
+  // shorts.replace（{ 元の文: Shorts での文 }）で前振り・返しの文を Shorts だけ変える。
+  const rewrite = (text) => (text && s?.replace?.[text]) ?? text;
+  const sourceMaros = (shorts ? project.maros.filter((m) => inCuts(m.setupFrom) && inCuts(m.end)) : project.maros)
+    .map((m) => ({ ...m, setup: rewrite(m.setup), reply: rewrite(m.reply) }));
+  const maros = sourceMaros.map((m, i) => ({
     ...m, no: i + 1,
     setupFrom: map(m.setupFrom), setupTo: map(m.setupTo), punchAt: map(m.punchAt),
     replyFrom: m.reply ? map(m.replyFrom) : null, replyTo: m.reply ? map(m.replyTo) : null, end: map(m.end),
@@ -101,14 +117,24 @@ export function planVideo(project) {
       throw new Error(`maros[${m.no - 1}]（${m.punch}）の時刻の順番がおかしいです`);
     }
   }
-  const asides = (project.asides ?? []).map((a) => ({ ...a, from: map(a.from), to: map(a.to) }));
+  const sourceAsides = (project.asides ?? []).filter((a) => !shorts || (inCuts(a.from) && inCuts(a.to)));
+  const asides = sourceAsides.map((a) => ({ ...a, from: map(a.from), to: map(a.to) }));
+  const endscreen = shorts ? null : project.endscreen;
   return {
-    id: project.id,
-    intro: project.intro,
-    credit: project.credit,
-    endscreen: project.endscreen,
+    id: shorts ? (s.id ?? `${project.id}-shorts`) : project.id,
+    shorts,
+    title: s?.title ?? project.intro?.title ?? '',
+    panel: s?.panel,
+    breaks: s?.breaks,
+    fullscreen: s?.fullscreen,
+    punch: s?.punch,
+    shout: s?.shout,
+    shoutDelay: s?.shoutDelay,
+    intro: shorts ? null : project.intro,
+    credit: shorts ? null : project.credit,
+    endscreen,
     cuts, maros, asides, contentEnd,
-    duration: round(contentEnd + (project.endscreen?.sec ?? 0)),
+    duration: round(contentEnd + (endscreen?.sec ?? 0)),
   };
 }
 
@@ -172,6 +198,20 @@ export function videoGraph(project, plan, { enhance, assPath, maskPath = null })
       '[raw][mask]alphamerge[keep]',
       '[bg][keep]overlay=format=auto:shortest=1,format=yuv420p[graded]',
     ] : ['[raw]nullsink', '[bg]null[graded]']),
+  );
+  if (plan.shorts) {
+    // 縦: 真ん中の縦長の所を大きくぼかして暗くした背景を画面いっぱいに敷き、姿のまわりを切り出した映像（panel）を重ねる。
+    const panel = panelRect(plan.panel);
+    const bgW = Math.round((CANVAS.height * 9) / 16 / 2) * 2;
+    lines.push(
+      '[graded]split[pv][bv]',
+      `[bv]crop=${bgW}:${CANVAS.height}:${Math.round((CANVAS.width - bgW) / 2)}:0,scale=270:480,gblur=sigma=12,scale=1080:1920:flags=bicubic,eq=brightness=-0.30:saturation=0.55,format=yuv420p[bgv]`,
+      `[pv]crop=${panel.srcWidth}:${CANVAS.height}:${panel.srcX}:0,scale=${panel.width}:${panel.height}:flags=lanczos,format=yuv420p[pnl]`,
+      `[bgv][pnl]overlay=${panel.x}:${panel.y}:format=auto,${subtitlesFilter(assPath, FONTS_DIR)},format=yuv420p[v]`,
+    );
+    return lines;
+  }
+  lines.push(
     '[graded]split=3[main][bi][be]',
     `[bi]${blurSmall},eq=brightness=-0.05,format=yuva420p,fade=t=out:st=${round(introSec - 1.1)}:d=1.3:alpha=1[blurIn]`,
     `[be]${blurSmall},eq=brightness=-0.12:saturation=0.8,format=yuva420p,fade=t=in:st=${contentEnd}:d=1.2:alpha=1[blurEnd]`,
@@ -214,7 +254,7 @@ function audioGraph(plan, { ses, masterDb }) {
     lines.push(`${mixed}ebur128=peak=true[a]`);
     return lines;
   }
-  const limit = (10 ** (LIMIT_DB / 20)).toFixed(4);
+  const limit = (10 ** ((plan.shorts ? SHORTS_LIMIT_DB : LIMIT_DB) / 20)).toFixed(4);
   lines.push(`${mixed}volume=${masterDb.toFixed(2)}dB,alimiter=limit=${limit}:attack=2:release=80:level=0,apad=whole_dur=${duration}[a]`);
   return lines;
 }
@@ -227,7 +267,7 @@ async function measureFile(ffmpeg, input) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const project = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/chill-kirinuki/projects', `${args.project}.json`), 'utf8'));
-  const plan = planVideo(project);
+  const plan = planVideo(project, { shorts: args.shorts });
   const outDir = path.join(ROOT, project.outDir);
   fs.mkdirSync(outDir, { recursive: true });
   // 字幕ファイル（日本語 = 慣用句と解説、英語 = テロップの訳と慣用句）。動画を作り直さなくても書ける。
@@ -260,7 +300,7 @@ async function main() {
   }
 
   const assPath = path.join(outDir, `${plan.id}.ass`);
-  fs.writeFileSync(assPath, buildAss(plan));
+  fs.writeFileSync(assPath, plan.shorts ? buildShortsAss(plan) : buildAss(plan));
   let maskPath = null;
   if (project.keepColor?.polygon) {
     maskPath = path.join(outDir, `${plan.id}.mask.ass`);
@@ -299,7 +339,7 @@ async function main() {
   if (!Number.isFinite(mix.integrated)) {
     throw new Error('混ぜた音声の音量を測れませんでした');
   }
-  const masterDb = TARGET_LUFS - mix.integrated;
+  const masterDb = (plan.shorts ? SHORTS_TARGET_LUFS : TARGET_LUFS) - mix.integrated;
 
   const outPath = path.join(outDir, `${plan.id}.mp4`);
   await execFileAsync(tools.ffmpeg, [
@@ -311,9 +351,11 @@ async function main() {
   ], { maxBuffer: 64 * 1024 * 1024 });
 
   const start = project.sourceStart + project.cuts[0].from;
-  const meta = { id: plan.id, title: project.upload?.title ?? plan.id, start };
-  fs.writeFileSync(path.join(outDir, `${plan.id}.youtube.txt`), youtubeText(project, meta));
-  fs.writeFileSync(path.join(outDir, `${plan.id}.meta.json`), `${JSON.stringify(metaJson(project, meta, { duration: plan.duration }), null, 2)}\n`);
+  const upload = plan.shorts ? { ...project.upload, ...project.shorts?.upload } : project.upload;
+  const meta = { id: plan.id, title: upload?.title ?? plan.id, start };
+  const uploadProject = { ...project, upload };
+  fs.writeFileSync(path.join(outDir, `${plan.id}.youtube.txt`), youtubeText(uploadProject, meta));
+  fs.writeFileSync(path.join(outDir, `${plan.id}.meta.json`), `${JSON.stringify(metaJson(uploadProject, meta, { duration: plan.duration }), null, 2)}\n`);
   const videoSha256 = createHash('sha256').update(fs.readFileSync(outPath)).digest('hex');
   fs.writeFileSync(path.join(outDir, `${plan.id}.render.json`), `${JSON.stringify({
     version: 2, generator: 'chill-kirinuki', video: path.basename(outPath), videoBytes: fs.statSync(outPath).size, videoSha256,
@@ -324,14 +366,14 @@ async function main() {
 
   if (args.sheet) {
     // タイトル・オチが出きった所・返し・終了画面を並べる。
-    const times = [1.8, ...plan.maros.flatMap((m) => [round(m.punchAt + 1.2)]), ...(plan.asides.map((a) => round(a.from + 0.8))), round(plan.contentEnd + 2.5)];
-    const cols = 3;
+    const times = [...(plan.intro ? [1.8] : []), ...plan.maros.flatMap((m) => [round(m.punchAt + 1.2)]), ...(plan.asides.map((a) => round(a.from + 0.8))), ...(plan.endscreen ? [round(plan.contentEnd + 2.5)] : [])];
+    const cols = plan.shorts ? 5 : 3;
     const rows = Math.ceil(times.length / cols);
     const select = times.map((t) => `lt(prev_pts*TB,${t})*gte(pts*TB,${t})`).join('+');
     const sheetPath = path.join(outDir, `${plan.id}.sheet.png`);
     await execFileAsync(tools.ffmpeg, [
       '-hide_banner', '-y', '-loglevel', 'error', '-i', outPath,
-      '-vf', `select='${select}',scale=640:-2,tile=${cols}x${rows}`, '-frames:v', '1', '-fps_mode', 'vfr', sheetPath,
+      '-vf', `select='${select}',scale=${plan.shorts ? 360 : 640}:-2,tile=${cols}x${rows}`, '-frames:v', '1', '-fps_mode', 'vfr', sheetPath,
     ]);
     console.log(`   🖼  ${path.relative(ROOT, sheetPath)}`);
   }

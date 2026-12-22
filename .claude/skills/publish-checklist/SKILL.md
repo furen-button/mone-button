@@ -19,6 +19,7 @@ node .claude/skills/publish-checklist/scripts/measure.mjs <mp4> [--frames 12]
 - 出る値: 形式（解像度・縦横・fps・尺）、音量（integrated・LRA・true peak・普段の momentary・突出した所 `spikes`）、無音（-45 dB・1 秒以上）・黒・フリーズ、顔の大きさ（アニメ顔検出の枠の高さ / 画面の高さ。コマごと）、文字の大きさ（隣の `.ass` のスタイルと `\fs` の大きさ / PlayResY。図形は除く）、字幕（`.srt`）、隣のファイル。
 - 顔検出（`lbpcascade_animeface`）は横顔・うつむき・手前に物があると外れる。未検出のコマは `check-sheet.png` を見て判断する。
 - `.ass` が無いツール（canvas や Chrome で描くもの）は文字の大きさが出ないので、コマを見て判断する。
+- 縦（Shorts）の動画は、続けて `node .claude/skills/shorts-layout/scripts/safe-zones.mjs <mp4> --out <mp4 のフォルダ>` で YouTube の UI とサムネイルで隠れる範囲を重ねたコマの一覧（`<名前>.safe-zones.png`）を作る。範囲の意味は `shorts-layout` スキル。
 
 あわせて読むもの: `<名前>.upload.json`（videoId・字幕・サムネイルの段）、`.meta.json` / `.youtube.txt`（タイトル・タグ・概要欄）、`.render.json`（効果音の時刻があれば）、`.qc.json`（createVideo の QC）、同じ名前の `.upload.<videoId>.json`（前に上げた版。片付けの対象）。
 
@@ -30,7 +31,8 @@ node .claude/skills/publish-checklist/scripts/measure.mjs <mp4> [--frames 12]
 - 横の主なテロップ（セリフ・前振り）: 0.09 以上。ユーザーは「まだ小さい」と 2 度大きくさせた（chill-kirinuki で 0.046 → 0.116 に落ち着いた）。
 - 横の補助（番号・ラベル・日付）: 0.045 以上。
 - 縦（Shorts）のセリフ: 0.09 以上（talk-short の 190px / 1920 = 0.099 が基準）。
-- 文字が顔・オチの文字・ゲームの大事な所に重なっていない。Shorts は下の約 20% と右端（YouTube の UI）を避ける。コマで確かめる。
+- 文字が顔・オチの文字・ゲームの大事な所に重なっていない。コマで確かめる。
+- 縦（Shorts）は `safe-zones.png` で見る: 小さい文字が y 約 1350 より下（チャンネル名・題名）、x 880 より右かつ y 1050 より下（ボタン）、上下 180px（一覧のサムネイルで切れる）に無いこと。顔・オチは y 200〜1350 に。大きな文字が少しかかるのは可。入っていたら ⚠️（今の配置で分かっている重なりは `shorts-layout` の 4 の表）。
 
 **顔の大きさ**（顔の枠の高さ / 画面の高さ）
 - 横・縦とも 0.25 以上を目安（Shorts の reframe は `minFaceHeight 0.26`）。顔を見せる場面で小さければ ⚠️。ゲーム画面が主の場面は対象外。
@@ -71,6 +73,7 @@ Studio: https://studio.youtube.com/video/<videoId>/edit
 - ⚠️ ラベル（Label）50px = 4.6%（目安 4.5% ぎりぎり）
 - [ ] スマホの大きさで見て読める
 - [ ] 顔・大事な所にかぶっていない
+- ✅ （縦のみ）小さい文字が UI・サムネイルで隠れる範囲に無い（<名前>.safe-zones.png）
 ## 2. 顔の大きさ
 ## 3. 音（音量・効果音のバランス・無音）
 - [ ] 効果音が声より大きすぎない（聞いて確かめる。突出: 34.0〜35.5 秒 −11.9 LUFS …）
