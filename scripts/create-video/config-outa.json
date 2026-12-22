@@ -1,0 +1,1008 @@
+{
+  "select": {
+    "mode": "category",
+    "videoId": null,
+    "order": "date",
+    "limit": null,
+    "categories": [
+      "お歌"
+    ]
+  },
+  "output": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "name": "output/2024-08-17-category-お歌-kirinuki.mp4"
+  },
+  "source": "cache",
+  "normalizeCache": true,
+  "font": "Hiragino Sans",
+  "fontsDir": "assets/create-video/fonts",
+  "telops": {
+    "title": {
+      "enabled": true,
+      "align": "top-center",
+      "size": 0.03,
+      "minSize": 0.022,
+      "marginH": 0.11,
+      "format": "{title}",
+      "singleLine": true,
+      "font": "Hiragino Sans W8",
+      "color": "FFFFFF",
+      "outlines": [
+        {
+          "width": 3,
+          "color": "3B2366"
+        }
+      ],
+      "box": {
+        "enabled": true,
+        "fill": "7E57C2",
+        "pad": 8,
+        "minHeight": 0.055,
+        "opacity": 1
+      },
+      "fade": [
+        0,
+        0
+      ]
+    },
+    "date": {
+      "enabled": true,
+      "align": "top-left",
+      "size": 0.03,
+      "color": "FFFFFF",
+      "marginV": 0.0125
+    },
+    "time": {
+      "enabled": true,
+      "align": "top-right",
+      "size": 0.03,
+      "color": "FFFFFF",
+      "marginV": 0.0125
+    },
+    "serif": {
+      "enabled": true,
+      "align": "bottom-center",
+      "size": 0.195,
+      "font": "RocknRoll One",
+      "autoShrink": true,
+      "minSize": 0.06,
+      "maxHeight": 0.4,
+      "marginH": 0.06,
+      "marginV": 0.04,
+      "color": "FF4FA0",
+      "bold": false,
+      "shadow": 3,
+      "fade": [
+        80,
+        80
+      ],
+      "box": {
+        "enabled": false
+      },
+      "outlines": [
+        {
+          "width": 9,
+          "color": "FFFFFF"
+        },
+        {
+          "width": 4,
+          "color": "6B3FA0"
+        }
+      ],
+      "emphasis": {
+        "color": "FFD800"
+      },
+      "karaoke": false,
+      "avoidFace": {
+        "enabled": false
+      }
+    },
+    "progress": {
+      "enabled": false
+    },
+    "song": {
+      "enabled": true,
+      "clips": {
+        "2025-08-03-__Z13WL69aM-012687-012717": {
+          "mode": "count",
+          "introSec": 1.5,
+          "word": "パンツ",
+          "times": [
+            0.23,
+            2.23,
+            4.23,
+            6.23,
+            8.25,
+            10.25,
+            12.3,
+            14.3
+          ]
+        },
+        "2025-08-04-8v3rhoFLziU-000420-000450": {
+          "mode": "count",
+          "introSec": 1.5,
+          "word": "パンツ",
+          "times": [
+            0.17,
+            1.17,
+            2.17,
+            3.17,
+            4.17,
+            5.17,
+            6.17,
+            7.17,
+            8.17,
+            9.17,
+            10.17,
+            11.17,
+            12.17,
+            13.17,
+            14.17,
+            15.17,
+            16.17
+          ]
+        },
+        "2025-08-03-__Z13WL69aM-013665-013695": {
+          "mode": "lyrics",
+          "introSec": 2.4,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "たんぽぽ ",
+                  "at": 2.9
+                },
+                {
+                  "text": "たんぽぽ ",
+                  "at": 4
+                },
+                {
+                  "text": "パンツ",
+                  "at": 5.1
+                }
+              ],
+              "end": 5.55
+            },
+            {
+              "parts": [
+                {
+                  "text": "たんぽぽ ",
+                  "at": 5.65
+                },
+                {
+                  "text": "たんぽぽ",
+                  "at": 6.9
+                }
+              ],
+              "end": 7.95
+            },
+            {
+              "parts": [
+                {
+                  "text": "たんぽぽ",
+                  "at": 8
+                }
+              ],
+              "end": 8.78
+            },
+            {
+              "parts": [
+                {
+                  "text": "早すぎた？",
+                  "at": 8.82
+                }
+              ],
+              "end": 10
+            }
+          ]
+        },
+        "2025-09-19-jMvz6Hgbhcc-005493-005523": {
+          "mode": "lyrics",
+          "introSec": 1.1,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "梅 ",
+                  "at": 1.4
+                },
+                {
+                  "text": "梅 ",
+                  "at": 2.5
+                },
+                {
+                  "text": "梅",
+                  "at": 3
+                }
+              ],
+              "end": 3.6
+            },
+            {
+              "parts": [
+                {
+                  "text": "梅 ",
+                  "at": 3.78
+                },
+                {
+                  "text": "梅",
+                  "at": 4.28
+                }
+              ],
+              "end": 5.2
+            },
+            {
+              "parts": [
+                {
+                  "text": "梅 ",
+                  "at": 6.5
+                },
+                {
+                  "text": "梅 ",
+                  "at": 7.52
+                },
+                {
+                  "text": "梅",
+                  "at": 8
+                }
+              ],
+              "end": 8.6
+            },
+            {
+              "parts": [
+                {
+                  "text": "梅",
+                  "at": 8.75
+                },
+                {
+                  "text": "ご飯",
+                  "at": 9.2
+                }
+              ],
+              "end": 10.3
+            },
+            {
+              "parts": [
+                {
+                  "text": "梅",
+                  "at": 13.5
+                },
+                {
+                  "text": "ご飯",
+                  "at": 13.95
+                }
+              ],
+              "end": 15.1
+            },
+            {
+              "parts": [
+                {
+                  "text": "お前と",
+                  "at": 15.27
+                },
+                {
+                  "text": "私は",
+                  "at": 16
+                }
+              ],
+              "end": 17.3
+            },
+            {
+              "parts": [
+                {
+                  "text": "梅",
+                  "at": 17.57
+                },
+                {
+                  "text": "ご飯",
+                  "at": 18
+                }
+              ],
+              "end": 19.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "ウイスキー",
+                  "at": 20.2
+                },
+                {
+                  "text": "大好き",
+                  "at": 21
+                }
+              ],
+              "end": 21.8
+            },
+            {
+              "parts": [
+                {
+                  "text": "ウイスキー",
+                  "at": 21.85
+                },
+                {
+                  "text": "大好き",
+                  "at": 22.98
+                }
+              ],
+              "end": 24.2
+            }
+          ]
+        },
+        "2025-09-19-jMvz6Hgbhcc-008318-008348": {
+          "mode": "lyrics",
+          "introSec": 0.8,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "明太 ",
+                  "at": 1.17
+                },
+                {
+                  "text": "めめめめ",
+                  "at": 2.15
+                }
+              ],
+              "end": 3.3
+            },
+            {
+              "parts": [
+                {
+                  "text": "明太子",
+                  "at": 7.65
+                }
+              ],
+              "end": 9.5
+            },
+            {
+              "parts": [
+                {
+                  "text": "つるっと ",
+                  "at": 13
+                },
+                {
+                  "text": "つるっと",
+                  "at": 13.72
+                }
+              ],
+              "end": 14.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "明太子",
+                  "at": 14.58
+                }
+              ],
+              "end": 16.3
+            },
+            {
+              "parts": [
+                {
+                  "text": "美味しい ",
+                  "at": 16.98
+                },
+                {
+                  "text": "美味しい",
+                  "at": 17.6
+                }
+              ],
+              "end": 18.1
+            },
+            {
+              "parts": [
+                {
+                  "text": "明太子",
+                  "at": 18.16
+                }
+              ],
+              "end": 19.7
+            }
+          ]
+        },
+        "2026-01-15-kkFXnM4UoTg-008287-008317": {
+          "mode": "lyrics",
+          "introSec": 2.5,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "おいしい ",
+                  "at": 6.9
+                },
+                {
+                  "text": "おいしい",
+                  "at": 8.28
+                }
+              ],
+              "end": 9
+            },
+            {
+              "parts": [
+                {
+                  "text": "アルコール",
+                  "at": 9.05
+                }
+              ],
+              "end": 10.9
+            },
+            {
+              "parts": [
+                {
+                  "text": "ルルル ",
+                  "at": 12
+                },
+                {
+                  "text": "アルコール",
+                  "at": 13.24
+                }
+              ],
+              "end": 14.5
+            },
+            {
+              "parts": [
+                {
+                  "text": "うまい酒 ",
+                  "at": 16.72
+                },
+                {
+                  "text": "うまい酒",
+                  "at": 18.44
+                }
+              ],
+              "end": 20.1
+            },
+            {
+              "parts": [
+                {
+                  "text": "ルルル ",
+                  "at": 20.18
+                },
+                {
+                  "text": "アルコール",
+                  "at": 21.56
+                }
+              ],
+              "end": 22.9
+            }
+          ]
+        },
+        "2025-03-01-ARrO0pZW-3M-004440-004470": {
+          "mode": "lyrics",
+          "introSec": 1.4,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "どういう",
+                  "at": 1.86
+                },
+                {
+                  "text": "こと",
+                  "at": 3.1
+                }
+              ],
+              "end": 4.1
+            },
+            {
+              "parts": [
+                {
+                  "text": "なんにも ",
+                  "at": 5.06
+                },
+                {
+                  "text": "なんにも",
+                  "at": 6.14
+                }
+              ],
+              "end": 6.7
+            },
+            {
+              "parts": [
+                {
+                  "text": "なんにもなんにも",
+                  "at": 6.74
+                },
+                {
+                  "text": "わかんない",
+                  "at": 7.76
+                }
+              ],
+              "end": 9
+            },
+            {
+              "parts": [
+                {
+                  "text": "なんにも ",
+                  "at": 10.6
+                },
+                {
+                  "text": "なんにも",
+                  "at": 11.36
+                }
+              ],
+              "end": 11.94
+            },
+            {
+              "parts": [
+                {
+                  "text": "なんにもなんにも",
+                  "at": 11.94
+                },
+                {
+                  "text": "わかんない",
+                  "at": 13.14
+                }
+              ],
+              "end": 14.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "うわぁ",
+                  "at": 15
+                }
+              ],
+              "end": 16.4
+            }
+          ]
+        },
+        "2026-04-15--upletdAeU0-008279-008309": {
+          "mode": "lyrics",
+          "introSec": 1.2,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "OBS",
+                  "at": 1.58
+                },
+                {
+                  "text": "切れたよ",
+                  "at": 2.24
+                }
+              ],
+              "end": 3.5
+            },
+            {
+              "parts": [
+                {
+                  "text": "OBS",
+                  "at": 3.62
+                },
+                {
+                  "text": "切れたよ",
+                  "at": 4.76
+                }
+              ],
+              "end": 6.1
+            },
+            {
+              "parts": [
+                {
+                  "text": "切れちゃったよ",
+                  "at": 6.18
+                }
+              ],
+              "end": 8.1
+            },
+            {
+              "parts": [
+                {
+                  "text": "OBS",
+                  "at": 8.3
+                },
+                {
+                  "text": "切れたよ",
+                  "at": 10
+                }
+              ],
+              "end": 11.25
+            },
+            {
+              "parts": [
+                {
+                  "text": "切れちゃったよ",
+                  "at": 11.4
+                }
+              ],
+              "end": 13.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "帰ってきた？",
+                  "at": 14.74
+                }
+              ],
+              "end": 16.4
+            }
+          ]
+        },
+        "2026-04-26-IFjGrAjQT5Q-016898-016970": {
+          "mode": "lyrics",
+          "introSec": 2.5,
+          "lines": [
+            {
+              "parts": [
+                {
+                  "text": "いか ",
+                  "at": 9.5
+                },
+                {
+                  "text": "いか",
+                  "at": 10.5
+                }
+              ],
+              "end": 11.5
+            },
+            {
+              "parts": [
+                {
+                  "text": "さば ",
+                  "at": 11.55
+                },
+                {
+                  "text": "さば",
+                  "at": 12.55
+                }
+              ],
+              "end": 13.45
+            },
+            {
+              "parts": [
+                {
+                  "text": "いか ",
+                  "at": 13.5
+                },
+                {
+                  "text": "いか ",
+                  "at": 14
+                },
+                {
+                  "text": "いか",
+                  "at": 14.5
+                }
+              ],
+              "end": 14.98
+            },
+            {
+              "parts": [
+                {
+                  "text": "さば ",
+                  "at": 15
+                },
+                {
+                  "text": "さば ",
+                  "at": 15.5
+                },
+                {
+                  "text": "さんま",
+                  "at": 16.05
+                }
+              ],
+              "end": 16.9
+            },
+            {
+              "parts": [
+                {
+                  "text": "さざえ さざえ だいさざえ",
+                  "at": 17.04
+                }
+              ],
+              "end": 21.88
+            },
+            {
+              "parts": [
+                {
+                  "text": "へいいらっしゃい",
+                  "at": 28.2
+                }
+              ],
+              "end": 29.6
+            },
+            {
+              "parts": [
+                {
+                  "text": "へい ",
+                  "at": 31.5
+                },
+                {
+                  "text": "へい",
+                  "at": 32.5
+                }
+              ],
+              "end": 33.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "いか ",
+                  "at": 37.5
+                },
+                {
+                  "text": "いか ",
+                  "at": 38.5
+                },
+                {
+                  "text": "いか",
+                  "at": 39
+                }
+              ],
+              "end": 39.48
+            },
+            {
+              "parts": [
+                {
+                  "text": "さば ",
+                  "at": 39.5
+                },
+                {
+                  "text": "さば ",
+                  "at": 40
+                },
+                {
+                  "text": "さば",
+                  "at": 40.5
+                }
+              ],
+              "end": 41.45
+            },
+            {
+              "parts": [
+                {
+                  "text": "さば ",
+                  "at": 41.5
+                },
+                {
+                  "text": "さば ",
+                  "at": 42.5
+                },
+                {
+                  "text": "さば ",
+                  "at": 43
+                },
+                {
+                  "text": "さんま",
+                  "at": 43.5
+                }
+              ],
+              "end": 44.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "へい！",
+                  "at": 44.5
+                }
+              ],
+              "end": 45.4
+            },
+            {
+              "parts": [
+                {
+                  "text": "へい ",
+                  "at": 49.5
+                },
+                {
+                  "text": "へい",
+                  "at": 50.5
+                }
+              ],
+              "end": 51.45
+            },
+            {
+              "parts": [
+                {
+                  "text": "いらっしゃい",
+                  "at": 51.5
+                }
+              ],
+              "end": 52.98
+            },
+            {
+              "parts": [
+                {
+                  "text": "しめ",
+                  "at": 53
+                },
+                {
+                  "text": "さば ",
+                  "at": 53.5
+                },
+                {
+                  "text": "しめ",
+                  "at": 54
+                },
+                {
+                  "text": "さば",
+                  "at": 54.5
+                }
+              ],
+              "end": 54.98
+            },
+            {
+              "parts": [
+                {
+                  "text": "しめ",
+                  "at": 55
+                },
+                {
+                  "text": "さば ",
+                  "at": 55.5
+                },
+                {
+                  "text": "しめ",
+                  "at": 56
+                },
+                {
+                  "text": "さば",
+                  "at": 56.5
+                }
+              ],
+              "end": 56.98
+            },
+            {
+              "parts": [
+                {
+                  "text": "しめ",
+                  "at": 57
+                },
+                {
+                  "text": "さば ",
+                  "at": 57.5
+                },
+                {
+                  "text": "しめ",
+                  "at": 58
+                },
+                {
+                  "text": "さば",
+                  "at": 58.5
+                }
+              ],
+              "end": 59.05
+            },
+            {
+              "parts": [
+                {
+                  "text": "しめ",
+                  "at": 59.1
+                },
+                {
+                  "text": "さば ",
+                  "at": 59.55
+                },
+                {
+                  "text": "ざんまい！",
+                  "at": 59.98
+                }
+              ],
+              "end": 61.2
+            },
+            {
+              "parts": [
+                {
+                  "text": "あっ",
+                  "at": 70
+                }
+              ],
+              "end": 72.08
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cards": {
+    "enabled": false,
+    "se": {
+      "enabled": false
+    }
+  },
+  "endcaps": {
+    "opening": {
+      "enabled": true,
+      "duration": 4.6,
+      "layout": "theater",
+      "font": "Dela Gothic One",
+      "title": "梢桃音\n〜singing〜\nお歌まとめ",
+      "theater": {
+        "openAt": 2.6,
+        "openSec": 1.4,
+        "se": [
+          {
+            "file": "assets/create-video/se/開演ブザー.mp3",
+            "at": 0.15,
+            "volume": 0.2
+          },
+          {
+            "file": "assets/create-video/se/歓声と拍手.mp3",
+            "at": 2.5,
+            "volume": 0.3
+          }
+        ],
+        "titleSize": 0.075,
+        "lineSizes": [
+          0.085,
+          0.12,
+          0.27
+        ],
+        "lineStyles": [
+          "plate",
+          "silver",
+          "gold"
+        ],
+        "sparkles": 6
+      },
+      "subtitle": ""
+    },
+    "ending": {
+      "enabled": true,
+      "video": "assets/create-video/endcard-pink-04-pop-bg035.mp4",
+      "duration": 20,
+      "layout": "endscreen",
+      "font": "Hiragino Sans W9",
+      "endscreen": {
+        "background": {
+          "type": "lastClip",
+          "blur": 40,
+          "brightness": -0.08
+        },
+        "labels": {
+          "top": "おすすめアーカイブはこちら",
+          "bottom": "登録がまだの方はこちら"
+        },
+        "label": {
+          "size": 0.065,
+          "color": "FFFFFF",
+          "outlines": [
+            {
+              "width": 6,
+              "color": "3B2366"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "transitions": {
+    "mode": "stream",
+    "type": "whip",
+    "duration": 0.5,
+    "se": {
+      "enabled": true,
+      "file": "assets/create-video/se/シーン切り替え1.mp3",
+      "volume": 0.25
+    },
+    "audioFade": 0.3,
+    "audioFadeIn": 0.05
+  },
+  "effects": {
+    "zoom": {
+      "enabled": false
+    },
+    "enhance": {
+      "enabled": true,
+      "restore": "Restore_CNN_M",
+      "upscale": "Upscale_CNN_x2_M",
+      "minSourceHeight": 720,
+      "required": false
+    }
+  },
+  "summary": {
+    "intro": "にじさんじ所属・梢桃音さんの配信から「お歌」の名場面をまとめました。",
+    "notice": "※このチャンネルは非公式のファン制作です。",
+    "tags": [
+      "梢桃音",
+      "にじさんじ",
+      "切り抜き",
+      "名場面",
+      "まとめ",
+      "お歌"
+    ]
+  },
+  "upload": {
+    "title": "【梢桃音】{category}まとめ【にじさんじ切り抜き】"
+  }
+}
