@@ -1,0 +1,3237 @@
+{
+  "clips": {
+    "5e2S7QJ_en4-293.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 289.1,
+      "end": 293.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 1,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-303.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 299.2,
+      "end": 303.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 2,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-314.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 309.5,
+      "end": 314.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 3,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-327.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 323.1,
+      "end": 327.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 4,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-336.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 332.2,
+      "end": 336.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 5,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-345.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 341,
+      "end": 345.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 6,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-355.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 350.9,
+      "end": 355.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 7,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-365.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 361.2,
+      "end": 365.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 8,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-378.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 374,
+      "end": 378.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 9,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-393.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 388.5,
+      "end": 393.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 10,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-403.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 399.2,
+      "end": 403.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 11,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-414.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 409.7,
+      "end": 414.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 12,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-423.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 419.1,
+      "end": 423.7,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 13,
+      "note": "点数 1.025"
+    },
+    "5e2S7QJ_en4-432.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 428.2,
+      "end": 432.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 14,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-441.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 437.1,
+      "end": 441.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 15,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-451.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 447.1,
+      "end": 451.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 16,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-469.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 464.7,
+      "end": 469.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 17,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-479.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 474.8,
+      "end": 479.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 18,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-488.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 484,
+      "end": 488.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 19,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-497.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 492.8,
+      "end": 497.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 20,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-506.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 502.2,
+      "end": 506.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 21,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-516.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 511.5,
+      "end": 516.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 22,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-525.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 520.6,
+      "end": 525.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 23,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-533.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 529.3,
+      "end": 533.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 24,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-543.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 538.9,
+      "end": 543.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 25,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-553.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 548.5,
+      "end": 553.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 26,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-564.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 560,
+      "end": 564.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 27,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-576.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 572.2,
+      "end": 576.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 28,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-589.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 584.6,
+      "end": 589.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 29,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-599.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 595.2,
+      "end": 599.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 30,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-610.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 606.1,
+      "end": 610.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 31,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-621.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 617.4,
+      "end": 622,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 32,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-633.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 629.4,
+      "end": 634,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 33,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-645.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 641.1,
+      "end": 645.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 34,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-654.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 650.4,
+      "end": 655,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 35,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-682.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 677.6,
+      "end": 682.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 36,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-721.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 717.4,
+      "end": 722,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 37,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-732.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 728.3,
+      "end": 732.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 38,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-742.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 738,
+      "end": 742.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 39,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-751.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 747.2,
+      "end": 751.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 40,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-761.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 757.3,
+      "end": 761.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 41,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-771.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 766.6,
+      "end": 771.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 42,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-782.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 777.61,
+      "end": 782.8,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 43,
+      "note": "点数 0.825"
+    },
+    "5e2S7QJ_en4-792.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 787.7,
+      "end": 792.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 44,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-801.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 796.8,
+      "end": 801.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 45,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-810.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 805.9,
+      "end": 810.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 46,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-819.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 815.3,
+      "end": 819.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 47,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-828.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 824.2,
+      "end": 828.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 48,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-839.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 834.6,
+      "end": 839.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 49,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-848.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 844,
+      "end": 848.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 50,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-857.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 853.1,
+      "end": 857.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 51,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-866.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 862.1,
+      "end": 866.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 52,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-876.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 871.5,
+      "end": 876.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 53,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-885.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 880.6,
+      "end": 885.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 54,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-900.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 896.1,
+      "end": 900.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 55,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-930.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 925.9,
+      "end": 930.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 56,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-970.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 965.8,
+      "end": 970.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 57,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1064.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1059.6,
+      "end": 1064.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 58,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1139.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1133.41,
+      "end": 1139.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 59,
+      "note": "点数 0.85"
+    },
+    "5e2S7QJ_en4-1157.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1151.71,
+      "end": 1157.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 60,
+      "note": "点数 0.85"
+    },
+    "5e2S7QJ_en4-1235.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1230.51,
+      "end": 1235.91,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 61,
+      "note": "点数 0.913"
+    },
+    "5e2S7QJ_en4-1296.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1291.9,
+      "end": 1296.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 62,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1351.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1347,
+      "end": 1351.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 63,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1366.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1361.5,
+      "end": 1366.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 64,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1469.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1465.4,
+      "end": 1470,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 65,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1521.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1516.9,
+      "end": 1521.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 66,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1536.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1531.7,
+      "end": 1536.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 67,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-1640.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1633.41,
+      "end": 1641.7,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 68,
+      "note": "点数 0.975"
+    },
+    "5e2S7QJ_en4-1797.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1791.91,
+      "end": 1798,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 69,
+      "note": "点数 1.075"
+    },
+    "5e2S7QJ_en4-1924.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 1914.6,
+      "end": 1924.6,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 70,
+      "note": "点数 1.163"
+    },
+    "5e2S7QJ_en4-2005.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2000.7,
+      "end": 2005.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 71,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2020.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2014.81,
+      "end": 2020.7,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 72,
+      "note": "点数 1.038"
+    },
+    "5e2S7QJ_en4-2061.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2057.3,
+      "end": 2061.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 73,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2080.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2075.8,
+      "end": 2080.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 74,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2100.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2096.3,
+      "end": 2100.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 75,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2123.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2118.7,
+      "end": 2123.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 76,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2269.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2264.9,
+      "end": 2269.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 77,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2339.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2331.91,
+      "end": 2339.3,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 78,
+      "note": "点数 1"
+    },
+    "5e2S7QJ_en4-2355.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2351.3,
+      "end": 2355.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 79,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2376.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2367.11,
+      "end": 2376.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 80,
+      "note": "点数 0.975"
+    },
+    "5e2S7QJ_en4-2416.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2411.7,
+      "end": 2416.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 81,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2427.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2423.2,
+      "end": 2427.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 82,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2442.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2437.5,
+      "end": 2442.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 83,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2467.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2463.4,
+      "end": 2468,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 84,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2481.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2476.7,
+      "end": 2481.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 85,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2494.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2490.3,
+      "end": 2494.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 86,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2506.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2501.6,
+      "end": 2506.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 87,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2522.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2517.9,
+      "end": 2522.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 88,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2550.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2546.2,
+      "end": 2550.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 89,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2563.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2558.6,
+      "end": 2563.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 90,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2576.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2571.9,
+      "end": 2576.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 91,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2603.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2594.81,
+      "end": 2603.5,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 92,
+      "note": "点数 0.875"
+    },
+    "5e2S7QJ_en4-2619.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2611.91,
+      "end": 2620.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 93,
+      "note": "点数 1.113"
+    },
+    "5e2S7QJ_en4-2631.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2626.7,
+      "end": 2631.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 94,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2645.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2641,
+      "end": 2645.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 95,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2772.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2768.3,
+      "end": 2774,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 96,
+      "note": "点数 0.963"
+    },
+    "5e2S7QJ_en4-2787.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2783.1,
+      "end": 2787.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 97,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2801.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2796.8,
+      "end": 2801.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 98,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2813.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2809.4,
+      "end": 2814,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 99,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2861.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2855.91,
+      "end": 2861.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 100,
+      "note": "点数 1.038"
+    },
+    "5e2S7QJ_en4-2878.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2873.5,
+      "end": 2878.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 101,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2896.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2891.9,
+      "end": 2896.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 102,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2909.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2905.1,
+      "end": 2909.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 103,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-2923.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2919,
+      "end": 2923.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 104,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3003.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 2998.81,
+      "end": 3004.01,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 105,
+      "note": "点数 1"
+    },
+    "5e2S7QJ_en4-3025.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3020.7,
+      "end": 3025.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 106,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3129.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3124.5,
+      "end": 3129.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 107,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3166.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3161.8,
+      "end": 3166.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 108,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3179.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3174.7,
+      "end": 3179.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 109,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3189.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3185.1,
+      "end": 3189.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 110,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3351.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3346.51,
+      "end": 3352.51,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 111,
+      "note": "点数 0.888"
+    },
+    "5e2S7QJ_en4-3382.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3375.01,
+      "end": 3382.6,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 112,
+      "note": "点数 1.038"
+    },
+    "5e2S7QJ_en4-3416.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3412.1,
+      "end": 3416.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 113,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3448.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3443.7,
+      "end": 3449.4,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 114,
+      "note": "点数 1.213"
+    },
+    "5e2S7QJ_en4-3464.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3459.8,
+      "end": 3464.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 115,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3480.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3475.7,
+      "end": 3480.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 116,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3529.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3524.7,
+      "end": 3529.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 117,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3571.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3567.1,
+      "end": 3571.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 118,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3599.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3595.3,
+      "end": 3599.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 119,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3642.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3637.9,
+      "end": 3642.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 120,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3656.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3651.6,
+      "end": 3656.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 121,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3729.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3724.31,
+      "end": 3729.6,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 122,
+      "note": "点数 0.85"
+    },
+    "5e2S7QJ_en4-3745.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3740.8,
+      "end": 3745.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 123,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3758.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3753.6,
+      "end": 3758.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 124,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3820.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3815.21,
+      "end": 3821.21,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 125,
+      "note": "点数 1.35"
+    },
+    "5e2S7QJ_en4-3859.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3855.01,
+      "end": 3860,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 126,
+      "note": "点数 0.9"
+    },
+    "5e2S7QJ_en4-3873.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3869.2,
+      "end": 3873.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 127,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3887.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3883.1,
+      "end": 3887.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 128,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3918.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3914.4,
+      "end": 3919,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 129,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3947.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3943.1,
+      "end": 3947.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 130,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3960.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3956.2,
+      "end": 3960.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 131,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4043.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4039.2,
+      "end": 4043.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 132,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4056.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4051.5,
+      "end": 4056.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 133,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4084.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4079.8,
+      "end": 4084.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 134,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4154.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4149.8,
+      "end": 4154.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 135,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4234.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4230.2,
+      "end": 4234.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 136,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4252.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4247.5,
+      "end": 4252.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 137,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4327.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4255,
+      "end": 4327.4,
+      "serif": "ルドウィッグの城 なに？この道？ これ、マントなかったらどうすんの？ 怖い怖い怖い怖い なんで戻ったの私は今 終わったかもしれない 待って待って待って待って",
+      "kind": "death",
+      "deathNo": 1,
+      "note": "検出。レミー城と同じく 1 回目は城への突入から（「ちょっとやっていこうと思います」→ マップ → 城の中 → やられ）。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4255,
+          "end": 4327.4
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ルドウィッグの城",
+            "start": 3.1,
+            "end": 5.24
+          },
+          {
+            "text": "なに？この道？",
+            "start": 16.42,
+            "end": 17.7
+          },
+          {
+            "text": "これ、マントなかったらどうすんの？",
+            "start": 23.54,
+            "end": 25.4
+          },
+          {
+            "text": "怖い怖い怖い怖い",
+            "start": 34.86,
+            "end": 36.8
+          },
+          {
+            "text": "なんで戻ったの私は今",
+            "start": 49.04,
+            "end": 52.12
+          },
+          {
+            "text": "終わったかもしれない",
+            "start": 68.98,
+            "end": 70.68
+          },
+          {
+            "text": "待って待って待って待って",
+            "start": 71.28,
+            "end": 72.4
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-4351.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4346.6,
+      "end": 4351.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 139,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4362.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4358.2,
+      "end": 4362.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 140,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4430.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4425.31,
+      "end": 4431.6,
+      "serif": "駆け抜けたらダメ なんで飛んだの？ 飛ばなかったら今駆け抜けれたかも",
+      "kind": "death",
+      "deathNo": 2,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4425.31,
+          "end": 4431.6
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "駆け抜けたらダメ",
+            "start": 1,
+            "end": 2.6
+          },
+          {
+            "text": "なんで飛んだの？",
+            "start": 2.6,
+            "end": 3.8
+          },
+          {
+            "text": "飛ばなかったら今駆け抜けれたかも",
+            "start": 3.8,
+            "end": 5.92
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-4449.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4444.6,
+      "end": 4449.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 142,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4460.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4456.1,
+      "end": 4460.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 143,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4522.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4517.61,
+      "end": 4523.8,
+      "serif": "あー、なんかすごい勢いで行った…",
+      "kind": "death",
+      "deathNo": 3,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4517.61,
+          "end": 4523.8
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "あー、なんかすごい勢いで行った…",
+            "start": 1.36,
+            "end": 6.16
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-4542.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4538.4,
+      "end": 4543,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 145,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4557.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4553,
+      "end": 4557.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 146,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4626.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4621.71,
+      "end": 4627.01,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 4,
+      "note": "検出。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-4642.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4638,
+      "end": 4642.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 148,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4654.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4650.2,
+      "end": 4654.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 149,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4720.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4713.41,
+      "end": 4720.7,
+      "serif": "どうしようどうしよう やばいやばい　これはどうしたらいいの",
+      "kind": "death",
+      "deathNo": 5,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4713.41,
+          "end": 4720.7
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "どうしようどうしよう",
+            "start": 1.36,
+            "end": 3.3
+          },
+          {
+            "text": "やばいやばい　これはどうしたらいいの",
+            "start": 3.3,
+            "end": 5.72
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-4736.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4732.1,
+      "end": 4736.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 151,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4750.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4745.6,
+      "end": 4750.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 152,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4807.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4802.6,
+      "end": 4808.3,
+      "serif": "ああ、飛びすぎた",
+      "kind": "death",
+      "deathNo": 6,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4802.6,
+          "end": 4808.3
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ああ、飛びすぎた",
+            "start": 1.34,
+            "end": 3.18
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-4821.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4817.3,
+      "end": 4821.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 154,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4834.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4829.8,
+      "end": 4834.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 155,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4885.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4880.71,
+      "end": 4886.7,
+      "serif": "あーーー！ ダイブー！",
+      "kind": "death",
+      "deathNo": 7,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4880.71,
+          "end": 4886.7
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "あーーー！",
+            "start": 1.26,
+            "end": 3
+          },
+          {
+            "text": "ダイブー！",
+            "start": 3,
+            "end": 5.86
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-4901.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4897,
+      "end": 4901.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 157,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-4912.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4908.4,
+      "end": 4913,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 158,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5005.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 4999.51,
+      "end": 5006.7,
+      "serif": "スイッチを押すということがすごく難しいです",
+      "kind": "death",
+      "deathNo": 8,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 4999.51,
+          "end": 5006.7
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "スイッチを押すということがすごく難しいです",
+            "start": 0.2,
+            "end": 6.44
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-5035.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5030.7,
+      "end": 5035.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 160,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5047.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5043.4,
+      "end": 5048,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 161,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5097.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5093.3,
+      "end": 5097.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 9,
+      "note": "検出。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-5115.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5111,
+      "end": 5115.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 163,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5127.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5122.7,
+      "end": 5127.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 164,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5184.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5179.11,
+      "end": 5185.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 10,
+      "note": "検出。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-5197.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5193.4,
+      "end": 5198,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 166,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5209.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5204.8,
+      "end": 5209.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 167,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5255.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5250.41,
+      "end": 5256.5,
+      "serif": "いつもと感覚が違うから！",
+      "kind": "death",
+      "deathNo": 11,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 5250.41,
+          "end": 5256.5
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "いつもと感覚が違うから！",
+            "start": 2.84,
+            "end": 5.32
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-5301.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5297.1,
+      "end": 5301.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 12,
+      "note": "検出。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-5316.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5311.7,
+      "end": 5316.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 170,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5326.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5322.1,
+      "end": 5326.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 171,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5394.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5390.2,
+      "end": 5394.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 172,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5406.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5402.2,
+      "end": 5406.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 173,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5443.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5438.6,
+      "end": 5443.2,
+      "serif": "あ、駄目だ 間に合わなかった",
+      "kind": "death",
+      "deathNo": 14,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 5438.6,
+          "end": 5443.2
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "あ、駄目だ",
+            "start": 1.38,
+            "end": 2.2
+          },
+          {
+            "text": "間に合わなかった",
+            "start": 2.2,
+            "end": 3.28
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-5463.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5458.6,
+      "end": 5463.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 175,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5475.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5470.9,
+      "end": 5475.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 176,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5546.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5541.5,
+      "end": 5546.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 177,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5556.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5552.4,
+      "end": 5557,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 178,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5629.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5625,
+      "end": 5629.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 179,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5640.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5635.5,
+      "end": 5640.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 180,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5803.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5796.81,
+      "end": 5803.4,
+      "serif": "今、ボス部屋があったんだけどなぁ ちょっと待って",
+      "kind": "death",
+      "deathNo": 17,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 5796.81,
+          "end": 5803.4
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "今、ボス部屋があったんだけどなぁ",
+            "start": 1.16,
+            "end": 3.6
+          },
+          {
+            "text": "ちょっと待って",
+            "start": 4.6,
+            "end": 5.4
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-5818.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5814.2,
+      "end": 5818.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 182,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5875.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5870.91,
+      "end": 5876.11,
+      "serif": "ここはリズミカルに行かないと",
+      "kind": "death",
+      "deathNo": 18,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 5870.91,
+          "end": 5876.11
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ここはリズミカルに行かないと",
+            "start": 1.56,
+            "end": 4.28
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-5890.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5885.8,
+      "end": 5890.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 184,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-5902.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5898.3,
+      "end": 5902.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 185,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6084.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6076.61,
+      "end": 6085.8,
+      "serif": "いないいないいない ボス本人どこ？ ちょっと待って でもパターンは決まってる",
+      "kind": "death",
+      "deathNo": 19,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "announce": "はじめてのボス戦",
+      "serifTiming": {
+        "range": {
+          "start": 6076.61,
+          "end": 6085.8
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "いないいないいない",
+            "start": 1.26,
+            "end": 2.4
+          },
+          {
+            "text": "ボス本人どこ？",
+            "start": 2.4,
+            "end": 3.48
+          },
+          {
+            "text": "ちょっと待って",
+            "start": 4.52,
+            "end": 6.5
+          },
+          {
+            "text": "でもパターンは決まってる",
+            "start": 6.5,
+            "end": 9.1
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-6102.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6098.4,
+      "end": 6103,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 187,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6114.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6109.5,
+      "end": 6114.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 188,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6220.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6215.91,
+      "end": 6220.6,
+      "serif": "慣れればぶつからずに あー、ちょっと横着したか",
+      "kind": "death",
+      "deathNo": 20,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 6215.91,
+          "end": 6220.6
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "慣れればぶつからずに",
+            "start": 0.2,
+            "end": 2.3
+          },
+          {
+            "text": "あー、ちょっと横着したか",
+            "start": 2.3,
+            "end": 4.6
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-6235.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6231.1,
+      "end": 6235.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 190,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6249.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6244.7,
+      "end": 6249.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 191,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6308.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6304.2,
+      "end": 6308.8,
+      "serif": "ああ、行きましょう！！",
+      "kind": "death",
+      "deathNo": 21,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 6304.2,
+          "end": 6308.8
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ああ、行きましょう！！",
+            "start": 1.26,
+            "end": 2.4
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-6327.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6322.8,
+      "end": 6327.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 193,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6338.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6333.8,
+      "end": 6338.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 194,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6500.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6496.2,
+      "end": 6500.8,
+      "serif": "あ、やっちゃったー 途中で落ちてるとき",
+      "kind": "death",
+      "deathNo": 22,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 6496.2,
+          "end": 6500.8
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "あ、やっちゃったー",
+            "start": 1.18,
+            "end": 2.6
+          },
+          {
+            "text": "途中で落ちてるとき",
+            "start": 2.6,
+            "end": 4.58
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-6516.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6512.4,
+      "end": 6517,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 196,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6531.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6527,
+      "end": 6531.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 197,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6685.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6681.01,
+      "end": 6687,
+      "serif": "ああ、早まった もうちょっと近寄ってからジャンプか",
+      "kind": "death",
+      "deathNo": 23,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 6681.01,
+          "end": 6687
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ああ、早まった",
+            "start": 1.94,
+            "end": 3.2
+          },
+          {
+            "text": "もうちょっと近寄ってからジャンプか",
+            "start": 3.2,
+            "end": 5.48
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-6700.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6696,
+      "end": 6700.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 199,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6714.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6710,
+      "end": 6714.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 200,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6919.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6915.2,
+      "end": 6919.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 201,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6933.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6929.1,
+      "end": 6933.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 202,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-6992.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6987.41,
+      "end": 6992.5,
+      "serif": "あああーーー！！！",
+      "kind": "death",
+      "deathNo": 25,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 6987.41,
+          "end": 6992.5
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "あああーーー！！！",
+            "start": 0.2,
+            "end": 4.28
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-7004.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6999.8,
+      "end": 7004.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 204,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7015.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7010.6,
+      "end": 7015.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 205,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7025.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7021.1,
+      "end": 7025.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 206,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7036.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7031.7,
+      "end": 7036.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 207,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7142.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7137.91,
+      "end": 7142.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 26,
+      "note": "検出。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-7157.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7152.5,
+      "end": 7157.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 209,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7170.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7166.1,
+      "end": 7170.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 210,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7328.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7323.41,
+      "end": 7329.5,
+      "serif": "ああ、もう一段階早いタイミング",
+      "kind": "death",
+      "deathNo": 27,
+      "note": "検出。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 7323.41,
+          "end": 7329.5
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ああ、もう一段階早いタイミング",
+            "start": 1.2,
+            "end": 5.92
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-7342.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7337.6,
+      "end": 7342.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 212,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7353.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7349.4,
+      "end": 7354,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 213,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7425.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7421.3,
+      "end": 7425.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 214,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7436.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7432.2,
+      "end": 7436.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 215,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7448.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7444.3,
+      "end": 7448.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 216,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7650.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7645.5,
+      "end": 7650.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 217,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7821.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7816.8,
+      "end": 7821.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 218,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7862.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7857.91,
+      "end": 7862.8,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 219,
+      "note": "点数 0.925"
+    },
+    "5e2S7QJ_en4-7931.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7926.01,
+      "end": 7931.9,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 220,
+      "note": "点数 0.95"
+    },
+    "5e2S7QJ_en4-7949.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7944.7,
+      "end": 7949.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 221,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-7963.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7958.6,
+      "end": 7963.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 222,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8005.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8001.3,
+      "end": 8005.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 223,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8065.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8060.6,
+      "end": 8065.2,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 224,
+      "note": "点数 0.825"
+    },
+    "5e2S7QJ_en4-8099.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8095.1,
+      "end": 8099.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 225,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8129.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8125.4,
+      "end": 8130,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 226,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8146.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8140.41,
+      "end": 8146.2,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 227,
+      "note": "点数 0.863"
+    },
+    "5e2S7QJ_en4-8240.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8236,
+      "end": 8240.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 228,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8358.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8353.8,
+      "end": 8358.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 229,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8406.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8401.7,
+      "end": 8406.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 230,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8477.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8472.8,
+      "end": 8477.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 231,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8491.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8486.5,
+      "end": 8492.2,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 232,
+      "note": "点数 0.925"
+    },
+    "5e2S7QJ_en4-8535.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8531.3,
+      "end": 8535.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 233,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8550.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8546.4,
+      "end": 8551,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 234,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8596.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8591.6,
+      "end": 8596.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 235,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8631.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8627.1,
+      "end": 8631.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 236,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8737.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8732.7,
+      "end": 8737.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 237,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8746.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8741.9,
+      "end": 8746.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 238,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8755.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8751.3,
+      "end": 8755.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 239,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8765.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8760.6,
+      "end": 8765.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 240,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8794.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8790.1,
+      "end": 8794.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 241,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8829.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8825.1,
+      "end": 8829.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 242,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8840.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8836,
+      "end": 8840.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 243,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8849.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8845.3,
+      "end": 8849.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 244,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8860.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8855.7,
+      "end": 8860.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 245,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8872.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8868.4,
+      "end": 8873,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 246,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8883.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8879.2,
+      "end": 8883.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 247,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8893.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8889,
+      "end": 8893.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 248,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8902.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8898.1,
+      "end": 8902.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 249,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8911.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8907.4,
+      "end": 8912,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 250,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8921.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8917.3,
+      "end": 8921.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 251,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8931.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8927.1,
+      "end": 8931.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 252,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8940.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8936.3,
+      "end": 8940.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 253,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8950.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8945.7,
+      "end": 8950.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 254,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8961.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8956.5,
+      "end": 8961.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 255,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-8970.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 8966.2,
+      "end": 8970.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 256,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9007.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9003.4,
+      "end": 9008,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 257,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9033.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9024,
+      "end": 9034,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 258,
+      "note": "点数 0.838"
+    },
+    "5e2S7QJ_en4-9058.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9053.8,
+      "end": 9058.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 259,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9097.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9092.9,
+      "end": 9097.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 260,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9117.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9113.4,
+      "end": 9118,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 261,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9146.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9142.1,
+      "end": 9146.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 262,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9172.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9168.2,
+      "end": 9172.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 263,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9198.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9193.11,
+      "end": 9198.2,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 264,
+      "note": "点数 1.038"
+    },
+    "5e2S7QJ_en4-9213.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9209.4,
+      "end": 9214,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 265,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9239.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9235.3,
+      "end": 9239.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 266,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9254.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9250.4,
+      "end": 9255,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 267,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9268.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9264.1,
+      "end": 9268.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 268,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9281.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9277.4,
+      "end": 9282,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 269,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9290.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9286.3,
+      "end": 9290.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 270,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9311.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9306.9,
+      "end": 9311.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 271,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9324.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9320.4,
+      "end": 9325,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 272,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9395.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9390.31,
+      "end": 9396.21,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 273,
+      "note": "点数 1.038"
+    },
+    "5e2S7QJ_en4-9411.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9406.7,
+      "end": 9411.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 274,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9424.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9419.5,
+      "end": 9424.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 275,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9443.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9438.9,
+      "end": 9443.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 276,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9471.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9466.8,
+      "end": 9471.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 277,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9484.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9480,
+      "end": 9484.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 278,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9516.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9512,
+      "end": 9516.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 279,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9526.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9522.4,
+      "end": 9527,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 280,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9666.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9662.3,
+      "end": 9666.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 281,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9702.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9697.9,
+      "end": 9702.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 282,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9735.8": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9731.3,
+      "end": 9735.9,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 283,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9868.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9864.1,
+      "end": 9869.8,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 284,
+      "note": "点数 0.913"
+    },
+    "5e2S7QJ_en4-9913.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9908.5,
+      "end": 9913.1,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 285,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9928.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9924.4,
+      "end": 9929,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 286,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9948.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9943.6,
+      "end": 9948.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 287,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9963.4": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9958.9,
+      "end": 9963.5,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 288,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-9993.3": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 9988.8,
+      "end": 9993.4,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 289,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10008.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10004.4,
+      "end": 10009,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 290,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10031.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10026.7,
+      "end": 10031.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 291,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10059.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10054.5,
+      "end": 10060.3,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 292,
+      "note": "点数 0.825"
+    },
+    "5e2S7QJ_en4-10074.6": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10070.1,
+      "end": 10074.7,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 293,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10128.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10124.4,
+      "end": 10129,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 294,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10142.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10138.2,
+      "end": 10142.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 295,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10243.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10239.2,
+      "end": 10243.8,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 296,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10292.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10287.5,
+      "end": 10292.11,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 297,
+      "note": "点数 0.838"
+    },
+    "5e2S7QJ_en4-10314.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10307.61,
+      "end": 10314.1,
+      "serif": "",
+      "kind": "death+scream",
+      "deathNo": 298,
+      "note": "点数 0.925"
+    },
+    "5e2S7QJ_en4-10393.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10388.7,
+      "end": 10393.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 299,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10479.9": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10475.4,
+      "end": 10480,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 300,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-10536.5": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 10532,
+      "end": 10536.6,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 301,
+      "note": "点数 0.3"
+    },
+    "5e2S7QJ_en4-3278.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 3273.61,
+      "end": 3280.91,
+      "serif": "",
+      "kind": "scream",
+      "note": "点数 0.962"
+    },
+    "5e2S7QJ_en4-5377.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5372.7,
+      "end": 5377.3,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 13,
+      "note": "取りこぼし（立ち絵が暗転にかぶって輝度 20 を超え、検出に掛からなかった。マップに城の名前が出た所から足した。範囲は暗転の 4.5 秒前〜頭 +0.1 秒）。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-5526.7": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5522.2,
+      "end": 5526.8,
+      "serif": "やっぱり難しい",
+      "kind": "death",
+      "deathNo": 15,
+      "note": "取りこぼし（立ち絵が暗転にかぶって輝度 20 を超え、検出に掛からなかった。マップに城の名前が出た所から足した。範囲は暗転の 4.5 秒前〜頭 +0.1 秒）。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 5522.2,
+          "end": 5526.8
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "やっぱり難しい",
+            "start": 0.56,
+            "end": 4.58
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-5611.0": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 5606.5,
+      "end": 5611.1,
+      "serif": "ああ、そうするとそうだよね",
+      "kind": "death",
+      "deathNo": 16,
+      "note": "取りこぼし（立ち絵が暗転にかぶって輝度 20 を超え、検出に掛からなかった。マップに城の名前が出た所から足した。範囲は暗転の 4.5 秒前〜頭 +0.1 秒）。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 5606.5,
+          "end": 5611.1
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "ああ、そうするとそうだよね",
+            "start": 1.16,
+            "end": 4.18
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-6901.2": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 6896.7,
+      "end": 6901.3,
+      "serif": "チビマリオだった 待って",
+      "kind": "death",
+      "deathNo": 24,
+      "note": "取りこぼし（立ち絵が暗転にかぶって輝度 20 を超え、検出に掛からなかった。マップに城の名前が出た所から足した。範囲は暗転の 4.5 秒前〜頭 +0.1 秒）。セリフと時刻は Whisper（turbo）の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 6896.7,
+          "end": 6901.3
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "チビマリオだった",
+            "start": 0.48,
+            "end": 2.2
+          },
+          {
+            "text": "待って",
+            "start": 2.2,
+            "end": 3.06
+          }
+        ]
+      }
+    },
+    "5e2S7QJ_en4-7411.1": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7406.6,
+      "end": 7411.2,
+      "serif": "",
+      "kind": "death",
+      "deathNo": 28,
+      "note": "取りこぼし（立ち絵が暗転にかぶって輝度 20 を超え、検出に掛からなかった。マップに城の名前が出た所から足した。範囲は暗転の 4.5 秒前〜頭 +0.1 秒）。声なし（Whisper は無音で文字を作ったので外した）。"
+    },
+    "5e2S7QJ_en4-clear": {
+      "videoId": "5e2S7QJ_en4",
+      "start": 7562,
+      "end": 7628,
+      "serif": "よーし 行くぞ！ これ、飛んだほうがいいんじゃない？火の玉って やっぱそうかも いけたー！！",
+      "kind": "clear",
+      "progress": false,
+      "serifBig": [
+        4
+      ],
+      "announce": "29 回目の挑戦",
+      "note": "ルドウィッグ城のクリア（最後に足す成功の流れ）。ボス部屋の扉の前（7562 秒）〜ルドウィッグを倒して（最後の一撃 約 7606 秒）COURSE CLEAR・城が崩れるまで。やられとして数えないので progress:false。セリフと時刻は Whisper の句から仮に決めた。",
+      "serifTiming": {
+        "range": {
+          "start": 7562,
+          "end": 7628
+        },
+        "source": "whisper",
+        "cues": [
+          {
+            "text": "よーし",
+            "start": 1.18,
+            "end": 2.9
+          },
+          {
+            "text": "行くぞ！",
+            "start": 5.38,
+            "end": 6.28
+          },
+          {
+            "text": "これ、飛んだほうがいいんじゃない？火の玉って",
+            "start": 7.02,
+            "end": 9.16
+          },
+          {
+            "text": "やっぱそうかも",
+            "start": 12.62,
+            "end": 13.8
+          },
+          {
+            "text": "いけたー！！",
+            "start": 42.64,
+            "end": 48.5
+          }
+        ]
+      }
+    }
+  },
+  "all": [
+    "5e2S7QJ_en4-4327.3",
+    "5e2S7QJ_en4-4430.4",
+    "5e2S7QJ_en4-4522.5",
+    "5e2S7QJ_en4-4626.3",
+    "5e2S7QJ_en4-4720.6",
+    "5e2S7QJ_en4-4807.1",
+    "5e2S7QJ_en4-4885.5",
+    "5e2S7QJ_en4-5005.5",
+    "5e2S7QJ_en4-5097.8",
+    "5e2S7QJ_en4-5184.0",
+    "5e2S7QJ_en4-5255.3",
+    "5e2S7QJ_en4-5301.6",
+    "5e2S7QJ_en4-5377.2",
+    "5e2S7QJ_en4-5443.1",
+    "5e2S7QJ_en4-5526.7",
+    "5e2S7QJ_en4-5611.0",
+    "5e2S7QJ_en4-5803.3",
+    "5e2S7QJ_en4-5875.8",
+    "5e2S7QJ_en4-6084.6",
+    "5e2S7QJ_en4-6220.5",
+    "5e2S7QJ_en4-6308.7",
+    "5e2S7QJ_en4-6500.7",
+    "5e2S7QJ_en4-6685.8",
+    "5e2S7QJ_en4-6901.2",
+    "5e2S7QJ_en4-6992.4",
+    "5e2S7QJ_en4-7142.6",
+    "5e2S7QJ_en4-7328.2",
+    "5e2S7QJ_en4-7411.1",
+    "5e2S7QJ_en4-clear"
+  ],
+  "best": [],
+  "promote": [],
+  "rejected": {}
+}
