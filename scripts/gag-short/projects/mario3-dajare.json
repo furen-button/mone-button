@@ -1,0 +1,39 @@
+{
+  "title": "スーパーマリオワールド #3 ダジャレ",
+  "source": "cache/mone-mario-world-3.mp4",
+  "videoId": "B_FFgBg0SJA",
+  "uploadDate": "2026-12-19",
+  "streamTitle": "【スーパーマリオワールド】#3 完全初見🔰ワールド3の城から🏰✨【にじさんじ/梢桃音】",
+  "outDir": "output/gag-short/mario3-dajare",
+  "se": {
+    "start": { "file": "assets/create-video/se/拍子木2.mp3", "volume": 0.5 },
+    "punch": { "file": "assets/create-video/se/鈴を鳴らす.mp3", "volume": 0.6 }
+  },
+  "upload": {
+    "intro": "にじさんじ所属・梢桃音さんのスーパーマリオワールド完全初見配信から、お城の攻略中に飛び出したダジャレを切り抜きました。",
+    "titleSuffix": " #梢桃音 #にじさんじ #切り抜き",
+    "siteUrl": "https://furen-button.github.io/mone-button/",
+    "officialChannelUrl": "https://www.youtube.com/@KozueMone",
+    "footer": ["#梢桃音 #にじさんじ #にじさんじ切り抜き"],
+    "tags": ["梢桃音", "にじさんじ", "切り抜き", "スーパーマリオワールド", "マリオ", "ダジャレ", "Shorts"]
+  },
+  "track": {
+    "area": { "x": 0, "y": 150, "w": 1402, "h": 450 },
+    "rgb": { "rMin": 170, "gMax": 90, "bMax": 115, "bMin": 45, "minPixels": 4 }
+  },
+  "shorts": [
+    {
+      "id": "01-y-renda",
+      "start": 1078.2,
+      "end": 1089.3,
+      "title": "マリオの城で\n{渾身}のダジャレ",
+      "zoom": { "from": 1082.3, "to": 1084.3, "scale": 1.6 },
+      "punch": { "at": 1084.35, "keepColor": [{ "x": 440, "y": 164, "w": 86, "h": 120 }] },
+      "face": { "at": 1085.7, "x": 1480, "y": 400, "w": 440, "h": 300 },
+      "serifs": [
+        { "from": 1078.42, "to": 1081.45, "text": "ゼロ距離はダメだけど\nある程度は" },
+        { "from": 1082.34, "to": 1084.32, "text": "Yを連打で\nわいわーい", "big": true }
+      ]
+    }
+  ]
+}

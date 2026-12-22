@@ -1,0 +1,31 @@
+{
+  "videoId": "B_FFgBg0SJA",
+  "serif": "軟骨は 何個連れてきたの？",
+  "ruby": "なんこつはなんこつれてきたの",
+  "categories": [
+    "ガハハ"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=B_FFgBg0SJA&t=12759s",
+  "memo": "休憩明けに軟骨を温めてきた話（「誰の軟骨？」「やげんさんの軟骨」「軟骨連れてきたのか」）の後の「軟骨は何個」（3:32:43）。直後にチャットのガハハが 17 件。Whisper は「軟骨は軟骨」と起こすこともあり聞き取りは要確認。範囲は Whisper の時刻と波形で決めた（終わりの「こー」まで）。",
+  "trimming": {
+    "startTime": 12759.026539412953,
+    "endTime": 12761.451393283583,
+    "duration": 2.4248538706318836,
+    "original": {
+      "startTime": 12763,
+      "endTime": 12766,
+      "duration": 3
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "B_FFgBg0SJA",
+      "title": "【スーパーマリオワールド】#3 完全初見🔰ワールド3の城から🏰✨【にじさんじ/梢桃音】",
+      "duration": 19319,
+      "thumbnail": "https://i.ytimg.com/vi/B_FFgBg0SJA/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261219",
+      "url": "https://www.youtube.com/watch?v=B_FFgBg0SJA"
+    }
+  }
+}
