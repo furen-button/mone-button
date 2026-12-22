@@ -270,6 +270,8 @@ describe('renderYoutubeDescription', () => {
     });
     assert.ok(text.startsWith('どうも\n※非公式'));
     assert.ok(text.includes('https://example.test/site'));
+    const order = ['◆チャプター', '◆出典', '◆梢桃音さん 公式チャンネル', '◆ボタンで遊べるサイト「もねボタン」', '#タグ'].map((h) => text.indexOf(h));
+    assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), `節の順番: ${order}`);
     assert.ok(text.trimEnd().endsWith('#タグ'));
   });
 
