@@ -6,47 +6,62 @@
   },
   "layers": [
     {
-      "id": "3d8d8811-e0e0-46d9-bfbb-6d143d2a737d",
+      "id": "purple",
       "type": "rect",
-      "x": -153.85350318471365,
-      "y": -154.16666666666666,
+      "x": 0,
+      "y": 0,
       "rotation": 0,
       "opacity": 1,
       "hidden": false,
       "locked": false,
-      "w": 7567.649038548701,
-      "h": 7567.649038548701,
+      "w": 1280,
+      "h": 720,
       "radius": 0,
-      "fill": "#6B3FA0"
+      "fill": "#2A1446"
     },
     {
-      "id": "92c6c260-87cc-45bc-8dca-db4ff0a1a641",
+      "id": "bg",
       "type": "image",
-      "x": 640,
-      "y": 360,
+      "x": 626.4444444444446,
+      "y": 554.5555555555557,
       "rotation": 0,
       "opacity": 1,
       "hidden": false,
       "locked": false,
-      "scale": 0.6711502771965789,
-      "fit": "free",
+      "slot": "frame",
+      "scale": 1.99,
+      "fit": "cover",
       "flipX": false,
       "filter": {
-        "blur": 6,
-        "brightness": 1
+        "blur": 0,
+        "brightness": 0.85
       }
+    },
+    {
+      "id": "shade",
+      "type": "rect",
+      "x": -19.555555555555657,
+      "y": -133.33333333333337,
+      "rotation": 0,
+      "opacity": 1,
+      "hidden": false,
+      "locked": false,
+      "w": 10000,
+      "h": 200,
+      "radius": 0,
+      "fill": "#946c9d"
     },
     {
       "id": "mone",
       "type": "image",
-      "x": 907.292993630573,
+      "x": 1119.9973856209149,
       "y": 360,
       "rotation": 0,
       "opacity": 1,
       "hidden": false,
       "locked": false,
       "slot": "face",
-      "scale": 0.5787016519273834,
+      "scale": 0.5624022805195079,
       "fit": "free",
       "flipX": false,
       "outline": {
@@ -67,17 +82,17 @@
     {
       "id": "title",
       "type": "text",
-      "x": 55.440552016984896,
-      "y": 480.3290870488324,
-      "rotation": -4,
+      "x": 53.43233844722346,
+      "y": 81.88888888888901,
+      "rotation": 0,
       "opacity": 1,
       "hidden": false,
       "locked": false,
       "slot": "title",
-      "text": "うにょーん侍",
+      "text": "W2-城",
       "font": "Dela Gothic One",
       "weight": 400,
-      "size": 94.44195902156575,
+      "size": 139.43828125217587,
       "color": "#FF4FA0",
       "emphasisColor": "#FFD800",
       "outlines": [
@@ -95,20 +110,27 @@
       "align": "left"
     },
     {
-      "id": "sub",
+      "id": "c21eded1-70bf-4852-aa72-ddce5b1bf17c",
       "type": "text",
-      "x": 176.13588110403367,
-      "y": 602.4309978768575,
-      "rotation": 3,
+      "x": 258.8194368150498,
+      "y": 633.4444444444447,
+      "rotation": 0,
       "opacity": 1,
       "hidden": false,
       "locked": false,
-      "slot": "subtitle",
-      "text": "おにぎり侍",
-      "font": "Dela Gothic One",
+      "slot": "title",
+      "text": "時間の戦い",
+      "font": "Mochiy Pop One",
       "weight": 400,
-      "size": 97.76727614124029,
+      "size": 140.2510422682417,
       "color": "#FF4FA0",
+      "gradient": {
+        "type": "linear",
+        "from": "#a75280",
+        "to": "#FF4FA0",
+        "angle": 0,
+        "scope": "line"
+      },
       "emphasisColor": "#FFD800",
       "outlines": [
         {
@@ -125,21 +147,28 @@
       "align": "left"
     },
     {
-      "id": "8b0d1fa1-a626-45a7-976d-2d3e147c57a0",
+      "id": "178e9ac3-b88d-4e6a-9ccf-a20ab4f25f29",
       "type": "text",
-      "x": 130.51486199575345,
-      "y": 291.10934182590205,
-      "rotation": 1,
+      "x": 32.98789400277889,
+      "y": 599.2222222222222,
+      "rotation": 0,
       "opacity": 1,
       "hidden": false,
       "locked": false,
-      "slot": "subtitle",
-      "text": "〜Samurai〜",
-      "font": "Reggae One",
+      "slot": "title",
+      "text": "2",
+      "font": "Dela Gothic One",
       "weight": 400,
-      "size": 64.84763939170574,
-      "color": "#c52b73",
-      "emphasisColor": "#000000",
+      "size": 248.3656161081054,
+      "color": "#FF4FA0",
+      "gradient": {
+        "type": "linear",
+        "from": "#390404",
+        "to": "#fe0606",
+        "angle": 191,
+        "scope": "line"
+      },
+      "emphasisColor": "#FFD800",
       "outlines": [
         {
           "width": 12,
@@ -147,37 +176,7 @@
         },
         {
           "width": 8,
-          "color": "#6B3FA0"
-        }
-      ],
-      "lineHeight": 1.1,
-      "letterSpacing": 0,
-      "align": "left"
-    },
-    {
-      "id": "3b59204c-80c0-4ebf-99a2-0cde432de336",
-      "type": "text",
-      "x": 30.85456475583851,
-      "y": 139.04989384288737,
-      "rotation": 1,
-      "opacity": 1,
-      "hidden": false,
-      "locked": false,
-      "slot": "subtitle",
-      "text": "{侍}まとめ",
-      "font": "Reggae One",
-      "weight": 400,
-      "size": 160.09833353281098,
-      "color": "#c52b73",
-      "emphasisColor": "#000000",
-      "outlines": [
-        {
-          "width": 12,
-          "color": "#FFFFFF"
-        },
-        {
-          "width": 8,
-          "color": "#6B3FA0"
+          "color": "#6b3fa0"
         }
       ],
       "lineHeight": 1.1,
