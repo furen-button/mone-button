@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "size": {
+    "width": 1280,
+    "height": 720
+  },
+  "layers": [
+    {
+      "id": "purple",
+      "name": "下地（紫）",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "radius": 0,
+      "fill": "#2A1446"
+    },
+    {
+      "id": "bg",
+      "name": "背景のコマ",
+      "type": "image",
+      "slot": "frame",
+      "x": 640,
+      "y": 380,
+      "scale": 1,
+      "fit": "cover",
+      "filter": {
+        "blur": 5,
+        "brightness": 0.95
+      }
+    },
+    {
+      "id": "band",
+      "name": "上の白い霞み",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 230,
+      "radius": 0,
+      "fill": {
+        "type": "linear",
+        "from": "#FFFFFFF2",
+        "to": "#FFFFFF00",
+        "angle": 0
+      }
+    },
+    {
+      "id": "mone",
+      "name": "もね",
+      "type": "image",
+      "slot": "face",
+      "x": 1075,
+      "y": 500,
+      "scale": 0.46,
+      "outline": {
+        "width": 8,
+        "color": "#FFFFFF"
+      },
+      "shadow": {
+        "blur": 14,
+        "x": 0,
+        "y": 6,
+        "color": "#00000066"
+      }
+    },
+    {
+      "id": "title-a",
+      "name": "題字（銀）",
+      "type": "text",
+      "text": "眠すぎて",
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "size": 124,
+      "color": "#FFFFFF",
+      "emphasisColor": "#FF2A2A",
+      "outlines": [
+        {
+          "width": 9,
+          "color": "#000000"
+        },
+        {
+          "width": 9,
+          "color": "#FFFFFF"
+        }
+      ],
+      "lineHeight": 1.1,
+      "letterSpacing": -2,
+      "align": "left",
+      "x": 22,
+      "y": 96,
+      "gradient": {
+        "type": "linear",
+        "from": "#FFFFFF",
+        "to": "#A8A8B0",
+        "angle": 0,
+        "scope": "line"
+      }
+    },
+    {
+      "id": "title-b",
+      "name": "題字（黄）",
+      "type": "text",
+      "text": "寝言で即答",
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "size": 124,
+      "color": "#FFF200",
+      "emphasisColor": "#FF2A2A",
+      "outlines": [
+        {
+          "width": 9,
+          "color": "#000000"
+        },
+        {
+          "width": 9,
+          "color": "#FFFFFF"
+        }
+      ],
+      "lineHeight": 1.1,
+      "letterSpacing": -2,
+      "align": "left",
+      "x": 560,
+      "y": 96,
+      "gradient": {
+        "type": "linear",
+        "from": "#D8C01A",
+        "to": "#FFF200",
+        "angle": 0,
+        "scope": "line"
+      },
+      "slot": "title"
+    },
+    {
+      "id": "c1",
+      "name": "コメント1",
+      "type": "comment",
+      "x": 40,
+      "y": 250,
+      "w": 620,
+      "h": 96,
+      "radius": 26,
+      "boxColor": "#FFFFFF",
+      "edgeColor": "#1A1A1A",
+      "edgeWidth": 5,
+      "icon": "#1E8FE8",
+      "text": "起きてる？",
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "size": 60,
+      "color": "#FFE21A",
+      "emphasisColor": "#FF2A2A",
+      "outlines": [
+        {
+          "width": 7,
+          "color": "#000000"
+        }
+      ],
+      "letterSpacing": -2
+    },
+    {
+      "id": "c2",
+      "name": "コメント2",
+      "type": "comment",
+      "x": 110,
+      "y": 380,
+      "w": 600,
+      "h": 96,
+      "radius": 26,
+      "boxColor": "#FFFFFF",
+      "edgeColor": "#1A1A1A",
+      "edgeWidth": 5,
+      "icon": "#6B6B70",
+      "text": "今の寝言？ｗ",
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "size": 60,
+      "color": "#6EE07A",
+      "emphasisColor": "#FF2A2A",
+      "outlines": [
+        {
+          "width": 7,
+          "color": "#000000"
+        }
+      ],
+      "letterSpacing": -2
+    },
+    {
+      "id": "reply",
+      "name": "返し",
+      "type": "comment",
+      "x": 40,
+      "y": 520,
+      "w": 770,
+      "h": 140,
+      "radius": 30,
+      "boxColor": "#FFFFFF",
+      "edgeColor": "#1A1A1A",
+      "edgeWidth": 5,
+      "text": "起きてるってば!!",
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "size": 82,
+      "color": "#FF3B1A",
+      "gradient": {
+        "type": "linear",
+        "from": "#FFB21A",
+        "to": "#FF2A1A",
+        "angle": 0,
+        "scope": "line"
+      },
+      "emphasisColor": "#FF2A2A",
+      "outlines": [
+        {
+          "width": 6,
+          "color": "#FFE21A"
+        },
+        {
+          "width": 6,
+          "color": "#000000"
+        }
+      ],
+      "letterSpacing": -2
+    }
+  ]
+}
