@@ -92,6 +92,7 @@ mone-button/
 | 朗読の動画 | `npm run readingVideo` | `scripts/reading-video/CLAUDE.md` |
 | もねちかるた | `npm run karutaVideo`、`karuta.html` | `scripts/karuta-video/CLAUDE.md` |
 | もねち算の検証動画 | `npm run ghostRace`、`ghost-race.html` | `scripts/ghost-race/CLAUDE.md` |
+| 新しい配信の切り抜き候補と下書き | `npm run autoKirinuki`（盛り上がり・カット・テロップ・確認ページ） | `scripts/auto-kirinuki/CLAUDE.md` |
 
 新しいツールを足したら、説明はそのフォルダの CLAUDE.md に書き、この表に 1 行足す。
 
