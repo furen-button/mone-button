@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { loadEnv, type Plugin } from 'vite'
 import { resolveWhisperConfig, toRuby, transcribeFile } from '../scripts/dev-server/lib/transcribe.js'
-import { assertLocalRequest, readBody, sendJson } from './lib/dev-http'
+import { assertLocalRequest, readBody, sendJson } from './lib/dev-http.ts'
 import {
   TrimValidationError,
   createExcerptPlan,

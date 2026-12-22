@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
 import { assertLocalRequest, readBody, sendError, sendJson, statusFromError } from './lib/dev-http.ts'
 import { rawBodyContentTypes } from '../scripts/dev-server/lib/guards.js'
-import type { HandlerRequest, HandlerResult, Route } from '../scripts/dev-server/handlers'
+import type { HandlerRequest, HandlerResult, Route } from '../scripts/dev-server/handlers/index.js'
 
 type HandlerModule = {
   createHandlers: () => Route[]
