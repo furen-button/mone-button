@@ -14,7 +14,7 @@ export const FONTS = {
   mincho: 'Shippori Mincho B1 ExtraBold',
 };
 
-const COLORS = {
+export const COLORS = {
   white: 'FFFFFF',
   cream: 'FFF6EC',
   pink: 'FF9EC8',
@@ -24,18 +24,18 @@ const COLORS = {
   ink: '3A2550',
 };
 
-const BOKEH_COLORS = ['FFE3F0', 'E8DCFF', 'FFF1C9', 'D9F0FF'];
+export const BOKEH_COLORS = ['FFE3F0', 'E8DCFF', 'FFF1C9', 'D9F0FF'];
 
-function ms(sec) {
+export function ms(sec) {
   return Math.max(0, Math.round(sec * 1000));
 }
 
-function clean(text) {
+export function clean(text) {
   return String(text).replace(/\\/g, '＼').replace(/\{/g, '｛').replace(/\}/g, '｝');
 }
 
 // 再現できる乱数（ぼけの配置を毎回同じにする）。
-function rng(seed) {
+export function rng(seed) {
   let s = seed >>> 0;
   return () => {
     s = (s * 1664525 + 1013904223) >>> 0;
@@ -43,17 +43,17 @@ function rng(seed) {
   };
 }
 
-function dialogue(layer, from, to, style, text) {
+export function dialogue(layer, from, to, style, text) {
   return `Dialogue: ${layer},${assTime(from)},${assTime(to)},${style},,0,0,0,,${text}`;
 }
 
-function circleDrawing(r) {
+export function circleDrawing(r) {
   const k = r * 0.5523;
   return `m 0 ${-r} b ${k} ${-r} ${r} ${-k} ${r} 0 b ${r} ${k} ${k} ${r} 0 ${r} b ${-k} ${r} ${-r} ${k} ${-r} 0 b ${-r} ${-k} ${-k} ${-r} 0 ${-r}`;
 }
 
 // 前振り: 1 文字ずつ、言っている間に順に浮かべる（各字 0.32 秒でふわっと）。
-function typewriter(text, from, to) {
+export function typewriter(text, from, to) {
   const chars = [...text];
   const span = Math.max(0.3, to - from);
   const step = chars.length > 1 ? span / chars.length : 0;

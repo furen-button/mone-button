@@ -324,5 +324,33 @@
   "download": {
     "start": 1963,
     "end": 2066
+  },
+  "shorts": {
+    "id": "2025-06-29-_J4UGy2Pl5U-kusomaro-kanyouku-chill-shorts",
+    "title": "ささやきクソマロ",
+    "cuts": [
+      {
+        "from": 0,
+        "to": 35.2
+      },
+      {
+        "from": 52.6,
+        "to": 83.0
+      }
+    ],
+    "breaks": {
+      "仕方がないかもしれないな": "仕方がない\nかもしれないな"
+    },
+    "replace": {
+      "あ、まあね": "まあね"
+    },
+    "fullscreen": [
+      "ふざけるな"
+    ],
+    "shout": "cold",
+    "shoutDelay": 1.0,
+    "upload": {
+      "title": "ささやき声で慣用句のクソマロを読むもねち #梢桃音 #にじさんじ #切り抜き"
+    }
   }
 }
