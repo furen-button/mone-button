@@ -7,6 +7,7 @@
   "layers": [
     {
       "id": "purple",
+      "name": "下地（紫）",
       "type": "rect",
       "x": 0,
       "y": 0,
@@ -16,6 +17,7 @@
     },
     {
       "id": "border",
+      "name": "枠",
       "type": "rect",
       "x": 244,
       "y": 132,
@@ -26,6 +28,7 @@
     },
     {
       "id": "bg",
+      "name": "背景のコマ",
       "type": "image",
       "slot": "frame",
       "x": 640,
@@ -35,6 +38,7 @@
     },
     {
       "id": "top",
+      "name": "上の帯",
       "type": "rect",
       "x": 0,
       "y": 0,
@@ -87,6 +91,7 @@
     },
     {
       "id": "mone",
+      "name": "もね",
       "type": "image",
       "slot": "face",
       "x": 1140,

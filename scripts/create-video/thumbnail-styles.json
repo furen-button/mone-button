@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "name": "黄の題字",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#FFF200",
+        "gradient": {
+          "type": "linear",
+          "from": "#D8C01A",
+          "to": "#FFF200",
+          "angle": 0,
+          "scope": "line"
+        },
+        "emphasisColor": "#FF2A2A",
+        "outlines": [
+          {
+            "width": 9,
+            "color": "#000000"
+          },
+          {
+            "width": 9,
+            "color": "#FFFFFF"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    },
+    {
+      "name": "銀の題字",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#FFFFFF",
+        "gradient": {
+          "type": "linear",
+          "from": "#FFFFFF",
+          "to": "#A8A8B0",
+          "angle": 0,
+          "scope": "line"
+        },
+        "emphasisColor": "#FF2A2A",
+        "outlines": [
+          {
+            "width": 9,
+            "color": "#000000"
+          },
+          {
+            "width": 9,
+            "color": "#FFFFFF"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    },
+    {
+      "name": "本人の返し",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#FF3B1A",
+        "gradient": {
+          "type": "linear",
+          "from": "#FFB21A",
+          "to": "#FF2A1A",
+          "angle": 0,
+          "scope": "line"
+        },
+        "emphasisColor": "#FF2A2A",
+        "outlines": [
+          {
+            "width": 6,
+            "color": "#FFE21A"
+          },
+          {
+            "width": 6,
+            "color": "#000000"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    },
+    {
+      "name": "コメント（黄）",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#FFE21A",
+        "emphasisColor": "#FF2A2A",
+        "outlines": [
+          {
+            "width": 7,
+            "color": "#000000"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    },
+    {
+      "name": "コメント（緑）",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#6EE07A",
+        "emphasisColor": "#FF2A2A",
+        "outlines": [
+          {
+            "width": 7,
+            "color": "#000000"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    },
+    {
+      "name": "コメント（赤）",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#FF4A4A",
+        "emphasisColor": "#FFE21A",
+        "outlines": [
+          {
+            "width": 7,
+            "color": "#000000"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    },
+    {
+      "name": "コメント（青）",
+      "style": {
+        "font": "Noto Sans JP",
+        "weight": 900,
+        "color": "#4AB8FF",
+        "emphasisColor": "#FF2A2A",
+        "outlines": [
+          {
+            "width": 7,
+            "color": "#000000"
+          }
+        ],
+        "letterSpacing": -2
+      }
+    }
+  ]
+}

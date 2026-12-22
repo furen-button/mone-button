@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { normalizeProject, normalizeRecipe } from '../../create-video/thumbnail.js';
+import { normalizeProject, normalizeRecipe, normalizeStyles } from '../../create-video/thumbnail.js';
 import { thumbnailPathsFor } from '../../create-video/summary.js';
 import { escapeFilterPath, stripEmoji } from '../../create-video/ass.js';
 import { exportEnhance } from '../../create-video/camera-render.js';
@@ -76,6 +76,13 @@ export function createThumbnailRoutes(context, deps = {}) {
     route('GET', 'context', (req) => thumbnailContext(context, req.query.get('name'))),
     route('GET', 'assets', () => assets(context, deps)),
     route('GET', 'templates', () => templates(context)),
+    route('GET', 'styles', () => styles(context)),
+    // 一覧をまるごと置き換える（足す・消す・並べ替えを 1 つの経路で）。
+    route('POST', 'styles', (req) => {
+      const next = normalizeStyles(req.body);
+      writeJson(context, thumbnailDirs(context).styles, next);
+      return next;
+    }),
     route('POST', 'frame', (req) => extractFrame(context, req.body, req.signal, deps)),
     route('POST', 'image', (req) => uploadImage(context, req), ['image/png', 'image/jpeg', 'image/webp']),
     route('POST', 'project', (req) => {
@@ -113,6 +120,16 @@ export function createThumbnailRoutes(context, deps = {}) {
       return { saved: true };
     }),
   ];
+}
+
+// 文字スタイル。ファイルが無い・壊れているときは空の一覧（画面は使えるままにする）。
+function styles(context) {
+  const saved = readJson(thumbnailDirs(context).styles);
+  try {
+    return saved ? normalizeStyles(saved) : { version: 1, styles: [] };
+  } catch {
+    return { version: 1, styles: [] };
+  }
 }
 
 export function targetPaths(context, target) {

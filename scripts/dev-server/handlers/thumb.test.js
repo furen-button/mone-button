@@ -7,6 +7,7 @@ import { Readable } from 'node:stream';
 import { createThumbnailRoutes, extractFrame } from './thumb.js';
 import { matchRoute } from './index.js';
 import { resolveOutputFile } from './files.js';
+import { normalizeStyles } from '../../create-video/thumbnail.js';
 const project = { version: 1, size: { width: 1280, height: 720 }, layers: [] };
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'thumbnail-'));
@@ -189,4 +190,27 @@ test('thumbnail frame: Anime4K uses RGB filters and retries failed GPU rendering
   assert.match(args[0][args[0].indexOf('-vf') + 1], /restore.*format=rgb24.*upscale.*format=rgb24/u);
   assert.doesNotMatch(args[0].join(' '), /yuv420p/u);
   assert.match(args[1][args[1].indexOf('-vf') + 1], /lanczos/u);
+});
+test('thumbnail styles: empty without a file, saved list is normalized and replaced', async (t) => {
+  const { call, root } = fixture(t);
+  assert.deepEqual((await call('GET', '/thumbnail/styles')).json, { version: 1, styles: [] });
+  const saved = await call('POST', '/thumbnail/styles', {
+    version: 1,
+    styles: [{ name: '黄', style: { font: 'Noto Sans JP', weight: 900, color: '#FFF200' } }],
+  });
+  assert.equal(saved.status, 200);
+  const file = path.join(root, 'scripts/create-video/thumbnail-styles.json');
+  const written = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.equal(written.styles[0].style.outlines.length, 0);
+  assert.equal((await call('GET', '/thumbnail/styles')).json.styles[0].name, '黄');
+  const rejected = await call('POST', '/thumbnail/styles', { version: 1, styles: [{ name: '', style: {} }] });
+  assert.equal(rejected.status, 400);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).styles[0].name, '黄');
+  fs.writeFileSync(file, '{broken');
+  assert.deepEqual((await call('GET', '/thumbnail/styles')).json, { version: 1, styles: [] });
+});
+test('thumbnail styles: the shipped list is valid', () => {
+  const file = new URL('../../create-video/thumbnail-styles.json', import.meta.url);
+  const shipped = normalizeStyles(JSON.parse(fs.readFileSync(file, 'utf8')));
+  assert.ok(shipped.styles.length >= 7);
 });

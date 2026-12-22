@@ -7,6 +7,7 @@
   "layers": [
     {
       "id": "purple",
+      "name": "下地（紫）",
       "type": "rect",
       "x": 0,
       "y": 0,
@@ -16,6 +17,7 @@
     },
     {
       "id": "bg",
+      "name": "背景のコマ",
       "type": "image",
       "slot": "frame",
       "x": 640,
@@ -29,6 +31,7 @@
     },
     {
       "id": "left",
+      "name": "もね（左）",
       "type": "image",
       "slot": "face",
       "x": 150,
@@ -48,6 +51,7 @@
     },
     {
       "id": "right",
+      "name": "もね（右）",
       "type": "image",
       "slot": "face",
       "x": 1130,
