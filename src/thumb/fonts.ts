@@ -75,9 +75,9 @@ function loadCss(family: string): Promise<void> {
 export async function loadFonts(project: Project) {
   await Promise.all(
     project.layers
-      .filter((l) => l.type === 'text' && !l.hidden)
+      .filter((l) => (l.type === 'text' || l.type === 'comment') && !l.hidden)
       .map(async (layer) => {
-        if (layer.type !== 'text') {
+        if (layer.type !== 'text' && layer.type !== 'comment') {
           return
         }
         let css = loaded.get(layer.font)

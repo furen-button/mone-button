@@ -1,5 +1,12 @@
 import { parseEmphasis } from '../../scripts/create-video/emphasis.js'
-import type { Project, Layer, TextLayer, ImageLayer } from '../../scripts/create-video/thumbnail.js'
+import type {
+  CommentLayer,
+  ImageLayer,
+  Layer,
+  Project,
+  ShapeLayer,
+  TextLayer,
+} from '../../scripts/create-video/thumbnail.js'
 import { assetUrl } from './api'
 import { loadFonts } from './fonts'
 export type Images = Map<string, HTMLImageElement>
@@ -44,9 +51,35 @@ function textWidth(ctx: CanvasRenderingContext2D, l: TextLayer, text: string) {
     chars.reduce((sum, char) => sum + ctx.measureText(char).width, 0) + Math.max(0, chars.length - 1) * l.letterSpacing
   )
 }
+// 斜体と横幅の変形（文字の原点のまわり）。正の skewX で上が右に倒れる。
+function lookMatrix(l: { skewX?: number; scaleX?: number }) {
+  return { a: l.scaleX ?? 1, c: -Math.tan(((l.skewX ?? 0) * Math.PI) / 180) }
+}
+function transformBox(box: Box, m: { a: number; c: number }): Box {
+  if (m.a === 1 && m.c === 0) {
+    return box
+  }
+  const xs = [box.y, box.y + box.h].flatMap((y) => [box.x, box.x + box.w].map((x) => m.a * x + m.c * y))
+  const x = Math.min(...xs)
+  return { x, y: box.y, w: Math.max(...xs) - x, h: box.h }
+}
+// コメントの部品の中の寸法。テンプレートの箱（高さ 96・アイコン 68）の比をそのまま大きさに合わせる。
+function commentParts(l: CommentLayer) {
+  const pad = l.h * (16 / 96)
+  const d = l.h * (68 / 96)
+  const textX = l.icon ? pad * 2 + d : l.h * (30 / 140)
+  return { pad, d, textX }
+}
+function commentText(l: CommentLayer): TextLayer {
+  return { ...l, type: 'text', x: 0, y: 0, lineHeight: 1.1, align: 'left' }
+}
 export function layerBox(ctx: CanvasRenderingContext2D, l: Layer, images: Images): Box {
-  if (l.type === 'rect') {
+  if (l.type === 'rect' || l.type === 'shape') {
     return { x: 0, y: 0, w: l.w, h: l.h }
+  }
+  if (l.type === 'comment') {
+    const e = l.edgeWidth
+    return { x: -e, y: -e, w: l.w + e * 2, h: l.h + e * 2 }
   }
   if (l.type === 'image') {
     const img = l.src ? images.get(l.src) : undefined
@@ -59,7 +92,11 @@ export function layerBox(ctx: CanvasRenderingContext2D, l: Layer, images: Images
   const lines = parseEmphasis(l.text).plain.split('\n')
   const w = Math.max(1, ...lines.map((line) => textWidth(ctx, l, line)))
   const h = lines.length * l.size * l.lineHeight
-  return { x: l.align === 'left' ? 0 : l.align === 'right' ? -w : -w / 2, y: -h / 2, w, h }
+  return transformBox({ x: l.align === 'left' ? 0 : l.align === 'right' ? -w : -w / 2, y: -h / 2, w, h }, lookMatrix(l))
+}
+// 変形前の矩形（塗りのグラデーションの範囲に使う）。
+function plainTextBox(ctx: CanvasRenderingContext2D, l: TextLayer): Box {
+  return layerBox(ctx, { ...l, skewX: undefined, scaleX: undefined }, new Map())
 }
 function drawText(ctx: CanvasRenderingContext2D, l: TextLayer) {
   setupText(ctx, l)
@@ -85,7 +122,10 @@ function drawText(ctx: CanvasRenderingContext2D, l: TextLayer) {
     return gradient
   }
   // layerBox の高さには行送りの余白がある。塗りは middle 基準の文字サイズの範囲を使う。
-  const blockBox = layerBox(ctx, l, new Map())
+  const blockBox = plainTextBox(ctx, l)
+  setupText(ctx, l)
+  const m = lookMatrix(l)
+  ctx.transform(m.a, 0, m.c, 1, 0, 0)
   const blockHeight = (lines.length - 1) * l.size * l.lineHeight + l.size
   const blockGradient = l.gradient?.scope === 'block'
     ? textGradient({ ...blockBox, y: -blockHeight / 2, h: blockHeight })
@@ -114,16 +154,114 @@ function drawText(ctx: CanvasRenderingContext2D, l: TextLayer) {
   for (let i = l.outlines.length - 1; i >= 0; i--) {
     ctx.lineWidth = widths[i]
     ctx.strokeStyle = l.outlines[i].color
+    // 縁のぼかし（白い縁をにじませて浮かせる）。
+    ctx.filter = l.outlines[i].blur ? `blur(${l.outlines[i].blur}px)` : 'none'
     if (widths[i] > 0) {
       for (const g of glyphs) {
         ctx.strokeText(g.char, g.x, g.y)
       }
     }
   }
+  ctx.filter = 'none'
   for (const g of glyphs) {
     ctx.fillStyle = g.color
     ctx.fillText(g.char, g.x, g.y)
   }
+}
+function drawComment(ctx: CanvasRenderingContext2D, l: CommentLayer) {
+  const { pad, d, textX } = commentParts(l)
+  const e = l.edgeWidth
+  const r = Math.min(l.radius, l.w / 2, l.h / 2)
+  if (e > 0) {
+    ctx.fillStyle = l.edgeColor
+    ctx.beginPath()
+    ctx.roundRect(-e, -e, l.w + e * 2, l.h + e * 2, r + e)
+    ctx.fill()
+  }
+  ctx.fillStyle = l.boxColor
+  ctx.beginPath()
+  ctx.roundRect(0, 0, l.w, l.h, r)
+  ctx.fill()
+  if (l.icon) {
+    const ax = pad
+    const ay = (l.h - d) / 2
+    ctx.fillStyle = l.icon
+    ctx.beginPath()
+    ctx.arc(ax + d / 2, ay + d / 2, d / 2, 0, Math.PI * 2)
+    ctx.fill()
+    // 人の形（頭と体）。
+    ctx.fillStyle = '#FFFFFF'
+    ctx.beginPath()
+    ctx.arc(ax + d * (34 / 68), ay + d * (22 / 68), d * (12 / 68), 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.roundRect(ax + d * (13 / 68), ay + d * (38 / 68), d * (42 / 68), d * (22 / 68), d * (11 / 68))
+    ctx.fill()
+  }
+  ctx.save()
+  ctx.translate(textX, l.h / 2)
+  drawText(ctx, commentText(l))
+  ctx.restore()
+}
+// 決まった形の部品の輪郭。(0, 0)〜(w, h) の中に描く。
+function shapePath(l: ShapeLayer) {
+  const path = new Path2D()
+  const { w, h } = l
+  if (l.shape === 'spike') {
+    // トゲの吹き出し。外の点の長さを少しずつ変えて、手で描いたような不揃いにする。
+    const points = 18
+    const lengths = [1, 0.9, 0.97, 0.86, 1, 0.93]
+    for (let i = 0; i < points * 2; i++) {
+      const angle = (i / (points * 2)) * Math.PI * 2 - Math.PI / 2
+      const k = i % 2 === 0 ? lengths[(i / 2) % lengths.length] : 0.74
+      const x = w / 2 + Math.cos(angle) * (w / 2) * k
+      const y = h / 2 + Math.sin(angle) * (h / 2) * k
+      if (i === 0) {
+        path.moveTo(x, y)
+      } else {
+        path.lineTo(x, y)
+      }
+    }
+    path.closePath()
+  } else if (l.shape === 'arrow') {
+    // 右向きの太い矢印。回転で向きを変える。
+    const head = Math.min(w * 0.45, h * 1.1)
+    path.moveTo(0, h * 0.3)
+    path.lineTo(w - head, h * 0.3)
+    path.lineTo(w - head, 0)
+    path.lineTo(w, h / 2)
+    path.lineTo(w - head, h)
+    path.lineTo(w - head, h * 0.7)
+    path.lineTo(0, h * 0.7)
+    path.closePath()
+  } else {
+    // ！の線（驚きの 3 本線）。下の中央から上へ扇に広がる、先の太い楔。
+    for (const angle of [-35, 0, 35]) {
+      const rad = (angle * Math.PI) / 180
+      const at = (r: number, side: number) => {
+        const u = 0.5 + Math.sin(rad) * r * 0.84 + Math.cos(rad) * side
+        const v = 1 - Math.cos(rad) * r + Math.sin(rad) * side * (w / h)
+        return [u * w, v * h] as const
+      }
+      path.moveTo(...at(0.3, 0))
+      path.lineTo(...at(1, -0.07))
+      path.lineTo(...at(1, 0.07))
+      path.closePath()
+    }
+  }
+  return path
+}
+function drawShape(ctx: CanvasRenderingContext2D, l: ShapeLayer) {
+  const path = shapePath(l)
+  ctx.lineJoin = 'round'
+  if (l.strokeWidth > 0) {
+    // 縁は外側にも出すため、太さの 2 倍で描いてから塗りを重ねる。
+    ctx.lineWidth = l.strokeWidth * 2
+    ctx.strokeStyle = l.stroke
+    ctx.stroke(path)
+  }
+  ctx.fillStyle = l.fill
+  ctx.fill(path)
 }
 const stickers = new Map<string, HTMLCanvasElement>()
 function silhouette(img: HTMLImageElement, color: string) {
@@ -198,6 +336,10 @@ export function renderProject(ctx: CanvasRenderingContext2D, project: Project, i
     ctx.globalAlpha = l.opacity
     if (l.type === 'text') {
       drawText(ctx, l)
+    } else if (l.type === 'comment') {
+      drawComment(ctx, l)
+    } else if (l.type === 'shape') {
+      drawShape(ctx, l)
     } else if (l.type === 'image') {
       drawImage(ctx, l, images)
     } else {

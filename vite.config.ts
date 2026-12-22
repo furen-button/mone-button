@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
-import { dataEditorPlugin } from './plugins/vite-plugin-data-editor'
-import { createVideoEditorPlugin } from './plugins/vite-plugin-create-video'
-import { publicDataPlugin } from './plugins/vite-plugin-public-data'
+import { dataEditorPlugin } from './plugins/vite-plugin-data-editor.ts'
+import { createVideoEditorPlugin } from './plugins/vite-plugin-create-video.ts'
+import { publicDataPlugin } from './plugins/vite-plugin-public-data.ts'
 
 // https://vite.dev/config/
 export default defineConfig({

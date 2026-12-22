@@ -11,6 +11,8 @@ export function thumbnailDirs(context) {
     previews: path.join(context.projectRoot, 'cache/thumbnail/previews'),
     images: path.join(context.outputDir, 'thumbnail-assets'),
     templates: path.join(context.projectRoot, 'scripts/create-video/thumbnail-templates'),
+    // 文字スタイルの一覧（git 管理）。
+    styles: path.join(context.projectRoot, 'scripts/create-video/thumbnail-styles.json'),
     // もねの透過切り抜き（face:<kind>/<file>）。公開サイトに載せないため public/ の外に置く。
     faces: path.join(context.projectRoot, 'assets/face-focus'),
   };

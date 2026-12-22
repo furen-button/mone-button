@@ -9,6 +9,7 @@
 }
 body {
   margin: 0;
+  overflow: hidden;
 }
 button,
 input,
@@ -42,8 +43,10 @@ small {
   font-size: 11px;
 }
 h1 {
-  font-size: 27px;
-  margin: 3px 0;
+  font-size: 15px;
+  margin: 0 6px 0 0;
+  color: #ee91c2;
+  white-space: nowrap;
 }
 h2 {
   font-size: 16px;
@@ -51,99 +54,6 @@ h2 {
 }
 h3 {
   font-size: 13px;
-}
-.th-app {
-  padding: 22px 24px;
-  max-width: 2100px;
-  margin: auto;
-}
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-.th-eyebrow {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #ee91c2;
-}
-.th-toolbar,
-.th-actions {
-  display: flex;
-  align-items: end;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.th-toolbar label {
-  flex: 1;
-  max-width: 540px;
-}
-label {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-}
-.th-toolbar label,
-.th-properties label {
-  flex-wrap: wrap;
-}
-.th-toolbar label > select,
-.th-toolbar label > input {
-  flex-basis: 100%;
-  margin-top: 4px;
-}
-.th-actions {
-  align-items: center;
-}
-.th-actions input:not([type='checkbox']) {
-  width: 160px;
-}
-.th-primary {
-  background: #db438c;
-  color: #fff;
-  font-weight: bold;
-  padding: 10px 28px;
-}
-.th-workspace {
-  display: grid;
-  grid-template-columns: 300px minmax(400px, 1fr) 280px;
-  gap: 16px;
-  align-items: start;
-}
-section {
-  background: #231c2d;
-  padding: 15px;
-  border: 1px solid #3b2e4b;
-  border-radius: 10px;
-}
-.th-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #2a1446;
-  box-shadow: 0 12px 40px #0006;
-  overflow: hidden;
-}
-.th-stage canvas,
-.th-stage svg {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
-}
-.th-stage svg {
-  touch-action: none;
-  user-select: none;
-}
-.th-stage [data-mode='resize'] {
-  cursor: nwse-resize;
-}
-.th-stage [data-mode='rotate'] {
-  cursor: grab;
 }
 .th-hint {
   color: #b3a2c4;
@@ -201,38 +111,176 @@ section {
   padding: 0;
   margin: 0;
 }
+label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
 .th-properties label {
-  margin-bottom: 10px;
-  justify-content: space-between;
+  flex-wrap: wrap;
 }
-.th-properties input[type='number'] {
-  width: 100px;
+.th-properties h2 small {
+  font-size: 11px;
+  font-weight: normal;
+  color: #c9b8dc;
 }
-.th-properties input:not([type]),
-.th-properties input[type='text'] {
-  width: 100px;
+/* 1 行の欄: 名前・（スライダー）・値。名前は左右にドラッグして値を変えられる。 */
+.th-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  margin-bottom: 4px;
+  font-size: 12px;
 }
-.th-properties input[type='color'] {
-  width: 35px;
-  padding: 2px;
+.th-field > span:first-child {
+  flex: 0 0 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #d9cbe8;
 }
-.th-properties select,
+.th-scrub {
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.th-scrub:hover {
+  color: #ff9bd0 !important;
+}
+.th-field input[type='range'] {
+  flex: 1 1 auto;
+  min-width: 40px;
+  accent-color: #ee91c2;
+}
+.th-field input[type='number'] {
+  flex: 0 0 64px;
+  width: 64px;
+}
+.th-field select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.th-field input[type='color'] {
+  width: 30px;
+  height: 24px;
+  padding: 1px;
+}
+.th-field .th-hex {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 60px;
+  font-family: ui-monospace, monospace;
+}
+.th-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.th-pair .th-field > span:first-child {
+  flex-basis: auto;
+}
+.th-pair .th-field input[type='number'] {
+  flex: 1 1 auto;
+  width: 0;
+}
+.th-pairRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.th-pairRow .th-field {
+  flex: 1;
+  margin: 0;
+}
+.th-check {
+  margin-bottom: 6px;
+}
+.th-block {
+  display: block !important;
+  margin-bottom: 8px;
+}
 .th-properties textarea {
   width: 100%;
-}
-.th-properties textarea {
-  min-height: 110px;
+  min-height: 80px;
+  margin-top: 4px;
   resize: vertical;
 }
+/* 開け閉めできる節（画像編集ソフトのプロパティと同じ） */
+.th-section {
+  border-top: 1px solid #3d2f4a;
+}
+.th-section > summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ee91c2;
+  list-style: none;
+  user-select: none;
+}
+.th-section > summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 14px;
+  transition: transform 0.12s;
+}
+.th-section[open] > summary::before {
+  transform: rotate(90deg);
+}
+.th-sectionBody {
+  padding: 0 0 8px;
+}
+.th-gradientPreview {
+  height: 12px;
+  border-radius: 4px;
+  margin: 2px 0 6px;
+  border: 1px solid #574265;
+}
+.th-outline {
+  background: #30243c;
+  padding: 6px 8px;
+  margin: 4px 0;
+  border-radius: 6px;
+}
+/* フォント: 1 行の欄を押すと見本の一覧が浮かんで出る */
 .th-fontPicker {
-  margin-bottom: 10px;
+  position: relative;
+}
+.th-fontButton {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 3px 6px;
+}
+.th-fontButton .th-fontSample {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.th-fontButton small {
+  flex: 0 1 auto;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c9b8dc;
 }
 .th-fontList {
-  position: relative;
-  max-height: 320px;
+  position: fixed;
+  z-index: 50;
   overflow: auto;
-  border: 1px solid #574265;
+  border: 1px solid #9f71ba;
   border-radius: 6px;
+  background: #1c1624;
+  box-shadow: 0 8px 24px #000a;
 }
 .th-fontList h4 {
   position: sticky;
@@ -258,7 +306,7 @@ section {
   outline: 2px solid #f5a8d2;
   outline-offset: -2px;
 }
-.th-fontSample {
+.th-fontList .th-fontSample {
   display: block;
   font-size: 20px;
   overflow-wrap: anywhere;
@@ -269,59 +317,653 @@ section {
   border: 1px solid #574265;
   border-radius: 4px;
 }
-.th-pair {
+/* 整列のボタン */
+.th-alignBar {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid #3d2f4a;
+  margin-bottom: 4px;
 }
-.th-pair input {
-  width: 75px !important;
+.th-alignBar .th-icon {
+  padding: 4px;
 }
-.th-outline {
-  background: #30243c;
-  padding: 8px;
-  margin: 6px 0;
-  border-radius: 6px;
+.th-alignBar .th-icon:disabled {
+  opacity: 0.35;
+}
+.th-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: #574265;
 }
 .th-danger {
   margin-top: 16px;
   color: #ffb5c8;
 }
-.th-layer {
+/* 画面の配置: 上の帯 / 左に素材・真ん中にキャンバス・右にプロパティとレイヤー / 下に状態の帯。
+   画面は 1 枚に収め、各パネルの中だけがスクロールする（画像編集ソフトの形）。 */
+.th-app {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 296px;
+  grid-template-rows: auto minmax(0, 1fr) 26px;
+  grid-template-areas:
+    'top top top'
+    'left center right'
+    'status status status';
+}
+.th-top {
+  grid-area: top;
   display: flex;
-  gap: 4px;
-  padding: 6px;
-  border-bottom: 1px solid #493452;
   align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #211a2c;
+  border-bottom: 1px solid #352a44;
+  white-space: nowrap;
 }
-.th-layer.selected {
-  background: #503161;
+.th-top > * {
+  flex-shrink: 0;
 }
-.th-layer button {
-  font-size: 11px;
-  padding: 4px 7px;
+.th-top button,
+.th-top select,
+.th-top input,
+.th-top summary {
+  padding: 4px 8px;
+  font-size: 12px;
 }
-.th-layerName {
+.th-top .th-output {
+  flex: 0 1 320px !important;
+  min-width: 120px;
+}
+.th-top select[aria-label='テンプレート'] {
+  flex: 0 1 170px !important;
+  min-width: 100px;
+}
+.th-top .th-zoom {
+  width: 76px;
+}
+.th-top a {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.th-tool {
+  min-width: 28px;
+}
+.th-sep {
+  width: 1px;
+  height: 22px;
+  background: #3a2f4a;
+  margin: 0 2px;
+}
+.th-grow {
   flex: 1;
-  text-align: left;
+}
+.th-check {
+  white-space: nowrap;
+}
+.th-primary {
+  background: #db438c;
+  color: #fff;
+  font-weight: bold;
+  padding: 5px 20px !important;
+}
+.th-menu {
+  position: relative;
+}
+.th-menu summary {
+  list-style: none;
+  cursor: pointer;
+  background: #30253e;
+  border: 1px solid #574265;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.th-menu summary::-webkit-details-marker {
+  display: none;
+}
+.th-menu[open] > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: #2b2238;
+  border: 1px solid #574265;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #0008;
+}
+.th-left {
+  grid-area: left;
+  overflow: auto;
+  background: #1d1726;
+  border-right: 1px solid #352a44;
+}
+.th-center {
+  grid-area: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.th-right {
+  grid-area: right;
+  display: grid;
+  min-height: 0;
+  background: #1d1726;
+  border-left: 1px solid #352a44;
+}
+.th-scroll {
+  overflow: auto;
+  min-height: 0;
+}
+.th-splitter {
+  cursor: row-resize;
+  background: #352a44;
+  touch-action: none;
+}
+.th-splitter:hover {
+  background: #ee91c2;
+}
+section {
+  padding: 12px;
+}
+section h2 {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #c9b8dc;
+  margin: 0 0 10px;
+}
+section h2 small {
+  display: inline;
+  font-weight: normal;
+  margin-left: 4px;
+}
+.th-status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 10px;
+  font-size: 11px;
+  color: #a998bf;
+  background: #211a2c;
+  border-top: 1px solid #352a44;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.th-status .th-grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 作業域。キャンバスは倍率と位置に合わせて絶対配置し、はみ出した所は切る。 */
+.th-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #1b1424 0, #0f0b15 70%);
+}
+.th-viewport.th-pan,
+.th-viewport.th-pan * {
+  cursor: grab !important;
+}
+.th-viewport.th-panning,
+.th-viewport.th-panning * {
+  cursor: grabbing !important;
+}
+.th-stage {
+  position: absolute;
+  background: #2a1446;
+  box-shadow:
+    0 0 0 1px #000,
+    0 12px 40px #0008;
+}
+.th-stage canvas,
+.th-stage svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+.th-stage svg {
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.th-stage [data-mode='resize'] {
+  cursor: nwse-resize;
+}
+.th-stage [data-mode='rotate'] {
+  cursor: grab;
+}
+.th-toasts {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.th-toasts p {
+  pointer-events: auto;
+  margin: 0;
+  padding: 6px 8px 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2b2238;
+  box-shadow: 0 6px 20px #0008;
 }
 .th-error {
   color: #ffc2ca;
-  background: #6b2639;
-  padding: 12px;
+  background: #6b2639 !important;
 }
 .th-notice {
   color: #c4f8df;
-  background: #234537;
-  padding: 10px;
+  background: #234537 !important;
 }
-@media (max-width: 1100px) {
-  .th-workspace {
-    grid-template-columns: 190px minmax(300px, 1fr);
+/* レイヤー */
+.th-layerList {
+  display: flex;
+  flex-direction: column;
+}
+.th-layer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  cursor: default;
+  position: relative;
+}
+.th-layer:hover {
+  background: #2b2238;
+}
+.th-layer.selected {
+  background: #4a2f6e;
+  border-color: #7a52a8;
+}
+.th-layer.primary {
+  border-color: #ee91c2;
+}
+.th-layer.hidden .th-layerName,
+.th-layer.hidden .th-thumb {
+  opacity: 0.4;
+}
+.th-layer.dragging {
+  opacity: 0.4;
+}
+.th-layer.dropBefore::before,
+.th-layer.dropAfter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ee91c2;
+}
+.th-layer.dropBefore::before {
+  top: -2px;
+}
+.th-layer.dropAfter::after {
+  bottom: -2px;
+}
+.th-icon {
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 12px;
+  line-height: 1;
+  color: #c9b8dc;
+}
+.th-icon:hover {
+  background: #634284;
+}
+.th-layer .th-hover {
+  visibility: hidden;
+}
+.th-layer:hover .th-hover,
+.th-layer.selected .th-hover {
+  visibility: visible;
+}
+.th-thumb {
+  flex: 0 0 34px;
+  height: 22px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #2b2238;
+  border: 1px solid #43365a;
+}
+.th-thumb > * {
+  grid-area: 1 / 1;
+}
+.th-thumb > span {
+  width: 100%;
+  height: 100%;
+}
+.th-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.th-thumbChecker {
+  background: repeating-conic-gradient(#3a2f4a 0 25%, #2b2238 0 50%) 0 0 / 8px 8px;
+}
+.th-thumbText {
+  font-weight: 900;
+  font-size: 15px;
+  background: #2b2238;
+}
+.th-thumbEmpty {
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.th-layerName {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+.th-layerName.named {
+  color: #fff;
+}
+.th-layerInput {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.th-left[hidden],
+.th-right[hidden] {
+  display: none;
+}
+@media (max-width: 1440px) {
+  .th-top h1 {
+    display: none;
   }
-  .th-workspace > aside:last-child {
-    grid-column: 1 / -1;
-  }
-  .th-app {
-    padding: 12px;
-  }
+}
+/* プロパティの欄は右の列の幅に収める（横にはみ出さない） */
+.th-properties,
+.th-properties * {
+  box-sizing: border-box;
+}
+.th-properties .th-field,
+.th-pair > * {
+  min-width: 0;
+}
+.th-right .th-scroll {
+  overflow-x: hidden;
+}
+.th-properties .th-field select {
+  width: auto;
+  flex: 1 1 0;
+}
+.th-properties .th-field input.th-hex {
+  width: 0;
+  flex: 1 1 0;
+}
+.th-properties fieldset {
+  min-width: 0;
+}
+.th-thumbComment {
+  display: flex;
+  align-items: center;
+  padding-left: 3px;
+  border: 2px solid;
+  border-radius: 7px;
+}
+.th-thumbComment i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+/* 文字スタイル */
+.th-styleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.th-style {
+  position: relative;
+  min-width: 0;
+}
+.th-styleApply {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px 4px;
+  background: #3a3046;
+}
+.th-styleSample {
+  font-size: 24px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.th-styleApply small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #d9cbe8;
+}
+.th-styleRemove {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  visibility: hidden;
+}
+.th-style:hover .th-styleRemove,
+.th-styleRemove:focus-visible {
+  visibility: visible;
+}
+.th-styleSave {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.th-properties .th-styleSave input {
+  flex: 1 1 0;
+  width: 0;
+}
+
+/* 段 4: グループ・その場の文言・小さい表示・履歴・自動保存 */
+.th-layer.member {
+  padding-left: 22px;
+}
+.th-layer.groupRow .th-layerName {
+  font-weight: 700;
+}
+.th-twisty {
+  width: 16px;
+  margin-right: -4px;
+}
+.th-thumbGroup {
+  display: grid;
+  place-items: center;
+  color: #b9a6ff;
+  font-size: 15px;
+}
+.th-inlineText {
+  position: absolute;
+  z-index: 5;
+  max-width: 90%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 2px solid #71ecff;
+  border-radius: 4px;
+  background: #000000b8;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1.3;
+  resize: none;
+  outline: none;
+  field-sizing: content;
+}
+.th-center {
+  position: relative;
+}
+.th-previews {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  padding: 8px 10px 10px;
+  border: 1px solid #ffffff22;
+  border-radius: 8px;
+  background: #f9f9f9;
+  color: #0f0f0f;
+  box-shadow: 0 8px 24px #0008;
+  font-size: 11px;
+}
+.th-previews.dark {
+  background: #0f0f0f;
+  color: #f1f1f1;
+}
+.th-previews header {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.th-previews header > span {
+  margin-right: auto;
+  padding-right: 8px;
+  opacity: 0.8;
+}
+.th-previewRow:not(:empty) {
+  margin-top: 6px;
+}
+.th-previewTab {
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font-size: 11px;
+  opacity: 0.55;
+}
+.th-previewTab[aria-pressed='true'] {
+  opacity: 1;
+  font-weight: 700;
+}
+.th-previews header .th-icon {
+  color: inherit;
+}
+.th-previewRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.th-preview {
+  margin: 0;
+}
+.th-preview-side {
+  display: flex;
+  gap: 8px;
+  width: 300px;
+}
+.th-preview-search {
+  width: 360px;
+}
+.th-previewThumb {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+.th-preview-search .th-previewThumb {
+  border-radius: 12px;
+}
+.th-previewThumb canvas {
+  display: block;
+}
+.th-previewTime {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #000c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.th-preview figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  min-width: 0;
+}
+.th-preview-side figcaption {
+  margin-top: 0;
+}
+.th-preview figcaption b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.th-preview figcaption small {
+  opacity: 0.6;
+}
+.th-history ol {
+  position: absolute;
+  z-index: 40;
+  max-height: 60vh;
+  min-width: 260px;
+  margin: 4px 0 0;
+  padding: 4px;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid #ffffff22;
+  border-radius: 6px;
+  background: #1d1530;
+  box-shadow: 0 8px 24px #0008;
+}
+.th-history li button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.th-history li button:hover {
+  background: #ffffff14;
+}
+.th-history li button.current {
+  background: #71ecff2a;
+  font-weight: 700;
+}
+.th-history li button.future {
+  opacity: 0.5;
+}
+.th-history small {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.th-restore button {
+  margin-left: 8px;
 }
