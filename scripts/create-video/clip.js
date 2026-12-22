@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { describePunchFx, planPunchFx } from './punch-fx.js';
+import { buildSongElements, songSpec } from './song-telop.js';
 import { buildSurvivalElements } from './survival.js';
 import { assOverrideColor } from './config.js';
 import { cacheRoot, downloadHighQuality, videosDir } from './assets.js';
@@ -467,7 +468,10 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     overrides: { layer: 6, ...(serifOverrides || {}), ...serifRangeOverrides(range, size, serifOverrides || {}) },
   };
   const timing = clipSerifTiming(clip, config);
-  if (timing.applied && config.telops.serif.enabled) {
+  const song = songSpec(clip, config, duration);
+  if (song) {
+    elements.push(...buildSongElements({ song, serifElement: makeTextElement(serifArgs), title: serifArgs.text, config, size, duration }));
+  } else if (timing.applied && config.telops.serif.enabled) {
     // 一緒に出すかたまりは planSerifTiming で改行結合済み。その本文を手動改行以外では折らずに測り、最小値に揃える。
     // 折り返しを許す autoShrink の大きさで揃えると、大きいまま「やっぱ然/るべき機関か」のように割れる。
     const groups = cueChunkGroups(clip.data.serifTiming);

@@ -242,6 +242,152 @@
           }
         },
         "serif": { "$ref": "#/$defs/serifStyle" },
+        "song": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "長い歌のテロップ。曲名を頭だけ大きく出し、左上の「♪ 曲名」のタグ（残りの線付き）へ縮める。clips で歌詞か数を足す。",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "minSec": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 15,
+              "description": "この秒数以上のクリップに付ける。clips に書いたクリップは長さに関係なく付く。"
+            },
+            "introSec": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 2.5,
+              "description": "曲名を大きく出しておく秒数。"
+            },
+            "tag": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "左上のタグ。x / y / maxWidth は画面に対する割合。",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.019
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.074
+                },
+                "size": {
+                  "$ref": "#/$defs/size"
+                },
+                "maxWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1,
+                  "default": 0.55
+                },
+                "fill": {
+                  "$ref": "#/$defs/color"
+                },
+                "bar": {
+                  "$ref": "#/$defs/color"
+                },
+                "barBack": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            },
+            "lyrics": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "歌詞。size は上限で、1 行に収まるまで縮む。unsung はまだ歌っていない字の色。",
+              "properties": {
+                "size": {
+                  "$ref": "#/$defs/size"
+                },
+                "unsung": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            },
+            "clips": {
+              "type": "object",
+              "default": {},
+              "description": "クリップ名（base）ごとの指定。時刻はクリップの先頭からの秒。",
+              "properties": {},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "tag",
+                      "lyrics",
+                      "count",
+                      "off"
+                    ]
+                  },
+                  "introSec": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "parts",
+                        "end"
+                      ],
+                      "properties": {
+                        "parts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "text",
+                              "at"
+                            ],
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        "end": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "word": {
+                    "type": "string"
+                  },
+                  "times": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "survival": {
           "type": "object",
           "additionalProperties": false,

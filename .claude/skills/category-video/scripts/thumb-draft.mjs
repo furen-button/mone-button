@@ -178,7 +178,7 @@ async function saveViaBrowser(baseUrl, base) {
     const clicked = await evaluate(
       browser,
       sessionId,
-      "(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '保存'); if (!b) { return false; } b.click(); return true; })()",
+      "(() => { const b = document.querySelector('button.th-primary'); if (!b) { return false; } b.click(); return true; })()",
     );
     if (!clicked) {
       throw new Error('「保存」ボタンが見つかりません');
@@ -186,7 +186,7 @@ async function saveViaBrowser(baseUrl, base) {
     const notice = await waitFor(
       browser,
       sessionId,
-      "(() => { const t = document.body.innerText; const m = t.match(/保存しました[^\\n]*/u); if (m) { return m[0]; } const e = t.match(/Error[^\\n]*/u); return e ? 'ERROR ' + e[0] : null; })()",
+      "(() => { const t = document.body.innerText; const m = t.match(/保存しました（[^\\n]*/u); if (m) { return m[0]; } const e = t.match(/Error[^\\n]*/u); return e ? 'ERROR ' + e[0] : null; })()",
       60000,
       '保存',
     );

@@ -672,7 +672,8 @@ function textDialogue(el, width, height) {
     : { x: Math.round(pos.x), y: Math.round(pos.y) };
   const overrides = [
     `\\an${anchor}`,
-    `\\pos(${at.x},${at.y})`,
+    // move: [x1, y1, x2, y2] は表示区間いっぱいで動かす（長い歌の曲名がタグへ縮む動き）。
+    el.move ? `\\move(${el.move.join(',')})` : `\\pos(${at.x},${at.y})`,
     `\\fs${fs}`,
     `\\1c${assOverrideColor(el.color || 'FFFFFF')}`,
   ];
@@ -693,7 +694,11 @@ function textDialogue(el, width, height) {
   if (el.tags) overrides.push(el.tags);
 
   let escaped;
-  if (el.karaoke) {
+  if (el.karaokeParts) {
+    // かたまりごとの長さ（1/100 秒）で塗る歌詞。塗る前の色は secondaryColor。
+    overrides.push(`\\2c${assOverrideColor(el.secondaryColor || 'FFFFFF')}`);
+    escaped = el.karaokeParts.map((part) => `{\\kf${part.cs}}${escapeAssText(part.text)}`).join('');
+  } else if (el.karaoke) {
     escaped = karaokeText(el.text, el.duration);
   } else if (el.emphasis?.spans?.length) {
     escaped = emphasizedAssText(el);
