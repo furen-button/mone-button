@@ -1,0 +1,78 @@
+{
+  "title": "みんな好きシチュ\n「呼んでみただけ」",
+  "videoId": "bPyy_-1AP5o",
+  "uploadDate": "2026-12-16",
+  "streamTitle": "【ぽこ あ ポケモン】昼のぽこポケ☕今度こそ！入団試験クリアしよう✨【にじさんじ/梢桃音】",
+  "outDir": "output/tachie-short/yonde-mita-dake",
+  "start": 9195.15,
+  "duration": 15.2,
+  "images": {
+    "talk": { "file": "assets/face-focus/mone-outfit/frames/0045_*", "face": [1027, 380] },
+    "smug": { "file": "assets/face-focus/mone-outfit/frames/0060_*", "face": [934, 400] },
+    "cute": { "file": "assets/face-focus/mone-outfit/frames/0054_*", "face": [915, 430] },
+    "call": { "file": "assets/face-focus/mone-outfit/frames/0055_*", "face": [891, 420] },
+    "smile": { "file": "assets/face-focus/mone-outfit/frames/0072_*", "face": [943, 390] },
+    "wink": { "file": "assets/face-focus/mone-outfit/frames/0041_*", "face": [942, 410] },
+    "tilt": { "file": "assets/face-focus/mone-outfit/frames/0046_*", "face": [871, 410] },
+    "blank": { "file": "assets/face-focus/mone-outfit/frames/0061_*", "face": [1011, 390] },
+    "heart": { "file": "assets/face-focus/mone-outfit/frames/0021_*", "face": [969, 400] }
+  },
+  "scenes": [
+    { "at": 0, "image": "talk", "bg": "pink", "scale": 1.72 },
+    { "at": 2.0, "image": "smug", "bg": "lavender", "scale": 1.72 },
+    { "at": 3.66, "image": "cute", "bg": "lavender", "scale": 1.8 },
+    { "at": 5.0, "image": "call", "bg": "pink", "scale": 1.72, "tilt": -3 },
+    { "at": 6.1, "image": "talk", "bg": "pink", "scale": 1.78, "tilt": 3 },
+    { "at": 7.25, "image": "smile", "bg": "pink", "scale": 1.86, "tilt": -4 },
+    { "at": 8.28, "image": "wink", "bg": "pink", "scale": 1.95, "tilt": 4 },
+    { "at": 9.0, "image": "blank", "bg": "blue", "scale": 1.72 },
+    { "at": 10.2, "image": "tilt", "bg": "hot", "scale": 1.9, "flash": true },
+    { "at": 12.2, "image": "smug", "bg": "lavender", "scale": 1.72 },
+    { "at": 13.84, "image": "heart", "bg": "hot", "scale": 1.72, "flash": true }
+  ],
+  "telops": [
+    { "from": 0.15, "to": 1.95, "speak": 1.2, "lines": ["呼んで", "みただけ"], "heart": true },
+    { "from": 2.07, "to": 2.72, "speak": 0.55, "lines": ["みんな", "そういうの"] },
+    { "from": 2.74, "to": 3.64, "speak": 0.75, "lines": ["好きなんじゃ", "ないの？"] },
+    { "from": 3.68, "to": 4.95, "speak": 0.8, "lines": ["かわいい", "女の子が"] },
+    { "from": 9.05, "to": 10.18, "speak": 0.55, "lines": ["なあに？"], "style": "blue" },
+    { "from": 10.24, "to": 12.15, "speak": 0.9, "lines": ["呼んで", "みただけ"], "heart": true, "style": "hot" },
+    { "from": 12.25, "to": 12.92, "speak": 0.55, "lines": ["これみんな"] },
+    { "from": 12.94, "to": 13.82, "speak": 0.7, "lines": ["好きシチュ", "じゃないの？"] },
+    { "from": 13.88, "to": 15.2, "speak": 0.8, "lines": ["もねちは", "好きだよ"], "heart": true, "style": "hot" }
+  ],
+  "calls": {
+    "text": "ねえ",
+    "to": 9.0,
+    "items": [
+      { "at": 5.07, "x": 165, "y": 540, "size": 104, "rot": -8 },
+      { "at": 5.35, "x": 912, "y": 535, "size": 104, "rot": 8 },
+      { "at": 5.63, "x": 160, "y": 760, "size": 112, "rot": 5 },
+      { "at": 6.15, "x": 918, "y": 755, "size": 116, "rot": -6 },
+      { "at": 6.45, "x": 175, "y": 985, "size": 122, "rot": -6 },
+      { "at": 6.75, "x": 900, "y": 980, "size": 126, "rot": 7 },
+      { "at": 7.3, "x": 235, "y": 1205, "size": 140, "rot": -5 },
+      { "at": 7.65, "x": 845, "y": 1200, "size": 146, "rot": 5 },
+      { "at": 8.33, "x": 320, "y": 1445, "size": 176, "rot": -8 },
+      { "at": 8.63, "x": 755, "y": 1450, "size": 196, "rot": 6 }
+    ]
+  },
+  "sounds": [
+    { "at": 0, "file": "assets/create-video/se/パッ.mp3", "volume": 0.3 },
+    { "at": 5.05, "file": "assets/create-video/se/ニュッ1.mp3", "volume": 0.3 },
+    { "at": 6.1, "file": "assets/create-video/se/ニュッ1.mp3", "volume": 0.3 },
+    { "at": 7.25, "file": "assets/create-video/se/ニュッ1.mp3", "volume": 0.3 },
+    { "at": 8.28, "file": "assets/create-video/se/ニュッ1.mp3", "volume": 0.3 },
+    { "at": 9.0, "file": "assets/create-video/se/ピコッ.mp3", "volume": 0.25 },
+    { "at": 10.15, "file": "assets/create-video/se/可愛く座る.mp3", "volume": 0.35 },
+    { "at": 13.8, "file": "assets/create-video/se/鈴を鳴らす.mp3", "volume": 0.25 }
+  ],
+  "upload": {
+    "intro": "にじさんじ所属・梢桃音さんの「ぽこ あ ポケモン」配信から、「呼んでみただけ」の実演を切り抜きました。",
+    "titleSuffix": " #梢桃音 #にじさんじ #切り抜き",
+    "siteUrl": "https://furen-button.github.io/mone-button/",
+    "officialChannelUrl": "https://www.youtube.com/@KozueMone",
+    "footer": ["#梢桃音 #にじさんじ #にじさんじ切り抜き"],
+    "tags": ["梢桃音", "にじさんじ", "切り抜き", "ぽこ あ ポケモン", "Shorts"]
+  }
+}

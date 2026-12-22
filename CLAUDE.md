@@ -87,6 +87,7 @@ mone-button/
 | やられ・叫び集 | `npm run yarare`、確認ページ | `scripts/yarare/CLAUDE.md` |
 | 1 ネタの縦 Shorts | `npm run gagShort` | `scripts/gag-short/CLAUDE.md` |
 | 話し場面の Shorts | `npm run talkShort` | `scripts/talk-short/CLAUDE.md` |
+| 立ち絵の縦 Shorts | `npm run tachieShort` | `scripts/tachie-short/CLAUDE.md` |
 | チルな横の切り抜き | `npm run chillKirinuki` | `scripts/chill-kirinuki/CLAUDE.md` |
 | 朗読の動画 | `npm run readingVideo` | `scripts/reading-video/CLAUDE.md` |
 | もねちかるた | `npm run karutaVideo`、`karuta.html` | `scripts/karuta-video/CLAUDE.md` |

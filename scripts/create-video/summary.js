@@ -311,7 +311,7 @@ export function buildSources(entries) {
   return [...seen.values()];
 }
 
-// 概要欄本文。設定が空の節は見出しごと落とす。
+// 概要欄本文。導入文 → チャプター → 出典 → 公式チャンネル → サイト → 末尾の順。設定が空の節は見出しごと落とす。
 // clipSources があれば動画ごとの出典（見出し + タイムスタンプ付き URL）、無ければ配信一覧を出す。
 // 出典の見出しには時刻を付けない。行頭の時刻は YouTube がチャプターとして読み取ってしまうため。
 export function renderYoutubeDescription({ chapters, sources, clipSources = [], sourcesInComment = false, summary }) {
@@ -319,12 +319,6 @@ export function renderYoutubeDescription({ chapters, sources, clipSources = [], 
   const head = [summary.intro, summary.notice].filter(Boolean);
   if (head.length > 0) {
     blocks.push(head.join('\n'));
-  }
-  if (summary.siteUrl) {
-    blocks.push(`◆ボタンで遊べるサイト「もねボタン」\n${summary.siteUrl}`);
-  }
-  if (summary.officialChannelUrl) {
-    blocks.push(`◆梢桃音さん 公式チャンネル\n${summary.officialChannelUrl}`);
   }
   if (chapters.length > 0) {
     const lines = chapters.map((c) => `${c.time} ${c.label}`.trimEnd());
@@ -338,6 +332,12 @@ export function renderYoutubeDescription({ chapters, sources, clipSources = [], 
   } else if (sources.length > 0) {
     const lines = sources.flatMap((s) => [s.title, s.url].filter(Boolean));
     blocks.push(['◆出典（配信一覧）', ...lines].join('\n'));
+  }
+  if (summary.officialChannelUrl) {
+    blocks.push(`◆梢桃音さん 公式チャンネル\n${summary.officialChannelUrl}`);
+  }
+  if (summary.siteUrl) {
+    blocks.push(`◆ボタンで遊べるサイト「もねボタン」\n${summary.siteUrl}`);
   }
   for (const extra of summary.footer || []) {
     blocks.push(extra);

@@ -282,18 +282,18 @@ async function measureRange({ ffmpeg, input, start, duration }) {
   return parseEbur128Summary(stderr);
 }
 
-// 概要欄。createVideo の概要欄（summary.js）と同じ節の並び: 導入文 + 非公式表記 → サイト → 公式チャンネル → 出典 → ハッシュタグ。
+// 概要欄。createVideo の概要欄（summary.js）と同じ節の並び: 導入文 + 非公式表記 → 出典 → 公式チャンネル → サイト → ハッシュタグ。
 export function youtubeText(project, short) {
   const t = Math.floor(short.start);
   const u = project.upload ?? {};
   const lines = [u.intro, '※このチャンネルは非公式のファン制作です。', ''];
-  if (u.siteUrl) {
-    lines.push('◆ボタンで遊べるサイト「もねボタン」', u.siteUrl, '');
-  }
+  lines.push('◆出典', project.streamTitle, `https://youtube.com/watch?v=${project.videoId}&t=${t}s`, '');
   if (u.officialChannelUrl) {
     lines.push('◆梢桃音さん 公式チャンネル', u.officialChannelUrl, '');
   }
-  lines.push('◆出典', project.streamTitle, `https://youtube.com/watch?v=${project.videoId}&t=${t}s`, '');
+  if (u.siteUrl) {
+    lines.push('◆ボタンで遊べるサイト「もねボタン」', u.siteUrl, '');
+  }
   lines.push(...(u.footer ?? []), '');
   return lines.filter((line) => line !== undefined && line !== null).join('\n');
 }
