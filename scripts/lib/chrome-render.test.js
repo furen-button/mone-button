@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromePaths, resolveChrome, sheetCount, sheetKey, sheetsToVideoArgs } from './chrome-render.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { chromePaths, isOpaquePng, resolveChrome, sheetCount, sheetKey, sheetsToVideoArgs } from './chrome-render.js';
 import { kfExpr, kfValue } from './ffmpeg-expr.js';
 
 test('resolveChrome は CHROME_BIN を優先し、無ければ候補から探す', () => {
@@ -36,4 +39,21 @@ test('kfExpr は kfValue と同じ折れ線になる', () => {
   const f = Function('t', `const iff = (c, a, b) => (c ? a : b); const lt = (a, b) => a < b; return ${js}`);
   for (let t = 0; t <= 10; t += 0.25) assert.ok(Math.abs(f(t) - kfValue(kf, t)) < 1e-9, `t=${t}`);
   assert.equal(kfExpr([]), '0');
+});
+
+test('isOpaquePng は透明の残る PNG（描き終わる前に撮れたコマ）と壊れた PNG を見分ける', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'opaque-png-'));
+  const write = (name, colorType, size = 26) => {
+    const head = Buffer.alloc(size);
+    if (size > 25) head[25] = colorType;
+    fs.writeFileSync(path.join(dir, name), head);
+    return path.join(dir, name);
+  };
+  try {
+    assert.equal(isOpaquePng(write('rgb.png', 2)), true);
+    assert.equal(isOpaquePng(write('rgba.png', 6)), false);
+    assert.equal(isOpaquePng(write('short.png', 2, 10)), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

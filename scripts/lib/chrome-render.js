@@ -69,10 +69,23 @@ export function sheetCount(frames, tile) {
   return Math.ceil(frames / (tile * tile));
 }
 
-// コマを描いて中間動画にする。戻り値の video は ffmpeg の入力に渡せる透過の mkv（fps 一定・frames コマ以上）。
+// 透明な所の無い PNG か。Chrome は全面が不透明なら RGB（IHDR の色の種類 2）、透明が残ると RGBA（6）で書く。
+export function isOpaquePng(file) {
+  const head = Buffer.alloc(26);
+  const fd = fs.openSync(file, 'r');
+  try {
+    return fs.readSync(fd, head, 0, 26, 0) === 26 && head[25] === 2;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+// コマを描いて中間動画にする。opaque は全面を塗るページ用で、透明が残る画像（描き終わる前に撮れた空のコマ）を
+// 撮り直す（最大 3 回）。残っている空の画像も撮り直す。
+// 戻り値の video は ffmpeg の入力に渡せる透過の mkv（fps 一定・frames コマ以上）。
 export async function renderFrameSheets({
   chrome, dir, html, frames, fps, tile = 4, width = 1920, height = 1080,
-  concurrency = 6, budgetMs = 15000, label = 'コマ', ffmpeg = process.env.FFMPEG_BIN || 'ffmpeg',
+  concurrency = 6, budgetMs = 15000, opaque = false, label = 'コマ', ffmpeg = process.env.FFMPEG_BIN || 'ffmpeg',
 }) {
   const { hostPath, fileUrl } = chromePaths(chrome);
   const per = tile * tile;
@@ -82,12 +95,12 @@ export async function renderFrameSheets({
   const htmlPath = path.join(dir, 'fx.html');
   fs.writeFileSync(htmlPath, html);
   const todo = [];
-  for (let i = 0; i < sheets; i += 1) if (!fs.existsSync(sheetPath(i))) todo.push(i);
+  for (let i = 0; i < sheets; i += 1) if (!fs.existsSync(sheetPath(i)) || (opaque && !isOpaquePng(sheetPath(i)))) todo.push(i);
   if (todo.length) console.log(`✨ ${label}を描画: ${todo.length}/${sheets} 枚（1 枚 ${per} コマ）`);
   else console.log(`✨ ${label}は描画済み（${path.basename(dir)}）`);
   const url = fileUrl(htmlPath);
   let done = 0;
-  const one = (i) => new Promise((resolve, reject) => {
+  const one = (i, attempt = 1) => new Promise((resolve, reject) => {
     const png = sheetPath(i);
     const tmp = path.join(dir, `tmp-${i}.png`);
     fs.rmSync(tmp, { force: true });
@@ -100,6 +113,15 @@ export async function renderFrameSheets({
       clearTimeout(timer);
       if (!fs.existsSync(tmp)) {
         reject(new Error(`${label}の描画に失敗: ${i}`));
+        return;
+      }
+      if (opaque && !isOpaquePng(tmp)) {
+        fs.rmSync(tmp, { force: true });
+        if (attempt >= 3) reject(new Error(`${label}に空の所が残ります: ${i}`));
+        else {
+          console.warn(`⚠️ ${label} ${i} が描き終わる前に撮れたので撮り直します（${attempt}/3）`);
+          one(i, attempt + 1).then(resolve, reject);
+        }
         return;
       }
       fs.renameSync(tmp, png);

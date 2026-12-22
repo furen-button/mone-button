@@ -9,7 +9,7 @@
     "build": "npm run check:i18n && tsc -b && vite build",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "test": "node --test scripts/battle/*.test.js scripts/*.test.js scripts/create-video/*.test.js scripts/create-video/qc/*.test.js scripts/create-video/qc/checks/*.test.js scripts/dev-server/lib/*.test.js scripts/dev-server/handlers/*.test.js scripts/youtube-upload/*.test.js scripts/otomad/*.test.js scripts/yarare/*.test.js scripts/reading-video/*.test.js scripts/karuta-video/*.test.js scripts/lib/*.test.js scripts/talk-short/*.test.js",
+    "test": "node --test scripts/battle/*.test.js scripts/*.test.js scripts/create-video/*.test.js scripts/create-video/qc/*.test.js scripts/create-video/qc/checks/*.test.js scripts/dev-server/lib/*.test.js scripts/dev-server/handlers/*.test.js scripts/youtube-upload/*.test.js scripts/otomad/*.test.js scripts/yarare/*.test.js scripts/reading-video/*.test.js scripts/karuta-video/*.test.js scripts/lib/*.test.js scripts/talk-short/*.test.js scripts/tachie-short/*.test.js",
     "golden:ass": "node scripts/create-video/golden-ass.mjs",
     "preview": "vite preview",
     "editor": "vite --open /mone-button/editor.html",
@@ -35,6 +35,7 @@
     "karutaVideo": "node scripts/karuta-video/index.js",
     "ghostRace": "node scripts/ghost-race/index.js",
     "talkShort": "node scripts/talk-short/index.js",
+    "tachieShort": "node scripts/tachie-short/index.js",
     "chillKirinuki": "node scripts/chill-kirinuki/index.js"
   },
   "dependencies": {
