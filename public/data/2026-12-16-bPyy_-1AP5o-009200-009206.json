@@ -1,0 +1,26 @@
+{
+  "videoId": "bPyy_-1AP5o",
+  "serif": "ねえねえ ねえねえ なあに？ 呼んでみただけ",
+  "ruby": "ねえねえねえねえなあによんでみただけ",
+  "categories": [
+    "世界"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=bPyy_-1AP5o&t=9200s",
+  "memo": "「みんなそういうの好きなんじゃないの、かわいい女の子が」に続く実演（2:33:20）。範囲は Whisper の単語時刻と波形で決めた。",
+  "trimming": {
+    "startTime": 9200.1,
+    "endTime": 9206.4,
+    "duration": 6.3
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "bPyy_-1AP5o",
+      "title": "【ぽこ あ ポケモン】昼のぽこポケ☕今度こそ！入団試験クリアしよう✨【にじさんじ/梢桃音】",
+      "duration": 12607,
+      "thumbnail": "https://i.ytimg.com/vi/bPyy_-1AP5o/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261216",
+      "url": "https://www.youtube.com/watch?v=bPyy_-1AP5o"
+    }
+  }
+}
