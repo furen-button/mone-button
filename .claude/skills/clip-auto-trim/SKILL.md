@@ -18,7 +18,8 @@ AI が直したクリップは JSON の `autoEdit` で未レビューの印が�
 ## 0. 前提
 
 - dev サーバが動いていること: `curl -s -o /dev/null -w "%{http_code}" http://localhost:5173/mone-button/` が 200。止まっていたらユーザーに断ってから `npm run dev` を `run_in_background: true` で起動する。
-- `whisper-cli` と `.env.local` の `WHISPER_MODEL_PATH`（large-v3）、`yt-dlp`、`ffmpeg`。`spec` だけ ffmpeg-full（`/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg`）を使う。
+- `whisper-cli` と `.env.local` の `WHISPER_MODEL_PATH`（large-v3）、`yt-dlp`、`ffmpeg`。`spec` だけ ffmpeg-full（`/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg`。無ければ PATH の `ffmpeg`）を使う。
+- `whisper-cli` が無い環境（WSL）では、openai-whisper の `whisper`（モデルは環境変数 `WHISPER_MODEL`、既定 turbo）に自動で切り替わる。
 - whisper はプロセスをまたいでロックで 1 本ずつ走る（並列のエージェントが同時に呼んでも待つだけ）。
 
 ## 1. 対象を決める

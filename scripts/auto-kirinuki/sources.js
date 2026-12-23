@@ -208,7 +208,7 @@ export function transcribe(state, tools) {
  * YouTube の自動字幕（日本語）を yt-dlp で取り、配信の秒の segments にする。字幕が無ければ null。
  * 取った json3 は cache/auto-kirinuki/<id>/yt.<lang>.json3、変換したものは transcript.youtube.json に残す。
  */
-function youtubeCaptions(state) {
+export function youtubeCaptions(state) {
   if (!state.videoId) {
     return null;
   }
