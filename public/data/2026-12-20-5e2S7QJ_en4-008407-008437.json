@@ -1,0 +1,37 @@
+{
+  "videoId": "5e2S7QJ_en4",
+  "serif": "鍵がキーになるか",
+  "ruby": "かぎがきーになるからかぎだけにね",
+  "categories": [
+    "ガハハ"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=5e2S7QJ_en4&t=8420s",
+  "memo": "yt-comment-archiver: ライブチャット「ガハハハッ」「ガハハ！」「ガハハ」「がはは」「がはは！」（13人） @2:20:27",
+  "liveChat": {
+    "message": "ガハハハッ",
+    "at": 8427,
+    "streamStartedAt": "2026-12-20T10:01:49+09:00"
+  },
+  "trimming": {
+    "startTime": 8420.872394307333,
+    "endTime": 8426.12,
+    "duration": 5.2476056926664025,
+    "original": {
+      "startTime": 8407,
+      "endTime": 8437,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "5e2S7QJ_en4",
+      "title": "【スーパーマリオワールド】#４ 完全初見🔰ワールド４から✨【にじさんじ/梢桃音】",
+      "duration": 11921,
+      "thumbnail": "https://i.ytimg.com/vi/5e2S7QJ_en4/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261220",
+      "viewCount": 60650,
+      "url": "https://www.youtube.com/watch?v=5e2S7QJ_en4"
+    }
+  }
+}
