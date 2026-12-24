@@ -7,6 +7,7 @@
 // public/data の書き換えはすべて dev サーバの API（/__data/extend・trim・save）を通す。
 //
 //   list     [--random N] [--batches K] 対象（未カットで autoEdit も「このままで良い」も無い）を並べる
+//   warm     <base> [<base>...]       openai-whisper の環境だけ。今の mp4 をまとめて文字起こしし、次の analyze / verify を速くする
 //   analyze  <base>                     文字起こし（whisper large-v3）と発話区間。初回に元 JSON を控える
 //   context  <base> <from> <to>         YouTube から [from, to] 秒の音声だけ取って文字起こし（窓の外の確認用。負の秒も可）
 //   measure  <base> <from> <to>         20ms ごとの音量 dB（境界を決める用）
@@ -18,12 +19,13 @@
 //                                       ruby を作って（--ruby で上書き）検査し、serif・ruby・autoEdit を保存する
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 
 const REPO = process.cwd();
 const WORK = path.join(REPO, 'cache/clip-auto-trim');
 const API = process.env.DEV_SERVER_URL || 'http://localhost:5173';
-const FFMPEG_FULL = '/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg';
+const FFMPEG_BREW = '/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg';
+const FFMPEG_FULL = fs.existsSync(FFMPEG_BREW) ? FFMPEG_BREW : 'ffmpeg';
 
 if (!fs.existsSync(path.join(REPO, 'public/data'))) {
   console.error('リポジトリのルートで実行してください');
@@ -33,6 +35,10 @@ if (!fs.existsSync(path.join(REPO, 'public/data'))) {
 const [cmd, base, ...rest] = process.argv.slice(2);
 if (cmd === 'list') {
   await listTargets(process.argv.slice(3));
+  process.exit(0);
+}
+if (cmd === 'warm') {
+  warm(process.argv.slice(3));
   process.exit(0);
 }
 if (!cmd || !base || !/^[\w-]+$/u.test(base)) {
@@ -148,7 +154,64 @@ function toWav(input, out, from, to) {
   run('ffmpeg', args);
 }
 
+function hasWhisperCli() {
+  return spawnSync('whisper-cli', ['--help'], { stdio: 'ignore' }).error?.code !== 'ENOENT';
+}
+
+function runOpenaiWhisper(wavs, outDir) {
+  withLock('whisper', () => {
+    run('whisper', [...wavs, '--model', process.env.WHISPER_MODEL || 'turbo', '--language', 'ja', '--task', 'transcribe',
+      '--word_timestamps', 'True', '--condition_on_previous_text', 'False', '--hallucination_silence_threshold', '2',
+      '--output_format', 'json', '--output_dir', outDir, '--verbose', 'False'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  });
+}
+
+// 今の mp4 の音声の名前は cur-<サイズ>-<更新時刻> なので、切り直すと別の名前になり、古い結果は使われない。
+function warm(bases) {
+  if (hasWhisperCli()) {
+    console.log('whisper-cli があるので warm は要りません');
+    return;
+  }
+  const out = path.join(WORK, '_openai');
+  const wavs = bases.map((b) => {
+    if (!/^[\w-]+$/u.test(b)) {
+      throw new Error(`クリップの名前が違います: ${b}`);
+    }
+    const video = path.join(REPO, 'public/videos', `${b}.mp4`);
+    const st = fs.statSync(video);
+    const wav = path.join(WORK, b, `cur-${st.size}-${Math.round(st.mtimeMs)}.wav`);
+    if (!fs.existsSync(wav)) {
+      fs.mkdirSync(path.dirname(wav), { recursive: true });
+      toWav(video, wav);
+    }
+    return wav;
+  }).filter((wav) => !fs.existsSync(path.join(out, `${path.basename(wav, '.wav')}.json`)));
+  if (wavs.length > 0) {
+    runOpenaiWhisper(wavs, out);
+  }
+  console.log(`warm ok: ${wavs.length} 本を文字起こし`);
+}
+
+// whisper-cli（whisper.cpp）が無い環境（WSL）では openai-whisper の whisper を使う。モデルは WHISPER_MODEL（既定 turbo）。
+function openaiWhisper(wav, prefix) {
+  const name = `${path.basename(wav, path.extname(wav))}.json`;
+  const warmed = path.join(WORK, '_openai', name);
+  const outDir = `${prefix}-openai`;
+  if (!fs.existsSync(warmed)) {
+    runOpenaiWhisper([wav], outDir);
+  }
+  const json = JSON.parse(fs.readFileSync(fs.existsSync(warmed) ? warmed : path.join(outDir, name), 'utf8'));
+  return json.segments.map((seg) => ({
+    from: seg.words?.[0]?.start ?? seg.start,
+    to: seg.words?.at(-1)?.end ?? seg.end,
+    text: seg.text.trim(),
+  })).filter((seg) => seg.text !== '');
+}
+
 function whisper(wav, prefix) {
+  if (!hasWhisperCli()) {
+    return openaiWhisper(wav, prefix);
+  }
   withLock('whisper', () => {
     run('whisper-cli', ['-m', whisperModel(), '-l', 'ja', '-mc', '0', '-np', '-ojf', '-of', prefix, '-f', wav], { stdio: ['ignore', 'ignore', 'ignore'] });
   });
