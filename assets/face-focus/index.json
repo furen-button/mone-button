@@ -1,19 +1,21 @@
 {
   "generated_at": "2026-10-13T16:32:31+00:00",
-  "note": "output/ の手選別（2026-10-14）で残した画像。crop=透過済み顔クロップ、frames=緑幕のままの元フレーム",
+  "note": "output/ の手選別（2026-10-14）で残した画像。crop=透過済み顔クロップ、frames=緑幕のままの元フレーム。2026-12-24 にポーズ重視の選定（緑幕の未加工フレーム、rating なし＝r0）を frames に追加",
   "summary": {
     "mone": {
-      "crop": 47
+      "crop": 47,
+      "frames": 56
     },
     "mone-outfit": {
       "crop": 36,
-      "frames": 59
+      "frames": 113
     },
     "mone-3d": {
-      "crop": 11
+      "crop": 11,
+      "frames": 72
     }
   },
-  "count": 153,
+  "count": 335,
   "items": [
     {
       "video": "mone",
@@ -1475,6 +1477,1644 @@
       "source": "output/mone-3d-picks/0053_f00072642_r0_crop.png",
       "frame": 72642,
       "source_id": "f00072642",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0049_f00150408_r0_frame.png",
+      "source": "output/mone-poses-20261224/0001_f00150408_frame.png",
+      "frame": 150408,
+      "source_id": "f00150408",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0050_f00150928_r0_frame.png",
+      "source": "output/mone-poses-20261224/0002_f00150928_frame.png",
+      "frame": 150928,
+      "source_id": "f00150936",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0051_f00151116_r0_frame.png",
+      "source": "output/mone-poses-20261224/0003_f00151116_frame.png",
+      "frame": 151116,
+      "source_id": "f00151116",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0052_f00152400_r0_frame.png",
+      "source": "output/mone-poses-20261224/0004_f00152400_frame.png",
+      "frame": 152400,
+      "source_id": "f00152400",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0053_f00153222_r0_frame.png",
+      "source": "output/mone-poses-20261224/0005_f00153222_frame.png",
+      "frame": 153222,
+      "source_id": "f00153222",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0054_f00153282_r0_frame.png",
+      "source": "output/mone-poses-20261224/0006_f00153282_frame.png",
+      "frame": 153282,
+      "source_id": "f00153282",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0055_f00155088_r0_frame.png",
+      "source": "output/mone-poses-20261224/0007_f00155088_frame.png",
+      "frame": 155088,
+      "source_id": "f00155088",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0056_f00156540_r0_frame.png",
+      "source": "output/mone-poses-20261224/0008_f00156540_frame.png",
+      "frame": 156540,
+      "source_id": "f00156540",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0057_f00158718_r0_frame.png",
+      "source": "output/mone-poses-20261224/0009_f00158718_frame.png",
+      "frame": 158718,
+      "source_id": "f00158718",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0058_f00159798_r0_frame.png",
+      "source": "output/mone-poses-20261224/0010_f00159798_frame.png",
+      "frame": 159798,
+      "source_id": "f00159798",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0059_f00168538_r0_frame.png",
+      "source": "output/mone-poses-20261224/0011_f00168538_frame.png",
+      "frame": 168538,
+      "source_id": "f00168534",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0060_f00169812_r0_frame.png",
+      "source": "output/mone-poses-20261224/0012_f00169812_frame.png",
+      "frame": 169812,
+      "source_id": "f00169812",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0061_f00170028_r0_frame.png",
+      "source": "output/mone-poses-20261224/0013_f00170028_frame.png",
+      "frame": 170028,
+      "source_id": "f00170028",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0062_f00170136_r0_frame.png",
+      "source": "output/mone-poses-20261224/0014_f00170136_frame.png",
+      "frame": 170136,
+      "source_id": "f00170136",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0063_f00170532_r0_frame.png",
+      "source": "output/mone-poses-20261224/0015_f00170532_frame.png",
+      "frame": 170532,
+      "source_id": "f00170532",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0064_f00174970_r0_frame.png",
+      "source": "output/mone-poses-20261224/0016_f00174970_frame.png",
+      "frame": 174970,
+      "source_id": "f00174966",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0065_f00180084_r0_frame.png",
+      "source": "output/mone-poses-20261224/0017_f00180084_frame.png",
+      "frame": 180084,
+      "source_id": "f00180084",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0066_f00185052_r0_frame.png",
+      "source": "output/mone-poses-20261224/0018_f00185052_frame.png",
+      "frame": 185052,
+      "source_id": "f00185052",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0067_f00186006_r0_frame.png",
+      "source": "output/mone-poses-20261224/0019_f00186006_frame.png",
+      "frame": 186006,
+      "source_id": "f00186006",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0068_f00186558_r0_frame.png",
+      "source": "output/mone-poses-20261224/0020_f00186558_frame.png",
+      "frame": 186558,
+      "source_id": "f00186558",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0069_f00187410_r0_frame.png",
+      "source": "output/mone-poses-20261224/0021_f00187410_frame.png",
+      "frame": 187410,
+      "source_id": "f00187410",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0070_f00187476_r0_frame.png",
+      "source": "output/mone-poses-20261224/0022_f00187476_frame.png",
+      "frame": 187476,
+      "source_id": "f00187476",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0071_f00189000_r0_frame.png",
+      "source": "output/mone-poses-20261224/0023_f00189000_frame.png",
+      "frame": 189000,
+      "source_id": "f00189000",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0072_f00196860_r0_frame.png",
+      "source": "output/mone-poses-20261224/0024_f00196860_frame.png",
+      "frame": 196860,
+      "source_id": "f00196860",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0073_f00197580_r0_frame.png",
+      "source": "output/mone-poses-20261224/0025_f00197580_frame.png",
+      "frame": 197580,
+      "source_id": "f00197580",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0074_f00199332_r0_frame.png",
+      "source": "output/mone-poses-20261224/0026_f00199332_frame.png",
+      "frame": 199332,
+      "source_id": "f00199332",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0075_f00202620_r0_frame.png",
+      "source": "output/mone-poses-20261224/0027_f00202620_frame.png",
+      "frame": 202620,
+      "source_id": "f00202620",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0076_f00206400_r0_frame.png",
+      "source": "output/mone-poses-20261224/0028_f00206400_frame.png",
+      "frame": 206400,
+      "source_id": "f00206400",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0077_f00209250_r0_frame.png",
+      "source": "output/mone-poses-20261224/0029_f00209250_frame.png",
+      "frame": 209250,
+      "source_id": "f00209250",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0078_f00211512_r0_frame.png",
+      "source": "output/mone-poses-20261224/0030_f00211512_frame.png",
+      "frame": 211512,
+      "source_id": "f00211512",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0079_f00215700_r0_frame.png",
+      "source": "output/mone-poses-20261224/0031_f00215700_frame.png",
+      "frame": 215700,
+      "source_id": "f00215700",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0080_f00217950_r0_frame.png",
+      "source": "output/mone-poses-20261224/0032_f00217950_frame.png",
+      "frame": 217950,
+      "source_id": "f00217950",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0081_f00218670_r0_frame.png",
+      "source": "output/mone-poses-20261224/0033_f00218670_frame.png",
+      "frame": 218670,
+      "source_id": "f00218670",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0082_f00221088_r0_frame.png",
+      "source": "output/mone-poses-20261224/0034_f00221088_frame.png",
+      "frame": 221088,
+      "source_id": "f00221088",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0083_f00223590_r0_frame.png",
+      "source": "output/mone-poses-20261224/0035_f00223590_frame.png",
+      "frame": 223590,
+      "source_id": "f00223590",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0084_f00228486_r0_frame.png",
+      "source": "output/mone-poses-20261224/0036_f00228486_frame.png",
+      "frame": 228486,
+      "source_id": "f00228486",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0085_f00230100_r0_frame.png",
+      "source": "output/mone-poses-20261224/0037_f00230100_frame.png",
+      "frame": 230100,
+      "source_id": "f00230100",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0086_f00231744_r0_frame.png",
+      "source": "output/mone-poses-20261224/0038_f00231744_frame.png",
+      "frame": 231744,
+      "source_id": "f00231744",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0087_f00233118_r0_frame.png",
+      "source": "output/mone-poses-20261224/0039_f00233118_frame.png",
+      "frame": 233118,
+      "source_id": "f00233118",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0088_f00233904_r0_frame.png",
+      "source": "output/mone-poses-20261224/0040_f00233904_frame.png",
+      "frame": 233904,
+      "source_id": "f00233904",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0089_f00235224_r0_frame.png",
+      "source": "output/mone-poses-20261224/0041_f00235224_frame.png",
+      "frame": 235224,
+      "source_id": "f00235224",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0090_f00236400_r0_frame.png",
+      "source": "output/mone-poses-20261224/0042_f00236400_frame.png",
+      "frame": 236400,
+      "source_id": "f00236400",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0091_f00237102_r0_frame.png",
+      "source": "output/mone-poses-20261224/0043_f00237102_frame.png",
+      "frame": 237102,
+      "source_id": "f00237102",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0092_f00239262_r0_frame.png",
+      "source": "output/mone-poses-20261224/0044_f00239262_frame.png",
+      "frame": 239262,
+      "source_id": "f00239262",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0093_f00249696_r0_frame.png",
+      "source": "output/mone-poses-20261224/0045_f00249696_frame.png",
+      "frame": 249696,
+      "source_id": "f00249708",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0094_f00253764_r0_frame.png",
+      "source": "output/mone-poses-20261224/0046_f00253764_frame.png",
+      "frame": 253764,
+      "source_id": "f00253764",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0095_f00266700_r0_frame.png",
+      "source": "output/mone-poses-20261224/0047_f00266700_frame.png",
+      "frame": 266700,
+      "source_id": "f00266700",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0096_f00269040_r0_frame.png",
+      "source": "output/mone-poses-20261224/0048_f00269040_frame.png",
+      "frame": 269040,
+      "source_id": "f00269040",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0097_f00271044_r0_frame.png",
+      "source": "output/mone-poses-20261224/0049_f00271044_frame.png",
+      "frame": 271044,
+      "source_id": "f00271044",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0098_f00273450_r0_frame.png",
+      "source": "output/mone-poses-20261224/0050_f00273450_frame.png",
+      "frame": 273450,
+      "source_id": "f00273450",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0099_f00274776_r0_frame.png",
+      "source": "output/mone-poses-20261224/0051_f00274776_frame.png",
+      "frame": 274776,
+      "source_id": "f00274776",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0100_f00279546_r0_frame.png",
+      "source": "output/mone-poses-20261224/0052_f00279546_frame.png",
+      "frame": 279546,
+      "source_id": "f00279546",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0101_f00281670_r0_frame.png",
+      "source": "output/mone-poses-20261224/0053_f00281670_frame.png",
+      "frame": 281670,
+      "source_id": "f00281670",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0102_f00288462_r0_frame.png",
+      "source": "output/mone-poses-20261224/0054_f00288462_frame.png",
+      "frame": 288462,
+      "source_id": "f00288462",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0103_f00291030_r0_frame.png",
+      "source": "output/mone-poses-20261224/0055_f00291030_frame.png",
+      "frame": 291030,
+      "source_id": "f00291030",
+      "rating": 0
+    },
+    {
+      "video": "mone",
+      "kind": "frames",
+      "path": "dist/mone/frames/0104_f00292944_r0_frame.png",
+      "source": "output/mone-poses-20261224/0056_f00292944_frame.png",
+      "frame": 292944,
+      "source_id": "f00292944",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0054_f00049680_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0001_f00049680_frame.png",
+      "frame": 49680,
+      "source_id": "f00049680",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0055_f00052482_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0002_f00052482_frame.png",
+      "frame": 52482,
+      "source_id": "f00052482",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0056_f00055224_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0003_f00055224_frame.png",
+      "frame": 55224,
+      "source_id": "f00055224",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0057_f00055968_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0004_f00055968_frame.png",
+      "frame": 55968,
+      "source_id": "f00055968",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0058_f00058920_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0005_f00058920_frame.png",
+      "frame": 58920,
+      "source_id": "f00058920",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0059_f00059640_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0006_f00059640_frame.png",
+      "frame": 59640,
+      "source_id": "f00059640",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0060_f00061620_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0007_f00061620_frame.png",
+      "frame": 61620,
+      "source_id": "f00061620",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0061_f00061938_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0008_f00061938_frame.png",
+      "frame": 61938,
+      "source_id": "f00061938",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0062_f00062124_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0009_f00062124_frame.png",
+      "frame": 62124,
+      "source_id": "f00062124",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0063_f00064374_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0010_f00064374_frame.png",
+      "frame": 64374,
+      "source_id": "f00064374",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0064_f00066732_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0011_f00066732_frame.png",
+      "frame": 66732,
+      "source_id": "f00066732",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0065_f00066750_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0012_f00066750_frame.png",
+      "frame": 66750,
+      "source_id": "f00066750",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0066_f00068082_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0013_f00068082_frame.png",
+      "frame": 68082,
+      "source_id": "f00068082",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0067_f00068538_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0014_f00068538_frame.png",
+      "frame": 68538,
+      "source_id": "f00068538",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0068_f00069858_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0015_f00069858_frame.png",
+      "frame": 69858,
+      "source_id": "f00069858",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0069_f00070926_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0016_f00070926_frame.png",
+      "frame": 70926,
+      "source_id": "f00070926",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0070_f00071058_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0017_f00071058_frame.png",
+      "frame": 71058,
+      "source_id": "f00071058",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0071_f00071694_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0018_f00071694_frame.png",
+      "frame": 71694,
+      "source_id": "f00071694",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0072_f00071904_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0019_f00071904_frame.png",
+      "frame": 71904,
+      "source_id": "f00071904",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0073_f00071934_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0020_f00071934_frame.png",
+      "frame": 71934,
+      "source_id": "f00071934",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0074_f00072474_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0021_f00072474_frame.png",
+      "frame": 72474,
+      "source_id": "f00072474",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0075_f00073602_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0022_f00073602_frame.png",
+      "frame": 73602,
+      "source_id": "f00073602",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0076_f00073908_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0023_f00073908_frame.png",
+      "frame": 73908,
+      "source_id": "f00073908",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0077_f00074076_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0024_f00074076_frame.png",
+      "frame": 74076,
+      "source_id": "f00074076",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0078_f00074238_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0025_f00074238_frame.png",
+      "frame": 74238,
+      "source_id": "f00074238",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0079_f00074556_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0026_f00074556_frame.png",
+      "frame": 74556,
+      "source_id": "f00074556",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0080_f00074838_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0027_f00074838_frame.png",
+      "frame": 74838,
+      "source_id": "f00074838",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0081_f00075942_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0028_f00075942_frame.png",
+      "frame": 75942,
+      "source_id": "f00075942",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0082_f00076110_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0029_f00076110_frame.png",
+      "frame": 76110,
+      "source_id": "f00076110",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0083_f00076146_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0030_f00076146_frame.png",
+      "frame": 76146,
+      "source_id": "f00076146",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0084_f00076818_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0031_f00076818_frame.png",
+      "frame": 76818,
+      "source_id": "f00076818",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0085_f00079314_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0032_f00079314_frame.png",
+      "frame": 79314,
+      "source_id": "f00079314",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0086_f00079908_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0033_f00079908_frame.png",
+      "frame": 79908,
+      "source_id": "f00079908",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0087_f00081240_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0034_f00081240_frame.png",
+      "frame": 81240,
+      "source_id": "f00081240",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0088_f00081486_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0035_f00081486_frame.png",
+      "frame": 81486,
+      "source_id": "f00081486",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0089_f00082290_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0036_f00082290_frame.png",
+      "frame": 82290,
+      "source_id": "f00082290",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0090_f00085518_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0037_f00085518_frame.png",
+      "frame": 85518,
+      "source_id": "f00085518",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0091_f00086130_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0038_f00086130_frame.png",
+      "frame": 86130,
+      "source_id": "f00086130",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0092_f00086280_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0039_f00086280_frame.png",
+      "frame": 86280,
+      "source_id": "f00086280",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0093_f00086430_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0040_f00086430_frame.png",
+      "frame": 86430,
+      "source_id": "f00086430",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0094_f00086856_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0041_f00086856_frame.png",
+      "frame": 86856,
+      "source_id": "f00086856",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0095_f00087138_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0042_f00087138_frame.png",
+      "frame": 87138,
+      "source_id": "f00087138",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0096_f00087462_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0043_f00087462_frame.png",
+      "frame": 87462,
+      "source_id": "f00087462",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0097_f00090882_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0044_f00090882_frame.png",
+      "frame": 90882,
+      "source_id": "f00090882",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0098_f00092088_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0045_f00092088_frame.png",
+      "frame": 92088,
+      "source_id": "f00092088",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0099_f00092592_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0046_f00092592_frame.png",
+      "frame": 92592,
+      "source_id": "f00092592",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0100_f00094392_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0047_f00094392_frame.png",
+      "frame": 94392,
+      "source_id": "f00094392",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0101_f00094506_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0048_f00094506_frame.png",
+      "frame": 94506,
+      "source_id": "f00094506",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0102_f00094896_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0049_f00094896_frame.png",
+      "frame": 94896,
+      "source_id": "f00094896",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0103_f00095352_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0050_f00095352_frame.png",
+      "frame": 95352,
+      "source_id": "f00095352",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0104_f00096126_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0051_f00096126_frame.png",
+      "frame": 96126,
+      "source_id": "f00096126",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0105_f00096408_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0052_f00096408_frame.png",
+      "frame": 96408,
+      "source_id": "f00096408",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0106_f00096864_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0053_f00096864_frame.png",
+      "frame": 96864,
+      "source_id": "f00096864",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0107_f00097596_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0054_f00097596_frame.png",
+      "frame": 97596,
+      "source_id": "f00097596",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0108_f00097998_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0055_f00097998_frame.png",
+      "frame": 97998,
+      "source_id": "f00097998",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0109_f00099942_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0056_f00099942_frame.png",
+      "frame": 99942,
+      "source_id": "f00099942",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0110_f00099954_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0057_f00099954_frame.png",
+      "frame": 99954,
+      "source_id": "f00099954",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0111_f00100602_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0058_f00100602_frame.png",
+      "frame": 100602,
+      "source_id": "f00100602",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0112_f00100950_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0059_f00100950_frame.png",
+      "frame": 100950,
+      "source_id": "f00100950",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0113_f00101712_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0060_f00101712_frame.png",
+      "frame": 101712,
+      "source_id": "f00101712",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0114_f00101886_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0061_f00101886_frame.png",
+      "frame": 101886,
+      "source_id": "f00101886",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0115_f00102744_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0062_f00102744_frame.png",
+      "frame": 102744,
+      "source_id": "f00102744",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0116_f00103150_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0063_f00103150_frame.png",
+      "frame": 103150,
+      "source_id": "f00103158",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0117_f00104700_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0064_f00104700_frame.png",
+      "frame": 104700,
+      "source_id": "f00104700",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0118_f00105594_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0065_f00105594_frame.png",
+      "frame": 105594,
+      "source_id": "f00105594",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0119_f00105834_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0066_f00105834_frame.png",
+      "frame": 105834,
+      "source_id": "f00105834",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0120_f00106056_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0067_f00106056_frame.png",
+      "frame": 106056,
+      "source_id": "f00106056",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0121_f00107238_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0068_f00107238_frame.png",
+      "frame": 107238,
+      "source_id": "f00107238",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0122_f00107652_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0069_f00107652_frame.png",
+      "frame": 107652,
+      "source_id": "f00107652",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0123_f00108084_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0070_f00108084_frame.png",
+      "frame": 108084,
+      "source_id": "f00108084",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0124_f00108390_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0071_f00108390_frame.png",
+      "frame": 108390,
+      "source_id": "f00108390",
+      "rating": 0
+    },
+    {
+      "video": "mone-3d",
+      "kind": "frames",
+      "path": "dist/mone-3d/frames/0125_f00110592_r0_frame.png",
+      "source": "output/mone-3d-poses-20261224/0072_f00110592_frame.png",
+      "frame": 110592,
+      "source_id": "f00110592",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0074_f00088204_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0001_f00088204_frame.png",
+      "frame": 88204,
+      "source_id": "f00088200",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0075_f00088389_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0002_f00088389_frame.png",
+      "frame": 88389,
+      "source_id": "f00088311",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0076_f00088545_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0003_f00088545_frame.png",
+      "frame": 88545,
+      "source_id": "f00088545",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0077_f00089070_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0004_f00089070_frame.png",
+      "frame": 89070,
+      "source_id": "f00089070",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0078_f00089172_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0005_f00089172_frame.png",
+      "frame": 89172,
+      "source_id": "f00089172",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0079_f00089241_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0006_f00089241_frame.png",
+      "frame": 89241,
+      "source_id": "f00089241",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0080_f00089430_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0007_f00089430_frame.png",
+      "frame": 89430,
+      "source_id": "f00089430",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0081_f00090203_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0008_f00090203_frame.png",
+      "frame": 90203,
+      "source_id": "f00090201",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0082_f00090906_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0009_f00090906_frame.png",
+      "frame": 90906,
+      "source_id": "f00090906",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0083_f00091860_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0011_f00091860_frame.png",
+      "frame": 91860,
+      "source_id": "f00091860",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0084_f00092505_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0012_f00092505_frame.png",
+      "frame": 92505,
+      "source_id": "f00092457",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0085_f00092919_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0013_f00092919_frame.png",
+      "frame": 92919,
+      "source_id": "f00092919",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0086_f00092966_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0014_f00092966_frame.png",
+      "frame": 92966,
+      "source_id": "f00092964",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0087_f00093264_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0015_f00093264_frame.png",
+      "frame": 93264,
+      "source_id": "f00093264",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0088_f00093453_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0016_f00093453_frame.png",
+      "frame": 93453,
+      "source_id": "f00093453",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0089_f00093498_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0017_f00093498_frame.png",
+      "frame": 93498,
+      "source_id": "f00093498",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0090_f00095898_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0018_f00095898_frame.png",
+      "frame": 95898,
+      "source_id": "f00095898",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0091_f00100101_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0019_f00100101_frame.png",
+      "frame": 100101,
+      "source_id": "f00100101",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0092_f00100359_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0020_f00100359_frame.png",
+      "frame": 100359,
+      "source_id": "f00100359",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0093_f00102759_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0021_f00102759_frame.png",
+      "frame": 102759,
+      "source_id": "f00102759",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0094_f00104571_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0022_f00104571_frame.png",
+      "frame": 104571,
+      "source_id": "f00104571",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0095_f00105633_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0023_f00105633_frame.png",
+      "frame": 105633,
+      "source_id": "f00105633",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0096_f00108630_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0025_f00108630_frame.png",
+      "frame": 108630,
+      "source_id": "f00108630",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0097_f00108888_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0026_f00108888_frame.png",
+      "frame": 108888,
+      "source_id": "f00108888",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0098_f00109254_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0027_f00109254_frame.png",
+      "frame": 109254,
+      "source_id": "f00109260",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0099_f00109446_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0028_f00109446_frame.png",
+      "frame": 109446,
+      "source_id": "f00109446",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0100_f00109488_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0029_f00109488_frame.png",
+      "frame": 109488,
+      "source_id": "f00109488",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0101_f00109578_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0030_f00109578_frame.png",
+      "frame": 109578,
+      "source_id": "f00109578",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0102_f00109887_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0031_f00109887_frame.png",
+      "frame": 109887,
+      "source_id": "f00109887",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0103_f00111696_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0032_f00111696_frame.png",
+      "frame": 111696,
+      "source_id": "f00111696",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0104_f00111951_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0033_f00111951_frame.png",
+      "frame": 111951,
+      "source_id": "f00111951",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0105_f00112752_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0034_f00112752_frame.png",
+      "frame": 112752,
+      "source_id": "f00112752",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0106_f00116100_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0035_f00116100_frame.png",
+      "frame": 116100,
+      "source_id": "f00116100",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0107_f00116220_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0036_f00116220_frame.png",
+      "frame": 116220,
+      "source_id": "f00116220",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0108_f00116379_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0037_f00116379_frame.png",
+      "frame": 116379,
+      "source_id": "f00116379",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0109_f00116727_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0038_f00116727_frame.png",
+      "frame": 116727,
+      "source_id": "f00116727",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0110_f00117957_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0039_f00117957_frame.png",
+      "frame": 117957,
+      "source_id": "f00117957",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0111_f00120471_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0040_f00120471_frame.png",
+      "frame": 120471,
+      "source_id": "f00120471",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0112_f00121047_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0041_f00121047_frame.png",
+      "frame": 121047,
+      "source_id": "f00121047",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0113_f00121140_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0042_f00121140_frame.png",
+      "frame": 121140,
+      "source_id": "f00121140",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0114_f00121395_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0043_f00121395_frame.png",
+      "frame": 121395,
+      "source_id": "f00121395",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0115_f00121504_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0044_f00121504_frame.png",
+      "frame": 121504,
+      "source_id": "f00121500",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0116_f00123867_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0045_f00123867_frame.png",
+      "frame": 123867,
+      "source_id": "f00123867",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0117_f00125085_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0046_f00125085_frame.png",
+      "frame": 125085,
+      "source_id": "f00125085",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0118_f00126594_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0047_f00126594_frame.png",
+      "frame": 126594,
+      "source_id": "f00126594",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0119_f00126885_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0049_f00126885_frame.png",
+      "frame": 126885,
+      "source_id": "f00126885",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0120_f00127002_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0050_f00127002_frame.png",
+      "frame": 127002,
+      "source_id": "f00127002",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0121_f00128400_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0051_f00128400_frame.png",
+      "frame": 128400,
+      "source_id": "f00128400",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0122_f00128502_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0052_f00128502_frame.png",
+      "frame": 128502,
+      "source_id": "f00128502",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0123_f00128568_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0053_f00128568_frame.png",
+      "frame": 128568,
+      "source_id": "f00128568",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0124_f00129702_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0054_f00129702_frame.png",
+      "frame": 129702,
+      "source_id": "f00129702",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0125_f00130215_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0055_f00130215_frame.png",
+      "frame": 130215,
+      "source_id": "f00130215",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0126_f00130233_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0056_f00130233_frame.png",
+      "frame": 130233,
+      "source_id": "f00130233",
+      "rating": 0
+    },
+    {
+      "video": "mone-outfit",
+      "kind": "frames",
+      "path": "dist/mone-outfit/frames/0127_f00130311_r0_frame.png",
+      "source": "output/mone-outfit-poses-20261224/0057_f00130311_frame.png",
+      "frame": 130311,
+      "source_id": "f00130311",
       "rating": 0
     }
   ]
