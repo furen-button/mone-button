@@ -57,7 +57,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <section id="tl" aria-label="タイムライン"><div id="names"></div><div id="scroll"><div id="body"><canvas id="wave"></canvas><div id="items"></div><div id="head"></div></div></div>
 <label style="position:absolute;right:12px;top:4px;z-index:8;background:#1b1d23cc;border-radius:6px;padding:0 6px">拡大 <input id="zoom" type="range" min="40" max="700" value="170" style="vertical-align:middle;padding:0"></label></section>`);
 const $ = (s) => document.querySelector(s);
-document.querySelector('header b').textContent = `${P.title.replace('\n', ' ')}（${M.name}）`;
+document.querySelector('header b').textContent = `${P.title.replace(/\n/g, ' ')}（${M.name}）`;
 
 // ---- 状態 ----
 const LANES = { word: [78, 18], telop: [98, 32], char: [132, 36], scene: [172, 28], sound: [204, 28] };
