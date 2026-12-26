@@ -60,3 +60,4 @@ parts/_canvas/
 | `glitch-text` 暗転とグリッチの文字 | 朗読動画の告白。色ずれ・切れ目のずれ・走査線、`crumble` で文字が欠けていく | `scenes.blackout` |
 | `focus-lines` 集中線 | ダジャレのオチ。テロップの裏に重ねる | `effects.punchFx` |
 | `chat-comments` 流れるコメント | 動画に重ねるコメントの Canvas 部品（createVideo では未使用） | `parts/chat-comments/index.html` で調整 |
+| `category-opening` カテゴリまとめのオープニング | カテゴリ名とクリップのコマを差し替えて使う 3.9 秒の開始画面 | `style`（buttons / flash / zapping）。`npm run opening` で mp4 にする |
