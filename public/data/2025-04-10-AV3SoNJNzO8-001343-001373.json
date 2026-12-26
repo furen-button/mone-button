@@ -1,0 +1,32 @@
+{
+  "videoId": "AV3SoNJNzO8",
+  "serif": "あんなリンゴなんか 全然熟してない しゃくしゃくのリンゴだもん",
+  "ruby": "あんなりんごなんかぜんぜんじゅくしてないしゃくしゃくのりんごだもん",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=AV3SoNJNzO8&t=1352s",
+  "memo": "yt-comment-archiver:  @22:43",
+  "trimming": {
+    "startTime": 1352.54,
+    "endTime": 1356.62,
+    "duration": 4.08,
+    "original": {
+      "startTime": 1343,
+      "endTime": 1373,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "AV3SoNJNzO8",
+      "title": "【星のカービィ3】#3 完全初見🔰昼のカービィ🩷お昼のぽよぽよ【にじさんじ/梢桃音】",
+      "duration": 7882,
+      "thumbnail": "https://i.ytimg.com/vi/AV3SoNJNzO8/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250410",
+      "viewCount": 8818,
+      "url": "https://www.youtube.com/watch?v=AV3SoNJNzO8"
+    }
+  }
+}

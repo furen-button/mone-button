@@ -1,0 +1,32 @@
+{
+  "videoId": "dqVZYqJ-QQE",
+  "serif": "キノコなんて知らない あんなキノコ 酸っぱいキノコだ",
+  "ruby": "きのこなんてしらないあんなきのこすっぱいきのこだ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=dqVZYqJ-QQE&t=3843s",
+  "memo": "yt-comment-archiver:  @1:04:20",
+  "trimming": {
+    "startTime": 3843.4592846773126,
+    "endTime": 3846.6,
+    "duration": 3.140715322687079,
+    "original": {
+      "startTime": 3840,
+      "endTime": 3870,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "dqVZYqJ-QQE",
+      "title": "【スーパーマリオブラザーズ３】#8 完全初見🔰ワールド５の城？から！！今日はきりきりのマリオさん！【にじさんじ/梢桃音】",
+      "duration": 6849,
+      "thumbnail": "https://i.ytimg.com/vi/dqVZYqJ-QQE/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250305",
+      "viewCount": 11694,
+      "url": "https://www.youtube.com/watch?v=dqVZYqJ-QQE"
+    }
+  }
+}

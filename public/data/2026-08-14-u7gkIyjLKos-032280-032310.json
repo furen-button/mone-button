@@ -1,0 +1,32 @@
+{
+  "videoId": "u7gkIyjLKos",
+  "serif": "毎朝こんもねの 声が聞こえる 呪いにかかりました",
+  "ruby": "まいあさこんもねのこえがきこえるのろいにかかりました",
+  "categories": [
+    "お誕生日"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=u7gkIyjLKos&t=32285s",
+  "memo": "yt-comment-archiver:  @8:58:20",
+  "trimming": {
+    "startTime": 32285.04,
+    "endTime": 32295.36,
+    "duration": 10.32,
+    "original": {
+      "startTime": 32280,
+      "endTime": 32310,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "u7gkIyjLKos",
+      "title": "【同時視聴】#1 完全初見🔰機動戦士Ζガンダム3日で全部見よう💫1日目(1話〜17話)【にじさんじ/梢桃音】",
+      "duration": 33272,
+      "thumbnail": "https://i.ytimg.com/vi/u7gkIyjLKos/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260814",
+      "viewCount": 24025,
+      "url": "https://www.youtube.com/watch?v=u7gkIyjLKos"
+    }
+  }
+}

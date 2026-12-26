@@ -1,0 +1,32 @@
+{
+  "videoId": "XtkZyPF6TQI",
+  "serif": "酸っぱいブドウなんだ きっと美味しくないんだ",
+  "ruby": "すっぱいぶどうなんだきっとおいしくないんだ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=XtkZyPF6TQI&t=3708s",
+  "memo": "yt-comment-archiver:  @1:01:55",
+  "trimming": {
+    "startTime": 3708.28,
+    "endTime": 3711.72,
+    "duration": 3.4399999999999995,
+    "original": {
+      "startTime": 3695,
+      "endTime": 3725,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "XtkZyPF6TQI",
+      "title": "【クリスマス】昼から酒！！！🎅✨みんなの悲し嬉しクリスマスエピ読むよ【にじさんじ/梢桃音】",
+      "duration": 6425,
+      "thumbnail": "https://i.ytimg.com/vi/XtkZyPF6TQI/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241225",
+      "viewCount": 8155,
+      "url": "https://www.youtube.com/watch?v=XtkZyPF6TQI"
+    }
+  }
+}
