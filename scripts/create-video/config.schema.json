@@ -10,6 +10,11 @@
       "type": "string",
       "description": "このスキーマへの参照（任意）。エディタ補完・検証用で、実行時には無視される。"
     },
+    "edits": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "クリップごとの編集（追加のテロップ・演出の選択・映像の加工・効果音）を書いた JSON の、リポジトリからの相対パス。npm run clipEdits の確認ページで直す。"
+    },
     "select": {
       "type": "object",
       "additionalProperties": false,
@@ -1516,6 +1521,10 @@
     }
   },
   "$defs": {
+    "motionEffect": {
+      "enum": ["spread", "slant", "zoom", "wipe", "glitch", "blocks", "pop", "drop", null],
+      "description": "spread = 字間が広がる / slant = 斜めの窓を下からせり上がる / zoom = 縮みながらドンと出る / wipe = 線が走って出る / glitch = 色ずれ / blocks = ブロック崩し / pop = 弾んで出る / drop = 上から落ちる / null = 無し。"
+    },
     "seList": {
       "type": "array",
       "description": "SE の一覧（開演の OP・生存時間のエンドカード）。at はその場面の頭からの秒。",
@@ -1636,6 +1645,30 @@
             "from": { "type": "number", "minimum": 0, "default": 0.4, "description": "出た瞬間の倍率。" },
             "peak": { "type": "number", "minimum": 1, "default": 1.18, "description": "弾んだときの倍率。" },
             "ms": { "type": "number", "exclusiveMinimum": 0, "default": 260, "description": "等倍へ戻るまでの ms。55% の時点で最大になる。" }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "登場・退場の演出。rules を上から見て match（空白・改行を除いた本文への正規表現）に当たった最初のものを、無ければ default を使う。popIn より優先し、shake がある表示区間では揺れを優先する。",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "default": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "in": { "$ref": "#/$defs/motionEffect" }, "out": { "$ref": "#/$defs/motionEffect" } }
+            },
+            "rules": {
+              "type": ["array", "null"],
+              "default": null,
+              "description": "本文で演出を選ぶ規則（上が優先）。オブジェクトの配列なので JSON で編集する。null なら全部 default。",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["match"],
+                "properties": { "match": { "type": "string" }, "in": { "$ref": "#/$defs/motionEffect" }, "out": { "$ref": "#/$defs/motionEffect" } }
+              }
+            }
           }
         },
         "shake": {

@@ -1,4 +1,6 @@
 import { ALIGN, assOverrideColor, rgbToAssBgr } from './config.js';
+import { bigDialogues } from './big-text.js';
+import { motionSteps } from './motion.js';
 import { SHAKE_STYLES, shakeSteps } from './shake.js';
 import { parseEmphasis } from './emphasis.js';
 
@@ -575,8 +577,14 @@ function assEventTime(value) {
 // 同じ Layer の Dialogue は記述順に描かれるので、内側（本文の塗りが最後に乗る）を最後に出す。
 // 影は最外層だけに付ける。outlines が無ければ従来どおり 1 行だけ出す。
 function textDialogues(el, width, height) {
+  if (el.big) {
+    return bigDialogues(el, width, height);
+  }
   if (el.shake && !el.shakeStep) {
     return shakeDialogues(el, width, height);
+  }
+  if (el.motion) {
+    return motionDialogues(el, width, height);
   }
   if (el.lineSizes) {
     return variableLineLayout(el, width, height).flatMap((line, index) => textDialogues({
@@ -642,6 +650,44 @@ function shakeDialogues(el, width, height) {
     const blur = step.blur ? `\\blur${step.blur}` : '';
     out.push(...textDialogues({ ...common, posOffset: { dx: step.dx, dy: step.dy }, tags: `${org}\\frz${step.deg}${blur}${el.tags || ''}` }, width, height));
   });
+  return out;
+}
+
+// セリフの登場・退場（el.motion = { in, out }。motion.js）。止まっている間は従来と同じ 1 組の Dialogue で、
+// 出入りの間だけ 1/30 秒ごとに切り抜き・ずれ・拡大を替えた本文を並べる。
+function motionDialogues(el, width, height) {
+  const outlines = normalizeOutlines(el.outlines);
+  const border = outlines.reduce((sum, item) => sum + item.width, 0) || Number(el.outline || 0);
+  const fs = fontSize(el.size, height);
+  const block = elementTextRect(el, width, height);
+  // 矩形は行送り 1.25 の見積もりなので、縁取り・影と、行送りの広いフォントの分を外側に足す。
+  const pad = border + Number(el.shadow || 0) + fs * 0.12;
+  // 幅は 1 字 = fs の広めの見積もりなので、実測（0.66 前後）に余裕を足した 0.78 へ、揃えの側を残して縮める。
+  const slack = block.w * 0.22;
+  const anchor = el.box?.enabled ? ALIGN.center : alignCode(el.align);
+  const left = [7, 4, 1].includes(anchor) ? 0 : [9, 6, 3].includes(anchor) ? slack : slack / 2;
+  const rect = { x1: block.x + left - pad, y1: block.y - pad - fs * 0.2, x2: block.x + block.w - (slack - left) + pad, y2: block.y + block.h + pad };
+  const out = [];
+  for (const step of motionSteps({ from: el.start ?? 0, to: el.end ?? el.duration, motion: el.motion, rect, fs })) {
+    if (step.to - step.from < 0.005) {
+      continue;
+    }
+    // 登場・退場の無い側は、従来のフェードをそのまま残す。
+    const fade = step.hold && Array.isArray(el.fade) ? [el.motion.in ? 0 : el.fade[0], el.motion.out ? 0 : el.fade[1]] : undefined;
+    const common = { ...el, motion: null, start: step.from, end: step.to, fade };
+    for (const layer of step.layers) {
+      const moved = { ...common, tags: `${layer.tags || ''}${el.tags || ''}` || undefined,
+        ...(layer.dx || layer.dy ? { posOffset: { dx: layer.dx || 0, dy: layer.dy || 0 } } : {}) };
+      out.push(...(layer.tint
+        ? [textDialogue({ ...moved, color: layer.tint, emphasis: null, outline: border, outlineColor: layer.tint, shadow: 0, shadowColor: undefined }, width, height)]
+        : textDialogues(moved, width, height)));
+    }
+    for (const shape of step.shapes || []) {
+      const alpha = Math.round((1 - shape.opacity) * 255).toString(16).toUpperCase().padStart(2, '0');
+      out.push({ layer: el.layer ?? 5, start: step.from, end: step.to,
+        text: `{\\an7\\pos(0,0)\\bord0\\shad0\\1c${assOverrideColor(el.color || 'FFFFFF')}\\1a&H${alpha}&\\p1}${shape.path}{\\p0}` });
+    }
+  }
   return out;
 }
 

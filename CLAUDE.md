@@ -91,6 +91,7 @@ mone-button/
 | チルな横の切り抜き | `npm run chillKirinuki` | `scripts/chill-kirinuki/CLAUDE.md` |
 | 朗読の動画 | `npm run readingVideo` | `scripts/reading-video/CLAUDE.md` |
 | もねちかるた | `npm run karutaVideo`、`karuta.html` | `scripts/karuta-video/CLAUDE.md` |
+| クリップごとの編集（文字起こしのテロップ・演出・顔アップ・効果音） | `npm run clipEdits`、確認ページ | `scripts/clip-edits/CLAUDE.md` |
 | カテゴリまとめの汎用オープニング | `npm run opening` | `scripts/opening/CLAUDE.md` |
 | もねち算の検証動画 | `npm run ghostRace`、`ghost-race.html` | `scripts/ghost-race/CLAUDE.md` |
 | 新しい配信の切り抜き候補と下書き | `npm run autoKirinuki`（盛り上がり・カット・テロップ・確認ページ） | `scripts/auto-kirinuki/CLAUDE.md` |

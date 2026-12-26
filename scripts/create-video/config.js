@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { MOTION_EFFECTS } from './motion.js';
 import { PUNCH_FX_DEFAULTS, validatePunchFx } from './punch-fx-options.js';
 import { validateRealesrgan } from './realesrgan-options.js';
 import { songConfigErrors } from './song-telop.js';
@@ -124,6 +125,8 @@ export const DEFAULTS = {
       shake: { enabled: false, style: 'echo', ghostColor: 'FF7AC8' },
       // 表示の頭で小さく出て弾む。叫びの揺れがある表示区間では揺れを優先する。
       popIn: { enabled: false, from: 0.4, peak: 1.18, ms: 260 },
+      // 登場・退場の演出（motion.js）。rules を上から見て match に当たった最初のものを、無ければ default を使う。
+      motion: { enabled: false, default: { in: 'spread', out: null }, rules: null },
       // space-lines の行送り（文字の大きさに対する倍率）。null は既定の 1.25。
       lineHeight: null,
     },
@@ -408,6 +411,8 @@ export const DEFAULTS = {
       timeoutMs: 300000,
     },
   },
+  // クリップごとの編集（追加のテロップ・演出の選択・映像の加工・効果音）の JSON（edits.js）。リポジトリからの相対パス。
+  edits: null,
   effects: {
     punchFx: PUNCH_FX_DEFAULTS,
     startSe: null,
@@ -825,6 +830,7 @@ function validateConfig(config) {
       || !Number.isFinite(popIn?.peak) || popIn.peak < 1 || !Number.isFinite(popIn?.ms) || popIn.ms <= 0) {
     errors.push('telops.serif.popIn は enabled（boolean）、from（0以上）、peak（1以上）、ms（正の有限数）で指定してください。');
   }
+  errors.push(...motionErrors(config.telops.serif.motion));
   const lineHeight = config.telops.serif.lineHeight;
   if (lineHeight != null && (!Number.isFinite(lineHeight) || lineHeight < 0.8 || lineHeight > 2)) {
     errors.push('telops.serif.lineHeight は 0.8〜2 の数か null で指定してください。');
@@ -1140,4 +1146,26 @@ function validateTitleOverrides(config, errors) {
 export function outputSize(config) {
   const [width, height] = String(config.output.resolution).split('x').map((n) => Number(n));
   return { width, height, fps: Number(config.output.fps) };
+}
+
+function motionErrors(motion) {
+  const errors = [];
+  if (typeof motion?.enabled !== 'boolean' || (motion.rules != null && !Array.isArray(motion.rules))) {
+    return ['telops.serif.motion は enabled（boolean）と rules（配列か null）で指定してください。'];
+  }
+  for (const [where, item] of [['default', motion.default ?? {}], ...(motion.rules ?? []).map((rule, i) => [`rules[${i}]`, rule])]) {
+    for (const side of ['in', 'out']) {
+      if (item?.[side] != null && !MOTION_EFFECTS.includes(item[side])) {
+        errors.push(`telops.serif.motion.${where}.${side} は ${MOTION_EFFECTS.join(' / ')} か null で指定してください: ${item[side]}`);
+      }
+    }
+    if (where === 'default') continue;
+    try {
+      if (typeof item?.match !== 'string' || !item.match) throw new Error('空');
+      new RegExp(item.match, 'u');
+    } catch (err) {
+      errors.push(`telops.serif.motion.${where}.match は正規表現の文字列で指定してください: ${err.message}`);
+    }
+  }
+  return errors;
 }

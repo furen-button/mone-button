@@ -95,6 +95,8 @@ npm run createVideo -- --videoId gr9WJDYS_u0
 - `telops.progress.pop`（やられスタンプ）… クリップ JSON の `deathAt`（先頭からの秒）で進行表示を `scale` 倍に弾ませて戻す（`color` は弾む間の文字色）。出入りのホイップを避けて 0.3 秒〜終わりの 0.55 秒前に収める。弾ませる要素は文字の矩形の中心に `\an5` で置き直す（右上揃えのままだと角から膨らむ）。`box.fit: true` は文字の幅に合わせた箱（幅は全角 1 字 = 文字サイズ × `box.glyphRatio`、既定 0.66、Dela Gothic One は 0.74 で合う）で、弾むときは箱も色を変えずに中心から一緒に膨らむ。
 - `telops.serif.shake`（叫びの揺れ）… クリップ JSON の `serifBig`（`true` か半角空白区切りのかたまりの番号の配列）のセリフを、gag-short と同じ残像付きの揺れ（`SHAKE_STYLES`、既定 `echo`）で出す。ASS の要素は `shake` で 1/30 秒ごとの Dialogue に展開し、`tags`（追加の上書きタグ）と `posOffset` を受ける。
 - `telops.serif.popIn`（既定 `{enabled:false, from:0.4, peak:1.18, ms:260}`）… 表示の頭で小さく出て弾み、等倍へ戻る。serifTiming は各 cue、space-lines は各行の中心から弾ませ、wrap も矩形の中心に `\an5` で置く（manifest・QC の矩形は維持）。揺れる表示区間では shake を優先する。
+- `telops.serif.motion`（既定 `enabled:false`）… セリフの登場・退場。`rules` を上から見て `match`（空白・改行を除いた本文への正規表現）に当たった最初の `in` / `out` を、無ければ `default` を使う。演出は `spread` / `slant` / `zoom` / `wipe` / `glitch` / `blocks` / `pop` / `drop`（create-video-parts の「字幕演出」を ASS に移したもの。`motion.js`）。popIn より優先し、`serifBig` の揺れがある区間では揺れを優先する。例は `config-shikarubeki.json`。
+- `edits`（既定 null）はクリップごとの編集（文字起こしのテロップ・演出の選び直し・顔アップなどの加工・効果音）の JSON のパス。描き方は `edits.js`、作り方と確認ページは `scripts/clip-edits/CLAUDE.md`。QC の同期・pHash は加工と効果音の区間を避けて測る。
 - `telops.serif.lineHeight`（既定 null = 1.25）… space-lines の行送り（文字の大きさに対する倍率、0.8〜2）。`config-shorts-gahaha-20s.json` は 1.0。
 - `telops.announce`（中央の予告）… クリップ JSON の `announce` の文言を、クリップの頭に画面中央へ `popIn` 倍から縮めて `sec` 秒出す。QC の pHash は予告が消えた後で比べる。
 

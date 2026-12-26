@@ -158,7 +158,7 @@ function checkTelops(config, clips, size, titleOverride) {
       }
       const occluders = occluderRects(entry.element, size);
       if (occluders.length > 0) {
-        rects.push({ name: entry.element.name, rects: occluders, start: entry.element.start ?? 0, end: entry.element.end ?? Infinity });
+        rects.push({ name: entry.element.name, big: Boolean(entry.element.big), rects: occluders, start: entry.element.start ?? 0, end: entry.element.end ?? Infinity });
       }
       results.push(...checkSerifFit(config, entry.element, size, segment.label));
       results.push(...checkKinsoku(entry.element, segment.label));
@@ -344,6 +344,10 @@ function checkCollisions(label, rects, minAreaRatio) {
       const a = rects[i];
       const b = rects[j];
       if (Math.max(a.start, b.start) >= Math.min(a.end, b.end)) {
+        continue;
+      }
+      // 画面全体に出す文字（big）が、監視カメラの枠の文字など映像の加工の飾りを隠すのは意図どおり。
+      if ((a.big && b.name === 'fx') || (b.big && a.name === 'fx')) {
         continue;
       }
       const worst = worstOverlap(a.rects, b.rects);
