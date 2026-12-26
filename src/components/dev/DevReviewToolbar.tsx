@@ -30,11 +30,12 @@ const DEV_PAGES = [
 ]
 
 // やられ集（yarare）の確認ページ。プロジェクトは dev サーバに聞く（設定と選択のあるもの）。
-function useYarareProjects(): string[] {
+// same-spot（3 画面同時のやられ集）も同じ形で返す。
+function useProjects(kind: 'yarare' | 'same-spot'): string[] {
   const [projects, setProjects] = useState<string[]>([])
   useEffect(() => {
     let alive = true
-    fetch('/__cv/yarare/projects')
+    fetch(`/__cv/${kind}/projects`)
       .then((res) => (res.ok ? res.json() : { projects: [] }))
       .then((data: { projects?: unknown }) => {
         if (alive && Array.isArray(data.projects)) {
@@ -45,7 +46,7 @@ function useYarareProjects(): string[] {
     return () => {
       alive = false
     }
-  }, [])
+  }, [kind])
   return projects
 }
 
@@ -79,7 +80,8 @@ type DevReviewToolbarProps = {
 }
 
 export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, onToggleKind, onToggleAll }: DevReviewToolbarProps) {
-  const yarareProjects = useYarareProjects()
+  const yarareProjects = useProjects('yarare')
+  const sameSpotProjects = useProjects('same-spot')
   const punchPresets = useReviewPresets('punch');
   const editPresets = useReviewPresets('edits');
   const pages = [
@@ -89,6 +91,12 @@ export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, on
       icon: '💀',
       label: `やられ確認: ${name}`,
       title: `やられ集 ${name} の確認ページ（範囲・セリフ・出る時刻を直して保存）`,
+    })),
+    ...sameSpotProjects.map((name) => ({
+      href: `/__cv/same-spot/${encodeURIComponent(name)}/review`,
+      icon: '🎞️',
+      label: `3 画面やられ集: ${name}`,
+      title: `${name} の止め絵・字幕・使う範囲・寄りを直して保存・書き出し`,
     })),
     ...punchPresets.map((name) => ({
       href: `/__cv/punch/${encodeURIComponent(name)}/review`,

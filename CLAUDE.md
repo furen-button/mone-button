@@ -85,6 +85,7 @@ mone-button/
 | あいさつバトル | `battle.html`（本番は未公開） | `src/battle/CLAUDE.md` |
 | 音MAD の素材 | `npm run otomad` | `scripts/otomad/CLAUDE.md` |
 | やられ・叫び集 | `npm run yarare`、確認ページ | `scripts/yarare/CLAUDE.md` |
+| 3 画面同時のやられ集（同じ場所で 3 人がやられる） | `npm run sameSpot`、調整ページ | `scripts/same-spot/CLAUDE.md` |
 | 1 ネタの縦 Shorts | `npm run gagShort` | `scripts/gag-short/CLAUDE.md` |
 | 話し場面の Shorts | `npm run talkShort` | `scripts/talk-short/CLAUDE.md` |
 | 立ち絵の縦 Shorts | `npm run tachieShort` | `scripts/tachie-short/CLAUDE.md` |
