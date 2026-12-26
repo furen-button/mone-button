@@ -1,0 +1,37 @@
+{
+  "videoId": "jBT30HwdZWY",
+  "serif": "けっいらねーよ別に あんな酸っぱい板だし 全然いらねーし",
+  "ruby": "けっいらねーよべつにあんなすっぱいいただしぜんぜんいらねーし",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=jBT30HwdZWY&t=6693s",
+  "memo": "yt-comment-archiver: ライブチャット「イソップは草」「イソップ童話 すっぱい板」「すっぱい葡萄」「酸っぱい葡萄かよw」（4人） @1:51:40",
+  "liveChat": {
+    "message": "イソップは草",
+    "at": 6700,
+    "streamStartedAt": "2025-01-15T12:00:43+09:00"
+  },
+  "trimming": {
+    "startTime": 6693.30047512208,
+    "endTime": 6696.659130702565,
+    "duration": 3.3586555804848004,
+    "original": {
+      "startTime": 6680,
+      "endTime": 6710,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "jBT30HwdZWY",
+      "title": "【スーパーマリオブラザーズ３】完全初見🔰たぬきのマリオがいるんだよね！！😤【にじさんじ/梢桃音】",
+      "duration": 9738,
+      "thumbnail": "https://i.ytimg.com/vi/jBT30HwdZWY/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250115",
+      "viewCount": 31763,
+      "url": "https://www.youtube.com/watch?v=jBT30HwdZWY"
+    }
+  }
+}

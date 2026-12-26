@@ -1,0 +1,32 @@
+{
+  "videoId": "Zv8Fii3OZzo",
+  "serif": "あんなキノコ まやかしだから 大丈夫だよ",
+  "ruby": "あんなきのこまやかしだからだいじょうぶだよ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=Zv8Fii3OZzo&t=3108s",
+  "memo": "yt-comment-archiver:  @51:57",
+  "trimming": {
+    "startTime": 3108.37,
+    "endTime": 3111.45,
+    "duration": 3.08,
+    "original": {
+      "startTime": 3097,
+      "endTime": 3127,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "Zv8Fii3OZzo",
+      "title": "【スーパーマリオブラザーズ３】#1２ 完全初見🔰ワールド７のお城行くよ～！！！🏰【にじさんじ/梢桃音】",
+      "duration": 5312,
+      "thumbnail": "https://i.ytimg.com/vi/Zv8Fii3OZzo/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250323",
+      "viewCount": 9287,
+      "url": "https://www.youtube.com/watch?v=Zv8Fii3OZzo"
+    }
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "title": "着たくなかった\nサンタのバイト",
+  "titleHat": true,
+  "videoId": "6m5mXJn83WM",
+  "uploadDate": "2026-12-13",
+  "streamTitle": "【スーパーマリオワールド】#２完全初見🔰ワールド3から🦖✨【にじさんじ/梢桃音】",
+  "outDir": "output/tachie-short/santa-baito",
+  "segments": [
+    [7538.68, 7539.72],
+    [7542.95, 7552.1],
+    [7569.4, 7573.42],
+    [7578.85, 7581.2],
+    [7592.65, 7598.5],
+    [7642.05, 7644.36],
+    [7645.68, 7647.05],
+    [7648.6, 7651.75],
+    [7652.43, 7655],
+    [7668.4, 7672.9],
+    [7680.8, 7682.8],
+    [7699.2, 7704],
+    [7720, 7723.7],
+    [9234.84, 9241.36],
+    [9245.06, 9249.15]
+  ],
+  "images": {
+    "happy": { "file": "assets/face-focus/mone-outfit/frames/0029_*", "face": [920, 340], "hat": [930, 125, 0] },
+    "wink": { "file": "assets/face-focus/mone-outfit/frames/0026_*", "face": [986, 330], "hat": [1000, 130, 8] },
+    "calm": { "file": "assets/face-focus/mone-outfit/frames/0031_*", "face": [1000, 330], "hat": [1010, 130, 0] },
+    "talk": { "file": "assets/face-focus/mone-outfit/frames/0036_*", "face": [920, 360], "hat": [916, 145, 0] },
+    "tilt": { "file": "assets/face-focus/mone-outfit/frames/0040_*", "face": [1140, 390], "hat": [1200, 185, 18] },
+    "smug": { "file": "assets/face-focus/mone-outfit/frames/0057_*", "face": [880, 410], "hat": [870, 180, 0] },
+    "laugh": { "file": "assets/face-focus/mone-outfit/frames/0062_*", "face": [930, 420], "hat": [960, 190, 10] },
+    "sleepy": { "file": "assets/face-focus/mone-outfit/frames/0067_*", "face": [904, 350], "hat": [900, 130, 0] }
+  },
+  "scenes": [
+    { "at": 0, "image": "happy", "scale": 1.72, "bg": "xmas" },
+    {
+      "at": 1.04,
+      "image": "talk",
+      "scale": 1.35,
+      "set": "front",
+      "actor": false,
+      "props": [
+        { "item": "shop", "x": 540, "y": 700, "w": 640, "delay": 0 },
+        { "item": "cake", "x": 230, "y": 985, "w": 260, "layer": "front", "delay": 0.4 },
+        { "item": "cake", "x": 540, "y": 985, "w": 260, "layer": "front", "delay": 0.75 },
+        { "item": "cake", "x": 850, "y": 985, "w": 260, "layer": "front", "delay": 1.1 }
+      ]
+    },
+    {
+      "at": 3.84,
+      "image": "calm",
+      "scale": 1.74,
+      "set": "shop",
+      "actor": { "x": 350, "y": 700 },
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "layer": "front" },
+        { "item": "cake", "x": 715, "y": 1035, "w": 235, "layer": "front" },
+        { "item": "cake", "x": 955, "y": 1035, "w": 235, "layer": "front" }
+      ]
+    },
+    {
+      "at": 6.37,
+      "image": "sleepy",
+      "scale": 1.74,
+      "set": "shop",
+      "actor": { "x": 350, "y": 700 },
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "layer": "front" },
+        { "item": "cake", "x": 715, "y": 1035, "w": 235, "layer": "front" },
+        { "item": "cake", "x": 955, "y": 1035, "w": 235, "layer": "front" }
+      ]
+    },
+    { "at": 8.24, "image": "laugh", "scale": 1.62, "bg": "green", "hat": true, "hatDelay": 0.45, "flash": true },
+    {
+      "at": 10.19,
+      "image": "talk",
+      "scale": 1.74,
+      "set": "shop",
+      "actor": { "x": 340, "y": 765 },
+      "hat": true,
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "layer": "front" },
+        { "item": "cake", "x": 715, "y": 1035, "w": 235, "layer": "front" },
+        { "item": "cake", "x": 955, "y": 1035, "w": 235, "layer": "front" }
+      ]
+    },
+    {
+      "at": 11.77,
+      "image": "happy",
+      "scale": 1.74,
+      "set": "shop",
+      "actor": { "x": 340, "y": 765 },
+      "hat": true,
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "layer": "front" },
+        { "item": "cake", "x": 715, "y": 1035, "w": 235, "layer": "front" },
+        { "item": "cake", "x": 955, "y": 1035, "w": 235, "layer": "front" },
+        { "shape": "bubble", "item": "cake", "x": 915, "y": 320, "w": 280, "iw": 225, "tail": 140, "delay": 0.1 }
+      ]
+    },
+    {
+      "at": 14.21,
+      "image": "calm",
+      "scale": 1.35,
+      "set": "front",
+      "bg": "dark",
+      "actor": { "x": 250, "y": 640 },
+      "hat": true,
+      "props": [
+        { "item": "boss", "x": 760, "y": 700, "w": 640, "slide": 500, "delay": 0 },
+        { "shape": "cross", "x": 752, "y": 745, "w": 230, "delay": 1.33, "layer": "front" }
+      ],
+      "flash": true
+    },
+    {
+      "at": 16.56,
+      "image": "sleepy",
+      "scale": 1.35,
+      "set": "snow",
+      "bg": "dark",
+      "actor": false,
+      "props": [
+        { "item": "stove", "x": 540, "y": 800, "w": 560, "delay": 0.1, "layer": "front" }
+      ]
+    },
+    {
+      "at": 19.26,
+      "image": "calm",
+      "scale": 1.35,
+      "set": "outside",
+      "actor": { "x": 340, "y": 640 },
+      "hat": true
+    },
+    {
+      "at": 20.44,
+      "image": "sleepy",
+      "scale": 1.4,
+      "set": "outside",
+      "actor": { "x": 340, "y": 660 },
+      "hat": true,
+      "tilt": -6,
+      "props": [
+        { "shape": "text", "text": "ムスッ", "x": 830, "y": 430, "w": 130, "rot": 10, "delay": 0.6, "layer": "front" }
+      ]
+    },
+    {
+      "at": 22.41,
+      "image": "talk",
+      "scale": 1.35,
+      "set": "outside",
+      "actor": { "x": 340, "y": 640 },
+      "hat": true,
+      "props": [
+        { "shape": "bubble", "item": "coat", "x": 820, "y": 400, "w": 380, "iw": 300, "iy": 60, "tail": 140, "delay": 0.35 }
+      ]
+    },
+    {
+      "at": 24.72,
+      "image": "happy",
+      "scale": 1.35,
+      "set": "outside",
+      "actor": { "x": 340, "y": 640 },
+      "hat": true,
+      "tilt": -3,
+      "props": [
+        { "shape": "bubble", "item": "coat", "x": 820, "y": 400, "w": 380, "iw": 300, "iy": 60, "tail": 140, "sway": 14 }
+      ]
+    },
+    {
+      "at": 26.09,
+      "image": "talk",
+      "scale": 1.74,
+      "set": "shop",
+      "actor": { "x": 310, "y": 765 },
+      "hat": true,
+      "props": [
+        { "item": "boss", "x": 850, "y": 985, "w": 520, "layer": "front", "slide": 400, "delay": 0 },
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "layer": "front" },
+        { "shape": "bubble", "item": "coat", "x": 915, "y": 290, "w": 280, "iw": 218, "iy": 48, "tail": 150, "delay": 0.5 }
+      ]
+    },
+    {
+      "at": 29.24,
+      "image": "calm",
+      "scale": 1.35,
+      "set": "shop",
+      "dim": true,
+      "actor": false,
+      "props": [
+        { "item": "boss", "x": 540, "y": 960, "w": 900, "delay": 0 },
+        { "shape": "sweat", "x": 900, "y": 300, "w": 110, "delay": 0.75 }
+      ]
+    },
+    { "at": 31.81, "image": "calm", "scale": 1.62, "bg": "storm", "hat": true },
+    {
+      "at": 32.44,
+      "image": "talk",
+      "scale": 1.35,
+      "bg": "storm",
+      "actor": false,
+      "props": [
+        { "shape": "calendar", "x": 540, "y": 640, "w": 680, "rot": -4, "delay": 0 }
+      ],
+      "flash": true
+    },
+    {
+      "at": 36.31,
+      "image": "sleepy",
+      "scale": 1.62,
+      "bg": "storm",
+      "hat": true,
+      "shiver": true,
+      "props": [
+        { "shape": "text", "text": "ブルブル", "x": 850, "y": 225, "w": 100, "rot": 6, "color": "#2f6fc4", "delay": 0.3, "layer": "front" }
+      ]
+    },
+    {
+      "at": 38.31,
+      "image": "tilt",
+      "scale": 1.8,
+      "set": "shop",
+      "actor": { "x": 310, "y": 775 },
+      "hat": true,
+      "props": [
+        { "item": "boss", "x": 850, "y": 985, "w": 520, "layer": "front" },
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "layer": "front" }
+      ]
+    },
+    { "at": 40.13, "image": "smug", "scale": 1.75, "set": "shop", "dim": true, "hat": true, "flash": true },
+    {
+      "at": 41.64,
+      "image": "happy",
+      "scale": 1.35,
+      "set": "shop",
+      "actor": false,
+      "props": [
+        { "item": "boss", "x": 540, "y": 900, "w": 680, "delay": 0 },
+        { "shape": "bubble", "item": "coat", "x": 860, "y": 290, "w": 300, "iw": 230, "iy": 50, "tail": 140, "delay": 0.25 },
+        { "shape": "sweat", "x": 270, "y": 330, "w": 110, "delay": 0.3 }
+      ]
+    },
+    { "at": 43.11, "image": "wink", "scale": 1.75, "bg": "hot" },
+    { "at": 44.41, "image": "laugh", "scale": 1.95, "bg": "dark", "tilt": -4, "flash": true },
+    {
+      "at": 46.81,
+      "image": "talk",
+      "scale": 1.74,
+      "set": "room",
+      "actor": { "x": 350, "y": 700 },
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "color": "#a8693a", "dots": "rgba(0,0,0,0)", "trim": "#7c4a25", "layer": "front" }
+      ]
+    },
+    {
+      "at": 48.3,
+      "image": "happy",
+      "scale": 1.74,
+      "set": "room",
+      "actor": { "x": 350, "y": 700 },
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "color": "#a8693a", "dots": "rgba(0,0,0,0)", "trim": "#7c4a25", "layer": "front" },
+        { "item": "cake", "x": 850, "y": 980, "w": 370, "slide": 500, "delay": 0, "layer": "front" }
+      ]
+    },
+    {
+      "at": 49.85,
+      "image": "smug",
+      "scale": 1.82,
+      "set": "room",
+      "actor": { "x": 350, "y": 740 },
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "color": "#a8693a", "dots": "rgba(0,0,0,0)", "trim": "#7c4a25", "layer": "front" },
+        { "item": "cake", "x": 850, "y": 980, "w": 370, "layer": "front" }
+      ]
+    },
+    {
+      "at": 50.85,
+      "image": "laugh",
+      "scale": 1.85,
+      "set": "room",
+      "actor": { "x": 370, "y": 740 },
+      "tilt": 6,
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "color": "#a8693a", "dots": "rgba(0,0,0,0)", "trim": "#7c4a25", "layer": "front" },
+        { "item": "cake", "x": 850, "y": 960, "w": 420, "sway": 8, "layer": "front" }
+      ],
+      "flash": true
+    },
+    {
+      "at": 53.33,
+      "image": "sleepy",
+      "scale": 1.74,
+      "set": "room",
+      "actor": { "x": 350, "y": 700 },
+      "props": [
+        { "shape": "stand", "x": 850, "y": 1130, "w": 600, "color": "#a8693a", "dots": "rgba(0,0,0,0)", "trim": "#7c4a25", "layer": "front" }
+      ]
+    },
+    { "at": 55.97, "image": "wink", "scale": 1.62, "bg": "xmas", "hat": true, "hatDelay": 0.15 }
+  ],
+  "telops": [
+    { "from": 0.04, "to": 1.04, "lines": ["クリスマスは"], "style": "red", "speak": 0 },
+    { "from": 1.07, "to": 2.95, "speak": 0, "lines": ["店の前に", "並べられた"], "style": "red" },
+    { "from": 2.99, "to": 3.81, "speak": 0, "lines": ["ケーキの", "横で"], "style": "red" },
+    { "from": 3.84, "to": 4.69, "speak": 0, "lines": ["ただ", "突っ立ってる"], "style": "red" },
+    { "from": 4.71, "to": 6.09, "speak": 0, "lines": ["バイトを", "やった"], "style": "red" },
+    { "from": 6.39, "to": 7.99, "speak": 0, "lines": ["思い出", "しかない"], "style": "red" },
+    { "from": 8.24, "to": 10.19, "speak": 0, "lines": ["サンタを", "着せられて"], "style": "red" },
+    { "from": 10.21, "to": 11.74, "speak": 0, "lines": ["ただひたすら", "立って"], "style": "boss" },
+    { "from": 11.77, "to": 13.01, "speak": 0, "lines": ["お客さんに", "勧めて"], "style": "boss" },
+    { "from": 13.04, "to": 14.21, "speak": 0, "lines": ["くださいって", "言われて"], "style": "green" },
+    { "from": 14.24, "to": 15.52, "speak": 0, "lines": ["お前は", "ケーキを"], "style": "boss" },
+    { "from": 15.54, "to": 16.56, "speak": 0, "lines": ["持つな", "みたいな"], "style": "boss" },
+    { "from": 16.59, "to": 18.41, "speak": 0, "lines": ["外に", "一個だけ"], "style": "blue" },
+    { "from": 18.44, "to": 19.24, "speak": 0, "lines": ["置かれてた"], "style": "blue" },
+    { "from": 19.26, "to": 20.41, "speak": 0, "lines": ["ストーブの", "前で"], "style": "blue" },
+    { "from": 20.44, "to": 22.41, "speak": 0, "lines": ["ふて", "くされてた"], "style": "mincho" },
+    { "from": 22.44, "to": 23.26, "speak": 0, "lines": ["上から", "コート"], "style": "green" },
+    { "from": 23.28, "to": 23.76, "speak": 0, "lines": ["着たくて"], "style": "green" },
+    { "from": 23.78, "to": 24.72, "speak": 0, "lines": ["もっこもこの"], "style": "green" },
+    { "from": 24.74, "to": 26.09, "speak": 0, "lines": ["もこもっこを", "着たくって"], "style": "green" },
+    { "from": 26.11, "to": 27.65, "speak": 0, "lines": ["コートを", "着させて"], "style": "green" },
+    { "from": 27.67, "to": 29.24, "speak": 0, "lines": ["くださいって", "言ったら"], "style": "green" },
+    { "from": 29.26, "to": 29.76, "speak": 0, "lines": ["でも"], "style": "boss" },
+    { "from": 29.79, "to": 30.51, "speak": 0, "lines": ["サンタじゃ"], "style": "boss" },
+    { "from": 30.53, "to": 31.81, "speak": 0, "lines": ["なくなっ", "ちゃうから"], "style": "boss" },
+    { "from": 31.83, "to": 32.41, "speak": 0, "lines": ["でも"], "style": "blue" },
+    { "from": 32.44, "to": 36.31, "speak": 0, "lines": ["12月24日", "ですよ"], "style": "blue" },
+    { "from": 36.33, "to": 38.31, "speak": 0, "lines": ["寒いと", "思いませんか"], "style": "blue" },
+    { "from": 38.33, "to": 39.16, "speak": 0, "lines": ["え？じゃあ"], "style": "blue" },
+    { "from": 39.19, "to": 40.11, "speak": 0, "lines": ["風邪ひいたら"], "style": "blue" },
+    { "from": 40.13, "to": 40.86, "speak": 0, "lines": ["どうします？"], "style": "mincho" },
+    { "from": 40.89, "to": 41.61, "speak": 0, "lines": ["って言ったら"], "style": "blue" },
+    { "from": 41.64, "to": 42.26, "speak": 0, "lines": ["着ていいよ"], "style": "boss" },
+    { "from": 42.28, "to": 43.11, "speak": 0, "lines": ["って言われた"], "style": "red" },
+    { "from": 43.16, "to": 44.36, "speak": 0, "lines": ["言っちゃった"], "style": "hot" },
+    { "from": 44.41, "to": 46.81, "speak": 0, "lines": ["可愛くない", "ガキ"], "style": "mincho" },
+    { "from": 46.85, "to": 48.27, "speak": 0, "lines": ["帰った後は"], "style": "red" },
+    { "from": 48.3, "to": 49.82, "speak": 0, "lines": ["もらった", "ホールの"], "style": "red" },
+    { "from": 49.85, "to": 50.82, "speak": 0, "lines": ["ケーキを", "一人で"], "style": "red" },
+    { "from": 50.85, "to": 52.33, "speak": 0, "lines": ["かぶりつく"], "style": "red" },
+    { "from": 52.35, "to": 53.33, "speak": 0, "lines": ["っていう"], "style": "red" },
+    { "from": 53.35, "to": 53.87, "speak": 0, "lines": ["そういう"], "style": "green" },
+    { "from": 53.89, "to": 56.32, "speak": 0, "lines": ["クリスマス"], "style": "green" },
+    { "from": 56.35, "to": 57.39, "speak": 0, "lines": ["過ごしたかな"], "style": "green" }
+  ],
+  "sounds": [
+    { "at": 0, "file": "assets/create-video/se/鈴を鳴らす.mp3", "volume": 0.25 },
+    { "at": 8.24, "file": "assets/create-video/se/可愛く座る.mp3", "volume": 0.35 },
+    { "at": 11.87, "file": "assets/create-video/se/パッ.mp3", "volume": 0.2 },
+    { "at": 14.21, "file": "assets/create-video/se/和太鼓でドドン.mp3", "volume": 0.2 },
+    { "at": 16.56, "file": "assets/create-video/se/たき火.mp3", "volume": 0.5, "duration": 5.85 },
+    { "at": 22.76, "file": "assets/create-video/se/パッ.mp3", "volume": 0.2 },
+    { "at": 26.59, "file": "assets/create-video/se/パッ.mp3", "volume": 0.2 },
+    { "at": 29.79, "file": "assets/create-video/se/パフ.mp3", "volume": 0.2 },
+    { "at": 32.44, "file": "assets/create-video/se/和太鼓でドン.mp3", "volume": 0.25 },
+    { "at": 41.64, "file": "assets/create-video/se/ピコッ.mp3", "volume": 0.25 },
+    { "at": 44.41, "file": "assets/create-video/se/チーン1.mp3", "volume": 0.2 },
+    { "at": 48.3, "file": "assets/create-video/se/シーン切り替え1.mp3", "volume": 0.15 },
+    { "at": 50.85, "file": "assets/create-video/se/可愛く座る.mp3", "volume": 0.35 },
+    { "at": 55.97, "file": "assets/create-video/se/鈴を鳴らす.mp3", "volume": 0.25 }
+  ],
+  "upload": {
+    "title": "「風邪ひいたらどうします？」サンタのバイトでコートを勝ち取る梢桃音",
+    "intro": "にじさんじ所属・梢桃音さんの「スーパーマリオワールド」配信から、クリスマスにサンタを着てケーキの横に立っていたバイトの話を切り抜きました（後半は 2:33:54 から）。",
+    "titleSuffix": " #梢桃音 #にじさんじ #切り抜き",
+    "siteUrl": "https://furen-button.github.io/mone-button/",
+    "officialChannelUrl": "https://www.youtube.com/@KozueMone",
+    "footer": ["#梢桃音 #にじさんじ #にじさんじ切り抜き"],
+    "tags": ["梢桃音", "にじさんじ", "切り抜き", "スーパーマリオワールド", "クリスマス", "サンタ", "Shorts"]
+  },
+  "items": {
+    "shop": "assets/create-video/irasutoya/cake-shop.png",
+    "cake": "assets/create-video/irasutoya/christmas-cake.png",
+    "stove": "assets/create-video/irasutoya/stove.png",
+    "boss": "assets/create-video/irasutoya/patissier.png",
+    "coat": "assets/create-video/irasutoya/winter-woman.png"
+  },
+  "titleLabel": "あらすじ",
+  "titleTo": 3.84,
+  "telopY": 1345,
+  "sets": {
+    "shop": {
+      "bg": "night",
+      "props": [
+        { "shape": "snowbank", "x": 540, "y": 1000 },
+        { "item": "shop", "x": 790, "y": 640, "w": 640 }
+      ]
+    },
+    "front": {
+      "bg": "night",
+      "props": [
+        { "shape": "table", "x": 540, "y": 1040, "layer": "front" }
+      ]
+    },
+    "snow": {
+      "bg": "storm",
+      "props": [
+        { "shape": "snowbank", "x": 540, "y": 1080, "layer": "front" }
+      ]
+    },
+    "outside": {
+      "bg": "storm",
+      "props": [
+        { "shape": "snowbank", "x": 540, "y": 1080, "layer": "front" },
+        { "item": "stove", "x": 790, "y": 960, "w": 400, "layer": "front" }
+      ]
+    },
+    "room": {
+      "bg": "room",
+      "props": [
+        { "shape": "window", "x": 830, "y": 400, "w": 330 }
+      ]
+    }
+  }
+}

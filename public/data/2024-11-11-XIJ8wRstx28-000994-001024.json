@@ -1,0 +1,32 @@
+{
+  "videoId": "XIJ8wRstx28",
+  "serif": "酸っぱいバナナなんだ やっぱり",
+  "ruby": "すっぱいばなななんだやっぱり",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=XIJ8wRstx28&t=1004s",
+  "memo": "yt-comment-archiver:  @16:54",
+  "trimming": {
+    "startTime": 1004.55,
+    "endTime": 1007.25,
+    "duration": 2.6999999999999993,
+    "original": {
+      "startTime": 994,
+      "endTime": 1024,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "XIJ8wRstx28",
+      "title": "【スーパードンキーコング#4】完全初見🍌🦍まだまだ余裕だし！！！【にじさんじ/梢桃音】",
+      "duration": 9046,
+      "thumbnail": "https://i.ytimg.com/vi/XIJ8wRstx28/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241111",
+      "viewCount": 15133,
+      "url": "https://www.youtube.com/watch?v=XIJ8wRstx28"
+    }
+  }
+}

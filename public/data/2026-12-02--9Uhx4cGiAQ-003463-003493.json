@@ -1,0 +1,32 @@
+{
+  "videoId": "-9Uhx4cGiAQ",
+  "serif": "毎日もねちの お誕生日おめでとうの声に 起こされる そんな呪いをかけました",
+  "ruby": "まいにちもねちのおたんじょうびおめでとうのこえにおこされるそんなのろいをかけました",
+  "categories": [
+    "お誕生日"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=-9Uhx4cGiAQ&t=3467s",
+  "memo": "yt-comment-archiver:  @58:03",
+  "trimming": {
+    "startTime": 3467.74,
+    "endTime": 3481.3,
+    "duration": 13.56,
+    "original": {
+      "startTime": 3463,
+      "endTime": 3493,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "-9Uhx4cGiAQ",
+      "title": "【ぽこ あ ポケモン】まったりぽこポケ☀️ビルを完成させたい🏬【にじさんじ/梢桃音】",
+      "duration": 13859,
+      "thumbnail": "https://i.ytimg.com/vi/-9Uhx4cGiAQ/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261202",
+      "viewCount": 26545,
+      "url": "https://www.youtube.com/watch?v=-9Uhx4cGiAQ"
+    }
+  }
+}

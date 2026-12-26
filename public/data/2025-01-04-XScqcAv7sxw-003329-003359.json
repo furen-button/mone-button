@@ -1,0 +1,37 @@
+{
+  "videoId": "XScqcAv7sxw",
+  "serif": "あれって 酸っぱいクリスタルなんだ",
+  "ruby": "あれってすっぱいくりすたるなんだ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=XScqcAv7sxw&t=3335s",
+  "memo": "yt-comment-archiver: ライブチャット「酸っぱい葡萄みたいに言うなw」「酸っぱい葡萄で草」（2人） @55:49",
+  "liveChat": {
+    "message": "酸っぱい葡萄みたいに言うなw",
+    "at": 3349,
+    "streamStartedAt": "2025-01-04T09:00:46+09:00"
+  },
+  "trimming": {
+    "startTime": 3335.8573577933216,
+    "endTime": 3337.98,
+    "duration": 2.1226422066781048,
+    "original": {
+      "startTime": 3329,
+      "endTime": 3359,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "XScqcAv7sxw",
+      "title": "【星のカービィ64】2025年耐久初め🎍クリアまでやるよ🌟💓【にじさんじ/梢桃音】",
+      "duration": 42264,
+      "thumbnail": "https://i.ytimg.com/vi/XScqcAv7sxw/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250104",
+      "viewCount": 101759,
+      "url": "https://www.youtube.com/watch?v=XScqcAv7sxw"
+    }
+  }
+}

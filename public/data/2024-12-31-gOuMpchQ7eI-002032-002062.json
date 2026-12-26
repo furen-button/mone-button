@@ -1,0 +1,37 @@
+{
+  "videoId": "gOuMpchQ7eI",
+  "serif": "まあいいや あのコイン 酸っぱいコインだし",
+  "ruby": "まあいいやあのこいんすっぱいこいんだし",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=gOuMpchQ7eI&t=2041s",
+  "memo": "yt-comment-archiver: ライブチャット「酸っぱい葡萄理論草」「すっぱいブドウ草」「酸っぱい葡萄か」（3人） @34:12",
+  "liveChat": {
+    "message": "酸っぱい葡萄理論草",
+    "at": 2052,
+    "streamStartedAt": "2024-12-31T17:00:15+09:00"
+  },
+  "trimming": {
+    "startTime": 2041.189053055299,
+    "endTime": 2045.6670258677575,
+    "duration": 4.477972812458757,
+    "original": {
+      "startTime": 2032,
+      "endTime": 2062,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "gOuMpchQ7eI",
+      "title": "【初代マリオ】3時間でどこまでいける！？今年もゲームたくさんやったし上手くなってるはず✨【にじさんじ/梢桃音】",
+      "duration": 11070,
+      "thumbnail": "https://i.ytimg.com/vi/gOuMpchQ7eI/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241231",
+      "viewCount": 24483,
+      "url": "https://www.youtube.com/watch?v=gOuMpchQ7eI"
+    }
+  }
+}

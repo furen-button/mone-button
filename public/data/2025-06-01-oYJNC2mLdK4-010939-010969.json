@@ -1,0 +1,37 @@
+{
+  "videoId": "oYJNC2mLdK4",
+  "serif": "酸っぱいマッチョ だったから 別にいいし",
+  "ruby": "すっぱいまっちょだったからべつにいいし",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=oYJNC2mLdK4&t=10945s",
+  "memo": "yt-comment-archiver: ライブチャット「酸っぱいブドウ理論やめてね〜」「嫌なイソップ童話」「酸っぱい葡萄？」（3人） @3:02:39",
+  "liveChat": {
+    "message": "酸っぱいブドウ理論やめてね〜",
+    "at": 10959,
+    "streamStartedAt": "2025-06-01T13:00:42+09:00"
+  },
+  "trimming": {
+    "startTime": 10945.765008578594,
+    "endTime": 10948.946679424575,
+    "duration": 3.181670845981259,
+    "original": {
+      "startTime": 10939,
+      "endTime": 10969,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "oYJNC2mLdK4",
+      "title": "【みんなのリズム天国】リズム修行開始！地獄を天国にするよ！🎶【にじさんじ/梢桃音】",
+      "duration": 13807,
+      "thumbnail": "https://i.ytimg.com/vi/oYJNC2mLdK4/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250601",
+      "viewCount": 59140,
+      "url": "https://www.youtube.com/watch?v=oYJNC2mLdK4"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "WDNc9g-F6uc",
+  "serif": "一人の方がいいんだよ あんなの 酸っぱいマリオだ",
+  "ruby": "ひとりのほうがいいんだよあんなのすっぱいまりおだ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=WDNc9g-F6uc&t=3039s",
+  "memo": "yt-comment-archiver: ライブチャット「すっぱい葡萄」「イソップで草」「イソップ童話かな？」（3人） @50:35",
+  "liveChat": {
+    "message": "すっぱい葡萄",
+    "at": 3035,
+    "streamStartedAt": "2024-12-07T19:00:36+09:00"
+  },
+  "trimming": {
+    "startTime": 3039.906227178743,
+    "endTime": 3043.3500000000004,
+    "duration": 3.4437728212573147,
+    "original": {
+      "startTime": 3015,
+      "endTime": 3045,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "WDNc9g-F6uc",
+      "title": "【スーパーマリオパーティジャンボリー】まずはひとりで楽しんでみよう✨✨【にじさんじ/梢桃音】",
+      "duration": 8238,
+      "thumbnail": "https://i.ytimg.com/vi/WDNc9g-F6uc/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241207",
+      "viewCount": 9266,
+      "url": "https://www.youtube.com/watch?v=WDNc9g-F6uc"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "videoId": "ZFLnKPZ2vIo",
+  "serif": "別にあれは 酸っぱいおじさんだから もねちは倒さない",
+  "ruby": "べつにあれはすっぱいおじさんだからもねちはたおさない",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=ZFLnKPZ2vIo&t=2391s",
+  "memo": "yt-comment-archiver:  @40:01",
+  "trimming": {
+    "startTime": 2391.24,
+    "endTime": 2394.7,
+    "duration": 3.459999999999999,
+    "original": {
+      "startTime": 2381,
+      "endTime": 2411,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "ZFLnKPZ2vIo",
+      "title": "【SFC実機で】#1 がんばれゴエモン ゆき姫救出絵巻🏯👘完全初見で名作に挑戦！わくわく！【にじさんじ/梢桃音】",
+      "duration": 23799,
+      "thumbnail": "https://i.ytimg.com/vi/ZFLnKPZ2vIo/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250508",
+      "viewCount": 59470,
+      "url": "https://www.youtube.com/watch?v=ZFLnKPZ2vIo"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "videoId": "WDNc9g-F6uc",
+  "serif": "友達なんて もぐもぐしても 酸っぱいんだ そんなのいらないんだ",
+  "ruby": "ともだちなんてもぐもぐしてもすっぱいんだそんなのいらないんだ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=WDNc9g-F6uc&t=166s",
+  "memo": "yt-comment-archiver: ライブチャット「友達はすっぱいぶどう」（1人） @2:58",
+  "liveChat": {
+    "message": "友達はすっぱいぶどう",
+    "at": 178,
+    "streamStartedAt": "2024-12-07T19:00:36+09:00"
+  },
+  "trimming": {
+    "startTime": 166.29057234613524,
+    "endTime": 172.5,
+    "duration": 6.209427653864767,
+    "original": {
+      "startTime": 158,
+      "endTime": 188,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "WDNc9g-F6uc",
+      "title": "【スーパーマリオパーティジャンボリー】まずはひとりで楽しんでみよう✨✨【にじさんじ/梢桃音】",
+      "duration": 8238,
+      "thumbnail": "https://i.ytimg.com/vi/WDNc9g-F6uc/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20241207",
+      "viewCount": 9266,
+      "url": "https://www.youtube.com/watch?v=WDNc9g-F6uc"
+    }
+  }
+}

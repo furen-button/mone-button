@@ -1,0 +1,32 @@
+{
+  "videoId": "ILccqbDyQQ8",
+  "serif": "きっとあの船 酸っぱい船だよ あんま良くないよ",
+  "ruby": "きっとあのふねすっぱいふねだよあんまよくないよ",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=ILccqbDyQQ8&t=1030s",
+  "memo": "yt-comment-archiver:  @17:19",
+  "trimming": {
+    "startTime": 1030.0396990893494,
+    "endTime": 1033,
+    "duration": 2.9603009106506533,
+    "original": {
+      "startTime": 1019,
+      "endTime": 1049,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "ILccqbDyQQ8",
+      "title": "【Minecraft】#にじ若手女子マイクラ  まったりゆったりあなぐら生活💎【にじさんじ/梢桃音】",
+      "duration": 6667,
+      "thumbnail": "https://i.ytimg.com/vi/ILccqbDyQQ8/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250212",
+      "viewCount": 16416,
+      "url": "https://www.youtube.com/watch?v=ILccqbDyQQ8"
+    }
+  }
+}

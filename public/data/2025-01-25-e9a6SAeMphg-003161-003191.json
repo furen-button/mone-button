@@ -1,0 +1,32 @@
+{
+  "videoId": "e9a6SAeMphg",
+  "serif": "あれは酸っぱい魚 だったかもしれない",
+  "ruby": "あれはすっぱいさかなだったかもしれない",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=e9a6SAeMphg&t=3173s",
+  "memo": "yt-comment-archiver:  @53:01",
+  "trimming": {
+    "startTime": 3173.7,
+    "endTime": 3175.82,
+    "duration": 2.120000000000001,
+    "original": {
+      "startTime": 3161,
+      "endTime": 3191,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "e9a6SAeMphg",
+      "title": "【あつまれどうぶつの森#13】3か月ぶりのあつ森！みんなに忘れられてたらどうしよ💭【にじさんじ/梢桃音】",
+      "duration": 8339,
+      "thumbnail": "https://i.ytimg.com/vi/e9a6SAeMphg/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20250125",
+      "viewCount": 9822,
+      "url": "https://www.youtube.com/watch?v=e9a6SAeMphg"
+    }
+  }
+}

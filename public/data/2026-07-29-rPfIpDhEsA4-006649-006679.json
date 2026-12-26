@@ -1,0 +1,32 @@
+{
+  "videoId": "rPfIpDhEsA4",
+  "serif": "朝起きたら 頭からお団子が 生えてくる呪いに かかりました",
+  "ruby": "あさおきたらあたまからおだんごがはえてくるのろいにかかりました",
+  "categories": [
+    "お誕生日"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=rPfIpDhEsA4&t=6653s",
+  "memo": "yt-comment-archiver:  @1:51:09",
+  "trimming": {
+    "startTime": 6653.08,
+    "endTime": 6669.34,
+    "duration": 16.259999999999998,
+    "original": {
+      "startTime": 6649,
+      "endTime": 6679,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "rPfIpDhEsA4",
+      "title": "【雑談】もねんちゅと晩酌したいんちゅ達はこちらへ【にじさんじ/梢桃音】",
+      "duration": 14261,
+      "thumbnail": "https://i.ytimg.com/vi/rPfIpDhEsA4/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20260729",
+      "viewCount": 15926,
+      "url": "https://www.youtube.com/watch?v=rPfIpDhEsA4"
+    }
+  }
+}

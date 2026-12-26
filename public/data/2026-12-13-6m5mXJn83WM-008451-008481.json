@@ -1,0 +1,37 @@
+{
+  "videoId": "6m5mXJn83WM",
+  "serif": "酸っぱい はてなボックスだからね",
+  "ruby": "すっぱいはてなぼっくすだからね",
+  "categories": [
+    "すっぱいぶどう"
+  ],
+  "clipUrl": "https://youtube.com/watch?v=6m5mXJn83WM&t=8453s",
+  "memo": "yt-comment-archiver: ライブチャット「すっぱい葡萄だ」（1人） @2:21:11",
+  "liveChat": {
+    "message": "すっぱい葡萄だ",
+    "at": 8471,
+    "streamStartedAt": "2026-12-13T12:00:55+09:00"
+  },
+  "trimming": {
+    "startTime": 8453.125800008798,
+    "endTime": 8455.534211429325,
+    "duration": 2.4084114205270337,
+    "original": {
+      "startTime": 8451,
+      "endTime": 8481,
+      "duration": 30
+    }
+  },
+  "videoFile": {
+    "metadata": {
+      "videoId": "6m5mXJn83WM",
+      "title": "【スーパーマリオワールド】#２完全初見🔰ワールド3から🦖✨【にじさんじ/梢桃音】",
+      "duration": 19439,
+      "thumbnail": "https://i.ytimg.com/vi/6m5mXJn83WM/maxresdefault.jpg",
+      "uploader": "梢桃音 / Kozue Mone【にじさんじ】",
+      "uploadDate": "20261213",
+      "viewCount": 85624,
+      "url": "https://www.youtube.com/watch?v=6m5mXJn83WM"
+    }
+  }
+}
