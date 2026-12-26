@@ -213,6 +213,10 @@ function segmentManifest(segment, size) {
       se: se ? { ...se, file: relativePath(se.file) } : null,
     };
   }
+  // クリップごとの編集の加工と効果音の区間。QC の pHash・同期はこの区間を避けて測る。
+  if (segment.edit) {
+    out.edit = { ...segment.edit, se: segment.edit.se.map((se) => ({ ...se, file: relativePath(se.file) })) };
+  }
   if (segment.startSe) {
     out.startSe = { ...segment.startSe, file: relativePath(segment.startSe.file) };
   }

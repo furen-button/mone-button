@@ -13,10 +13,11 @@
     "fps": 30,
     "name": "output/2024-08-24-category-然るべき機関-kirinuki.mp4"
   },
+  "edits": "scripts/create-video/edits-shikarubeki.json",
   "source": "cache",
   "normalizeCache": true,
   "font": "Hiragino Sans",
-  "fontsDir": "/System/Library/Fonts",
+  "fontsDir": "assets/create-video/fonts",
   "telops": {
     "title": {
       "enabled": true,
@@ -64,7 +65,7 @@
       "enabled": true,
       "align": "bottom-center",
       "size": 0.195,
-      "font": "Hiragino Sans W9",
+      "font": "RocknRoll One",
       "autoShrink": true,
       "minSize": 0.06,
       "maxHeight": 0.4,
@@ -100,6 +101,35 @@
       "timing": {
         "enabled": true,
         "minShowSec": 0.7
+      },
+      "motion": {
+        "enabled": true,
+        "default": {
+          "in": "spread",
+          "out": null
+        },
+        "rules": [
+          {
+            "match": "消され|消した|消さない|記憶|ばらまかれ|闇落ち",
+            "in": "slant",
+            "out": "blocks"
+          },
+          {
+            "match": "機関|組織|財団|委員会|センター|CIA|公安|団体|スパイ|上位的存在|第3の何か|闇の勢力|真理|真実|秘密|こちら側の世界|気づいてしまい|彼らって|どちら様",
+            "in": "glitch",
+            "out": null
+          },
+          {
+            "match": "天才|賢|かしこ|優秀|才能|立派|教授|新札|博士|プロ|マイスター|能力|素質|1位2位|新人類|スカウト",
+            "in": "zoom",
+            "out": null
+          },
+          {
+            "match": "連れて|連れてか|さらわれ|独房|やだ|逃げ|どうしよう|やばい",
+            "in": "slant",
+            "out": null
+          }
+        ]
       }
     },
     "progress": {
@@ -114,7 +144,8 @@
   },
   "endcaps": {
     "opening": {
-      "enabled": false
+      "enabled": true,
+      "video": "output/opening/shikarubeki-buttons.mp4"
     },
     "ending": {
       "enabled": true,
@@ -151,9 +182,11 @@
     "duration": 0.5,
     "se": {
       "enabled": true,
-      "file": "assets/create-video/シーン切り替え1.mp3",
-      "volume": 0.5
-    }
+      "file": "assets/create-video/se/シーン切り替え1.mp3",
+      "volume": 0.25
+    },
+    "audioFade": 0.3,
+    "audioFadeIn": 0.05
   },
   "effects": {
     "zoom": {

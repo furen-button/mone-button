@@ -29,52 +29,32 @@ export function extractPool(clips) {
   }).sort((a, b) => a.fileBaseName < b.fileBaseName ? -1 : a.fileBaseName > b.fileBaseName ? 1 : 0);
 }
 
-export const DIFFICULTIES = [[180, Infinity], [180, Infinity], [180, Infinity], [30, 180], [30, 180], [30, 180], [1, 30], [1, 30]];
+export const CARD_COUNT = 4;
+// 近すぎる日付の組は聞き分けられないので、4 本は互いにこの日数以上離す。
+export const MIN_GAP_DAYS = 60;
 
-export function createQuestions(clips, seed) {
+// cards は画面に出す順（A〜D）、answer は古い順に並べた cards の添字。
+export function createRound(clips, seed) {
   const pool = extractPool(clips);
   const random = mulberry32(seed);
-  const days = pool.map((clip) => dateDay(clip.videoFile.metadata.uploadDate));
-  const ranges = [[180, Infinity], [30, 180], [1, 30]];
-  const candidates = ranges.map(([min, max]) => {
-    const pairs = [];
-    for (let a = 0; a < pool.length; a++) {
-      for (let b = a + 1; b < pool.length; b++) {
-        const gap = Math.abs(days[a] - days[b]);
-        if (gap >= min && gap <= max) pairs.push([a, b]);
-      }
-    }
-    for (let i = pairs.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
-    }
-    return pairs;
-  });
-  const used = new Set();
-  const selected = [];
-  // Backtrack rather than silently relaxing rules if a small pool gets stuck.
-  function select(index) {
-    if (index === 8) return true;
-    const group = index < 3 ? 0 : index < 6 ? 1 : 2;
-    for (const [a, b] of candidates[group]) {
-      if (used.has(a) || used.has(b)) continue;
-      used.add(a); used.add(b); selected.push([a, b]);
-      if (select(index + 1)) return true;
-      selected.pop(); used.delete(a); used.delete(b);
-    }
-    return false;
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  if (!select(0)) throw new Error('Not enough distinct greeting pairs');
-  return selected.map(([first, second]) => {
-    const [a, b] = random() < 0.5 ? [first, second] : [second, first];
-    return { a: pool[a], b: pool[b], newer: days[a] > days[b] ? 'a' : 'b', gap: Math.abs(days[a] - days[b]) };
-  });
+  const cards = [];
+  const days = [];
+  for (const clip of pool) {
+    const day = dateDay(clip.videoFile.metadata.uploadDate);
+    if (days.some((other) => Math.abs(other - day) < MIN_GAP_DAYS)) continue;
+    cards.push(clip);
+    days.push(day);
+    if (cards.length === CARD_COUNT) {
+      return { cards, answer: [0, 1, 2, 3].sort((a, b) => days[a] - days[b]) };
+    }
+  }
+  throw new Error('Not enough distinct greetings');
 }
 
-// elapsedSinceBEndedSeconds is negative (or 0) for answers before B finishes.
-export function calculateScore(correct, elapsedSinceBEndedSeconds, finalQuestion = false) {
-  if (!correct) return 0;
-  const elapsed = Number.isNaN(elapsedSinceBEndedSeconds) ? Infinity : elapsedSinceBEndedSeconds;
-  const bonusRatio = Math.min(1, Math.max(0, 1 - (elapsed - 1) / 7));
-  return (100 + Math.round(50 * bonusRatio)) * (finalQuestion ? 2 : 1);
+export function countCorrect(order, answer) {
+  return answer.filter((card, position) => order[position] === card).length;
 }

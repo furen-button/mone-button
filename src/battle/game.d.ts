@@ -3,16 +3,17 @@ export interface PoolClip {
   categories: string[]
   videoFile: { metadata: { uploadDate: string } }
 }
-export interface Question<T extends PoolClip = PoolClip> {
-  a: T
-  b: T
-  newer: 'a' | 'b'
-  gap: number
+export interface Round<T extends PoolClip = PoolClip> {
+  /** 画面に出す順（A〜D） */
+  cards: T[]
+  /** 古い順に並べた cards の添字 */
+  answer: number[]
 }
 export function mulberry32(seed: number): () => number
 export function dateDay(date: string): number
 export function extractPool<T extends PoolClip>(clips: T[]): T[]
-export const DIFFICULTIES: number[][]
-export function createQuestions<T extends PoolClip>(clips: T[], seed: number): Question<T>[]
-/** Seconds since the initial B playback ended; <= 1 earns the full bonus. */
-export function calculateScore(correct: boolean, elapsedSinceBEndedSeconds: number, finalQuestion?: boolean): number
+export const CARD_COUNT: number
+export const MIN_GAP_DAYS: number
+export function createRound<T extends PoolClip>(clips: T[], seed: number): Round<T>
+/** 位置まで合っている枚数（4 枚の並べ替えなので 0・1・2・4 のどれか） */
+export function countCorrect(order: (number | null)[], answer: number[]): number

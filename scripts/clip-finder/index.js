@@ -4,6 +4,7 @@
 //   npm run clipFinder -- [scan] [--update] [--captions 10]   # 探して output/clip-finder/index.html を書く
 //   npm run clipFinder -- list [--new] [--category 侍] [--limit 20]  # 直前の scan の候補を JSON で出す（--new はその回に増えた分だけ）
 //   npm run clipFinder -- apply --add <id,...> --drop <id,...>  # 選んだ結果を反映し、足したクリップの動画も取る
+//   npm run clipFinder -- apply --scene <カテゴリ/videoId/秒,...>  # 候補に無い場面を時刻で足す（秒の 20 秒前〜10 秒後）
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
@@ -24,7 +25,7 @@ const NEW_DAYS = 7;
 const DOWNLOADS = 3; // 同時に取る本数（1 本 2〜3 分。増やすと YouTube に止められやすい）
 
 export function parseArgs(argv) {
-  const args = { command: 'scan', update: false, captions: 10, new: false, category: null, limit: 20, add: [], drop: [] };
+  const args = { command: 'scan', update: false, captions: 10, new: false, category: null, limit: 20, add: [], drop: [], scene: [] };
   const rest = [...argv];
   if (rest[0] && !rest[0].startsWith('--')) {
     args.command = rest.shift();
@@ -42,7 +43,7 @@ export function parseArgs(argv) {
       args.new = true;
       continue;
     }
-    if (!['--captions', '--category', '--limit', '--add', '--drop'].includes(a) || rest[0] === undefined) {
+    if (!['--captions', '--category', '--limit', '--add', '--drop', '--scene'].includes(a) || rest[0] === undefined) {
       throw new Error(`引数が違います: ${a}`);
     }
     const value = rest.shift();
@@ -204,16 +205,23 @@ async function downloadVideos(clips) {
   return failed;
 }
 
-async function apply({ add, drop }) {
+async function apply({ add, drop, scene }) {
   const state = loadState();
   const { archive, candidates } = candidatesNow(state);
   const byId = new Map(candidates.map((c) => [c.id, c]));
   const now = new Date().toISOString();
   const created = [];
-  for (const id of [...add, ...drop]) {
+  for (const id of [...add, ...drop, ...scene]) {
     parseId(id);
   }
-  for (const id of add) {
+  for (const id of scene) {
+    const key = parseId(id);
+    if (!RULES.some((r) => r.category === key.category) || !archive.videos.some((v) => v.videoId === key.videoId)) {
+      throw new Error(`カテゴリか配信が見つかりません: ${id}`);
+    }
+    byId.set(id, { id, ...key, users: 0, chat: [], comments: [], clip: null });
+  }
+  for (const id of [...add, ...scene]) {
     const c = byId.get(id);
     if (!c) {
       console.warn(`⏭️ 候補にありません（反映済みか、見送り済み）: ${id}`);

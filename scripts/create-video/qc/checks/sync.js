@@ -309,7 +309,7 @@ export function audioSyncSkip(segment, tools = {}) {
 export function audioSyncSample(segment, tools = {}) {
   let start = audioSyncSkip(segment, tools);
   const end = segment.transition?.out?.start ?? Number(segment.durationSec);
-  const windows = [segment.punchFx?.se, segment.startSe].filter(Boolean).map((se) => {
+  const windows = [segment.punchFx?.se, segment.startSe, ...(segment.edit?.se ?? [])].filter(Boolean).map((se) => {
     const file = se.file;
     if (!seDurations.has(file)) {
       seDurations.set(file, probeSeconds(tools.ffprobe, resolvePath(file)));

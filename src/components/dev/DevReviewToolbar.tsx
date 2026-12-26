@@ -30,11 +30,12 @@ const DEV_PAGES = [
 ]
 
 // やられ集（yarare）の確認ページ。プロジェクトは dev サーバに聞く（設定と選択のあるもの）。
-function useYarareProjects(): string[] {
+// same-spot（3 画面同時のやられ集）も同じ形で返す。
+function useProjects(kind: 'yarare' | 'same-spot'): string[] {
   const [projects, setProjects] = useState<string[]>([])
   useEffect(() => {
     let alive = true
-    fetch('/__cv/yarare/projects')
+    fetch(`/__cv/${kind}/projects`)
       .then((res) => (res.ok ? res.json() : { projects: [] }))
       .then((data: { projects?: unknown }) => {
         if (alive && Array.isArray(data.projects)) {
@@ -45,16 +46,16 @@ function useYarareProjects(): string[] {
     return () => {
       alive = false
     }
-  }, [])
+  }, [kind])
   return projects
 }
 
-// オチの演出が有効なプリセットだけを dev サーバから取得する。
-function usePunchPresets(): string[] {
+// 確認ページのあるプリセットだけを dev サーバから取得する（punch = オチの演出、edits = クリップごとの編集）。
+function useReviewPresets(kind: 'punch' | 'edits'): string[] {
   const [presets, setPresets] = useState<string[]>([]);
   useEffect(() => {
     let alive = true;
-    fetch('/__cv/punch/presets')
+    fetch(`/__cv/${kind}/presets`)
       .then((res) => res.ok ? res.json() : { presets: [] })
       .then((data: { presets?: unknown }) => {
         if (alive && Array.isArray(data.presets)) {
@@ -65,7 +66,7 @@ function usePunchPresets(): string[] {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [kind]);
   return presets;
 }
 
@@ -79,8 +80,10 @@ type DevReviewToolbarProps = {
 }
 
 export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, onToggleKind, onToggleAll }: DevReviewToolbarProps) {
-  const yarareProjects = useYarareProjects()
-  const punchPresets = usePunchPresets();
+  const yarareProjects = useProjects('yarare')
+  const sameSpotProjects = useProjects('same-spot')
+  const punchPresets = useReviewPresets('punch');
+  const editPresets = useReviewPresets('edits');
   const pages = [
     ...DEV_PAGES,
     ...yarareProjects.map((name) => ({
@@ -89,11 +92,23 @@ export function DevReviewToolbar({ summary, totalClips, videosLoaded, filter, on
       label: `やられ確認: ${name}`,
       title: `やられ集 ${name} の確認ページ（範囲・セリフ・出る時刻を直して保存）`,
     })),
+    ...sameSpotProjects.map((name) => ({
+      href: `/__cv/same-spot/${encodeURIComponent(name)}/review`,
+      icon: '🎞️',
+      label: `3 画面やられ集: ${name}`,
+      title: `${name} の止め絵・字幕・使う範囲・寄りを直して保存・書き出し`,
+    })),
     ...punchPresets.map((name) => ({
       href: `/__cv/punch/${encodeURIComponent(name)}/review`,
       icon: '💥',
       label: `オチの調整: ${name}`,
       title: `オチの時刻を調整して ${name} に保存`,
+    })),
+    ...editPresets.map((name) => ({
+      href: `/__cv/edits/${encodeURIComponent(name)}/review`,
+      icon: '🎬',
+      label: `編集の確認: ${name}`,
+      title: `${name} のテロップ・演出・映像の加工・効果音をクリップごとに選んで保存`,
     })),
   ]
   const allActive = filter !== null && ISSUE_KINDS.every((kind) => filter.has(kind))

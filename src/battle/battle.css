@@ -8,49 +8,41 @@
 .battle-intro { margin: 16px auto 10px; max-width: 640px; }
 .battle-hint, .battle-seed { font-size: .85rem; line-height: 1.7; margin: 12px 0; }
 .battle-seed { margin-top: 28px; opacity: .7; overflow-wrap: anywhere; }
-.battle-total { text-align: right; margin-top: 24px; }
 .battle-panel { background: var(--social-bg); border: 1px solid var(--border); border-radius: 24px; padding: clamp(16px, 4vw, 32px); box-shadow: var(--shadow); margin-top: 16px; }
 .battle-panel h2 { margin: 12px 0; line-height: 1.4; }
-.battle-media-grid > .battle-player { grid-row: 1; grid-column: 1; z-index: 1; align-self: start; padding: 60px 18px 0; box-sizing: border-box; min-width: 0; pointer-events: none; visibility: hidden; }
-.battle-media-grid > .battle-player.is-playing { visibility: visible; }
-.battle-media-grid > .battle-player.is-b { grid-column: 2; }
-.battle-media-grid > .card-a { grid-area: 1 / 1; }
-.battle-media-grid > .card-b { grid-area: 1 / 2; }
-.battle-card-label { height: 32px; line-height: 32px; }
-.battle-still { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #111218; object-fit: contain; pointer-events: none; }
-.battle-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #111218; object-fit: contain; }
-.battle-player p { margin-top: 8px; color: #decdfc; }
 .battle-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
 .battle-card { border: 2px solid var(--border); background: var(--bg); border-radius: 20px; padding: 16px; min-width: 0; transition: border-color .2s; }
-.battle-card.is-newer { border-color: #decdfc; }
 .battle-card.is-playing { border-color: var(--accent); box-shadow: 0 0 24px var(--accent-bg); }
 .battle-shell button { cursor: pointer; font: inherit; border: 1px solid var(--accent-border); border-radius: 999px; color: var(--text-h); background: var(--accent-bg); padding: 10px 18px; }
 .battle-shell button:disabled { opacity: .45; cursor: default; }
-.battle-shell .battle-replay:disabled { opacity: 1; }
-.battle-replay:disabled > span:last-child { opacity: .55; }
 .battle-shell button:focus-visible, .battle-shell a:focus-visible { outline: 3px solid #decdfc; outline-offset: 4px; }
 .battle-shell .battle-primary { background: var(--accent); color: #332436; font-weight: 700; margin: 8px 0; max-width: 100%; }
-.battle-shell .battle-replay { display: grid; width: 100%; gap: 10px; padding: 0; background: transparent; border: 0; border-radius: 12px; }
-.battle-replay strong { font-size: 1.3rem; }
-.battle-replay > span:last-child { font-size: .8rem; }
-.battle-review { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 12px; }
-.battle-source { min-width: 0; text-align: left; font-size: .9rem; overflow-wrap: anywhere; }
-.battle-source p { margin-bottom: 8px; }
-.battle-card-outcome { display: grid; gap: 8px; margin: 12px 0; font-size: .9rem; }
-.battle-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.battle-source .battle-badges { justify-content: flex-start; }
-.battle-badge { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-bg); border-radius: 999px; padding: 3px 8px; font-size: .75rem; font-weight: 700; }
-.battle-badge.is-newer { border-color: #decdfc; color: #decdfc; }
-.battle-badge.is-selected { color: var(--accent); }
-.battle-source.is-newer { border-top: 2px solid #decdfc; padding-top: 8px; }
-.battle-accent { color: var(--accent); font-weight: 700; }
-.battle-panel .battle-score { font-size: clamp(2rem, 6vw, 3rem); color: var(--accent); }
-.battle-results { list-style: none; padding: 0; }
-.battle-results > li { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-top: 20px; }
+.battle-shell .battle-play { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: #111218; overflow: hidden; }
+.battle-play video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.battle-card-label { position: absolute; top: 8px; left: 8px; min-width: 36px; line-height: 36px; border-radius: 10px; background: var(--accent); color: #332436; font-size: 1.3rem; text-align: center; }
+.battle-play-icon { position: absolute; right: 8px; bottom: 8px; width: 32px; line-height: 32px; border-radius: 50%; background: rgb(17 18 24 / .75); color: #fff; font-size: .8rem; }
+.battle-shell .battle-place { width: 100%; margin-top: 12px; padding-inline: 8px; }
+.battle-place.is-placed { border-style: dashed; }
+.battle-order > span { white-space: nowrap; }
+.battle-order { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 20px 0 8px; font-size: .85rem; }
+.battle-slots { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.battle-shell .battle-slot { width: 52px; height: 52px; padding: 0; border-radius: 14px; font-size: 1.4rem; font-weight: 700; }
+.battle-shell .battle-slot:disabled { border-style: dashed; font-size: 1rem; }
+.battle-verdict { color: var(--accent); }
+.battle-answer { display: grid; gap: 12px; list-style: none; padding: 0; margin: 16px 0; }
+.battle-answer > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; border: 2px solid var(--border); border-radius: 16px; padding: 14px; text-align: left; font-size: .9rem; overflow-wrap: anywhere; }
+.battle-answer > li.is-correct { border-color: var(--accent); }
+.battle-answer .battle-answer-label { font-size: 1.8rem; line-height: 1.2; text-align: center; }
+.battle-answer-position { display: inline-block; }
+.battle-answer time { font-size: 1.1rem; font-weight: 700; }
 @media (max-width: 540px) {
   .battle-shell { padding-inline: 14px; }
   .battle-header { margin-bottom: 28px; }
-  .battle-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .battle-media-grid > .card-b { grid-area: 2 / 1; }
-  .battle-media-grid > .battle-player.is-b { grid-area: 2 / 1; }
+  .battle-cards { gap: 10px; }
+  .battle-card { padding: 8px; }
+  .battle-shell .battle-place { font-size: .8rem; padding-inline: 4px; white-space: nowrap; }
+  .battle-card-label { top: 4px; left: 4px; min-width: 26px; line-height: 26px; font-size: 1rem; }
+  .battle-play-icon { right: 4px; bottom: 4px; width: 24px; line-height: 24px; font-size: .6rem; }
+  .battle-order, .battle-slots { gap: 6px; }
+  .battle-shell .battle-slot { width: 44px; height: 44px; }
 }

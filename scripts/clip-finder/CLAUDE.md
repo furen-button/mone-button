@@ -6,6 +6,7 @@
 npm run clipFinder -- [scan] [--update] [--captions 10]    # 探して output/clip-finder/index.html を書く。--update は先に yt-archive run
 npm run clipFinder -- list [--new] [--category 侍] [--limit 20]  # 直前の scan の候補を JSON で出す（--new はその回に増えた分だけ）
 npm run clipFinder -- apply --add '<id,...>' --drop '<id,...>'  # 確認ページの下に出るコマンドを貼る
+npm run clipFinder -- apply --scene '<カテゴリ/videoId/秒,...>'  # 候補に無い場面を時刻で足す（秒の 20 秒前〜10 秒後の窓）
 ```
 
 - 探し方は `rules.js`（カテゴリごとの語・除外する語・30 秒の間に書いた人数の下限）。時刻付きコメントは 1 件でも候補にする。「世界」「やられ」「あいさつ」はチャットに決まった語が出ないので対象外（やられは `npm run yarare`）。

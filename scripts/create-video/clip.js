@@ -4,8 +4,10 @@ import { execFileSync } from 'child_process';
 import { describePunchFx, planPunchFx } from './punch-fx.js';
 import { buildSongElements, songSpec } from './song-telop.js';
 import { buildSurvivalElements } from './survival.js';
-import { assOverrideColor } from './config.js';
+import { assOverrideColor, projectRoot } from './config.js';
 import { cacheRoot, downloadHighQuality, videosDir } from './assets.js';
+import { applyEditElements, editSes, editVideoFilter, readEdits } from './edits.js';
+import { pickMotion } from './motion.js';
 import { planSerifTiming } from './serif-chunks.js';
 import {
   buildAss,
@@ -26,7 +28,7 @@ import { planCamera, cameraFilters } from './camera-render.js';
 import { planReframe, reframeFilters } from './reframe.js';
 import { renderRealesrgan } from './realesrgan.js';
 import { planSerifRange, serifRangeOverrides } from './serif-range.js';
-import { AUDIO_RESAMPLE, encodeArgs, probeDuration, subtitlesFilter } from './ffmpeg.js';
+import { AUDIO_RESAMPLE, encodeArgs, ffmpegLibplaceboStatus, probeDuration, subtitlesFilter } from './ffmpeg.js';
 import { describeTransition, planClipTransition, transitionAudioGraph, whipFilterChain } from './transition.js';
 
 export function clipSourcePathFor(clip, config, { cacheDir = cacheRoot, existingDir = videosDir } = {}) {
@@ -108,6 +110,7 @@ export async function renderClip({ tools, clip, index, total, config, workDir, s
     transition: describeTransition(plan.transition),
     punchFx: describePunchFx(plan.punchFx),
     startSe: plan.startSe,
+    edit: plan.edit,
   };
 }
 
@@ -206,7 +209,9 @@ export async function planClipRender({
   }));
   const inputs = transitionPlan?.se ? [transitionPlan.se.file] : [];
   const effects = [];
-  for (const se of [punchFx?.se, startSe].filter(Boolean)) {
+  const edit = clipEdit(clip, config);
+  const editSe = edit?.se?.length ? editSes(edit, projectRoot, positiveNumber(clip.duration) || clip.endTime - clip.startTime, log) : [];
+  for (const se of [punchFx?.se, startSe, ...editSe].filter(Boolean)) {
     inputs.push(se.file);
     effects.push({ ...se, index: inputs.length });
   }
@@ -234,7 +239,8 @@ export async function planClipRender({
   // 補正済みの映像のキャッシュ（enhance-cache.js）が置き換える、普通の流れの基本フィルタ列（scale〜Anime4K の復元）。
   const baseChain = !camera?.applied && !reframe?.applied && !foregroundInput ? baseFilters.join(',') : null;
   // ズームの切り出し後の拡大。補正が効くときだけ lanczos を CNN 拡大に差し替える。
-  const subFilter = [focusFilter, subtitlesFilter(assPath, config.fontsDir)]
+  const editFilter = edit?.fx?.length ? editVideoFilter(edit, size, { zoomAvailable: editZoomAvailable(tools, log) }) : '';
+  const subFilter = [editFilter, focusFilter, subtitlesFilter(assPath, config.fontsDir)]
     .filter(Boolean).join(',');
 
   if (zoom && !zoom.skip && zoom.at > 0) {
@@ -253,6 +259,7 @@ export async function planClipRender({
       transition: transitionPlan,
       punchFx,
       startSe,
+      edit: describeEdit(edit, editSe, elements, positiveNumber(clip.duration) || clip.endTime - clip.startTime),
       baseChain,
       graph: {
         complex: whip ? `${complex.replace(/\[v\]$/, '[vtr]')};[vtr]${whip}[v]` : complex,
@@ -283,6 +290,7 @@ export async function planClipRender({
     transition: transitionPlan,
     punchFx,
     startSe,
+    edit: describeEdit(edit, editSe, elements, positiveNumber(clip.duration) || clip.endTime - clip.startTime),
     baseChain,
     graph: foregroundInput || focusFilter
       ? { complex: `${foregroundInput ? '' : '[0:v]'}${vf}[v]`, audio, inputs }
@@ -323,6 +331,14 @@ export async function prepareClipEnhance(args, original, { at = null, render = r
   }
 }
 
+function editZoomAvailable(tools, log) {
+  const status = ffmpegLibplaceboStatus(tools.ffmpeg);
+  if (!status.ok) {
+    log(`⚠️ 編集の寄りを飛ばします（libplacebo が使えません）: ${status.reason}`);
+  }
+  return status.ok;
+}
+
 function positiveNumber(value) {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : 0;
@@ -332,6 +348,13 @@ function formatTransitionLog(plan) {
   const sides = [plan.in ? '入り' : null, plan.out ? '出' : null].filter(Boolean).join('・');
   const se = plan.se ? ` + SE ${path.basename(plan.se.file)}` : '';
   return `   🌀 トランジション: ${plan.type} ${sides} ${plan.half.toFixed(2)}s${se}`;
+}
+
+// manifest に残す形。QC は加工と効果音の区間を避けて元と比べる。
+// 画面全体を使う文字（big）も絵が元と変わるので、QC が避ける区間（fx）に入れる。
+function describeEdit(edit, se, elements, duration) {
+  const big = elements.filter((el) => el.big).map((el) => ({ type: `big-${el.big.style}`, from: el.start ?? 0, to: el.end ?? duration }));
+  return edit ? { fx: [...(edit.fx ?? []).map(({ type, from, to }) => ({ type, from, to })), ...big], subs: edit.subs?.length ?? 0, se } : null;
 }
 
 async function resolveRenderPlan(plan, run) {
@@ -420,6 +443,10 @@ function resolveTitleTelop({ clip, config, size, titleOverride }) {
   return { text: fit.text, style: { ...style, size: fit.size, autoShrink: false } };
 }
 
+export function clipEdit(clip, config) {
+  return readEdits(config.edits, projectRoot)?.[clip.base] ?? null;
+}
+
 export function buildClipElements({ clip, index, total, config, size, titleOverride, serifOverrides = null, serifRange = undefined }) {
   const range = serifRange === undefined ? planSerifRange({ config, size }) : serifRange;
   const meta = clip.meta || {};
@@ -455,7 +482,11 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     overrides: { outline: 2, outlineColor: '000000', shadow: 1, shadowColor: '000000' },
   }));
   const serifAlign = config.telops.serif.alignOverrides?.[clip.base];
-  const popIn = serifPopIn(config);
+  // 登場の演出。motion（本文で選ぶ）があればそれを、無ければ popIn を使う。
+  const serifEntrance = (text) => {
+    const motion = pickMotion(text, config.telops.serif.motion);
+    return motion ? { motion } : serifPopIn(config);
+  };
   const serifArgs = {
     name: 'serif',
     text: clip.data.serif || '',
@@ -492,13 +523,13 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
       const shake = bigCue[visibleIndexes[cueIndex]] ? serifShake(config) : null;
       elements.push(makeTextElement({
         ...serifArgs, text: cue.text, style, duration: cue.end - cue.start,
-        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end, ...(shake ? { shake } : popIn) },
+        overrides: { ...serifArgs.overrides, start: cue.start, end: cue.end, ...(shake ? { shake } : serifEntrance(cue.text)) },
       }));
     }
   } else {
     const shake = serifBigChunk(clip, 0) && clip.data?.serifBig === true ? serifShake(config) : null;
     elements.push(makeTextElement({
-      ...serifArgs, overrides: { ...serifArgs.overrides, ...(shake ? { shake } : popIn) },
+      ...serifArgs, overrides: { ...serifArgs.overrides, ...(shake ? { shake } : serifEntrance(serifArgs.text)) },
     }));
   }
 
@@ -525,7 +556,10 @@ export function buildClipElements({ clip, index, total, config, size, titleOverr
     elements.push(announce);
   }
   elements.push(...buildSurvivalElements({ clip, config, size, duration }));
-  return elements.filter(Boolean);
+  // クリップごとの編集（config.edits）。セリフの演出の選び直し・追加のテロップ・図形で描く加工。
+  return applyEditElements(elements.filter(Boolean), clipEdit(clip, config), {
+    makeText: makeTextElement, serifStyle: config.telops.serif, size, duration,
+  });
 }
 
 /**

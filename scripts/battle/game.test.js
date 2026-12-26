@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { calculateScore, createQuestions, dateDay, DIFFICULTIES, extractPool, mulberry32 } from '../../src/battle/game.js';
+import { CARD_COUNT, countCorrect, createRound, dateDay, extractPool, MIN_GAP_DAYS, mulberry32 } from '../../src/battle/game.js';
 
 const clips = fs.readdirSync(new URL('../../public/data/', import.meta.url)).filter((name) => name.endsWith('.json')).map((name) => ({
   ...JSON.parse(fs.readFileSync(new URL(`../../public/data/${name}`, import.meta.url), 'utf8')),
@@ -21,36 +21,28 @@ test('PRNG has reproducible uint32 seeds and values in [0, 1)', () => {
   assert.equal(mulberry32(-1)(), mulberry32(0xffffffff)());
 });
 
-test('same seed and source clips produce the same eight questions regardless of input order', () => {
-  assert.deepEqual(createQuestions(clips, 42), createQuestions([...clips].reverse(), 42));
-  assert.notDeepEqual(createQuestions(clips, 42), createQuestions(clips, 43));
+test('same seed gives the same round regardless of input order', () => {
+  assert.deepEqual(createRound(clips, 42), createRound([...clips].reverse(), 42));
+  assert.notDeepEqual(createRound(clips, 42), createRound(clips, 43));
 });
 
-test('real data builds eight unique, unequal-date pairs in every difficulty for 64 seeds', () => {
-  for (const seed of [0, 1, 42, 0xffffffff, ...Array.from({ length: 60 }, (_, i) => i + 100)]) {
-    const questions = createQuestions(clips, seed);
-    assert.equal(questions.length, 8, `seed ${seed}`);
-    const used = new Set();
-    questions.forEach((q, i) => {
-      const gap = Math.abs(dateDay(q.a.videoFile.metadata.uploadDate) - dateDay(q.b.videoFile.metadata.uploadDate));
-      assert.ok(gap >= DIFFICULTIES[i][0] && gap <= DIFFICULTIES[i][1]);
-      assert.ok(gap > 0); assert.equal(q.gap, gap);
-      assert.equal(q.newer, q.a.videoFile.metadata.uploadDate > q.b.videoFile.metadata.uploadDate ? 'a' : 'b');
-      for (const c of [q.a, q.b]) { assert.ok(!used.has(c.fileBaseName)); used.add(c.fileBaseName); }
-    });
-    assert.equal(used.size, 16);
+test('real data gives four distinct clips, far enough apart, with the oldest-first answer', () => {
+  for (let seed = 0; seed < 200; seed++) {
+    const { cards, answer } = createRound(clips, seed);
+    assert.equal(new Set(cards.map((c) => c.fileBaseName)).size, CARD_COUNT);
+    assert.deepEqual([...answer].sort(), [0, 1, 2, 3]);
+    const days = answer.map((card) => dateDay(cards[card].videoFile.metadata.uploadDate));
+    for (let i = 1; i < days.length; i++) assert.ok(days[i] - days[i - 1] >= MIN_GAP_DAYS, `seed ${seed}`);
   }
 });
 
 test('insufficient pool reports failure without relaxing the rules', () => {
-  assert.throws(() => createQuestions([], 1), /Not enough/);
+  assert.throws(() => createRound([], 1), /Not enough/);
 });
 
-test('score uses B completion, a one-second grace period, seven-second decay, and final doubling', () => {
-  for (const [seconds, expected] of [[-8,150],[-1,150],[0,150],[1,150],[1.01,150],[1.08,149],[4.5,125],[7.9,101],[8,100],[9,100],[100,100],[Infinity,100],[-Infinity,150],[NaN,100]]) {
-    assert.equal(calculateScore(true, seconds), expected, `elapsed ${seconds}`);
-    assert.equal(calculateScore(true, seconds, true), expected * 2);
-    assert.equal(calculateScore(false, seconds, true), 0);
-  }
-  assert.equal(7 * calculateScore(true, 0) + calculateScore(true, 0, true), 1350);
+test('counts the cards in the right position', () => {
+  assert.equal(countCorrect([2, 0, 3, 1], [2, 0, 3, 1]), 4);
+  assert.equal(countCorrect([0, 2, 3, 1], [2, 0, 3, 1]), 2);
+  assert.equal(countCorrect([0, 3, 1, 2], [2, 0, 3, 1]), 0);
+  assert.equal(countCorrect([null, null, null, null], [2, 0, 3, 1]), 0);
 });
