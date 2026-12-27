@@ -16,5 +16,3 @@ npm run upload -- --video output/reading/<name>.mp4
 - 場面ごとの演出はプロジェクトの `scenes`（元動画の秒。パネルの色 `palette`・彩度 `saturation`・止め絵 `freeze`・重ねる光や枯れ葉・ト書きの帯・暗転して中央に文字と砂嵐 `blackout`・台本が光の粒になって消える `erase`・白地の結び `ending`・効果音 `sounds`）。`"dark"` の列は右の台本に出さず、暗転の中だけで出す（`"off"` の列は台本にも暗転にも出さない。結びで別に出す列用）。`scenes.scriptBreaks`（元動画の秒）で台本を場面ごとに分け、切れ目の前後の列が同時に見えないようパネルの幅ぶん空けて、その時刻に一気に送る（暗転の中に置く）。重ねる演出は canvas を Chrome で 4x4 コマずつ描き（全編約 490 枚・6 並列）、ffv1 の透過動画にまとめてから重ねる（PNG のまま重ねると極端に遅い）。他の動画でも使える演出（`lens-flare`・`sparkle`・`falling-leaves`・`bokeh`・`typewriter-title`・`glitch-text`）は `parts/<名前>/draw.js` の Canvas パーツ（見本サイト `index.html` 付き。置き方は `parts/README.md`）にあり、朗読動画だけの演出は `fx-page.js` に残す。Chrome での描画と中間動画は `scripts/lib/chrome-render.js`（`renderFrameSheets`）、折れ線の式は `scripts/lib/ffmpeg-expr.js`（`kfExpr`）で、他のツールからも使える。描いたコマは `cache/reading-video/<project>/fx-<hash>/` で使い回す。効果音は `assets/create-video/se/`（gitignore 済み）。
 - 列の秒は Whisper の `--word_timestamps True` で決める。長い音声だと途中が丸ごと抜けることがあるので、抜けた所は切り出して取り直す。
 - テストは `scripts/reading-video/reading-video.test.js`（`npm test` に含まれる）。
-
-詳細・判断は docs/tasks/12-15-reading-video.md を参照。

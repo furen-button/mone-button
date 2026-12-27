@@ -18,5 +18,3 @@ npm run otomad -- --import-boundaries output/otomad/assets-01    # 手で直し�
 - 候補の高画質は createVideo と同じ `downloadHighQuality(normalize: true)` で、各カテゴリ上位 `downloadPerCategory`（5）件と使う素材だけ取る。音節の自動区切り（source: auto）は精度が低いので、使う素材は boundaries.json に手で決めた境界を入れる。「ガハハ」カテゴリの声は本人の笑い声ではなくダジャレ（チャットの反応が「ガハハ」）。「自立侍」は連濁して「じりつざむらい」。
 - ffmpeg は `FFMPEG_BIN` があればそれ、無ければ createVideo の `resolveFfmpeg`（ffmpeg-full）。ffmpeg-full なら spectrogram に音節と秒数の文字を描く。rubberband・xmllint が必要。
 - テストは `scripts/otomad/*.test.js`（`npm test` に含まれる）。Premiere Pro 本体での XML の読み込みは未確認。
-
-詳細・判断・検証結果は docs/tasks/11-11-otomad-assets.md を参照。

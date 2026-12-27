@@ -16,4 +16,23 @@ npm run upload -- --video output/gag-short/mario-fall/01-ue-niwa-ue.mp4 --dry-ru
 - `npm run upload` が読む `.youtube.txt`・`.meta.json`・`.render.json`（version 2、mp4 の SHA-256）も書き出す。QC は対象外なので upload は警告だけ出す。描き直すと SHA が変わるので、差し替えは Studio で古い動画を削除してから `.upload.json` を消して送り直す。
 - 候補探し（やられの検出・チャット・確認用の一覧）はスクリプトにしていない。テストも無い。
 
-詳細・判断・検証結果は docs/tasks/12-13-gag-short.md を参照。
+## 設定（`projects/<name>.json`）
+
+| 項目 | 内容 |
+|---|---|
+| `source` / `videoId` / `streamTitle` | 手元の元動画（リポジトリ内の相対パス）、YouTube の ID とタイトル（概要欄の出典） |
+| `outDir` | 出力先 |
+| `se.start` / `se.punch` | 頭と止める瞬間の効果音（`file` と `volume`） |
+| `upload` | 概要欄の導入文・サイト・公式チャンネル・ハッシュタグ、タイトルの末尾、タグ |
+| `track.area` / `track.rgb` | キャラを色で追う範囲（元動画の px。HUD を除く）と色の条件（`rMin` / `gMax` / `bMax`、任意で `bMin`）。マリオは赤（R≥170・G≤90・B≤110） |
+| `shorts[]` | 1 本ずつ。下の表 |
+
+| `shorts[]` の項目 | 内容 |
+|---|---|
+| `id` / `start` / `end` / `title` | 出力名、元動画の範囲、帯の文言（`{語}` は緑、`\n` で改行） |
+| `zoom` | `from`〜`to` の間キャラを追って `scale` 倍に寄る。`to` ≤ `punch.at` |
+| `punch.at` | 白黒の止め絵にする時刻（隙間を抜けた瞬間） |
+| `punch.keepColor` | 止め絵で色を残す枠（配信画面の枠 1080x608 の中の px）の配列 |
+| `face` | 顔へ寄る時刻 `at` と、顔の枠（元動画の px。中心と横幅だけを使い、縦は 760/1080 の比に伸ばす）。省くと顔へは寄らず、止め絵のまま `end` で終わる（`punch.at` から `end` まで 0.3 秒以上） |
+| `serifs[]` | `from` / `to`（元動画の秒）/ `text` / `big`（叫び。揺らす） |
+| `track` | その 1 本だけ追う範囲（`area`）・色（`rgb`。項目ごとに project の値へ重ねる）を変える。04〜06 は `{ "rgb": { "bMax": 115, "bMin": 45 } }` |

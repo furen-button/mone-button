@@ -29,7 +29,6 @@ mone-button/
 │   │   ├── VoiceList.tsx
 │   │   └── VolumeDock.tsx
 │   └── App.css         # 画面全体のスタイル
-├── docs/               # ドキュメント
 └── raw/                # 元データ
 ```
 
@@ -102,7 +101,5 @@ mone-button/
 
 ## ドキュメント管理
 
-- docs/draft.md - 仕様元
-- docs/design-concept.md - デザイン
-- docs/feature/* - 機能要件
-- docs/tasks/* - 開発タスク
+- 仕様・使い方・決まりごとは、各ツールのフォルダの CLAUDE.md（上の表）に書く。
+- 以前の `docs/`（仕様・デザイン・機能要件・開発タスクの記録）は 2026-12-27 に削除した。判断の経緯や検証値が要るときは git の履歴で見る（一覧: `git ls-tree -r --name-only 48563ab docs`、中身: `git show 48563ab:docs/tasks/<name>.md`）。

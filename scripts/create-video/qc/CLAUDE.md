@@ -35,5 +35,3 @@ npm run createVideo -- --videoId xxx --qc   # 生成前 L0 + 生成後 L1
 - manifest が無い mp4 でも動くが、位置ズレ・クリップ抜け・焼き込み・音量差の検査は info で skip する。
 - 日本語 OCR 辞書が無い環境を前提に、**文字認識には依存しない**。テロップは矩形と塗り色でのみ検証する。
 - A/V 同期と pHash には python（numpy / cv2）が必要。無ければその検査だけ skip して続行する。
-
-詳細は docs/tasks/09-10-video-qc.md を参照。

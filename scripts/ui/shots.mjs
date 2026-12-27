@@ -6,7 +6,7 @@
 //   npm run shots -- --preset config-mone.json      # プリセットを変える
 //   npm run shots -- --tab preview,build            # タブを絞る
 //   npm run shots -- --strict                       # コンソールに深刻な出力があれば exit 1
-//   npm run shots -- --out docs/screenshots         # 出力先を変える
+//   npm run shots -- --out output/screenshots       # 出力先を変える
 //   npm run shots -- --page clip-edit --clip <base>                 # セリフ時刻の編集モーダル
 //   npm run shots -- --page crop --clip <base> --at 1.5 --aspect 9:16   # 切り出しツール（crop.html）
 //
