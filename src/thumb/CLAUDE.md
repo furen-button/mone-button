@@ -15,5 +15,3 @@
 - `npm run shots -- --page thumb --base <出力名> --template kirinuki-left-title,kirinuki-band-frame,kirinuki-center-duo`。描画完了のdata-readyを待つ。ハンドラ変更後はdevサーバを再起動する。
 - 2026-11-02 に Chrome で確認: 3 テンプレートの表示、ドラッグ・拡大・元に戻す・文字編集・コマともねの差し替え・保存（1280×720・約 230KB。画面の canvas と構図が一致）、Anime4K のコマ抽出（2560×1440・rgb24）、Google Fonts の描画、レビュー済み出力の横への保存。
 - 切り抜きは正方形で切られているので、白フチは画像の矩形の内側だけに描く（切り口に白い線を出さない）。
-
-詳細・判断・検証残件は docs/tasks/11-02-thumbnail.md を参照。

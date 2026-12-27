@@ -8,7 +8,7 @@ import { applyAndSaveReviewChanges } from '../../yarare/selection.js';
 import { parseRange } from './files.js';
 
 // やられ集（yarare）の確認ページを dev サーバから配り、「保存」で選択（projects/<name>.selection.json）へ直接書く。
-// ページの形と変更の文字は CLI の review / apply と同じ（docs/feature/0015-review-page.md）。
+// ページの形と変更の文字は CLI の review / apply と同じ。
 
 const PROJECT = '(?<project>[a-zA-Z0-9_-]+)';
 const MEDIA_NAME = /^[\w.-]+\.(mp4|jpg)$/u;

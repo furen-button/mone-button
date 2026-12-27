@@ -11,7 +11,7 @@ export const FONT_WEIGHTS = {
   'Zen Maru Gothic': [300, 400, 500, 700, 900],
   'Noto Sans JP': Array.from({ length: 9 }, (_, i) => (i + 1) * 100),
   'Kaisei Decol': [400, 500, 700],
-  // 汎用のゴシック体（2026-11-16 追加。根拠は docs/tasks/11-02-thumbnail.md）。
+  // 汎用のゴシック体（2026-11-16 追加）。
   'M PLUS 1p': [100, 300, 400, 500, 700, 800, 900],
   'M PLUS 2': Array.from({ length: 9 }, (_, i) => (i + 1) * 100),
   'Zen Kaku Gothic New': [300, 400, 500, 700, 900],

@@ -29,7 +29,6 @@ mone-button/
 │   │   ├── VoiceList.tsx
 │   │   └── VolumeDock.tsx
 │   └── App.css         # 画面全体のスタイル
-├── docs/               # ドキュメント
 └── raw/                # 元データ
 ```
 
@@ -102,7 +101,4 @@ mone-button/
 
 ## ドキュメント管理
 
-- docs/draft.md - 仕様元
-- docs/design-concept.md - デザイン
-- docs/feature/* - 機能要件
-- docs/tasks/* - 開発タスク
+- 仕様・使い方・決まりごとは、各ツールのフォルダの CLAUDE.md（上の表）に書く。

@@ -17,5 +17,3 @@ npm run karutaVideo -- --project mone-karuta-2025 [--only お,ほ] [--out <mp4>]
 - フォントは `assets/create-video/fonts/YujiBoku-Regular.ttf`（筆文字。かるたの字は太いほうがいい（ユーザー指定）ので、字と同じ色の縁でさらに太らせる）と `RocknRollOne-Regular.ttf`（字幕）。絵コンテの「玉ねぎ楷書「激」」や sozaino.site の背景を置いたら、プロジェクトの `assets.fonts.brush`（fonts の中のファイル名）と `assets.background`（リポジトリからのパス）で差し替える。効果音は `assets/create-video/se/` の和太鼓・拍子木。
 - mp4 の隣に `npm run upload` 用の `.youtube.txt`・`.meta.json`・`.render.json`（version 2）を書く。チャプター（「お / 句」）は YouTube の要件（3 つ以上・各 10 秒以上）を満たすときだけ載せる。QC は対象外。
 - テストは `scripts/karuta-video/karuta-video.test.js`（`npm test` に含まれる）。
-
-詳細・判断は docs/tasks/12-15-karuta-video.md を参照。

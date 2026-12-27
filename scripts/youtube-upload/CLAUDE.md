@@ -25,4 +25,11 @@ npm run upload -- --video a.mp4 --video b.mp4 --publish-start 2026-11-22T18:00+0
 - 完了後は Studio で権利の最終確認（二次創作ガイドライン・コラボ相手の条件・出典・非公式表記）、コメントのピン留め、終了画面、公開への切り替えを行う。分割コメントの 2 個目以降は先頭への返信になる。
 - テストは `scripts/youtube-upload/*.test.js`。偽クライアントと一時ディレクトリだけを使い、実 API や手元の認証情報には触れない。
 
-詳細・Google Cloud の準備・残件は docs/tasks/11-03-youtube-upload.md を参照。
+## Google Cloud の準備（初回だけ・手作業）
+
+1. Google Cloud でプロジェクトを作り、YouTube Data API v3 を有効にする。
+2. OAuth 同意画面を「外部」で作り、公開ステータスを「本番」にする（「テスト」のままだと refresh token が 7 日で切れる）。
+3. 「デスクトップアプリ」の OAuth クライアントを作り、ID と secret を `.env.local` に書く。
+4. `npm run upload -- --login` を実行する。
+
+スコープは `youtube.upload` と `youtube.force-ssl`。後者は動画を削除できる権限なので、token が漏れたら Google アカウントの「サードパーティのアクセス」から取り消す。

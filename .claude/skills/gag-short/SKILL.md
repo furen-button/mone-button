@@ -6,7 +6,7 @@ description: 梢桃音さんの長尺配信の 1 場面（ゲームのきれい�
 # 1 ネタの縦 Shorts（gag-short）
 
 長尺配信の 1 場面を 1 本の縦 Shorts にする。実装は `scripts/gag-short/`（index / ass / track）、設定は `scripts/gag-short/projects/<name>.json`。
-最初のプロジェクト `mario-fall.json`（マリオワールドのきれいな落下 3 本）が見本。判断の理由・数値の根拠は `docs/tasks/12-13-gag-short.md` にある。
+最初のプロジェクト `mario-fall.json`（マリオワールドのきれいな落下 3 本）が見本。設定の項目と描画の中身は `scripts/gag-short/CLAUDE.md` にある。
 
 アップロード（`npm run upload`）は外部への公開なので、ユーザーがはっきり頼んだときだけ行う。
 
@@ -24,13 +24,13 @@ description: 梢桃音さんの長尺配信の 1 場面（ゲームのきれい�
 
 ## 2. 候補を探して選んでもらう
 
-- 題材に合う検出を考える。マリオのやられは「画面が 3〜3.7 秒止まった後に 1.2 秒の暗転」（ゲーム画面 = 左 73%、TV range なので黒のしきい値は YAVG 25）。詳細は docs の「時刻と枠の決め方」
+- 題材に合う検出を考える。マリオのやられは「画面が 3〜3.7 秒止まった後に 1.2 秒の暗転」（ゲーム画面 = 左 73%、TV range なので黒のしきい値は YAVG 25）
 - チャットの反応語（綺麗・芸術・草 など）が重なる所を上位にする
 - 候補ごとに mp4・文字起こし・チャットを並べた確認用の HTML を scratchpad に作り、ユーザーに選んでもらう
 
 ## 3. 設定を書く
 
-`mario-fall.json` を写して `shorts[]` を書く。項目は docs の表。
+`mario-fall.json` を写して `shorts[]` を書く。項目は `scripts/gag-short/CLAUDE.md` の表。
 
 - `zoom.from`〜`zoom.to`: キャラを追って寄る範囲。`track.rgb` はキャラの色（マリオは赤）。赤い敵に引っ張られるときは short の `track.rgb` で絞る（マリオは `bMin: 45` で敵の赤・オレンジが外れる）。描く前に追跡点とコマを見比べる
 - `punch.at`: 白黒に止める時刻。**隙間を抜けた瞬間**（早すぎると言われた。落ちる前には止めない）

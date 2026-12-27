@@ -13,5 +13,3 @@ npm run ghostRace -- [--round tofu,goblin] [--no-digest] [--concat]
 - 画面は `parts/ghost-race/draw.js`（Canvas パーツ）。対決の時間割（中央値・予想・最後のゴースト・もねちのゴールで止まる）と、ダイジェストの枠に流す配信の区間（`plan`: 意気込みの場面・できごとの吹き出しが出てから次まで・クリアの 1 秒前から最後）を同じファイルで決める。書き出しは透過の画面（headless Chrome）の下に、区間を `downloadHighQuality`（-23 LUFS）で `cache/ghost-race/clips/` に取って重ね、音は +5 dB で時刻どおりに混ぜる。出力は `output/monechi-zan/rounds/<NN>-<key>.mp4` と `all-rounds.mp4`。
 - 調査メモ・構成案は `output/monechi-zan/`（report.md・構成案.md）。ゴブリンのゴーストは wiki「ゴブリン・ノーム・ホーンまとめ」の初クリアタイム、他は配信アーカイブ（タイムスタンプのコメント、無ければ配信の長さ）から集めた。wikiwiki.jp は自動取得を 403 で拒むことがある。
 - WSL では `npm run shots` が Windows の Chrome とつながらないので、画面の確認は Chrome の `--headless=new --screenshot --virtual-time-budget=15000 <dev の URL>` で撮る。
-
-詳細は docs/tasks/12-18-ghost-race.md を参照。

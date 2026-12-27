@@ -6,7 +6,7 @@ description: 梢桃音さんが配信で台本・物語・安価ボイスなど�
 # 朗読・台本読み上げの動画（reading-video）
 
 実装は `scripts/reading-video/`（index = レイアウト・合成、fx = 演出の設定と Chrome での描画、fx-page = ブラウザ側の canvas）、設定は `scripts/reading-video/projects/<name>.json`。
-最初のプロジェクト `anka-rojo-yakiniku.json`（安価ボイス「路上焼肉」、Xi228lNS0gU）が見本。判断の理由・数値の根拠は `docs/tasks/12-15-reading-video.md`。
+最初のプロジェクト `anka-rojo-yakiniku.json`（安価ボイス「路上焼肉」、Xi228lNS0gU）が見本。実装の説明は `scripts/reading-video/CLAUDE.md`。
 
 アップロード（`npm run upload`）とコミットは、ユーザーがはっきり頼んだときだけ行う。
 
@@ -33,7 +33,7 @@ description: 梢桃音さんが配信で台本・物語・安価ボイスなど�
 
 ## 3. 演出（scenes）を考えて提案する
 
-台本の流れ（明るい → 不穏 → 切ない → 暗転 → 結び など）に合わせて温度を変える案を、場面ごとの表にしてユーザーに出し、要る素材（効果音）を伝える。効果音はユーザーが `assets/create-video/se/` に置く（gitignore 済み）。使える項目は見本の JSON と docs の表のとおり:
+台本の流れ（明るい → 不穏 → 切ない → 暗転 → 結び など）に合わせて温度を変える案を、場面ごとの表にしてユーザーに出し、要る素材（効果音）を伝える。効果音はユーザーが `assets/create-video/se/` に置く（gitignore 済み）。使える項目は見本の JSON と次のとおり:
 
 - `palette`（パネルの色: warm / dust / sepia / dusk / night）、`saturation`（画面全体の彩度の折れ線）、`freeze`（立ち絵の止め絵）
 - `intro`（黒地に 1 字ずつ打つ題）、`washes`（leak / vignette / solid / dusk）、`sparkles`（`char` で列の何字目か）、`flares`（赤いレンズフレア、`x`/`y` で光源）、`captions`（ト書きを下の帯に大きく）、`leaves`、`heartbeat`、`bokeh`

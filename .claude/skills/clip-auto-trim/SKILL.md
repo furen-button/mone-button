@@ -11,7 +11,7 @@ description: もねボタンの未カット（✂️。取り込み時の 30 秒
 2. 文字起こしで、カテゴリと適切な関係になっていそうか確かめる
 3. セリフはテロップになることも考えて、メインの部分だけにする
 
-AI が直したクリップは JSON の `autoEdit` で未レビューの印が付く。人は dev サイトの DEV ツールバー「🤖 AI 修正」で絞り込み、編集モーダルで修正前後と AI のメモを見て「確認した」→「保存」で承認する（仕様は docs/tasks/11-28-auto-edit-review.md）。
+AI が直したクリップは JSON の `autoEdit` で未レビューの印が付く。人は dev サイトの DEV ツールバー「🤖 AI 修正」で絞り込み、編集モーダルで修正前後と AI のメモを見て「確認した」→「保存」で承認する（仕様は `src/components/dev/CLAUDE.md`）。
 
 道具はすべて `node .claude/skills/clip-auto-trim/scripts/auto.mjs`（以下 `auto`）。リポジトリのルートで実行する。public/data の書き換えはすべて dev サーバの API を通し、JSON を直接編集しない。
 

@@ -50,7 +50,7 @@ parts/_canvas/
 
 | パーツ | 使う所 | 設定 |
 |---|---|---|
-| `survival-chart` クリア実績グラフ | 生存時間のエンドカード（ED 前）のグラフ。棒が左から伸びる・移動平均の線・クリアの棒の王冠と CLEAR!・紙吹雪 | `endcaps.survival.chart`（docs/tasks/12-14-survival-deluxe.md） |
+| `survival-chart` クリア実績グラフ | 生存時間のエンドカード（ED 前）のグラフ。棒が左から伸びる・移動平均の線・クリアの棒の王冠と CLEAR!・紙吹雪 | `endcaps.survival.chart` |
 | `lens-flare` 赤いレンズフレア | 朗読動画の「今日は天気もいいから」。光源のにじみ・放射の筋・中心を挟んだ光の輪 | reading-video の `scenes.flares` |
 | `sparkle` きらめき | 朗読動画の「うま！」「天才」。中心の閃きと 12 個の星が散る | `scenes.sparkles` |
 | `falling-leaves` 枯れ葉 | 朗読動画の失われた森の話 | `scenes.leaves` |
