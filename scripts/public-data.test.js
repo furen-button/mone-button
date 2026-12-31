@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-import { publicDataPlugin } from '../plugins/vite-plugin-public-data.ts';
+import { publicDataPlugin, quietClipJsonWarningPlugin } from '../plugins/vite-plugin-public-data.ts';
 import { isClipJsonModule, PRIVATE_CLIP_FIELDS, publicClipJson, stripPublicDataDir, toPublicClip } from './public-data.js';
 
 const clip = {
@@ -83,4 +83,20 @@ test('publicDataPlugin は build のバンドルと dist/data の両方から me
 
   plugin.closeBundle();
   assert.equal('memo' in JSON.parse(fs.readFileSync(path.join(root, 'dist', 'data', 'a.json'), 'utf8')), false);
+});
+
+test('dev のプラグインはクリップ JSON の import の警告だけを止める', () => {
+  const plugin = quietClipJsonWarningPlugin();
+  assert.equal(plugin.apply, 'serve');
+  const seen = [];
+  const logger = { warn: (message) => seen.push(message) };
+  plugin.configResolved({ logger });
+
+  const importWarning = (file) => `\u001b[33mAssets in public directory cannot be imported from JavaScript.\nuse \u001b[36m/src/x\u001b[33m instead of \u001b[36m/public/${file}\u001b[33m.\u001b[39m`;
+  logger.warn(importWarning('data/2024-06-22-eguxJoekMyM-000088-000092.json'));
+  assert.deepEqual(seen, []);
+
+  const others = [importWarning('i18n/ja.json'), importWarning('data/sub/a.json'), 'ほかの警告 /public/data/a.json'];
+  others.forEach((message) => logger.warn(message));
+  assert.deepEqual(seen, others);
 });
