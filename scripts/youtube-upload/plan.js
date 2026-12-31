@@ -21,8 +21,11 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
   if (typeof title !== 'string' || [...title].length < 1 || [...title].length > 100 || /[<>]/u.test(title)) {
     errors.push('タイトルは < > を含まない 1〜100 文字にしてください。');
   }
-  if (typeof description !== 'string' || Buffer.byteLength(description) > 5000 || /[<>]/u.test(description)) {
-    errors.push('概要欄は < > を含まない 5,000 バイト以内にしてください。');
+  // API の説明は 5,000 バイトだが、Studio は 5,000 バイトを超えても 5,000 文字以内なら保存できる。超えたら知らせるだけにする。
+  if (typeof description !== 'string' || [...description].length > 5000 || /[<>]/u.test(description)) {
+    errors.push('概要欄は < > を含まない 5,000 文字以内にしてください。');
+  } else if (Buffer.byteLength(description) > 5000) {
+    warnings.push(`概要欄が 5,000 バイトを超えています（${Buffer.byteLength(description)} バイト）。YouTube に断られたら短くしてください。`);
   }
   const tags = meta?.tags ?? [];
   if (!Array.isArray(tags) || tags.some((tag) => typeof tag !== 'string') || tagLength(tags) > 500) {
@@ -56,6 +59,9 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
       errors.push('qc.json に error があります。目視で問題が無ければ --allow-qc-error を指定してください。');
     }
   }
+  if (record && record.privacyStatus !== (options.privacy ?? 'private')) {
+    errors.push(`前回の記録と公開範囲が違います（記録は ${record.privacyStatus}）。同じ --privacy で再開してください。`);
+  }
   errors.push(...recordErrors(record, sha256, { ...options, captions: captions.map((c) => c.lang) }));
   // 公開予約は非公開のまま status.publishAt を付ける（YouTube は private のときだけ受ける）。
   // 送信までの時間と YouTube 側の処理を見込み、10 分より先の日時だけを受ける。
@@ -68,7 +74,7 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
     requestBody: {
       snippet: { title, description, tags, categoryId: upload.categoryId ?? '24', defaultLanguage: 'ja', defaultAudioLanguage: 'ja' },
       status: {
-        privacyStatus: 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: upload.containsSyntheticMedia ?? false,
+        privacyStatus: options.privacy ?? 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: upload.containsSyntheticMedia ?? false,
         ...(publishAt !== null ? { publishAt } : {}),
       },
     },

@@ -86,6 +86,8 @@ function parseArgs(argv) {
       options.base = next();
     } else if (arg === '--template') {
       options.templates = next().split(',').map((name) => name.trim()).filter(Boolean);
+    } else if (arg === '--view') {
+      options.view = next();
     } else if (arg === '--kana') {
       options.kana = next();
     } else if (arg === '--project') {
@@ -140,7 +142,7 @@ function usage() {
   --viewport          ページ全体ではなくビューポートだけ撮る
   --kind <k>          プレビュー対象（clip / card / opening / ending）
   --page <p>          editor（既定）/ crop / thumb / battle / clip-edit（クリップ編集、--viewport 推奨）/ karuta / ghost-race（--seed でラウンドの番号）/ punch（オチの調整）
-  --project / --kana  karuta: プロジェクトと選ぶ仮名
+  --project / --kana  karuta: プロジェクトと選ぶ仮名（--view candidates で「案を選ぶ」）
   --seed <number>     battle: 出題の種
   --base <name>       thumb: 動画の出力名
   --template <a,b,c>  thumb: テンプレートをまとめて撮る
@@ -229,7 +231,8 @@ function shotTargets(options, presetBase) {
     const query = new URLSearchParams();
     if (options.project) query.set('project', options.project);
     if (options.kana) query.set('kana', options.kana);
-    return [{ tab: 'karuta', out: path.join(options.out, `karuta${options.kana ? `-${options.kana}` : ''}.png`),
+    if (options.view) query.set('view', options.view);
+    return [{ tab: 'karuta', out: path.join(options.out, `karuta${options.view ? `-${options.view}` : ''}${options.kana ? `-${options.kana}` : ''}.png`),
       url: `${options.baseUrl}/mone-button/karuta.html${query.size ? `?${query}` : ''}` }];
   }
   if (options.page === 'ghost-race') {
@@ -280,7 +283,7 @@ function pageReadyExpression(page) {
     return "!!document.querySelector('.gr-preview canvas, .gr-preview-empty')";
   }
   if (page === 'karuta') {
-    return "document.querySelector('.kr-shell')?.dataset.ready === '1'";
+    return "document.querySelector('.kr-shell')?.dataset.ready === '1' && (!location.search.includes('view=candidates') || !!document.querySelector('.kr-cands'))";
   }
   if (page === 'clip-edit') {
     // タイミング欄の読み込みを待つ。広い画面（2 列）は全体が見えているのでそのまま、

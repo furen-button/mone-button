@@ -9,7 +9,7 @@ export function readRecord(videoPath) {
   try {
     const record = JSON.parse(fs.readFileSync(recordPathFor(videoPath), 'utf8'));
     if (record.version !== 1 || !/^[a-f0-9]{64}$/u.test(record.sha256)
-      || !record.channelId || record.privacyStatus !== 'private'
+      || !record.channelId || !['private', 'unlisted'].includes(record.privacyStatus)
       || !['done', 'failed', 'pending'].includes(record.steps?.video)
       || !['done', 'skipped', 'pending'].includes(record.steps?.thumbnail)
       || !['done', 'skipped', 'pending'].includes(record.steps?.comment)
@@ -52,7 +52,7 @@ export function recordErrors(record, sha256, { retryVideo = false, captions = []
 export function createRecord(plan, channelId) {
   return {
     version: 1, video: path.basename(plan.videoPath), sha256: plan.sha256, channelId,
-    videoId: null, url: null, privacyStatus: 'private', publishAt: plan.requestBody.status?.publishAt ?? null, uploadedAt: null,
+    videoId: null, url: null, privacyStatus: plan.requestBody.status?.privacyStatus ?? 'private', publishAt: plan.requestBody.status?.publishAt ?? null, uploadedAt: null,
     title: plan.requestBody.snippet.title, qcErrorAllowed: plan.qcErrorAllowed === true,
     steps: { video: 'pending', thumbnail: 'pending', comment: 'pending' }, commentIds: [],
   };

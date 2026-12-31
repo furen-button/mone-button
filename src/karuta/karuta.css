@@ -272,7 +272,20 @@
   width: 64px;
 }
 
-.kr-subs .kr-text,
+/* 1 行を 2 段にする: 上に時刻・種類・話者、下に文字（横幅いっぱい） */
+.kr-subs tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px 0 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kr-subs .kr-text {
+  order: 1;
+  flex: 0 0 100%;
+}
+
 .kr-subs .kr-text input {
   width: 100%;
 }
@@ -291,4 +304,376 @@
 
 .kr-pending-view h2 {
   font-size: 18px;
+}
+
+/* 再生位置に出ている字幕（位置の目安。実際の見た目は「作った動画」で見る） */
+.kr-live {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  -webkit-text-stroke: 8px #fff;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
+.kr-live-comment {
+  bottom: auto;
+  color: #2b2b33;
+  font-size: 28px;
+  -webkit-text-stroke: 0;
+}
+
+.kr-live-comment b {
+  display: inline-block;
+  padding: 4px 18px;
+  border: 3px solid #2b2b33;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.kr-sub .kr-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  pointer-events: none;
+}
+
+.kr-sub .kr-face img {
+  width: 95px;
+  height: 95px;
+  margin-bottom: 6px;
+  border: 5px solid currentcolor;
+  border-radius: 50%;
+  outline: 3px solid #fff;
+}
+
+.kr-face .kr-live {
+  position: static;
+  font-size: 30px;
+  white-space: nowrap;
+}
+
+.kr-outside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+.kr-track {
+  position: relative;
+  flex: 1;
+  padding-bottom: 8px;
+}
+
+.kr-track input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+
+.kr-track i {
+  position: absolute;
+  bottom: 0;
+  height: 7px;
+  border-radius: 4px;
+  background: #3f8a34;
+}
+
+.kr-range,
+.kr-style {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.kr-range input[type='number'] {
+  width: 100px;
+}
+
+.kr-style .kr-row {
+  margin-top: 8px;
+}
+
+.kr-style label,
+.kr-range label,
+.kr-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 波形で切り抜く範囲を決める */
+.kr-wave {
+  margin-bottom: 8px;
+}
+
+.kr-wave button[aria-pressed='true'] {
+  background: #2b6526;
+  color: #fff;
+}
+
+.kr-wave-scroll {
+  margin-top: 6px;
+  padding: 0 16px;
+  overflow-x: auto;
+}
+
+.kr-wave-area {
+  position: relative;
+  background: #16202e;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kr-wave-area canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kr-wave-area i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.kr-wave-off {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.kr-wave-at {
+  width: 2px;
+  background: #ff5a4d;
+}
+
+.kr-wave-now {
+  width: 2px;
+  background: #fff;
+}
+
+.kr-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: #4fb63f;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.kr-edge-start {
+  transform: translateX(-100%);
+  border-radius: 6px 0 0 6px;
+}
+
+.kr-edge-end {
+  border-radius: 0 6px 6px 0;
+}
+
+.kr-edge:focus-visible {
+  outline: 3px solid #ffe27a;
+}
+
+/* 札の案を選ぶ画面 */
+.kr-tabs {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.kr-tabs button[aria-pressed='true'] {
+  background: #2b6526;
+  color: #fff;
+}
+
+.kr-cands {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kr-cand-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kr-cand-main {
+  display: grid;
+  grid-template-columns: minmax(340px, 560px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.kr-cand-list {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 150px);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.kr-cand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kr-cand:hover {
+  background: rgba(120, 120, 120, 0.12);
+}
+
+.kr-cand.is-sel {
+  background: rgba(43, 101, 38, 0.2);
+  box-shadow: inset 4px 0 #2b6526;
+}
+
+.kr-cand.is-out .kr-cand-phrase {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.kr-cand-kana {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e2574a;
+  color: #fff;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+
+.kr-cand-phrase {
+  flex: 1;
+  min-width: 0;
+}
+
+.kr-cand small {
+  flex: none;
+  color: var(--text-muted, #888);
+}
+
+.kr-cand small.kr-cand-warn {
+  color: #e14d4d;
+}
+
+.kr-choice {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.kr-choice-0,
+.kr-choices .kr-choice-0[aria-pressed='true'] {
+  background: #2b6526;
+  color: #fff;
+}
+
+.kr-choice-1,
+.kr-choices .kr-choice-1[aria-pressed='true'] {
+  background: #b8690a;
+  color: #fff;
+}
+
+.kr-choice-2,
+.kr-choices .kr-choice-2[aria-pressed='true'] {
+  background: #6b6b6b;
+  color: #fff;
+}
+
+.kr-choices button {
+  min-width: 96px;
+  font-weight: 700;
+}
+
+.kr-choices button[aria-pressed='false'] {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border);
+}
+
+.kr-form label.kr-inline,
+.kr-cand-bar label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.kr-cand-detail {
+  position: sticky;
+  top: 12px;
+  max-width: 960px;
+}
+
+.kr-cand-detail video,
+.kr-cand-detail .kr-novideo {
+  position: static;
+  width: 100%;
+  max-height: 58svh;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.kr-cand-detail h2 {
+  margin: 12px 0 4px;
+  font-size: 22px;
+}
+
+.kr-cand-detail p {
+  margin: 6px 0;
+}
+
+.kr-cand-status {
+  background: rgba(43, 101, 38, 0.2);
+}
+
+.kr-cand-status.is-weak {
+  background: rgba(230, 120, 40, 0.28);
+}
+
+@media (max-width: 900px) {
+  .kr-cand-main {
+    grid-template-columns: 1fr;
+  }
+
+  .kr-cand-detail {
+    position: static;
+    order: -1;
+  }
+
+  .kr-cand-list {
+    max-height: 60svh;
+  }
 }

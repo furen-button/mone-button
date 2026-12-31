@@ -5,18 +5,22 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { buildPlan, loadPlan, tagLength } from './plan.js';
+import { createRecord } from './record.js';
 import { main, expandVideos, formatJst, parseOptions, publishSchedule } from './index.js';
 
 const sha256 = 'a'.repeat(64);
 const valid = { videoPath: 'sample.mp4', sha256, meta: { upload: { title: 'タイトル' }, tags: ['梢桃音'] }, description: '概要欄' };
 
-test('title は 1〜100 文字、概要欄は UTF-8 で 5,000 バイト、両方で <> を拒む', () => {
+test('title は 1〜100 文字、概要欄は 5,000 文字（5,000 バイト超は警告）、両方で <> を拒む', () => {
   assert.deepEqual(buildPlan(valid).errors, []);
   for (const title of ['', 'あ'.repeat(101), '<題', '題>']) {
     assert.ok(buildPlan({ ...valid, options: { title } }).errors.length > 0);
   }
   assert.deepEqual(buildPlan({ ...valid, options: { title: '😀'.repeat(100) }, description: 'あ'.repeat(1666) + 'ab' }).errors, []);
-  for (const description of ['あ'.repeat(1667), '<概要', '概要>']) {
+  const long = buildPlan({ ...valid, description: 'あ'.repeat(5000) });
+  assert.deepEqual(long.errors, []);
+  assert.ok(long.warnings.some((w) => w.includes('5,000 バイトを超えています')));
+  for (const description of ['あ'.repeat(5001), '<概要', '概要>']) {
     assert.ok(buildPlan({ ...valid, description }).errors.length > 0);
   }
 });
@@ -243,4 +247,17 @@ test('CLI dry-run は公開予約の日時を動画ごとに表示し、予約�
   assert.ok(logs.some((line) => line.includes('公開予約 2099-01-01 18:00 JST')));
   assert.ok(logs.some((line) => line.includes('"publishAt": "2099-01-01T09:00:00Z"')));
   assert.ok(logs.some((line) => line.includes('自動で公開')));
+});
+
+test('--privacy は既定が非公開で、限定公開だけを選べる', () => {
+  assert.equal(parseOptions(['--video', 'a.mp4']).privacy, 'private');
+  assert.equal(parseOptions(['--video', 'a.mp4', '--privacy', 'unlisted']).privacy, 'unlisted');
+  assert.throws(() => parseOptions(['--video', 'a.mp4', '--privacy', 'public']), /private \/ unlisted/u);
+  assert.throws(() => parseOptions(['--video', 'a.mp4', '--privacy', 'unlisted', '--publish-start', '2030-01-01T00:00Z']), /公開予約/u);
+  const base = { videoPath: 'a.mp4', sha256: 'a'.repeat(64), meta: { upload: { title: '題' } }, description: '' };
+  const plan = buildPlan({ ...base, options: { privacy: 'unlisted' } });
+  assert.equal(plan.requestBody.status.privacyStatus, 'unlisted');
+  assert.equal(createRecord(plan, 'channel').privacyStatus, 'unlisted');
+  const record = { ...createRecord(plan, 'channel'), sha256: base.sha256 };
+  assert.match(buildPlan({ ...base, record }).errors.join(), /公開範囲が違います/u);
 });

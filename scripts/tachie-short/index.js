@@ -24,7 +24,7 @@ const TARGET_LUFS = -14;
 const UPSCALE = 2;
 const BIG = { maxBuffer: 256 * 1024 * 1024 };
 
-function findImage(pattern) {
+export function findImage(pattern) {
   const dir = path.join(ROOT, path.dirname(pattern));
   const prefix = path.basename(pattern).replace(/\*$/, '');
   const hits = fs.readdirSync(dir).filter((f) => f.startsWith(prefix) && f.endsWith('.png'));
@@ -64,7 +64,7 @@ async function upscaledImage(file, workDir) {
   return out;
 }
 
-function keyedImage(ffmpeg, ffprobe, file, workDir) {
+export function keyedImage(ffmpeg, ffprobe, file, workDir) {
   const out = path.join(workDir, `key-${path.basename(file)}`);
   if (!fs.existsSync(out)) {
     const size = execFileSync(ffprobe, ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0:s=x', file]).toString().trim();
