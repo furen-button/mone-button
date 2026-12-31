@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
-import { isClipJsonModule, publicClipJson, stripPublicDataDir } from '../scripts/public-data.js'
+import { isClipJsonImportWarning, isClipJsonModule, publicClipJson, stripPublicDataDir } from '../scripts/public-data.js'
 
 // サイトの build で、public/data のクリップ JSON から公開しない項目（memo・autoEdit）を落とす。
 // 対象は 2 つ。import.meta.glob でバンドルに入る JSON（load で差し替える）と、
@@ -28,6 +28,23 @@ export function publicDataPlugin(): Plugin {
     },
     closeBundle() {
       stripPublicDataDir(outDataDir)
+    },
+  }
+}
+
+// dev サーバで、クリップ JSON の import に 1 件ずつ出る Vite の警告（開くたびにクリップの数だけ出る）を止める。
+// ほかの警告はそのまま出す。
+export function quietClipJsonWarningPlugin(): Plugin {
+  return {
+    name: 'mone-quiet-clip-json-warning',
+    apply: 'serve',
+    configResolved({ logger }) {
+      const warn = logger.warn.bind(logger)
+      logger.warn = (message, options) => {
+        if (!isClipJsonImportWarning(message)) {
+          warn(message, options)
+        }
+      }
     },
   }
 }

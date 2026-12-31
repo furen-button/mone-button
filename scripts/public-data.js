@@ -30,6 +30,14 @@ export function isClipJsonModule(id, dataDir) {
   return path.extname(file) === '.json' && path.dirname(path.resolve(file)) === path.resolve(dataDir);
 }
 
+// Vite の dev サーバが、public/ の中を import すると 1 ファイルごとに出す警告のうち、public/data 直下の JSON の分か。
+// クリップは意図して import.meta.glob で読んでいるので出さなくてよい。文面には色の制御文字が混ざる。
+export function isClipJsonImportWarning(message) {
+  return typeof message === 'string'
+    && message.includes('Assets in public directory cannot be imported from JavaScript')
+    && /\/public\/data\/[^/\s]+\.json/u.test(message);
+}
+
 // public/ から dist/data へそのまま写ったファイルを書き換える。書き換えた件数を返す。
 export function stripPublicDataDir(dir) {
   if (!dir || !fs.existsSync(dir)) {
