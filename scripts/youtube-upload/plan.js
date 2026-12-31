@@ -56,6 +56,9 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
       errors.push('qc.json に error があります。目視で問題が無ければ --allow-qc-error を指定してください。');
     }
   }
+  if (record && record.privacyStatus !== (options.privacy ?? 'private')) {
+    errors.push(`前回の記録と公開範囲が違います（記録は ${record.privacyStatus}）。同じ --privacy で再開してください。`);
+  }
   errors.push(...recordErrors(record, sha256, { ...options, captions: captions.map((c) => c.lang) }));
   // 公開予約は非公開のまま status.publishAt を付ける（YouTube は private のときだけ受ける）。
   // 送信までの時間と YouTube 側の処理を見込み、10 分より先の日時だけを受ける。
@@ -68,7 +71,7 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
     requestBody: {
       snippet: { title, description, tags, categoryId: upload.categoryId ?? '24', defaultLanguage: 'ja', defaultAudioLanguage: 'ja' },
       status: {
-        privacyStatus: 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: upload.containsSyntheticMedia ?? false,
+        privacyStatus: options.privacy ?? 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: upload.containsSyntheticMedia ?? false,
         ...(publishAt !== null ? { publishAt } : {}),
       },
     },

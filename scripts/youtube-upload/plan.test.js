@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { buildPlan, loadPlan, tagLength } from './plan.js';
+import { createRecord } from './record.js';
 import { main, expandVideos, formatJst, parseOptions, publishSchedule } from './index.js';
 
 const sha256 = 'a'.repeat(64);
@@ -243,4 +244,17 @@ test('CLI dry-run は公開予約の日時を動画ごとに表示し、予約�
   assert.ok(logs.some((line) => line.includes('公開予約 2099-01-01 18:00 JST')));
   assert.ok(logs.some((line) => line.includes('"publishAt": "2099-01-01T09:00:00Z"')));
   assert.ok(logs.some((line) => line.includes('自動で公開')));
+});
+
+test('--privacy は既定が非公開で、限定公開だけを選べる', () => {
+  assert.equal(parseOptions(['--video', 'a.mp4']).privacy, 'private');
+  assert.equal(parseOptions(['--video', 'a.mp4', '--privacy', 'unlisted']).privacy, 'unlisted');
+  assert.throws(() => parseOptions(['--video', 'a.mp4', '--privacy', 'public']), /private \/ unlisted/u);
+  assert.throws(() => parseOptions(['--video', 'a.mp4', '--privacy', 'unlisted', '--publish-start', '2030-01-01T00:00Z']), /公開予約/u);
+  const base = { videoPath: 'a.mp4', sha256: 'a'.repeat(64), meta: { upload: { title: '題' } }, description: '' };
+  const plan = buildPlan({ ...base, options: { privacy: 'unlisted' } });
+  assert.equal(plan.requestBody.status.privacyStatus, 'unlisted');
+  assert.equal(createRecord(plan, 'channel').privacyStatus, 'unlisted');
+  const record = { ...createRecord(plan, 'channel'), sha256: base.sha256 };
+  assert.match(buildPlan({ ...base, record }).errors.join(), /公開範囲が違います/u);
 });

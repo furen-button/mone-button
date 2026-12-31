@@ -31,6 +31,7 @@ export function parseOptions(args) {
     'allow-qc-error': { type: 'boolean' },
     'source-playlist': { type: 'boolean' },
     'playlist-privacy': { type: 'string' }, 'playlist-title': { type: 'string' },
+    privacy: { type: 'string' },
     'publish-start': { type: 'string' }, 'publish-interval-hours': { type: 'string' },
   } });
   const publishStart = values['publish-start'];
@@ -48,6 +49,16 @@ export function parseOptions(args) {
   if (publishStart !== undefined && values['source-playlist']) {
     throw new Error('--publish-start は --source-playlist と一緒に指定できません。');
   }
+  // 公開にするのは人が Studio で行う。ここで選べるのは非公開（既定）と限定公開だけ。
+  if (values.privacy !== undefined && !['private', 'unlisted'].includes(values.privacy)) {
+    throw new Error('--privacy は private / unlisted を指定してください。');
+  }
+  if (values.privacy !== undefined && values['source-playlist']) {
+    throw new Error('--privacy は動画用です。再生リストは --playlist-privacy を使ってください。');
+  }
+  if (values.privacy === 'unlisted' && publishStart !== undefined) {
+    throw new Error('公開予約（--publish-start）は非公開のときだけ使えます。');
+  }
   if (values.login && Object.keys(values).some((key) => key !== 'login')) {
     throw new Error('--login は単独で指定してください。');
   }
@@ -64,7 +75,7 @@ export function parseOptions(args) {
     sourcePlaylist: values['source-playlist'], playlistPrivacy: values['playlist-privacy'] ?? 'unlisted',
     playlistTitle: values['playlist-title'],
     noThumbnail: values['no-thumbnail'], noComment: values['no-comment'], noCaptions: values['no-captions'], retryVideo: values['retry-video'],
-    allowQcError: values['allow-qc-error'], publishStart, publishIntervalHours };
+    allowQcError: values['allow-qc-error'], privacy: values.privacy ?? 'private', publishStart, publishIntervalHours };
 }
 
 // --video の順に、開始日時から間隔ずつずらした公開予約の日時（UTC の RFC 3339）を割り当てる。
@@ -145,7 +156,7 @@ export async function main(args = process.argv.slice(2), root = path.resolve(pat
     const current = await loadPlan(plan.videoPath, planOptions(index));
     const result = await uploadPlan(current, { client, channelId: env.YOUTUBE_CHANNEL_ID, ...options });
     const scheduled = result.publishAt ? `（公開予約 ${formatJst(result.publishAt)}）` : '';
-    console.log(`非公開でアップロードしました${scheduled}: ${result.url}`);
+    console.log(`${result.privacyStatus === 'unlisted' ? '限定公開' : '非公開'}でアップロードしました${scheduled}: ${result.url}`);
   }
   console.log(checklist);
 }
