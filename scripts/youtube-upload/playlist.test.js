@@ -5,7 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { main, parseOptions } from './index.js';
 import { createSourcePlaylist, loadPlaylistPlan, playlistEstimate, playlistRecordPath,
-  readPlaylistRecord, writePlaylistRecord } from './playlist.js';
+  playlistSyncSteps, readPlaylistRecord, syncSourcePlaylist, writePlaylistRecord } from './playlist.js';
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'youtube-playlist-'));
@@ -251,4 +251,27 @@ test('確認 API 失敗も記録し、履歴は直近 10 件。再開時は既�
   assert.equal(plan.title, '【出典】まとめ動画');
   assert.equal(plan.privacyStatus, 'unlisted');
   assert.deepEqual(playlistEstimate(plan), { recorded: 3, pending: 0, creation: 0, list: 1, units: 1 });
+});
+
+test('sync は外す・足す・並べ替えをして、人が足した項目は残す', async (t) => {
+  const f = fixture(t);
+  await f.run();
+  let list = [...readPlaylistRecord(f.videoPath).items, { videoId: 'manual', playlistItemId: 'item-manual' }];
+  f.meta.sources = ['third', 'new', 'first'].map((videoId) => ({ videoId }));
+  f.writeMeta();
+  const place = (item, position) => { list.splice(position, 0, item); return { data: { id: item.playlistItemId } }; };
+  const take = (id) => { const item = list.find((x) => x.playlistItemId === id); list = list.filter((x) => x !== item); return item; };
+  f.client.playlistItems = {
+    list: async () => ({ data: { items: list.map((x) => ({ id: x.playlistItemId, snippet: { resourceId: { videoId: x.videoId } } })) } }),
+    delete: async ({ id }) => { take(id); return { data: {} }; },
+    update: async ({ requestBody: { id, snippet } }) => place(take(id), snippet.position),
+    insert: async ({ requestBody: { snippet } }) => place({ videoId: snippet.resourceId.videoId, playlistItemId: 'item-new' }, snippet.position),
+  };
+  const { foreign } = await syncSourcePlaylist(f.load(), { client: f.client, channelId: 'UCtest' });
+  assert.deepEqual(list.map((x) => x.videoId), ['third', 'new', 'first', 'manual']);
+  assert.deepEqual(foreign.map((x) => x.videoId), ['manual']);
+  assert.deepEqual(readPlaylistRecord(f.videoPath).items.map((x) => x.videoId).sort(), ['first', 'new', 'third']);
+  assert.equal((await syncSourcePlaylist(f.load(), { client: f.client, channelId: 'UCtest' })).steps.length, 0);
+  assert.deepEqual(playlistSyncSteps([], ['a'], new Set()).steps, [{ type: 'add', videoId: 'a', position: 0 }]);
+  assert.throws(() => parseOptions(['--video', 'a.mp4', '--playlist-sync']), /--source-playlist/u);
 });

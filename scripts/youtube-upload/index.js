@@ -29,7 +29,7 @@ export function parseOptions(args) {
     'dry-run': { type: 'boolean' }, title: { type: 'string' },
     'no-thumbnail': { type: 'boolean' }, 'no-comment': { type: 'boolean' }, 'no-captions': { type: 'boolean' }, 'retry-video': { type: 'boolean' },
     'allow-qc-error': { type: 'boolean' },
-    'source-playlist': { type: 'boolean' },
+    'source-playlist': { type: 'boolean' }, 'playlist-sync': { type: 'boolean' },
     'playlist-privacy': { type: 'string' }, 'playlist-title': { type: 'string' },
     privacy: { type: 'string' },
     'publish-start': { type: 'string' }, 'publish-interval-hours': { type: 'string' },
@@ -71,9 +71,12 @@ export function parseOptions(args) {
   if (!values['source-playlist'] && (values['playlist-privacy'] !== undefined || values['playlist-title'] !== undefined)) {
     throw new Error('--playlist-privacy / --playlist-title は --source-playlist と一緒に指定してください。');
   }
+  if (values['playlist-sync'] && !values['source-playlist']) {
+    throw new Error('--playlist-sync は --source-playlist と一緒に指定してください。');
+  }
   return { login: values.login, videos: values.video || [], dryRun: values['dry-run'], title: values.title,
     sourcePlaylist: values['source-playlist'], playlistPrivacy: values['playlist-privacy'] ?? 'unlisted',
-    playlistTitle: values['playlist-title'],
+    playlistTitle: values['playlist-title'], playlistSync: values['playlist-sync'],
     noThumbnail: values['no-thumbnail'], noComment: values['no-comment'], noCaptions: values['no-captions'], retryVideo: values['retry-video'],
     allowQcError: values['allow-qc-error'], privacy: values.privacy ?? 'private', publishStart, publishIntervalHours };
 }

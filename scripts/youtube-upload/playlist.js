@@ -173,10 +173,113 @@ export async function createSourcePlaylist(plan, { client, channelId }) {
   return record;
 }
 
+// 今の一覧（current: [{videoId, playlistItemId}]）を videoIds の順にそろえる手順を作る。
+// 外すのは own（この道具が入れた項目の ID）だけ。人が足した項目は残し、後ろへ送る。
+export function playlistSyncSteps(current, videoIds, own) {
+  const wanted = new Set(videoIds);
+  const seen = new Set();
+  const steps = [];
+  const list = [];
+  const foreign = [];
+  for (const item of current) {
+    const keep = wanted.has(item.videoId) && !seen.has(item.videoId);
+    seen.add(item.videoId);
+    if (keep || !own.has(item.playlistItemId)) {
+      list.push(item);
+      if (!keep) foreign.push(item);
+    } else {
+      steps.push({ type: 'remove', ...item });
+    }
+  }
+  videoIds.forEach((videoId, position) => {
+    const at = list.findIndex((item) => item.videoId === videoId);
+    if (at === position) return;
+    if (at < 0) {
+      steps.push({ type: 'add', videoId, position });
+      list.splice(position, 0, { videoId });
+    } else {
+      const [item] = list.splice(at, 1);
+      steps.push({ type: 'move', ...item, position });
+      list.splice(position, 0, item);
+    }
+  });
+  return { steps, foreign };
+}
+
+// 作成済みの再生リストを、今の meta.json の sources に合わせる（足す・外す・並べる）。
+// 再生リスト側を読んでから手順を決めるので、途中で止まっても同じコマンドで続きができる。
+export async function syncSourcePlaylist(plan, { client, channelId }) {
+  if (!plan.record?.playlistId) {
+    throw new Error('作成済みの再生リストがありません。先に --playlist-sync なしで作ってください。');
+  }
+  if (!channelId || plan.record.channelId !== channelId) {
+    throw new Error('playlist.json のチャンネルと設定が違います。');
+  }
+  const record = structuredClone(plan.record);
+  const { playlistId } = record;
+  const call = async (stage, operation) => {
+    try {
+      return await operation();
+    } catch (error) {
+      const failure = apiFailure(stage, error, 'playlist.json');
+      record.failures = [...record.failures, { ...failure.detail, at: new Date().toISOString() }].slice(-10);
+      writePlaylistRecord(plan.videoPath, record);
+      failure.message += '同じコマンドをもう一度実行すると続きから直せます。';
+      throw failure;
+    }
+  };
+  const channel = await call('チャンネル確認', () => getChannel(client));
+  if (channel.id !== channelId) {
+    throw new Error('認可されたチャンネルと YOUTUBE_CHANNEL_ID が違います。送信しません。');
+  }
+  const current = [];
+  let pageToken;
+  do {
+    const { data } = await call('再生リスト確認', () => client.playlistItems.list({
+      part: ['snippet'], playlistId, maxResults: 50, ...(pageToken ? { pageToken } : {}),
+    }, NO_RETRY));
+    for (const item of data.items ?? []) {
+      current.push({ videoId: item.snippet?.resourceId?.videoId, playlistItemId: item.id });
+    }
+    pageToken = data.nextPageToken;
+  } while (pageToken);
+
+  const own = new Set(record.items.map((item) => item.playlistItemId));
+  const { steps, foreign } = playlistSyncSteps(current, plan.videoIds, own);
+  for (const { type, videoId, playlistItemId, position } of steps) {
+    const snippet = { playlistId, position, resourceId: { kind: 'youtube#video', videoId } };
+    if (type === 'remove') {
+      await call('出典を外す', () => client.playlistItems.delete({ id: playlistItemId }, NO_RETRY));
+      record.items = record.items.filter((item) => item.playlistItemId !== playlistItemId);
+    } else if (type === 'move') {
+      await call('出典の並べ替え', () => client.playlistItems.update(
+        { part: ['snippet'], requestBody: { id: playlistItemId, snippet } }, NO_RETRY));
+    } else {
+      const { data } = await call('出典の追加', () => client.playlistItems.insert(
+        { part: ['snippet'], requestBody: { snippet } }, NO_RETRY));
+      record.items.push({ videoId, playlistItemId: data.id });
+    }
+    writePlaylistRecord(plan.videoPath, record);
+    console.log(`${{ remove: '外した', move: '並べ替え', add: '足した' }[type]}: ${videoId}${position === undefined ? '' : `（${position + 1} 番目）`}`);
+  }
+  for (const item of foreign) {
+    console.warn(`警告: この道具が入れていない項目は残しました: ${item.videoId}`);
+  }
+  return { record, steps, foreign };
+}
+
 export async function runSourcePlaylists(videos, { root, options, loadEnvironment, clientForEnv }) {
   // 全候補を通信前に検査する。動画用の概要欄や QC はこのモードでは不要。
   const plans = videos.map((video) => loadPlaylistPlan(video, { projectRoot: root, ...options }));
   for (const plan of plans) {
+    if (options.playlistSync) {
+      const items = plan.record?.items ?? [];
+      const { steps } = playlistSyncSteps(items, plan.videoIds, new Set(items.map((item) => item.playlistItemId)));
+      const count = (type) => steps.filter((step) => step.type === type).length;
+      console.log(`動画: ${path.relative(root, plan.videoPath)}\n再生リスト: ${plan.title}\n${plan.record?.url ?? '（未作成）'}`);
+      console.log(`足す ${count('add')}・外す ${count('remove')}・並べ替え ${count('move')}（記録からの概算、約 ${steps.length * 50} units）`);
+      continue;
+    }
     const estimate = playlistEstimate(plan);
     console.log(`動画: ${path.relative(root, plan.videoPath)}\n再生リスト: ${plan.title}\n公開範囲: ${plan.privacyStatus}`);
     console.log(`追加予定: ${estimate.pending} 本 / 記録済み: ${estimate.recorded} 本`);
@@ -193,6 +296,11 @@ export async function runSourcePlaylists(videos, { root, options, loadEnvironmen
   const client = clientForEnv(env);
   for (const plan of plans) {
     const current = loadPlaylistPlan(plan.videoPath, { projectRoot: root, ...options });
+    if (options.playlistSync) {
+      const { record } = await syncSourcePlaylist(current, { client, channelId: env.YOUTUBE_CHANNEL_ID });
+      console.log(`出典の再生リスト: ${record.url}（${record.items.length} 本）`);
+      continue;
+    }
     const result = await createSourcePlaylist(current, { client, channelId: env.YOUTUBE_CHANNEL_ID });
     console.log(`出典の再生リスト: ${result.url}`);
   }
