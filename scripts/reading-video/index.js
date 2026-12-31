@@ -44,6 +44,8 @@ const SCROLL_LEAD = 0.35; // 読み始めのどれだけ前から送るか
 const FADE_IN = 0.6;
 const FADE_OUT = 1.2;
 const LOUDNESS = -16;
+// 他のツール（もねちかるたの「朗読の表示」）が同じ割り付けで描くときに使う
+export const READING_LAYOUT = { LEFT_W, PANEL_W, TEXT_Y, TEXT_H };
 
 // パネルの地の色（場面ごとに切り替える）。a/b は市松の 2 色、glow は上から、dusk は下からの光。
 export const PALETTES = {
@@ -79,7 +81,7 @@ function parseArgs(argv) {
 
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
-function fontFace(fileUrl) {
+export function fontFace(fileUrl) {
   return Object.entries(FONTS).map(([weight, file]) => {
     const p = path.join(FONT_DIR, file);
     if (!fs.existsSync(p)) {
