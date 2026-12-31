@@ -11,13 +11,16 @@ import { main, expandVideos, formatJst, parseOptions, publishSchedule } from './
 const sha256 = 'a'.repeat(64);
 const valid = { videoPath: 'sample.mp4', sha256, meta: { upload: { title: 'タイトル' }, tags: ['梢桃音'] }, description: '概要欄' };
 
-test('title は 1〜100 文字、概要欄は UTF-8 で 5,000 バイト、両方で <> を拒む', () => {
+test('title は 1〜100 文字、概要欄は 5,000 文字（5,000 バイト超は警告）、両方で <> を拒む', () => {
   assert.deepEqual(buildPlan(valid).errors, []);
   for (const title of ['', 'あ'.repeat(101), '<題', '題>']) {
     assert.ok(buildPlan({ ...valid, options: { title } }).errors.length > 0);
   }
   assert.deepEqual(buildPlan({ ...valid, options: { title: '😀'.repeat(100) }, description: 'あ'.repeat(1666) + 'ab' }).errors, []);
-  for (const description of ['あ'.repeat(1667), '<概要', '概要>']) {
+  const long = buildPlan({ ...valid, description: 'あ'.repeat(5000) });
+  assert.deepEqual(long.errors, []);
+  assert.ok(long.warnings.some((w) => w.includes('5,000 バイトを超えています')));
+  for (const description of ['あ'.repeat(5001), '<概要', '概要>']) {
     assert.ok(buildPlan({ ...valid, description }).errors.length > 0);
   }
 });

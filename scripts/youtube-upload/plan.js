@@ -21,8 +21,11 @@ export function buildPlan({ videoPath, sha256, meta, description, thumbnail = nu
   if (typeof title !== 'string' || [...title].length < 1 || [...title].length > 100 || /[<>]/u.test(title)) {
     errors.push('タイトルは < > を含まない 1〜100 文字にしてください。');
   }
-  if (typeof description !== 'string' || Buffer.byteLength(description) > 5000 || /[<>]/u.test(description)) {
-    errors.push('概要欄は < > を含まない 5,000 バイト以内にしてください。');
+  // API の説明は 5,000 バイトだが、Studio は 5,000 バイトを超えても 5,000 文字以内なら保存できる。超えたら知らせるだけにする。
+  if (typeof description !== 'string' || [...description].length > 5000 || /[<>]/u.test(description)) {
+    errors.push('概要欄は < > を含まない 5,000 文字以内にしてください。');
+  } else if (Buffer.byteLength(description) > 5000) {
+    warnings.push(`概要欄が 5,000 バイトを超えています（${Buffer.byteLength(description)} バイト）。YouTube に断られたら短くしてください。`);
   }
   const tags = meta?.tags ?? [];
   if (!Array.isArray(tags) || tags.some((tag) => typeof tag !== 'string') || tagLength(tags) > 500) {
